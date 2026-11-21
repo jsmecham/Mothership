@@ -219,25 +219,25 @@ tables, a glass material, print styles, type declarations, registry publication.
 Each stage is one pull request and carries a short device checklist (iPhone, iPad
 and Mac, including VoiceOver).
 
-1. **Establish tooling and automated checks**, including the commit-message check
-   in the commit hook and in CI. The repository is then set to allow rebase merges
-   only and to require the checks.
-2. **Add the foundations.** This opens as a draft holding a spike: color and type
+1. **Add the foundations.** This opens as a draft holding a spike: color and type
    tokens, the document base, a button, a list, a text field, a toggle, a bar and a
    sheet on one generic page. A **direction review on real devices** follows:
    overall look, the type scale under Dynamic Type, the bar material, and the sheet
    gesture and keyboard. The review repeats until the direction is agreed; the
    remaining tokens, base styles, utilities and the foundations page then complete
    the stage.
-3. **Add controls, layout, and status.**
-4. **Add navigation, installed-app presentation, and view transitions.**
-5. **Add presentations.**
-6. **Complete the examples and prepare the first release.** Every public name is
+2. **Add controls, layout, and status.**
+3. **Add navigation, installed-app presentation, and view transitions.**
+4. **Add presentations.**
+5. **Complete the examples and prepare the first release.** Every public name is
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 
 The first release is ready when the four examples pass every check and the device
 checklist on iPhone, iPad and Mac.
+
+Two repository settings remain to be applied on GitHub: allow rebase merges only,
+and require the CI check before merging.
 
 ## Open questions
 

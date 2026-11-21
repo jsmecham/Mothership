@@ -89,6 +89,9 @@ is not installed globally. It never touches what ships.
   the message against the commit conventions.
 - **`node scripts/check-commits.js <range>`** checks finished history, such as
   `origin/main..HEAD`: every message, and that no fixup or merge remains.
+- **CI** runs `vp check` and `vp test` on every push to a pull request and to
+  `main`, and the history check once a pull request is ready for review. A draft
+  may carry fixups.
 - **Dependencies** install with lifecycle scripts disabled.
 
 ## Documentation
