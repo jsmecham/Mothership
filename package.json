@@ -1,0 +1,18 @@
+{
+  "name": "@jsmecham/mothership",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A standards-oriented web component and design-system library.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "vite-plus": "1.7.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vitest": "5.1.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

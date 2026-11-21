@@ -40,13 +40,13 @@ says what Mothership is; [PLAN.md](PLAN.md) says what remains to be built.
 Every value and rule has a named source, never credited to a source that does not
 state it.
 
-| Source | Supplies |
-|---|---|
-| HIG | Component vocabulary, roles and behavior rules; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
-| Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; bar materials; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation |
-| Apple's native frameworks | Spring presets and timing functions |
-| WCAG 2.2 AA | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values |
-| The web platform | Everything else: native elements, URLs, the back button, selection, zoom |
+| Source                    | Supplies                                                                                                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HIG                       | Component vocabulary, roles and behavior rules; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
+| Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; bar materials; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation                |
+| Apple's native frameworks | Spring presets and timing functions                                                                                                                                                                                              |
+| WCAG 2.2 AA               | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values                                                                                     |
+| The web platform          | Everything else: native elements, URLs, the back button, selection, zoom                                                                                                                                                         |
 
 Where sources differ, the web platform and accessibility come first, then Apple's
 web practice, then the HIG. Choices inferred rather than stated, such as inline
@@ -75,6 +75,17 @@ artwork or code.
 - **Shallow.** Folders of shipped files hold files only.
 - **Nothing generated is committed.** Tests never sit among shipped files; a
   script's test sits beside it.
+
+## Checks
+
+Vite+ is the development toolchain and `vp` is its command, run as `npx vp` where it
+is not installed globally. It never touches what ships.
+
+- **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks the
+  JSDoc-typed scripts. `vp check --fix` applies the formatting and the safe fixes.
+- **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
+  hook runs `vp check --fix` on the staged files.
+- **Dependencies** install with lifecycle scripts disabled.
 
 ## Documentation
 

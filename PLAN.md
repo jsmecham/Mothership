@@ -52,18 +52,18 @@ container and view-transition names) are named `<component>-<purpose>`.
 
 ### Tokens
 
-| Group | Tokens |
-|---|---|
-| Labels | `--label`, `--label-secondary`, `--label-tertiary`, `--label-quaternary`, `--placeholder` |
-| Backgrounds | `--background`, `--background-grouped`, each with `-secondary` and `-tertiary`; `--background-elevated` |
-| Fills, separators | `--fill`, `--fill-secondary`, `--fill-tertiary`; `--separator`, `--separator-opaque`, `--separator-width` |
-| Accent and roles | `--accent`, `--accent-label`, `--link`, `--destructive`, `--selection`, `--focus-ring-color`, `-width`, `-offset` |
-| System colors | `--red`, `--orange`, `--yellow`, `--green`, `--mint`, `--teal`, `--cyan`, `--blue`, `--indigo`, `--purple`, `--pink`, `--brown`; `--gray` … `--gray-6` |
-| Materials, elevation | `--material`, `-thin`, `-thick`; `--bar-material`; `--shadow-popover`, `--shadow-sheet` |
-| Type | `--font`, `-rounded`, `-serif`, `-mono`; a size and line height for each of the eleven text styles |
-| Space, shape | `--space-1` … `--space-8`, `--margin`; `--radius`, `-small`, `-control`, `-large`, `-full`; `--container-radius`, `--container-inset` |
-| Controls | `--control-height`, `-padding`, `-font-size`, `-radius`; `--target-size` |
-| Motion | Curves, springs and durations; see Motion |
+| Group                | Tokens                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Labels               | `--label`, `--label-secondary`, `--label-tertiary`, `--label-quaternary`, `--placeholder`                                                              |
+| Backgrounds          | `--background`, `--background-grouped`, each with `-secondary` and `-tertiary`; `--background-elevated`                                                |
+| Fills, separators    | `--fill`, `--fill-secondary`, `--fill-tertiary`; `--separator`, `--separator-opaque`, `--separator-width`                                              |
+| Accent and roles     | `--accent`, `--accent-label`, `--link`, `--destructive`, `--selection`, `--focus-ring-color`, `-width`, `-offset`                                      |
+| System colors        | `--red`, `--orange`, `--yellow`, `--green`, `--mint`, `--teal`, `--cyan`, `--blue`, `--indigo`, `--purple`, `--pink`, `--brown`; `--gray` … `--gray-6` |
+| Materials, elevation | `--material`, `-thin`, `-thick`; `--bar-material`; `--shadow-popover`, `--shadow-sheet`                                                                |
+| Type                 | `--font`, `-rounded`, `-serif`, `-mono`; a size and line height for each of the eleven text styles                                                     |
+| Space, shape         | `--space-1` … `--space-8`, `--margin`; `--radius`, `-small`, `-control`, `-large`, `-full`; `--container-radius`, `--container-inset`                  |
+| Controls             | `--control-height`, `-padding`, `-font-size`, `-radius`; `--target-size`                                                                               |
+| Motion               | Curves, springs and durations; see Motion                                                                                                              |
 
 - Every color is `light-dark()` under `color-scheme: light dark`, so system
   appearance needs no script.
@@ -118,13 +118,13 @@ container and view-transition names) are named `<component>-<purpose>`.
 
 Navigation is a set of patterns chosen by context.
 
-| Pattern | Use | Source |
-|---|---|---|
-| Tab bar | Up to five top-level sections; bottom edge when compact, top when regular | HIG |
-| Sidebar | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG |
-| Tab bar and sidebar | One landmark that offers both, with a control to switch | HIG |
-| Toolbar | A title, one primary action on the trailing side, at most three groups | HIG |
-| Global and local bars | A site bar that scrolls away and a pinned local bar with underline tabs | Apple's web practice |
+| Pattern               | Use                                                                        | Source               |
+| --------------------- | -------------------------------------------------------------------------- | -------------------- |
+| Tab bar               | Up to five top-level sections; bottom edge when compact, top when regular  | HIG                  |
+| Sidebar               | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG                  |
+| Tab bar and sidebar   | One landmark that offers both, with a control to switch                    | HIG                  |
+| Toolbar               | A title, one primary action on the trailing side, at most three groups     | HIG                  |
+| Global and local bars | A site bar that scrolls away and a pinned local bar with underline tabs    | Apple's web practice |
 
 A tab bar takes the bottom edge in an installed app. In a browser tab it sits at
 the top, clear of mobile Safari's own toolbar.
@@ -193,16 +193,16 @@ No component declares a literal curve or duration.
 
 ## What we build to start
 
-| Area | Components |
-|---|---|
-| Controls | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style), text fields with hint and error, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
-| Layout | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls |
-| Navigation | The patterns above |
-| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons |
-| Status | Progress and activity indicators, gauges, notices, badges, empty states, copy button |
-| Icons | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS |
-| Examples | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard |
-| Docs | Get started and the page head; foundations; a component reference with one section each |
+| Area         | Components                                                                                                                                                                                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style), text fields with hint and error, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
+| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                                                                                                                           |
+| Navigation   | The patterns above                                                                                                                                                                                                                                                     |
+| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                                               |
+| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                   |
+| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                       |
+| Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                          |
+| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -248,11 +248,11 @@ checklist on iPhone, iPad and Mac.
 
 ## Checks
 
-Vite+ is the development toolchain, used for everything: `vp check` formats with
-Oxfmt, lints with Oxlint and type-checks the JSDoc-typed script; `vp test` runs
-Vitest; `vp dev` serves the docs and examples while developing; its hooks run the
-staged-file and commit-message checks. Playwright (as Vitest's browser provider)
-and axe-core are the only other dev dependencies. None of this touches what ships.
+Vite+ is the development toolchain, used for everything: beyond the checks
+[AGENTS.md](AGENTS.md) describes, `vp test` runs Vitest, `vp dev` serves the docs
+and examples while developing, and its hooks run the commit-message check.
+Playwright (as Vitest's browser provider) and axe-core are the only other dev
+dependencies, added with the first browser tests. None of this touches what ships.
 
 Tests run in three groups, each in Chromium, Firefox and WebKit where a browser is
 involved; real Safari is covered by the device checklist.
