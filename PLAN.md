@@ -249,15 +249,14 @@ checklist on iPhone, iPad and Mac.
 ## Checks
 
 Vite+ is the development toolchain, used for everything: beyond the checks
-[AGENTS.md](AGENTS.md) describes, `vp test` runs Vitest, `vp dev` serves the docs
-and examples while developing, and its hooks run the commit-message check.
-Playwright (as Vitest's browser provider) and axe-core are the only other dev
-dependencies, added with the first browser tests. None of this touches what ships.
+[AGENTS.md](AGENTS.md) describes, `vp dev` serves the docs and examples while
+developing. Playwright (as Vitest's browser provider) and axe-core are the only
+other dev dependencies, added with the first browser tests. None of this touches
+what ships.
 
-Tests run in three groups, each in Chromium, Firefox and WebKit where a browser is
-involved; real Safari is covered by the device checklist.
+Beside the unit tests for the repository's scripts, two groups of browser tests run
+in Chromium, Firefox and WebKit; real Safari is covered by the device checklist.
 
-- **Unit tests** for the repository's scripts, in Node.
 - **Component tests** in Vitest's browser mode, for elements, behaviors and
   stylesheet rules.
 - **Page tests** drive real browsers against a plain static server that serves the
@@ -288,8 +287,6 @@ What they check:
 - **Structure and docs:** the structure rules hold, what ships is exactly the entry
   files and the three shipped folders, and the names the docs reference match the
   stylesheets, modules and package manifest.
-- **History:** commit messages are checked in the commit hook and over the final
-  history in CI.
 - **Visual review:** screenshots of the examples across appearances, widths,
   contrast, forced colors, right-to-left and text size accompany each pull request.
   They render without Apple's fonts, so device checks are the authority on the
