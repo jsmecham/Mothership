@@ -136,6 +136,9 @@ event, layer or export) is removed or renamed, required markup changes, the root
 font size changes, or the minimum Safari version rises. Refining a value is not
 breaking.
 
+`node scripts/next-version.js` prints the version the commits since the last
+`v<version>` tag call for. Before any release it prints 0.1.0.
+
 ## Pull requests
 
 - **Titles** are imperative and sentence case, describing the whole outcome.
