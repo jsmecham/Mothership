@@ -61,7 +61,8 @@ artwork or code.
 ## Structure
 
 - **Names.** Lowercase kebab-case for every file and folder, except the
-  conventional uppercase root documents. Extensions are `.js`, `.css` and `.html`.
+  conventional uppercase root documents and names a tool requires. Source files
+  are `.js`, `.css` and `.html`.
 - **One thing per file, named for it.** A module exports the one class or function
   its file name describes; a stylesheet is named for its category.
 - **Self-contained files.** A stylesheet wraps itself in its layer and a module
