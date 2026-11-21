@@ -14,4 +14,7 @@ export default defineConfig({
   staged: {
     '*': 'vp check --fix',
   },
+  test: {
+    include: ['scripts/**/*.test.js'],
+  },
 });

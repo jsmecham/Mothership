@@ -83,8 +83,12 @@ is not installed globally. It never touches what ships.
 
 - **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks the
   JSDoc-typed scripts. `vp check --fix` applies the formatting and the safe fixes.
+- **`vp test`** runs the tests with Vitest. A script's tests sit beside it.
 - **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
-  hook runs `vp check --fix` on the staged files.
+  hook runs `vp check --fix` on the staged files, and the commit-msg hook checks
+  the message against the commit conventions.
+- **`node scripts/check-commits.js <range>`** checks finished history, such as
+  `origin/main..HEAD`: every message, and that no fixup or merge remains.
 - **Dependencies** install with lifecycle scripts disabled.
 
 ## Documentation
