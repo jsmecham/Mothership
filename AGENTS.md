@@ -1,0 +1,132 @@
+# Conventions
+
+The principles and rules every change to Mothership follows. [README.md](README.md)
+says what Mothership is; [PLAN.md](PLAN.md) says what remains to be built.
+
+## Principles
+
+1. **Guided by Apple, ruled by the web.** Apple's Human Interface Guidelines (HIG)
+   guide vocabulary, structure and behavior, and Apple's own web practice is equal
+   evidence. Where they differ, the web's needs decide.
+2. **HTML first.** Native elements do the work and are styled by default, with no
+   classes. Variants are opt-in classes and inherited custom properties. Script
+   exists only where the platform has no primitive, enhances server-rendered light
+   DOM, and every pattern works in reduced form without it.
+3. **Safari first, progressively.** Anything Safari ships is used, provided other
+   engines degrade gracefully. Mothership is built for Safari 27 and everything
+   essential works from Safari 26.2. Each fallback is isolated, named for the
+   feature it covers, and deleted once the minimum Safari version includes that
+   feature.
+4. **The environment is inheritance.** Inherited custom properties act as SwiftUI
+   environment values: an accent recolors a subtree, a control size resizes the
+   controls inside it, and an appearance can be forced on it.
+5. **Touch first, pointer and keyboard equal.** Nothing depends on hover.
+6. **Adaptive by default.** Dynamic Type, light and dark, increased contrast, forced
+   colors, reduced motion and transparency, right-to-left, safe areas and standalone
+   display are part of every component. Layout follows available size; pointer type
+   affects only hit targets.
+7. **The site always wins.** All library CSS sits in one `mothership` cascade layer
+   at flat specificity, with no `!important`, so a site's own CSS overrides it.
+   Names carry no brand prefix: descriptive custom elements, bare classes, bare
+   tokens.
+8. **Light and CSP-safe.** No inline styles or scripts, no asset URLs in library
+   CSS, no user-visible strings, and script writes styles only through CSSOM.
+9. **Honest imitation.** Native where the platform provides it (controls, pickers,
+   haptics, scrolling), restrained elsewhere; never a look that promises behavior
+   the web cannot deliver.
+
+## Sources
+
+Every value and rule has a named source, never credited to a source that does not
+state it.
+
+| Source | Supplies |
+|---|---|
+| HIG | Component vocabulary, roles and behavior rules; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
+| Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; bar materials; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation |
+| Apple's native frameworks | Spring presets and timing functions |
+| WCAG 2.2 AA | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values |
+| The web platform | Everything else: native elements, URLs, the back button, selection, zoom |
+
+Where sources differ, the web platform and accessibility come first, then Apple's
+web practice, then the HIG. Choices inferred rather than stated, such as inline
+feedback in place of toasts, are labelled as Mothership's own.
+
+Guidance is read, not remembered: build or change a component against the current
+text of its HIG page (`https://developer.apple.com/design/human-interface-guidelines/<page>.md`),
+and name the source of a measured value in the commit that introduces it. Link and
+paraphrase the HIG; never reproduce it, and never commit Apple's fonts, symbols,
+artwork or code.
+
+## Structure
+
+- **Names.** Lowercase kebab-case for every file and folder, except the
+  conventional uppercase root documents. Extensions are `.js`, `.css` and `.html`.
+- **One thing per file, named for it.** A module exports the one class or function
+  its file name describes; a stylesheet is named for its category.
+- **Self-contained files.** A stylesheet wraps itself in its layer and a module
+  stands alone. Only the library's entry files import.
+- **One home per component.** A component's rules are one contiguous, named section
+  of one stylesheet.
+- **Siblings share a name.** An element or behavior has a test, a fixture and a docs
+  section of the same name.
+- **No catch-alls.** No `utils`, `helpers`, `shared` or `misc`, and no barrel files
+  besides the script entry.
+- **Shallow.** Folders of shipped files hold files only.
+- **Nothing generated is committed.** Tests never sit among shipped files; a
+  script's test sits beside it.
+
+## Documentation
+
+- **State present fact.** Documentation and comments describe the repository as it
+  is at their own commit. Write "Sheets dismiss by swipe", never "Sheets now
+  dismiss by swipe". There are no decision records, changelog or history narration;
+  the commit log is that record.
+- **Keep every commit true.** A commit that changes behavior, structure or a name
+  updates every document and comment that describes it.
+- **Keep the plan true.** `PLAN.md` states the intended work as of its own commit:
+  what remains to build, in what order, and the open questions. A commit that
+  builds, changes, adds or drops planned work edits the plan in the same commit.
+  Finished work leaves the plan and is described here, in the readme or in the
+  docs. The plan has no fixed end; new work joins it when it is taken up.
+- **This file is the only agent entry point.** There is no `CLAUDE.md`. It
+  describes only checks and structure that exist.
+
+## Commits
+
+- **Conventional Commits, imperative mood:** `type(scope): lowercase summary`, with
+  no trailing period. The subject completes "this commit will ___".
+- **Types:** `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `chore`.
+- **Scopes name something that exists:** `tokens`, `base`, `utilities`, `site`,
+  `ci`, `repo`, or a component, element or behavior. Omit the scope when a change
+  spans the project.
+- **One commit, one concern.** Fold corrections into the commit they correct. The
+  test is whether one honest subject covers the whole without becoming a list.
+- **Bodies explain the change:** the problem, the resulting behavior, and why this
+  approach fits, in connected prose scaled to the change. No file inventories and
+  no account of abandoned attempts.
+- **`!` marks a breaking change** (`feat(tokens)!:`), with a `BREAKING CHANGE:`
+  footer naming what a consumer loses.
+- **Authorship:** the maintainer is author and committer. An AI contributor is
+  credited with a `Co-Authored-By:` trailer and never as author.
+
+## Versions
+
+Versions follow from the commit log. Below 1.0.0, a breaking change bumps the minor
+and `feat`, `fix` and `perf` bump the patch. From 1.0.0, a breaking change bumps
+the major, `feat` the minor, and `fix` and `perf` the patch.
+
+A change is breaking when a documented name (token, class, element, attribute,
+event, layer or export) is removed or renamed, required markup changes, the root
+font size changes, or the minimum Safari version rises. Refining a value is not
+breaking.
+
+## Pull requests
+
+- **Titles** are imperative and sentence case, describing the whole outcome.
+- **Bodies** follow the template: an opening paragraph giving the problem and the
+  resulting behavior in the present tense, then `## Validation` and
+  `## Compatibility`. No footer.
+- **History.** Push work as it is made. Before a pull request is marked ready,
+  rewrite its branch into the logical commits it should leave on `main`.
+- **Merging** is by rebase, so `main` keeps those commits.
