@@ -182,4 +182,13 @@ export function enhanceNavigation(target = window) {
       : from && directionOf(new URL(from), new URL(target.location.href));
     if (direction) event.viewTransition?.types.add(direction);
   });
+
+  // A link to a place on this page travels there. A page that opens at such a
+  // place is simply there: it has settled before its scrolling turns smooth.
+  target.addEventListener('pageshow', () => {
+    target.requestAnimationFrame(() => {
+      const still = target.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.style.scrollBehavior = still ? '' : 'smooth';
+    });
+  });
 }
