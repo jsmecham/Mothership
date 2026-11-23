@@ -115,9 +115,10 @@ Navigation is a set of patterns chosen by context.
 A tab bar takes the bottom edge in an installed app. In a browser tab it sits at
 the top, clear of mobile Safari's own toolbar.
 
-The toolbar is built: its title waits for the page's own title to scroll away, and
-content passes beneath it under a hard scroll edge, or a soft one where a toolbar
-asks for it. Still to come for it: a More menu for items that do not fit.
+The toolbar is built: its title waits for the page's own title to scroll away, its
+back button returns to the page before, and content passes beneath it under a hard
+scroll edge, or a soft one where a toolbar asks for it. Still to come for it: a
+More menu for items that do not fit.
 
 ### Installed web apps
 
@@ -132,9 +133,9 @@ asks for it. Still to come for it: a More menu for items that do not fit.
 ### View transitions
 
 Transitions between pages are built: a move from an index page to a page beneath it
-pushes, the way back pops, and a move between neighbors dissolves. A toolbar travels
-with its page: a browser cannot hold a blurred surface still while the page beneath
-it moves. Still to come:
+pushes, the way back pops, and a move between neighbors dissolves. A toolbar's back
+button pops wherever it leads. A toolbar travels with its page: a browser cannot
+hold a blurred surface still while the page beneath it moves. Still to come:
 
 - **Sheets across pages.** A page presented as a sheet rises from the bottom edge.
 - **Within a page.** List changes, disclosure and appearance switches animate where

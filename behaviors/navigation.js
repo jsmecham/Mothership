@@ -56,6 +56,9 @@ function pageLeft(target) {
   return target.navigation?.activation?.from?.url ?? recall(target, LEFT);
 }
 
+const TITLES = 'mothership-navigation-titles';
+const BACK = 'mothership-navigation-back';
+
 /**
  * Read a stored value, or nothing where storage is unavailable.
  *
@@ -84,20 +87,99 @@ function note(target, key, value) {
 }
 
 /**
+ * The page a back button returns to: the one before this in the tab's history,
+ * unless that page lies beneath this one. A stack keeps no page it has popped,
+ * so a page reached by going up leads on up, not back down.
+ *
+ * @param {Window} target
+ * @returns {{ url: string, title: string | null } | null}
+ */
+function pageBefore(target) {
+  const history = target.navigation;
+  const current = history?.currentEntry;
+  if (!history || !current || current.index < 1) return null;
+  const url = history.entries()[current.index - 1]?.url;
+  if (!url) return null;
+  const [before, here] = [new URL(url), new URL(target.location.href)];
+  if (before.pathname === here.pathname || directionOf(here, before) === 'push') return null;
+  /** @type {Record<string, string>} */
+  const titles = JSON.parse(recall(target, TITLES) ?? '{}');
+  return { url, title: titles[before.pathname] ?? null };
+}
+
+/**
+ * The name a page goes by on another page's back button: its bar's title, or
+ * the document's.
+ *
+ * @param {Document} document
+ */
+function nameOf(document) {
+  const title = document.querySelector('body > .toolbar > :is(h1, h2, h3, .title)');
+  return (title?.textContent ?? document.title).trim();
+}
+
+/**
+ * Point each bar's back button at the page before this one, by its name. The
+ * link as written, to the page above, is what remains where there is no page
+ * before or no way to know it.
+ *
+ * @param {Window} target
+ */
+function pointBack(target) {
+  const before = pageBefore(target);
+  if (!before) return;
+  for (const link of target.document.querySelectorAll('body > .toolbar > a.back')) {
+    const back = /** @type {HTMLAnchorElement} */ (link);
+    back.href = before.url;
+    if (before.title) back.textContent = before.title;
+  }
+}
+
+/**
  * Tell each transition between pages which way it travels, so going deeper and
  * coming back slide while a move between neighbors dissolves. Loaded with
  * `blocking="render"`, this runs before the arriving page is first shown.
  *
+ * A bar's back button returns to the page before this one, as a stack does,
+ * and that move pops.
+ *
  * @param {Window} [target]
  */
 export function enhanceNavigation(target = window) {
+  const { document } = target;
+
+  document.addEventListener('DOMContentLoaded', () => pointBack(target));
+
+  // A back button whose page is the one before this goes back to it, so the
+  // tab's history shrinks as a stack does instead of growing.
+  document.addEventListener('click', (event) => {
+    const link = /** @type {Element} */ (event.target).closest?.('body > .toolbar > a.back');
+    if (!link || !pageBefore(target) || event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    note(target, BACK, String(Date.now()));
+    target.history.back();
+  });
+
   target.addEventListener('pagehide', () => {
     note(target, LEFT, target.location.href);
+    /** @type {Record<string, string>} */
+    const titles = JSON.parse(recall(target, TITLES) ?? '{}');
+    titles[target.location.pathname] = nameOf(document);
+    note(target, TITLES, JSON.stringify(titles));
   });
 
   target.addEventListener('pagereveal', (event) => {
+    pointBack(target);
+    // A back button's move began moments ago, and pops wherever it leads.
+    const wentBack = Date.now() - Number(recall(target, BACK) ?? 0) < 3000;
+    note(target, BACK, '0');
     const from = pageLeft(target);
-    const direction = from && directionOf(new URL(from), new URL(target.location.href));
+    const direction = wentBack
+      ? 'pop'
+      : from && directionOf(new URL(from), new URL(target.location.href));
     if (direction) event.viewTransition?.types.add(direction);
   });
 }

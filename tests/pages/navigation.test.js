@@ -80,3 +80,39 @@ describe('moving between pages', () => {
     expect(await transition('detail.html', (page) => page.click('#to-other'))).toEqual([]);
   });
 });
+
+describe("a bar's back button", () => {
+  it('leads to the page above when no page came before', async () => {
+    const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
+    const back = page.locator('.toolbar .back');
+    expect(await back.textContent()).toBe('Up');
+    expect(await back.getAttribute('href')).toBe('index.html');
+  });
+
+  it('names the page before this one and returns to it', async () => {
+    const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
+    await page.click('#to-other');
+    await page.waitForURL('**/other.html');
+    const back = page.locator('.toolbar .back');
+    await expect.poll(() => back.textContent()).toBe('detail');
+
+    const entries = () => page.evaluate(() => [navigation.currentEntry?.index, history.length]);
+    const [index, length] = await entries();
+    await back.click();
+    await page.waitForURL('**/detail.html');
+    // Going back shortens the way forward; it adds no page to the history.
+    expect(await entries()).toEqual([Number(index) - 1, length]);
+  });
+
+  it('pops when it goes back', async () => {
+    const types = await transition('detail.html', async (page) => {
+      await page.click('#to-other');
+      await page.waitForFunction(
+        () => 'revealed' in window && location.pathname.endsWith('other.html'),
+      );
+      await page.evaluate(() => Reflect.deleteProperty(window, 'revealed'));
+      await page.click('.toolbar .back');
+    });
+    expect(types).toEqual(['pop']);
+  });
+});
