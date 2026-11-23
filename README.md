@@ -1,19 +1,18 @@
 # Mothership
 
-Mothership, affectionately named for Apple Park, is a standards-oriented web
-component and design-system library that answers "how would Apple build this for the
-web?": pure CSS, JavaScript and web standards, with no runtime dependencies and no
-bundler.
+Mothership is a standards-oriented web component and design-system library for
+sites that feel like apps: pure CSS, JavaScript and web standards, with no runtime
+dependencies and no bundler.
 
-Building an app-like site that feels at home on Apple devices means either a heavy
-framework or hand-rolling the same tokens, controls, sheets and navigation for each
-project. Mothership is that work done once, generically.
+Building an app-like site that feels native to the device in hand means either a
+heavy framework or hand-rolling the same tokens, controls, sheets and navigation for
+each project. Mothership is that work done once, generically.
 
 ## Design target
 
-An app-like site in Safari on Apple devices, of the class of Apple's own web apps.
-Everywhere else it is functional and unbroken, with that platform's own fonts and
-native controls.
+An app-like site on a phone, tablet or desktop, touch first, built against the
+browser versions [AGENTS.md](AGENTS.md) names. Everywhere else it is functional and
+unbroken, with that platform's own fonts and native controls.
 
 Not in scope: marketing pages, framework wrappers, and application behavior such as
 routing, data and autosave.
@@ -32,9 +31,9 @@ between pages.
 
 ## Independence
 
-Mothership follows Apple's published Human Interface Guidelines and the practice of
-Apple's own websites. It is an independent project, not affiliated with or endorsed
-by Apple, and it ships no Apple fonts, symbols, artwork or code.
+Mothership is an independent open-source project. [AGENTS.md](AGENTS.md) names the
+published guidelines and measured practice each value comes from, and the library
+ships no third-party fonts, symbols, artwork or code.
 
 ## License
 
