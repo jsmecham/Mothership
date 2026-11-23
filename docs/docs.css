@@ -259,6 +259,27 @@
 
 .hero h1 {
   max-inline-size: 16em;
+  /* The logotype's own clear space, the height of its capitals, before the
+     text that follows. */
+  margin-block-end: calc(var(--space-7) - var(--stack-gap));
+}
+
+/* The stacked logotype, drawn in the text color through the artwork as a mask,
+   so one file serves either appearance. */
+.hero .logotype {
+  display: block;
+  inline-size: min(13rem, 70vw);
+  aspect-ratio: 195.63 / 117.27;
+  margin-inline: auto;
+  background: currentColor;
+  mask: url('../brand/logotype-stacked.svg') center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .hero .logotype {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }
 
 .hero p {
