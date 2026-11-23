@@ -79,7 +79,8 @@ artwork or code.
   `docs/components/` hold one page per topic, grouped and named as the Human
   Interface Guidelines group them. `docs/docs.css` and `docs/docs.js` are the
   site's own and sit outside the library's layers.
-- **Nothing generated is committed.** Tests never sit among shipped files; a
+- **Nothing generated is committed**, except brand artwork rendered once from its
+  SVG source where a platform takes no SVG. Tests never sit among shipped files; a
   script's test sits beside it.
 
 ## Checks
