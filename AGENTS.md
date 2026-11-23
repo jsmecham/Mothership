@@ -91,10 +91,10 @@ is not installed globally. It never touches what ships.
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
   the document base, the utilities, the skip link, layout, the list, the button, the
-  text field, the toggle, the toolbar, the sheet and the transitions between pages. A
-  test of styles also checks that its fixture fits from 320 to 1280 points wide and
-  at the largest text sizes. A page test loads the fixture of its own name in
-  `tests/fixtures`.
+  text field, the toggle, the toolbar, the sheet, the transitions between pages and
+  the back button. A test of styles also checks that its fixture fits from 320 to
+  1280 points wide and at the largest text sizes. A page test loads the fixture of
+  its own name in `tests/fixtures`.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
