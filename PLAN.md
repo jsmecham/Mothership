@@ -80,11 +80,15 @@ Navigation is a set of patterns chosen by context.
 | Tab bar               | Up to five top-level sections; bottom edge when compact, top when regular  | HIG                  |
 | Sidebar               | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG                  |
 | Tab bar and sidebar   | One landmark that offers both, with a control to switch                    | HIG                  |
-| Toolbar               | A title, one primary action on the trailing side, at most three groups     | HIG                  |
+| Toolbar               | A title, one prominent action on the trailing side, at most three groups   | HIG                  |
 | Global and local bars | A site bar that scrolls away and a pinned local bar with underline tabs    | Apple's web practice |
 
 A tab bar takes the bottom edge in an installed app. In a browser tab it sits at
 the top, clear of mobile Safari's own toolbar.
+
+The toolbar is built: its title waits for the page's own title to scroll away, and
+content passes beneath it under a hard scroll edge, or a soft one where a toolbar
+asks for it. Still to come for it: a More menu for items that do not fit.
 
 ### Installed web apps
 
@@ -178,6 +182,8 @@ and require the CI check before merging.
 
 ## Open questions
 
+- Whether the hard scroll edge is a drawn hairline, as built, or the crisp end of
+  the blur. Compared with a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
   Guidelines list for visionOS. Decided with device values in hand.
 - Whether the root text style follows the system Dynamic Type setting in Safari as

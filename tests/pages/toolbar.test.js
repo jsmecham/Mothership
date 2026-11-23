@@ -1,0 +1,87 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { box, overflowing, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+describe('a toolbar above a page with its own title', () => {
+  it("holds its title back until the page's title has scrolled away", async () => {
+    const { page, problems } = await pages.open('toolbar');
+    const opacity = () =>
+      page.evaluate(() =>
+        Number(
+          getComputedStyle(/** @type {Element} */ (document.querySelector('.toolbar .title')))
+            .opacity,
+        ),
+      );
+    expect(await opacity()).toBe(0);
+
+    await page.evaluate(() => {
+      const title = /** @type {Element} */ (document.querySelector('main h1'));
+      scrollTo({ top: title.getBoundingClientRect().bottom + scrollY + 8, behavior: 'instant' });
+    });
+    await page.waitForTimeout(100);
+    expect(await opacity()).toBe(1);
+    expect(problems).toEqual([]);
+  });
+});
+
+describe('a toolbar', () => {
+  it('leads a back button with a chevron', async () => {
+    const { page } = await pages.open('toolbar');
+    const chevron = await page.evaluate(() => {
+      const style = getComputedStyle(
+        /** @type {Element} */ (document.querySelector('.toolbar .back')),
+        '::before',
+      );
+      return { content: style.content, width: parseFloat(style.inlineSize) };
+    });
+    expect(chevron.content).toBe('""');
+    expect(chevron.width).toBeGreaterThan(5);
+  });
+
+  it('cuts a long title short of the items beside it', async () => {
+    const { page } = await pages.open('toolbar');
+    const title = await box(page, '#title');
+    expect(title.left).toBeGreaterThanOrEqual((await box(page, '#back')).right);
+    expect(title.right).toBeLessThanOrEqual((await box(page, '#done')).left);
+
+    const clipped = await page.evaluate(() => {
+      const title = /** @type {HTMLElement} */ (document.getElementById('title'));
+      return title.scrollWidth > title.clientWidth;
+    });
+    expect(clipped).toBe(true);
+  });
+
+  it('keeps its text from growing with the largest text sizes', async () => {
+    const { page } = await pages.open('toolbar');
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '53px';
+    });
+    expect(parseFloat(await style(page, '#done', 'font-size'))).toBeLessThan(24);
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'toolbar')).toEqual([]);
+  });
+});
+
+describe('the key action in a toolbar', () => {
+  it('keeps its color where the other items are monochrome', async () => {
+    const { page } = await pages.open('toolbar');
+    const [key, back] = await page.evaluate(() =>
+      ['.prominent', '.back'].map(
+        (selector) =>
+          getComputedStyle(/** @type {Element} */ (document.querySelector(`.toolbar ${selector}`)))
+            .backgroundColor,
+      ),
+    );
+    expect(key).not.toBe(back);
+  });
+});
