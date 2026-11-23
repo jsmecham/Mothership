@@ -74,13 +74,15 @@ artwork or code.
 - **No catch-alls.** No `utils`, `helpers`, `shared` or `misc`, and no barrel files
   besides the script entry.
 - **Shallow.** Folders of shipped files hold files only.
-- **The docs are a site built with the library.** `docs/index.html` is the
-  overview, `docs/get-started.html` the way in, and `docs/foundations/` and
-  `docs/components/` hold one page per topic, grouped and named as the Human
-  Interface Guidelines group them. `docs/docs.css` and `docs/docs.js` are the
+- **The docs are a site built with the library.** `docs/index.html` is the overview,
+  `docs/get-started.html` the way in, and `docs/foundations/` and `docs/components/`
+  hold one page per topic, grouped and named as the Human Interface Guidelines group
+  them. It is a site to read, not an app: each page opens with the site header, and
+  it links the stylesheet and, through `docs/site.js`, only the behaviors it uses, so
+  its pages dissolve into one another. `docs/docs.css` and `docs/docs.js` are the
   site's own and sit outside the library's layers. `404.html`, at the root, is the
-  site's page for an address that leads nowhere; it is shown at any address, so
-  it reaches every file by a path from the root.
+  site's page for an address that leads nowhere; it is shown at any address, so it
+  reaches every file by a path from the root.
 - **Nothing generated is committed**, except brand artwork rendered once from its
   SVG source where a platform takes no SVG. Tests never sit among shipped files; a
   script's test sits beside it.
@@ -106,10 +108,12 @@ is not installed globally. It never touches what ships.
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
   that exist, and marks one place in the site's navigation as current. In a wide
   window a page's contents sit beside its column and the overview's playground beside
-  its options. The page for an address that leads nowhere is checked the same way at
-  an address no file has, where it answers with a 404 status. The to-do example's
-  page is held to the markup, styles and JavaScript it describes. A page test loads
-  the fixture of its own name in `tests/fixtures`, or a docs page by its path.
+  its options. The overview's header waits until its logotype has scrolled away, and
+  a link to a place on a docs page travels there. The page for an address that leads
+  nowhere is checked the same way at an address no file has, where it answers with a
+  404 status. The to-do example's page is held to the markup, styles and JavaScript
+  it describes. A page test loads the fixture of its own name in `tests/fixtures`, or
+  a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the
   deployed site answers it.

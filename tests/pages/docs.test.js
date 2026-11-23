@@ -32,7 +32,7 @@ describe.each(docs)('%s', (path) => {
 
   it('marks one place in the site navigation as current', async () => {
     const { page } = await pages.open(path);
-    expect(await page.locator('nav[aria-label="Site"] [aria-current]').count()).toBe(1);
+    expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
   });
 
   it('links only to pages that exist', async () => {
@@ -141,6 +141,38 @@ describe('the to-do example page', () => {
     expect(shape(shown('example-markup'))).toBe(shape(stage));
     expect(shown('example-javascript').trim()).toBe(read('docs/docs.js').trim());
     expect(read('docs/docs.css')).toContain(shown('example-styles').trim());
+  });
+});
+
+describe('the overview', () => {
+  it('holds its header back until the logotype has scrolled away', async () => {
+    const { page } = await pages.open('docs/index.html');
+    const shown = () =>
+      page.evaluate(() => {
+        const header = /** @type {Element} */ (document.querySelector('body > .site-header'));
+        const style = getComputedStyle(header);
+        return style.visibility === 'visible' && Number(style.opacity) === 1;
+      });
+    expect(await shown()).toBe(false);
+    // The header takes no room while it waits: the logotype opens the page.
+    expect(
+      await page.evaluate(() => document.querySelector('main')?.getBoundingClientRect().top),
+    ).toBe(0);
+
+    await page.evaluate(() => {
+      const hero = /** @type {Element} */ (document.querySelector('.hero'));
+      scrollTo({ top: hero.getBoundingClientRect().bottom + scrollY + 8, behavior: 'instant' });
+    });
+    await expect.poll(shown).toBe(true);
+  });
+});
+
+describe('a link to a place on a docs page', () => {
+  it('travels there smoothly', async () => {
+    const { page } = await pages.open('docs/get-started.html');
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior))
+      .toBe('smooth');
   });
 });
 

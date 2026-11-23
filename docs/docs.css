@@ -267,6 +267,7 @@
 /* Brand artwork on the page: drawn in the text color through the file as a
    mask, so one file serves either appearance. */
 .hero .logotype,
+body > .site-header > a::before,
 .site-footer .mark {
   display: block;
   background: currentColor;
@@ -275,6 +276,7 @@
 
 @media (forced-colors: active) {
   .hero .logotype,
+  body > .site-header > a::before,
   .site-footer .mark {
     background: CanvasText;
     forced-color-adjust: none;
@@ -287,6 +289,14 @@
   aspect-ratio: 195.63 / 117.27;
   margin-inline: auto;
   mask-image: url('../brand/logotype-stacked.svg');
+}
+
+/* The mark, before the site's name in the header. */
+body > .site-header > a::before {
+  content: '';
+  inline-size: 1.7em;
+  aspect-ratio: 2 / 1.41;
+  mask-image: url('../brand/mark.svg');
 }
 
 /* The mark that signs each page, and leads to the overview. It keeps the text
@@ -318,9 +328,53 @@
   padding-block-start: var(--space-6);
 }
 
-/* A section reached by its link stops clear of the bar. */
+/* A section reached by its link stops clear of the site header. */
 section[id] {
-  scroll-margin-block-start: 5rem;
+  scroll-margin-block-start: 4.5rem;
+}
+
+/* On a phone the header keeps to one line: the mark alone leads home, and the
+   sections follow it. */
+@media (width < 40rem) {
+  body > .site-header {
+    flex-wrap: nowrap;
+  }
+
+  body > .site-header > a {
+    flex: none;
+    font-size: 0;
+  }
+
+  body > .site-header > a::before {
+    inline-size: 1.8rem;
+  }
+}
+
+/* The overview opens with the logotype, so its header waits until the logotype
+   has scrolled away. It takes no room of its own while it waits. */
+@supports (animation-timeline: view()) and (timeline-scope: --hero) {
+  body:has(.hero) {
+    timeline-scope: --hero;
+  }
+
+  .hero {
+    view-timeline: --hero block;
+  }
+
+  body:has(.hero) > .site-header {
+    position: fixed;
+    inset-inline: 0;
+    animation: site-header-appear linear both;
+    animation-timeline: --hero;
+    animation-range: exit 70% exit 100%;
+  }
+}
+
+@keyframes site-header-appear {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
 }
 
 /* The pages either side of this one: the one before at the leading edge, the one
@@ -455,11 +509,11 @@ section[id] {
 
   main > .contents {
     position: sticky;
-    inset-block-start: 5rem;
+    inset-block-start: 4.5rem;
     grid-row: 1 / span 40;
     grid-column: 3;
     align-self: start;
-    max-block-size: calc(100dvh - 7rem);
+    max-block-size: calc(100dvh - 6rem);
     overflow-y: auto;
   }
 
