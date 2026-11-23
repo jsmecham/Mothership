@@ -264,21 +264,44 @@
   margin-block-end: calc(var(--space-7) - var(--stack-gap));
 }
 
-/* The stacked logotype, drawn in the text color through the artwork as a mask,
-   so one file serves either appearance. */
-.hero .logotype {
+/* Brand artwork on the page: drawn in the text color through the file as a
+   mask, so one file serves either appearance. */
+.hero .logotype,
+.site-footer .mark {
   display: block;
-  inline-size: min(13rem, 70vw);
-  aspect-ratio: 195.63 / 117.27;
-  margin-inline: auto;
   background: currentColor;
-  mask: url('../brand/logotype-stacked.svg') center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
 @media (forced-colors: active) {
-  .hero .logotype {
+  .hero .logotype,
+  .site-footer .mark {
     background: CanvasText;
     forced-color-adjust: none;
+  }
+}
+
+/* The stacked logotype. */
+.hero .logotype {
+  inline-size: min(13rem, 70vw);
+  aspect-ratio: 195.63 / 117.27;
+  margin-inline: auto;
+  mask-image: url('../brand/logotype-stacked.svg');
+}
+
+/* The mark that signs each page, and leads to the overview. It keeps the text
+   color, not a link's, and its box is at least a target in each direction with
+   the mark at its leading edge. */
+.site-footer .mark {
+  inline-size: max(2rem, var(--target-size));
+  block-size: max(1.41rem, var(--target-size));
+  color: var(--label);
+  mask-image: url('../brand/mark.svg');
+  mask-position: left center;
+  mask-size: 2rem auto;
+
+  &:dir(rtl) {
+    mask-position: right center;
   }
 }
 
