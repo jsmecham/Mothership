@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Three steps to a first page, then the layers the library lives in and what the web does not let it do."
+    />
+    <title>Get Started · Mothership</title>
+    <link rel="stylesheet" href="../mothership.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <script type="module" src="../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Mothership</a>
+      <span class="title">Get Started</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Get Started</h1>
+        <p class="secondary">
+          Three steps to a first page, then the layers the library lives in and what the web does
+          not let it do.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#page-head">Link the two files</a></li>
+            <li><a href="#write-html">Write HTML</a></li>
+            <li><a href="#make-it-yours">Make it yours</a></li>
+            <li><a href="#layers">Layers</a></li>
+            <li><a href="#limits">Limits</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="page-head">
+        <h2>1. Link the two files</h2>
+        <p>A page opts in with four lines in its head. Pinch zoom stays on.</p>
+        <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;
+&lt;meta name="color-scheme" content="light dark" /&gt;
+&lt;link rel="stylesheet" href="mothership.css" /&gt;
+&lt;script type="module" src="mothership.js" blocking="render" async&gt;&lt;/script&gt;</code></pre>
+        <p class="list-footer">
+          The color-scheme line stops a light flash before the stylesheet loads. The JavaScript is
+          optional: every pattern works in a reduced form without it.
+        </p>
+      </section>
+
+      <section class="stack" id="write-html">
+        <h2>2. Write HTML</h2>
+        <p>
+          Plain elements are styled with no classes at all. A class asks for a variant or a
+          component.
+        </p>
+        <pre><code>&lt;ul class="list"&gt;
+  &lt;li&gt;
+    &lt;label&gt;Hide completed &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;button class="prominent"&gt;New Task&lt;/button&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="make-it-yours">
+        <h2>3. Make it yours</h2>
+        <p>
+          A custom property set on any element reaches everything inside it. The
+          <a href="foundations/environment.html">environment</a> page lists what can be set.
+        </p>
+        <pre><code>:root {
+  --accent: #0a7d4f;
+}</code></pre>
+      </section>
+
+      <section class="stack" id="layers">
+        <h2>Layers</h2>
+        <p>
+          Everything sits in one cascade layer at flat specificity, so a page's own CSS always wins.
+          A page that layers its own CSS names the order once.
+        </p>
+        <pre><code>@layer mothership, site;</code></pre>
+        <ul class="list">
+          <li>
+            <span class="token">mothership.tokens</span
+            ><span class="detail">Custom properties and the environment classes</span>
+          </li>
+          <li>
+            <span class="token">mothership.base</span
+            ><span class="detail">Plain HTML elements</span>
+          </li>
+          <li>
+            <span class="token">mothership.components</span
+            ><span class="detail">Lists, controls, toolbars, presentations</span>
+          </li>
+          <li>
+            <span class="token">mothership.utilities</span
+            ><span class="detail">Hidden, visually hidden, unstyled, text styles</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="limits">
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            The web has no signal for Bold Text, Differentiate Without Color, or the accessibility
+            text sizes outside iPhone and iPad.
+          </li>
+          <li>System colors are fixed values here and cannot follow a new system release.</li>
+          <li>
+            Glass does not refract, and does not turn light or dark to suit what is beneath it.
+          </li>
+          <li>Outside Apple platforms, fonts, pickers and scrollbars are the host's own.</li>
+          <li>A page's stylesheet does not reach into another component's shadow root.</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <span></span>
+        <a class="next" href="foundations/index.html" rel="next">
+          <small class="secondary">Next</small>
+          Foundations
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="index.html">Overview</a>
+          <a href="get-started.html" aria-current="page">Get Started</a>
+          <a href="foundations/index.html">Foundations</a>
+          <a href="components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

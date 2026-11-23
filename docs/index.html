@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A design system built on web standards alone: HTML, CSS and a little JavaScript. No framework, no build step, nothing to install."
+    />
+    <title>Mothership</title>
+    <link rel="stylesheet" href="../mothership.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <script type="module" src="../mothership.js" blocking="render" async></script>
+    <script type="module" src="docs.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+
+    <main class="stack" id="content">
+      <section class="stack hero">
+        <h1>Mothership</h1>
+        <p class="title-3 secondary">
+          A design system built on web standards alone: HTML, CSS and a little JavaScript. No
+          framework, no build step, nothing to install.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="get-started.html">Get Started</a>
+          <a class="button" href="#documentation">Documentation</a>
+        </div>
+      </section>
+
+      <section class="stack" id="why">
+        <h2>What it gives you</h2>
+        <div class="grid">
+          <div class="sample stack">
+            <h3>At home on Apple platforms</h3>
+            <p class="secondary">
+              Made for iPhone, iPad and Mac, and guided by the Human Interface Guidelines: system
+              fonts, native controls, and targets a finger can hit. Other browsers get the same
+              pages, working and unbroken.
+            </p>
+          </div>
+          <div class="sample stack">
+            <h3>Close to the metal</h3>
+            <p class="secondary">
+              Standard elements and the behavior the platform already provides, wherever it can. A
+              button is a button, a switch is a checkbox, a sheet is a dialog. JavaScript appears
+              only where the platform has no answer, and every pattern still works, in a plainer
+              form, without it.
+            </p>
+          </div>
+          <div class="sample stack">
+            <h3>Feels like an app when you want it to</h3>
+            <p class="secondary">
+              Pages slide as you go deeper and come back, sheets rise from the edge, and the back
+              button knows where you came from. The same styles serve an article, documentation or
+              any page of content just as well.
+            </p>
+          </div>
+          <div class="sample stack">
+            <h3>Accessible by default</h3>
+            <p class="secondary">
+              Text size, light and dark, increased contrast and reduced motion all follow the
+              system, and everything works from a keyboard. There is nothing to switch on.
+            </p>
+          </div>
+          <div class="sample stack">
+            <h3>Yours to shape</h3>
+            <p class="secondary">
+              One custom property sets the accent, and a class sets the size of controls or the
+              appearance. Each reaches everything inside the element it is set on.
+            </p>
+          </div>
+          <div class="sample stack">
+            <h3>Nothing to install</h3>
+            <p class="secondary">
+              No dependencies and no build step. Link two files. Everything sits in one cascade
+              layer, so your own CSS always wins.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack" id="try-it">
+        <h2>Try it</h2>
+        <p class="secondary">
+          Choose an accent and an appearance. Everything in the box follows, because each choice
+          sets one class on it.
+        </p>
+        <div class="playground stack">
+          <div class="playground-options row" role="group" aria-label="Accent">
+            <label>
+              <input type="radio" name="accent" value="" checked />
+              <span class="visually-hidden">Blue</span>
+            </label>
+            <label>
+              <input type="radio" name="accent" value="green" />
+              <span class="visually-hidden">Green</span>
+            </label>
+            <label>
+              <input type="radio" name="accent" value="orange" />
+              <span class="visually-hidden">Orange</span>
+            </label>
+            <label>
+              <input type="radio" name="accent" value="pink" />
+              <span class="visually-hidden">Pink</span>
+            </label>
+            <label>
+              <input type="radio" name="accent" value="purple" />
+              <span class="visually-hidden">Purple</span>
+            </label>
+            <label>
+              <input type="radio" name="accent" value="indigo" />
+              <span class="visually-hidden">Indigo</span>
+            </label>
+          </div>
+          <div class="playground-options row" role="group" aria-label="Appearance">
+            <label><input type="radio" name="appearance" value="" checked /> System</label>
+            <label><input type="radio" name="appearance" value="light" /> Light</label>
+            <label><input type="radio" name="appearance" value="dark" /> Dark</label>
+          </div>
+          <div class="playground-stage stack">
+            <div class="stack">
+              <h3>Today</h3>
+              <p class="secondary" id="todo-status" role="status">2 of 4 done</p>
+            </div>
+            <ul class="list" id="todo-tasks">
+              <li data-priority="3">
+                <label>Record the walkthrough <input type="checkbox" /></label>
+              </li>
+              <li>
+                <label>Draft the announcement <input type="checkbox" checked /></label>
+              </li>
+              <li>
+                <label>Review the pricing page <input type="checkbox" checked /></label>
+              </li>
+              <li>
+                <label>Brief the support team <input type="checkbox" /></label>
+              </li>
+            </ul>
+            <template id="todo-task">
+              <li>
+                <label><input type="checkbox" /></label>
+              </li>
+            </template>
+            <p class="secondary" id="todo-empty" hidden>Nothing left to do.</p>
+            <ul class="list">
+              <li>
+                <label>
+                  Hide completed
+                  <input type="checkbox" switch role="switch" id="todo-hide" />
+                </label>
+              </li>
+            </ul>
+            <div class="row">
+              <button class="prominent" commandfor="new-task" command="show-modal">
+                New Task…
+              </button>
+              <button class="tinted" id="todo-clear">Clear Completed</button>
+            </div>
+            <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
+              <header class="toolbar">
+                <button commandfor="new-task" command="request-close">Cancel</button>
+                <h2 id="new-task-title" tabindex="-1" autofocus>New Task</h2>
+                <button class="primary" form="new-task-form">Add</button>
+              </header>
+              <form method="dialog" class="stack" id="new-task-form">
+                <div class="field">
+                  <label for="todo-name">Task</label>
+                  <input
+                    id="todo-name"
+                    name="task"
+                    type="text"
+                    placeholder="What needs doing?"
+                    autocomplete="off"
+                    enterkeyhint="done"
+                    required
+                  />
+                </div>
+                <p class="list-header">Priority</p>
+                <ul class="list">
+                  <li>
+                    <label>None <input type="radio" name="priority" value="0" checked /></label>
+                  </li>
+                  <li>
+                    <label>Low <input type="radio" name="priority" value="1" /></label>
+                  </li>
+                  <li>
+                    <label>Medium <input type="radio" name="priority" value="2" /></label>
+                  </li>
+                  <li>
+                    <label>High <input type="radio" name="priority" value="3" /></label>
+                  </li>
+                </ul>
+              </form>
+            </dialog>
+          </div>
+        </div>
+        <div class="row">
+          <a href="example.html">View the Code</a>
+        </div>
+      </section>
+
+      <section class="stack" id="documentation">
+        <h2>Documentation</h2>
+        <ul class="list">
+          <li>
+            <a href="get-started.html">Get Started</a>
+          </li>
+        </ul>
+        <p class="list-header">Foundations</p>
+        <ul class="list">
+          <li>
+            <a href="foundations/accessibility.html">Accessibility</a>
+          </li>
+          <li>
+            <a href="foundations/color.html">Color</a>
+          </li>
+          <li>
+            <a href="foundations/environment.html">Environment</a>
+          </li>
+          <li>
+            <a href="foundations/layout.html">Layout</a>
+          </li>
+          <li>
+            <a href="foundations/materials.html">Materials</a>
+          </li>
+          <li>
+            <a href="foundations/motion.html">Motion</a>
+          </li>
+          <li>
+            <a href="foundations/typography.html">Typography</a>
+          </li>
+        </ul>
+        <p class="list-header">Components</p>
+        <ul class="list">
+          <li>
+            <a href="components/content.html">Content</a>
+          </li>
+          <li>
+            <a href="components/layout-and-organization.html">Layout and Organization</a>
+          </li>
+          <li>
+            <a href="components/menus-and-actions.html">Menus and Actions</a>
+          </li>
+          <li>
+            <a href="components/presentation.html">Presentation</a>
+          </li>
+          <li>
+            <a href="components/selection-and-input.html">Selection and Input</a>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="index.html" aria-current="page">Overview</a>
+          <a href="get-started.html">Get Started</a>
+          <a href="foundations/index.html">Foundations</a>
+          <a href="components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

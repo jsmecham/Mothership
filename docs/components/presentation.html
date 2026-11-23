@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Sheets: content presented over the page, opened without JavaScript."
+    />
+    <title>Presentation · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Components</a>
+      <span class="title">Presentation</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Presentation</h1>
+        <p class="secondary">Sheets: content presented over the page, opened without JavaScript.</p>
+      </section>
+
+      <section class="stack" id="sheets">
+        <h2>Sheets</h2>
+        <p>
+          A sheet is a dialog. It opens from a button without JavaScript, rises from the bottom edge
+          on a phone, and sits in the center on a larger screen.
+        </p>
+        <div class="row">
+          <button commandfor="new-task" command="show-modal">New Task…</button>
+          <button commandfor="lists" command="show-modal">Move to a List…</button>
+        </div>
+        <pre><code>&lt;button commandfor="new-task" command="show-modal"&gt;New Task…&lt;/button&gt;
+
+&lt;dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title"&gt;
+  &lt;header class="toolbar"&gt;
+    &lt;button commandfor="new-task" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Task&lt;/h2&gt;
+    &lt;button class="primary" form="new-task-form"&gt;Add&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;form method="dialog" id="new-task-form"&gt;…&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        <ul>
+          <li>
+            Cancel sits on the leading side and the confirming action on the trailing side; the
+            confirming action submits the sheet's form and answers Return.
+          </li>
+          <li>
+            A sheet leaves by swipe, by Escape, or by a tap outside. A page that prevents the
+            dialog's <code>cancel</code> event keeps it open, which is where to ask before
+            discarding changes.
+          </li>
+          <li>
+            Add <code>data-detent="medium"</code> and a grabber button for a sheet that opens at
+            half height and resizes. The grabber appears only on a sheet that can resize.
+          </li>
+          <li>A sheet's content scrolls in place; only its handle resizes it.</li>
+          <li>
+            Opening a sheet focuses its title, so no control is ringed and no keyboard rises until
+            one is chosen.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="menus-and-actions.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Menus and Actions
+        </a>
+        <a class="next" href="selection-and-input.html" rel="next">
+          <small class="secondary">Next</small>
+          Selection and Input
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html">Foundations</a>
+          <a href="../components/index.html" aria-current="true">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+    <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
+      <header class="toolbar">
+        <button commandfor="new-task" command="request-close">Cancel</button>
+        <h2 id="new-task-title" tabindex="-1" autofocus>New Task</h2>
+        <button class="primary" form="new-task-form">Add</button>
+      </header>
+      <form method="dialog" class="stack" id="new-task-form">
+        <div class="field">
+          <label for="task-name">Task</label>
+          <input
+            id="task-name"
+            type="text"
+            placeholder="What needs doing?"
+            autocomplete="off"
+            enterkeyhint="next"
+          />
+        </div>
+        <div class="field">
+          <label for="task-notes">Notes</label>
+          <input id="task-notes" type="text" autocomplete="off" enterkeyhint="done" />
+        </div>
+        <ul class="list">
+          <li>
+            <label>Remind me <input type="checkbox" switch role="switch" checked /></label>
+          </li>
+        </ul>
+      </form>
+    </dialog>
+
+    <dialog
+      class="sheet"
+      id="lists"
+      data-detent="medium"
+      closedby="any"
+      aria-labelledby="lists-title"
+    >
+      <button class="grabber" aria-label="Resize" aria-expanded="false"></button>
+      <header class="toolbar">
+        <button commandfor="lists" command="request-close">Cancel</button>
+        <h2 id="lists-title" tabindex="-1" autofocus>Lists</h2>
+        <button class="primary" commandfor="lists" command="close">Done</button>
+      </header>
+      <div class="stack">
+        <ul class="list">
+          <li>
+            <label>Inbox <input type="radio" name="list" checked /></label>
+          </li>
+          <li>
+            <label>Today <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>This Week <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Someday <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Errands <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Home <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Work <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Reading <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Travel <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Finance <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Health <input type="radio" name="list" /></label>
+          </li>
+          <li>
+            <label>Garden <input type="radio" name="list" /></label>
+          </li>
+        </ul>
+        <p class="list-footer">
+          The sheet opens at half height. Drag its handle, or tap the grabber, for all of them.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>

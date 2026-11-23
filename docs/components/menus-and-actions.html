@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Buttons and toolbars: what a person can do, and where those actions live."
+    />
+    <title>Menus and Actions · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Components</a>
+      <span class="title">Menus and Actions</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Menus and Actions</h1>
+        <p class="secondary">
+          Buttons and toolbars: what a person can do, and where those actions live.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#buttons">Buttons</a></li>
+            <li><a href="#toolbars">Toolbars</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="buttons">
+        <h2>Buttons</h2>
+        <p>
+          A plain button is a quiet capsule. A class asks for more emphasis, and a role says what
+          the button does.
+        </p>
+        <div class="row">
+          <button class="prominent">Continue</button>
+          <button>Not Now</button>
+          <button class="tinted">Share</button>
+          <button class="plain">Learn More</button>
+          <button class="destructive">Delete</button>
+          <button disabled>Unavailable</button>
+        </div>
+        <pre><code>&lt;button class="prominent"&gt;Continue&lt;/button&gt;
+&lt;button&gt;Not Now&lt;/button&gt;
+&lt;button class="tinted"&gt;Share&lt;/button&gt;
+&lt;button class="plain"&gt;Learn More&lt;/button&gt;
+&lt;button class="destructive"&gt;Delete&lt;/button&gt;
+&lt;a class="button" href="/next"&gt;A link that looks like a button&lt;/a&gt;</code></pre>
+        <ul>
+          <li>
+            Use <code>prominent</code> for the one or two most likely actions in a view, never for a
+            destructive one.
+          </li>
+          <li>
+            The <code>primary</code> role marks the action Return confirms;
+            <code>destructive</code> marks one that destroys.
+          </li>
+          <li>Labels are verbs in title case. A long label wraps inside the button.</li>
+          <li>Every button is at least 44 points tall under a finger and 28 under a pointer.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/buttons">buttons</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="toolbars">
+        <h2>Toolbars</h2>
+        <p>
+          A toolbar's title floats and its items rest on glass. Content blurs evenly as it passes
+          beneath, and a hairline marks the toolbar's lower edge.
+        </p>
+        <div class="sample">
+          <header class="toolbar static">
+            <button>Back</button>
+            <span class="title">Today</span>
+            <button class="prominent">Done</button>
+          </header>
+        </div>
+        <pre><code>&lt;header class="toolbar"&gt;
+  &lt;button&gt;Back&lt;/button&gt;
+  &lt;span class="title"&gt;Today&lt;/span&gt;
+  &lt;button class="prominent"&gt;Done&lt;/button&gt;
+&lt;/header&gt;</code></pre>
+        <ul>
+          <li>
+            A toolbar holds one key action, such as Done, on its trailing side. Give it
+            <code>prominent</code>.
+          </li>
+          <li>Toolbar items are monochrome; color is kept for the key action.</li>
+          <li>
+            A toolbar has one line: a long title is cut short, and toolbar text stops growing before
+            the largest text sizes.
+          </li>
+          <li>Taps between the items reach the content beneath.</li>
+          <li>
+            Add <code>soft</code> to a toolbar that holds glass controls and no title, and content
+            fades away beneath it with no edge.
+          </li>
+          <li>
+            Add <code>back</code> to the leading item and it leads with a chevron. Write it as a
+            link to the page above. Where a person came from another page, the button takes that
+            page's name and returns to it, as a stack does; a page reached by going up leads on up.
+          </li>
+          <li>
+            On a page that opens with its own title, the toolbar's title appears once that title has
+            scrolled beneath the toolbar.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/toolbars"
+            >toolbars</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="layout-and-organization.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Layout and Organization
+        </a>
+        <a class="next" href="presentation.html" rel="next">
+          <small class="secondary">Next</small>
+          Presentation
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html">Foundations</a>
+          <a href="../components/index.html" aria-current="true">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

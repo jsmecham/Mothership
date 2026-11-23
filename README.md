@@ -24,7 +24,10 @@ The foundations: tokens, Dynamic Type, plain HTML, utilities and layout. The
 components: buttons, toggles, text fields, lists, a toolbar, sheets, and transitions
 between pages.
 
-- [PLAN.md](PLAN.md) describes what is being built and in what order.
+- [docs/index.html](docs/index.html) introduces the library and links to its
+  documentation: getting started, the foundations, and the components grouped as
+  the Human Interface Guidelines group them.
+- [PLAN.md](PLAN.md) describes what remains to be built and in what order.
 - [AGENTS.md](AGENTS.md) holds the principles and conventions every change follows.
 
 ## Independence

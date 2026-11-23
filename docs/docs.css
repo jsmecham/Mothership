@@ -1,0 +1,313 @@
+/* The docs site's own styles: plain page CSS, outside the library's layers. */
+
+.swatch {
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 1px solid var(--separator);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.swatch.label {
+  --swatch: var(--label);
+}
+
+.swatch.label-secondary {
+  --swatch: var(--label-secondary);
+}
+
+.swatch.label-tertiary {
+  --swatch: var(--label-tertiary);
+}
+
+.swatch.label-quaternary {
+  --swatch: var(--label-quaternary);
+}
+
+.swatch.background {
+  --swatch: var(--background);
+}
+
+.swatch.background-secondary {
+  --swatch: var(--background-secondary);
+}
+
+.swatch.background-tertiary {
+  --swatch: var(--background-tertiary);
+}
+
+.swatch.background-grouped {
+  --swatch: var(--background-grouped);
+}
+
+.swatch.background-grouped-secondary {
+  --swatch: var(--background-grouped-secondary);
+}
+
+.swatch.background-elevated {
+  --swatch: var(--background-elevated);
+}
+
+.swatch.fill {
+  --swatch: var(--fill);
+}
+
+.swatch.fill-secondary {
+  --swatch: var(--fill-secondary);
+}
+
+.swatch.fill-tertiary {
+  --swatch: var(--fill-tertiary);
+}
+
+.swatch.separator {
+  --swatch: var(--separator);
+}
+
+.swatch.separator-opaque {
+  --swatch: var(--separator-opaque);
+}
+
+.swatch.accent {
+  --swatch: var(--accent);
+}
+
+.swatch.link {
+  --swatch: var(--link);
+}
+
+.swatch.destructive {
+  --swatch: var(--destructive);
+}
+
+.swatch.red {
+  --swatch: var(--red);
+}
+
+.swatch.orange {
+  --swatch: var(--orange);
+}
+
+.swatch.yellow {
+  --swatch: var(--yellow);
+}
+
+.swatch.green {
+  --swatch: var(--green);
+}
+
+.swatch.mint {
+  --swatch: var(--mint);
+}
+
+.swatch.teal {
+  --swatch: var(--teal);
+}
+
+.swatch.cyan {
+  --swatch: var(--cyan);
+}
+
+.swatch.blue {
+  --swatch: var(--blue);
+}
+
+.swatch.indigo {
+  --swatch: var(--indigo);
+}
+
+.swatch.purple {
+  --swatch: var(--purple);
+}
+
+.swatch.pink {
+  --swatch: var(--pink);
+}
+
+.swatch.brown {
+  --swatch: var(--brown);
+}
+
+.swatch.gray {
+  --swatch: var(--gray);
+}
+
+.swatch.gray-2 {
+  --swatch: var(--gray-2);
+}
+
+.swatch.gray-3 {
+  --swatch: var(--gray-3);
+}
+
+.swatch.gray-4 {
+  --swatch: var(--gray-4);
+}
+
+.swatch.gray-5 {
+  --swatch: var(--gray-5);
+}
+
+.swatch.gray-6 {
+  --swatch: var(--gray-6);
+}
+
+.token {
+  /* A name breaks at its hyphens, and inside a word only as a last resort. */
+  overflow-wrap: break-word;
+  font-family: var(--font-mono);
+  font-size: var(--text-subheadline-size);
+}
+
+.sample {
+  padding: var(--margin);
+  border-radius: var(--radius-large);
+  background: var(--background-grouped-secondary);
+}
+
+.sample.glass {
+  background: var(--glass);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--shadow-glass);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+/* The opening of the home page. */
+.hero {
+  justify-items: center;
+  padding-block: var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.hero .row {
+  justify-content: center;
+}
+
+.hero h1 {
+  max-inline-size: 16em;
+}
+
+.hero p {
+  max-inline-size: 34em;
+}
+
+/* A bar shown as an example, in the flow of the page. */
+.toolbar.static {
+  position: static;
+}
+
+.site-footer {
+  padding-block-start: var(--space-6);
+}
+
+/* A section reached by its link stops clear of the bar. */
+section[id] {
+  scroll-margin-block-start: 5rem;
+}
+
+/* The pages either side of this one: the one before at the leading edge, the one
+   after at the trailing edge. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.pager a {
+  display: grid;
+  min-block-size: var(--target-size);
+  align-content: center;
+  font-weight: 600;
+}
+
+.pager .next {
+  text-align: end;
+}
+
+/* The overview's playground: options above, and a stage they dress. */
+.playground-stage {
+  padding: var(--margin);
+  border-radius: var(--radius-large);
+  background: var(--background-grouped);
+  box-shadow: inset 0 0 0 1px var(--separator);
+}
+
+.playground-options {
+  justify-content: center;
+}
+
+/* Without script the options change nothing, so they are not offered. */
+@media (scripting: none) {
+  .playground-options {
+    display: none;
+  }
+}
+
+/* An accent is chosen by its color. */
+.playground-options input[name='accent'] {
+  --swatch: var(--blue);
+
+  appearance: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin: 0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.playground-options input[name='accent']:checked {
+  box-shadow:
+    0 0 0 3px var(--background-grouped),
+    0 0 0 5px var(--swatch);
+}
+
+.playground-options input[value='green'] {
+  --swatch: var(--green);
+}
+
+.playground-options input[value='orange'] {
+  --swatch: var(--orange);
+}
+
+.playground-options input[value='pink'] {
+  --swatch: var(--pink);
+}
+
+.playground-options input[value='purple'] {
+  --swatch: var(--purple);
+}
+
+.playground-options input[value='indigo'] {
+  --swatch: var(--indigo);
+}
+
+/* A task's priority, marked before its name as a reminder app marks it. The
+   mark and the name sit together, and the checkbox keeps the trailing edge. */
+#todo-tasks label {
+  justify-content: flex-start;
+  gap: 0.35em;
+}
+
+#todo-tasks input {
+  margin-inline-start: auto;
+}
+
+#todo-tasks [data-priority] label::before {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#todo-tasks [data-priority='1'] label::before {
+  content: '!';
+}
+
+#todo-tasks [data-priority='2'] label::before {
+  content: '!!';
+}
+
+#todo-tasks [data-priority='3'] label::before {
+  content: '!!!';
+}

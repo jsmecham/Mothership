@@ -22,8 +22,9 @@ elements/
 behaviors/
   sheet.js  navigation.js
 
-docs/
-  index.html  foundations.html  components.html
+docs/  index.html  get-started.html  example.html
+  docs.css  docs.js       the site's own styles and JavaScript
+  foundations/<topic>.html  components/<category>.html
   examples/<name>/
 tests/
   <name>.test.js          component tests, run in the browser
@@ -40,8 +41,8 @@ browser loads and everything the package publishes.
 ## Design
 
 The foundations are built: layers, tokens, Dynamic Type, spacing, text layout, glass
-and materials, motion and the environment. What follows is the design of what
-remains.
+and materials, motion and the environment. The docs describe them. What follows is
+the design of what remains, and of what is built but has no page of its own yet.
 
 ### Foundations still to come
 
@@ -179,7 +180,7 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 | Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                                                                             |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                                                                                 |
 | Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                                                                                    |
-| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                                                                          |
+| Docs         | The page head for an installed app; a section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                                                                                                        |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -217,6 +218,8 @@ and require the CI check before merging.
   the blur. Compared with a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
   Guidelines list for visionOS. Decided with device values in hand.
+- Whether a docs page titled with a Human Interface Guidelines category, longer
+  than the 15 characters those guidelines ask of a title, keeps that name.
 - Whether Safari reveals a page without its transition while the page's module
   script is still loading its imports, as Chromium sometimes does. Checked on a
   device.

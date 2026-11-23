@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The curves, springs and durations everything moves with, and how moving between pages animates."
+    />
+    <title>Motion · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Foundations</a>
+      <span class="title">Motion</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Motion</h1>
+        <p class="secondary">
+          The curves, springs and durations everything moves with, and how moving between pages
+          animates.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#motion">Motion</a></li>
+            <li><a href="#page-transitions">Page transitions</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="motion">
+        <h2>Motion</h2>
+        <p>
+          No component names a curve or a duration of its own. Under reduced motion, movement
+          becomes a short dissolve.
+        </p>
+        <ul class="list">
+          <li>
+            <span class="token">--ease, --duration</span
+            ><span class="detail">Standard · 240ms</span>
+          </li>
+          <li>
+            <span class="token">--ease-expand, --duration-expand</span
+            ><span class="detail">Expand and collapse · 500ms</span>
+          </li>
+          <li>
+            <span class="token">--ease-material</span
+            ><span class="detail">Material and color changes</span>
+          </li>
+          <li><span class="token">--ease-entrance</span><span class="detail">Entrances</span></li>
+          <li>
+            <span class="token">--ease-presentation, --duration-presentation</span
+            ><span class="detail">Sheets · 500ms</span>
+          </li>
+          <li>
+            <span class="token">--duration-hover, --duration-popover</span
+            ><span class="detail">100ms · 200ms</span>
+          </li>
+          <li>
+            <span class="token">--spring-smooth</span><span class="detail">No bounce · 740ms</span>
+          </li>
+          <li>
+            <span class="token">--spring-snappy</span
+            ><span class="detail">A little bounce · 700ms</span>
+          </li>
+          <li>
+            <span class="token">--spring-bouncy</span
+            ><span class="detail">More bounce · 820ms</span>
+          </li>
+        </ul>
+        <p class="list-footer">
+          Each spring is sampled from the spring equation until it settles, and is used with its own
+          duration.
+        </p>
+      </section>
+
+      <section class="stack" id="page-transitions">
+        <h2>Page transitions</h2>
+        <p>
+          Moving between pages of one site animates, with nothing to write. Going from an index page
+          to a page beneath it pushes, coming back pops, and a move between neighbors dissolves.
+        </p>
+        <div class="row">
+          <a class="button" href="index.html">Pop to Foundations</a>
+          <a class="button" href="materials.html">Dissolve to Materials</a>
+        </div>
+        <pre><code>&lt;script type="module" src="mothership.js" blocking="render" async&gt;&lt;/script&gt;
+
+/* A page that wants no transitions, after the library's stylesheet: */
+@view-transition {
+  navigation: none;
+}</code></pre>
+        <ul>
+          <li>
+            An index page stands for its folder, so <code>/lists/</code> to
+            <code>/lists/today.html</code> is a push and the way back is a pop, by a link or by the
+            browser's back button.
+          </li>
+          <li>
+            Loading the JavaScript with <code>blocking="render"</code> lets it name the direction
+            before the arriving page is shown. Without JavaScript every move dissolves.
+          </li>
+          <li>Under reduced motion every move dissolves, and nothing slides.</li>
+          <li>A browser without transitions between pages simply navigates.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/motion">motion</a>.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="materials.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Materials
+        </a>
+        <a class="next" href="typography.html" rel="next">
+          <small class="secondary">Next</small>
+          Typography
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html" aria-current="true">Foundations</a>
+          <a href="../components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

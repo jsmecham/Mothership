@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Plain HTML, styled with no classes at all." />
+    <title>Content · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Components</a>
+      <span class="title">Content</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Content</h1>
+        <p class="secondary">Plain HTML, styled with no classes at all.</p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#text">Text</a></li>
+            <li><a href="#headings">Headings</a></li>
+            <li><a href="#dividers">Dividers</a></li>
+            <li><a href="#lists">Lists</a></li>
+            <li><a href="#quotes">Quotes and figures</a></li>
+            <li><a href="#code">Code</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="text">
+        <h2>Text</h2>
+        <p>Paragraphs and the words inside them need no classes. Meaning comes from the element.</p>
+        <div class="sample stack">
+          <p>
+            A paragraph is body text at a comfortable measure. Inside it, a
+            <a href="#text">link</a> takes the accent, <strong>strong text</strong> is semibold,
+            <em>emphasis</em> is italic, and <mark>marked text</mark> is highlighted.
+          </p>
+          <p>
+            <small>Small print steps down a size.</small> An abbreviation such as
+            <abbr title="Human Interface Guidelines">HIG</abbr> is underlined, and E = mc<sup
+              >2</sup
+            >
+            and H<sub>2</sub>O keep the line height even.
+          </p>
+        </div>
+        <pre><code>&lt;p&gt;A &lt;a href="/next"&gt;link&lt;/a&gt;, &lt;strong&gt;strong text&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt; and &lt;mark&gt;marked text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
+        <ul>
+          <li>
+            Reach for an element for what it means, not how it looks: <code>strong</code> for
+            importance, <code>em</code> for stress.
+          </li>
+          <li>
+            A link takes the accent and is underlined under a pointer. Under increased contrast
+            every link is underlined.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="headings">
+        <h2>Headings</h2>
+        <p>Six levels map onto the text styles, from large title down to subheadline.</p>
+        <div class="sample stack">
+          <h1>Heading 1</h1>
+          <h2>Heading 2</h2>
+          <h3>Heading 3</h3>
+          <h4>Heading 4</h4>
+          <h5>Heading 5</h5>
+          <h6>Heading 6</h6>
+        </div>
+        <pre><code>&lt;h1&gt;Today&lt;/h1&gt;
+&lt;h2&gt;Tasks&lt;/h2&gt;
+&lt;p class="title-2"&gt;Text that looks like a heading without being one&lt;/p&gt;</code></pre>
+        <ul>
+          <li>
+            Give a page one <code>h1</code>. It is the page's large title, and the toolbar's title
+            waits for it to scroll away.
+          </li>
+          <li>
+            A text-style class, such as <code>title-2</code> or <code>footnote</code>, gives any
+            element the look of a level without its meaning.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="dividers">
+        <h2>Dividers</h2>
+        <p>A horizontal rule is a hairline in the separator color.</p>
+        <div class="sample stack">
+          <p>Above the divider.</p>
+          <hr />
+          <p>Below the divider.</p>
+        </div>
+        <pre><code>&lt;hr /&gt;</code></pre>
+        <ul>
+          <li>
+            Space separates groups first. A divider is for a break that space alone does not make
+            clear.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="lists">
+        <h2>Lists</h2>
+        <p>
+          Plain lists keep their markers and sit in the text. A grouped list of rows is a component,
+          shown under Layout and Organization.
+        </p>
+        <div class="sample stack">
+          <ul>
+            <li>An unordered item</li>
+            <li>Another item</li>
+          </ul>
+          <ol>
+            <li>The first step</li>
+            <li>The second step</li>
+          </ol>
+          <dl>
+            <dt>Term</dt>
+            <dd>The description of the term.</dd>
+            <dt>Another term</dt>
+            <dd>Its description.</dd>
+          </dl>
+        </div>
+        <pre><code>&lt;dl&gt;
+  &lt;dt&gt;Term&lt;/dt&gt;
+  &lt;dd&gt;The description of the term.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+        <ul>
+          <li>
+            Use an ordered list when the order matters, and a description list for names with their
+            values.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="quotes">
+        <h2>Quotes and figures</h2>
+        <p>A quotation is set apart by a rule at its leading edge. A figure carries a caption.</p>
+        <div class="sample stack">
+          <blockquote>
+            <p>Simplicity is the ultimate sophistication.</p>
+          </blockquote>
+          <figure>
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Due</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Draft the announcement</td>
+                  <td>Friday</td>
+                </tr>
+                <tr>
+                  <td>Record the walkthrough</td>
+                  <td>Monday</td>
+                </tr>
+              </tbody>
+            </table>
+            <figcaption>A table inside a figure, with its caption.</figcaption>
+          </figure>
+        </div>
+        <pre><code>&lt;figure&gt;
+  &lt;table&gt;…&lt;/table&gt;
+  &lt;figcaption&gt;A table inside a figure, with its caption.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        <ul>
+          <li>A caption sits beneath what it describes, in the footnote style.</li>
+          <li>
+            A table's header cells are quieter than its values, so the values are what is read.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="code">
+        <h2>Code</h2>
+        <p>
+          Code, keys and sample output use the monospaced font. A block scrolls sideways and never
+          widens the page.
+        </p>
+        <div class="sample stack">
+          <p>
+            Set <code>--accent</code> on any element, press <kbd>Return</kbd> to confirm, and expect
+            <samp>Done</samp>.
+          </p>
+          <pre><code>:root {
+  --accent: #0a7d4f;
+}</code></pre>
+        </div>
+        <pre><code>Press &lt;kbd&gt;Return&lt;/kbd&gt; to confirm.
+&lt;pre&gt;&lt;code&gt;:root { --accent: #0a7d4f; }&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        <ul>
+          <li>
+            Mark a key with <code>kbd</code>, code with <code>code</code> and output with
+            <code>samp</code>; each is set apart in its own way.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/typography"
+            >typography</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="index.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Components
+        </a>
+        <a class="next" href="layout-and-organization.html" rel="next">
+          <small class="secondary">Next</small>
+          Layout and Organization
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html">Foundations</a>
+          <a href="../components/index.html" aria-current="true">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

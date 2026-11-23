@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The spacing between things, the shape of their corners, and the classes that arrange a page."
+    />
+    <title>Layout · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Foundations</a>
+      <span class="title">Layout</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Layout</h1>
+        <p class="secondary">
+          The spacing between things, the shape of their corners, and the classes that arrange a
+          page.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#spacing">Spacing</a></li>
+            <li><a href="#shape">Shape</a></li>
+            <li><a href="#arrangement">Stack, row and grid</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="spacing">
+        <h2>Spacing</h2>
+        <p>What belongs together sits close, groups stand apart, and sections stand well apart.</p>
+        <ul class="list">
+          <li>
+            <span class="token">--space-related</span
+            ><span class="detail">8 · a label and its field, a list and its footer</span>
+          </li>
+          <li>
+            <span class="token">--space-heading</span
+            ><span class="detail">12 · a heading and its content</span>
+          </li>
+          <li>
+            <span class="token">--space-group</span
+            ><span class="detail">20 · one group and the next</span>
+          </li>
+          <li>
+            <span class="token">--space-section</span
+            ><span class="detail">32 · one section and the next</span>
+          </li>
+          <li>
+            <span class="token">--margin</span
+            ><span class="detail">16 · the page edge, and the inset of text in a surface</span>
+          </li>
+          <li>
+            <span class="token">--space-1 … --space-8</span
+            ><span class="detail">4, 8, 12, 16, 20, 24, 32, 48</span>
+          </li>
+        </ul>
+        <p class="list-footer">
+          Spacing grows at a quarter of the rate text does. The Human Interface Guidelines state no
+          margins or gaps for iPhone or Mac, so this rhythm is Mothership's own.
+        </p>
+      </section>
+
+      <section class="stack" id="shape">
+        <h2>Shape</h2>
+        <ul class="list">
+          <li>
+            <span class="token">--radius-small</span
+            ><span class="detail">6 · marks and inline code</span>
+          </li>
+          <li>
+            <span class="token">--radius, --radius-control</span
+            ><span class="detail">12 · fields and blocks</span>
+          </li>
+          <li>
+            <span class="token">--radius-large</span
+            ><span class="detail">22 · lists and boxes</span>
+          </li>
+          <li><span class="token">--radius-sheet</span><span class="detail">32 · sheets</span></li>
+          <li>
+            <span class="token">--radius-full</span
+            ><span class="detail">Capsules: buttons, toolbar items, switches</span>
+          </li>
+        </ul>
+        <p class="list-footer">
+          A shape set inside another keeps a concentric corner: a list in a sheet rounds by the
+          sheet's radius less the margin between them.
+        </p>
+      </section>
+
+      <section class="stack" id="arrangement">
+        <h2>Stack, row and grid</h2>
+        <p>
+          Three classes arrange a page. A stack spaces its children down the page and pulls a
+          heading toward what it introduces. A row sets them side by side and wraps. A grid holds as
+          many equal columns as fit.
+        </p>
+        <div class="grid">
+          <div class="sample">One</div>
+          <div class="sample">Two</div>
+          <div class="sample">Three</div>
+        </div>
+        <pre><code>&lt;main class="stack"&gt;
+  &lt;h2&gt;Today&lt;/h2&gt;
+  &lt;div class="row"&gt;
+    &lt;button&gt;New Task&lt;/button&gt;
+    &lt;button&gt;Clear Completed&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="grid"&gt;…&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <ul>
+          <li>A stack inside a stack sits closer together than the sections of a page.</li>
+          <li>A grid needs no breakpoints: it falls to one column where only one fits.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/layout">layout</a>.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="environment.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Environment
+        </a>
+        <a class="next" href="materials.html" rel="next">
+          <small class="secondary">Next</small>
+          Materials
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html" aria-current="true">Foundations</a>
+          <a href="../components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
