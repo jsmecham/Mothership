@@ -39,26 +39,18 @@ browser loads and everything the package publishes.
 
 ## Design
 
-Of the foundations, the layers, tokens, spacing, glass and materials, motion and the
-environment are built. What follows is the design of what remains.
+The foundations are built: layers, tokens, Dynamic Type, spacing, text layout, glass
+and materials, motion and the environment. What follows is the design of what
+remains.
 
 ### Dynamic Type
 
-- The root is `106.25%`: 17px at the default browser size, following the browser's
-  font-size setting. On iOS and iPadOS it takes the system body text style, so the
-  system Dynamic Type setting drives it. Other engines use the standard text-scale
-  opt-in where they support it.
-- Text styles start from the HIG's default table (34, 28, 22, 20, 17, 17, 16, 15,
-  13, 12, 11) and are fitted to its Dynamic Type table: titles grow more slowly
-  than body text, captions never drop below 11px, and sizes stop at the HIG's
-  largest.
-- Spacing and control heights grow more slowly than text, as native controls do.
 - Text in fields never renders below 16px, so iOS does not zoom on focus.
-- The root size is the library's one global side effect; a site overrides it in
-  one line.
 
 ### Foundations still to come
 
+- The standard text-scale opt-in, so engines other than Safari on iPhone and iPad
+  follow the system text size.
 - The HIG's increased-contrast variants for every system color; only green has
   one.
 - Forced colors mapped to system color keywords throughout.
@@ -197,6 +189,8 @@ and require the CI check before merging.
 
 - Whether the root text style follows the system Dynamic Type setting in Safari as
   intended. Confirmed on a device at the direction review.
+- Which engines honor the text-scale opt-in, and from which version. Checked when
+  it is added.
 - Whether the spacing rhythm reads correctly with Apple's fonts. Settled at the
   direction review.
 - Whether the Vite dev server leaves the newest CSS syntax intact. Verified with
