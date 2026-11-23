@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Site headers: how a person finds their way around a site." />
+    <title>Navigation and Search · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html" aria-current="true">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Navigation and Search</h1>
+        <p class="secondary">Site headers: how a person finds their way around a site.</p>
+      </section>
+
+      <section class="stack" id="site-headers">
+        <h2>Site headers</h2>
+        <p>
+          A site header names the site and leads to its sections. It opens every page of a site that
+          is read more than it is operated: documentation, an article, a product page. This site's
+          own header is one.
+        </p>
+        <div class="sample">
+          <header class="site-header">
+            <a href="#site-headers">Reminders</a>
+            <nav aria-label="Example">
+              <a href="#site-headers">Get Started</a>
+              <a href="#site-headers" aria-current="true">Shared Lists</a>
+              <a href="#site-headers">Notifications</a>
+            </nav>
+          </header>
+        </div>
+        <pre><code>&lt;header class="site-header"&gt;
+  &lt;a href="/"&gt;Reminders&lt;/a&gt;
+  &lt;nav aria-label="Site"&gt;
+    &lt;a href="/get-started"&gt;Get Started&lt;/a&gt;
+    &lt;a href="/shared-lists" aria-current="true"&gt;Shared Lists&lt;/a&gt;
+    &lt;a href="/notifications"&gt;Notifications&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+        <ul>
+          <li>The first link is the site's name, and leads home.</li>
+          <li>
+            Mark the section a page belongs to with <code>aria-current="true"</code>, and the page
+            itself with <code>aria-current="page"</code>.
+          </li>
+          <li>
+            Where the sections do not fit beside the name they take a line of their own, and where
+            they do not fit on that line they scroll sideways, fading out at the window's edge.
+          </li>
+          <li>
+            A site header is part of the page and scrolls away with it. Add <code>pinned</code> and
+            it stays at the top of the window, with content passing beneath it.
+          </li>
+          <li>A page that is operated like an app takes a toolbar in its place.</li>
+          <li>Its text stops growing before the largest text sizes.</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="menus-and-actions.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Menus and Actions
+        </a>
+        <a class="next" href="presentation.html" rel="next">
+          <small class="secondary">Next</small>
+          Presentation
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
