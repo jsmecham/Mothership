@@ -1,0 +1,77 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+describe('a button', () => {
+  it('fills a prominent button with the nearest accent', async () => {
+    const { page, problems } = await pages.open('button');
+    expect(await style(page, '#default', 'background-color')).toBe('rgb(0, 113, 227)');
+    expect(await style(page, '#outer', 'background-color')).toBe('rgb(233, 21, 45)');
+    expect(await style(page, '#inner', 'background-color')).toBe('rgb(0, 137, 50)');
+    expect(problems).toEqual([]);
+  });
+
+  it('takes its height from the nearest control size', async () => {
+    const { page } = await pages.open('button', desktop);
+    const height = async (/** @type {string} */ id) =>
+      parseFloat(await style(page, `#${id}`, 'min-block-size'));
+
+    const sizes = await Promise.all(
+      ['mini', 'small', 'regular', 'large', 'extra-large'].map(height),
+    );
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+    expect(new Set(sizes).size).toBe(5);
+    expect(await height('nested')).toBe(sizes[1]);
+  });
+
+  it('is at least 44px tall under a coarse pointer, whatever its size', async () => {
+    const { page } = await pages.open('button');
+    const coarse = await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches);
+    const height = parseFloat(await style(page, '#mini', 'min-block-size'));
+    expect(height).toBeGreaterThanOrEqual(coarse ? 44 : 28);
+  });
+
+  it('wraps a long label inside the button', async () => {
+    const { page } = await pages.open('button');
+    const long = await box(page, '#long-button');
+    const label = await box(page, '#long-button', { text: true });
+    expect(long.height).toBeGreaterThan((await box(page, '#short-button')).height);
+    expect(label.top).toBeGreaterThanOrEqual(long.top + 4);
+    expect(label.bottom).toBeLessThanOrEqual(long.bottom - 4);
+    expect(long.right).toBeLessThanOrEqual(phone.viewport.width);
+  });
+
+  it('marks the action Return confirms and the one that destroys', async () => {
+    const { page } = await pages.open('button');
+    expect(await style(page, '#primary', 'font-weight')).toBe('600');
+    expect(await style(page, '#destructive', 'color')).not.toBe(
+      await style(page, '#regular', 'color'),
+    );
+  });
+
+  it('gives a link the same shape as a button', async () => {
+    const { page } = await pages.open('button', desktop);
+    for (const property of ['min-block-size', 'border-top-left-radius', 'background-color']) {
+      expect(await style(page, '#link', property)).toBe(await style(page, '#regular', property));
+    }
+  });
+
+  it('hands an unstyled button back to the browser', async () => {
+    const { page } = await pages.open('button', desktop);
+    expect(await style(page, '#unstyled', 'border-top-left-radius')).not.toBe(
+      await style(page, '#regular', 'border-top-left-radius'),
+    );
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'button')).toEqual([]);
+  });
+});
