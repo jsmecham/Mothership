@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The Today list in the Reminders example." />
+    <title>Today · Reminders</title>
+    <link rel="icon" type="image/svg+xml" href="../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="reminders.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Lists</a>
+      <span class="title">Today</span>
+      <button class="prominent" commandfor="new-reminder" command="show-modal">New</button>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Today</h1>
+      <section class="stack">
+        <ul class="list" id="reminders">
+          <li>
+            <label>Record the walkthrough <input type="checkbox" /></label>
+          </li>
+          <li>
+            <label>Draft the announcement <input type="checkbox" checked /></label>
+          </li>
+          <li>
+            <label>Review the pricing page <input type="checkbox" checked /></label>
+          </li>
+          <li>
+            <label>Brief the support team <input type="checkbox" /></label>
+          </li>
+        </ul>
+        <template id="reminder">
+          <li>
+            <label><input type="checkbox" /></label>
+          </li>
+        </template>
+      </section>
+
+      <section class="stack">
+        <p class="list-header">Other lists</p>
+        <ul class="list">
+          <li><a href="groceries.html">Groceries</a></li>
+        </ul>
+        <p class="list-footer">A move between two lists dissolves: neither is beneath the other.</p>
+      </section>
+    </main>
+
+    <dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title">
+      <header class="toolbar">
+        <button commandfor="new-reminder" command="request-close">Cancel</button>
+        <h2 id="new-reminder-title" tabindex="-1" autofocus>New Reminder</h2>
+        <button class="primary" form="new-reminder-form">Add</button>
+      </header>
+      <form method="dialog" class="stack" id="new-reminder-form">
+        <div class="field">
+          <label for="reminder-name">Reminder</label>
+          <input
+            id="reminder-name"
+            name="reminder"
+            type="text"
+            placeholder="What needs doing?"
+            autocomplete="off"
+            enterkeyhint="done"
+            required
+          />
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

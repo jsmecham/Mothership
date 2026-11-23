@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An example app built with Mothership: lists of reminders, each a page of its own."
+    />
+    <title>Reminders · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="../../index.html">Mothership</a>
+      <span class="title">Lists</span>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Lists</h1>
+      <section class="stack">
+        <ul class="list">
+          <li>
+            <a href="today.html">Today <span class="detail">4</span></a>
+          </li>
+          <li>
+            <a href="groceries.html">Groceries <span class="detail">3</span></a>
+          </li>
+        </ul>
+        <p class="list-footer">
+          An example of a site that works as an app does. Each list is a page beneath this one, so
+          opening it pushes, and its back button pops.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
