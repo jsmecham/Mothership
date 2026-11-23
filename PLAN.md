@@ -22,6 +22,10 @@ elements/
 behaviors/
   sheet.js  navigation.js
 
+brand/
+  mark.svg  logotype.svg  and their variants, each with an -on-dark twin
+  icon.svg  app-icon.svg  the mark on its own ground, for a tab and a home screen
+
 docs/  index.html  get-started.html  example.html
   docs.css  docs.js       the site's own styles and JavaScript
   foundations/<topic>.html  components/<category>.html
@@ -128,6 +132,8 @@ More menu for items that do not fit.
   toolbar is the draggable title bar.
 - The documented page head covers the manifest, icons, theme color per appearance
   and the status bar style. The examples are installable.
+- The docs site's touch icon is rendered from `brand/app-icon.svg` and linked
+  from every page.
 - No service worker is required or shipped; the docs give a recipe for offline
   start.
 

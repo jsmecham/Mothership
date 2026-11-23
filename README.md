@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logotype-on-dark.svg">
+  <img src="brand/logotype.svg" alt="" width="258" height="40">
+</picture>
+
 # Mothership
 
 Mothership is a standards-oriented web component and design-system library for
@@ -26,6 +31,9 @@ between pages.
 - [docs/index.html](docs/index.html) introduces the library and links to its
   documentation: getting started, the foundations, and the components grouped as
   the Human Interface Guidelines group them.
+- [brand](brand) holds the mark and the logotype as SVG artwork, each drawn once for
+  light grounds and once for dark, and the icons that carry the mark on a ground of
+  its own.
 - [PLAN.md](PLAN.md) describes what remains to be built and in what order.
 - [AGENTS.md](AGENTS.md) holds the principles and conventions every change follows.
 
