@@ -1,0 +1,220 @@
+@layer mothership.components {
+  /* A modal presentation locks the page behind it. */
+  :where(:root):has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  /* Sheet */
+
+  :where(dialog.sheet) {
+    --sheet-offset: 0px;
+    --sheet-keyboard: 0px;
+
+    /* A presentation sits a level above the page, so its grouped surfaces lift. */
+    --background-grouped: light-dark(#f5f5f7, #1d1d1f);
+    --background-grouped-secondary: light-dark(#fff, #333336);
+
+    inline-size: min(100% - 2 * var(--margin), 34rem);
+    max-block-size: min(100dvh - 2 * var(--space-7), 44rem);
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-sheet);
+    background: var(--glass-thick);
+    color: var(--label);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 0 0 var(--separator-width) var(--glass-edge),
+      var(--shadow-sheet);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity var(--duration) var(--ease),
+      scale var(--duration-presentation) var(--ease-presentation),
+      translate var(--duration-presentation) var(--ease-presentation),
+      block-size var(--duration-presentation) var(--ease-presentation),
+      display var(--duration-presentation) allow-discrete,
+      overlay var(--duration-presentation) allow-discrete;
+
+    &:where([open]) {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
+
+    &::backdrop {
+      background: transparent;
+      transition:
+        background-color var(--duration-presentation) var(--ease-presentation),
+        display var(--duration-presentation) allow-discrete,
+        overlay var(--duration-presentation) allow-discrete;
+    }
+
+    &:where([open])::backdrop {
+      background: var(--backdrop);
+
+      @starting-style {
+        background: transparent;
+      }
+    }
+
+    /* Leaving. A closing dialog drops out of the top layer at once unless the
+       engine can transition `overlay`, so the sheet behavior holds the sheet open
+       in this pose until its exit has played. */
+    &:where([data-leaving]) {
+      opacity: 0;
+      scale: 0.96;
+    }
+
+    &:where([data-leaving])::backdrop {
+      background: transparent;
+    }
+
+    /* A sheet's title takes focus when the sheet opens, so no control shows a
+       focus ring and no keyboard rises until one is chosen. The title is not a
+       control, so it shows no ring of its own. */
+    & :where([tabindex='-1']):focus-visible {
+      outline: none;
+    }
+
+    /* The sheet's bar floats over the sheet's own content, which is what it
+       fades to. It is taller and further in than a page bar, to clear the corners. */
+    & > :where(.toolbar) {
+      --scroll-edge: transparent;
+
+      padding-block: var(--space-3) var(--space-2);
+      padding-inline: var(--space-3);
+      touch-action: none;
+    }
+
+    /* A sheet's toolbar is part of the sheet's own surface, with no edge of its own. */
+    & > :where(.toolbar)::before {
+      content: none;
+    }
+
+    & > :where(:not(.toolbar, .grabber)) {
+      padding: var(--margin);
+    }
+
+    /* A list set in from the sheet's edge by the margin keeps a concentric corner. */
+    & :where(.list) {
+      border-radius: calc(var(--radius-sheet) - var(--margin));
+    }
+
+    /* Grabber. It belongs to a sheet that can resize, and is hidden on any other:
+       one with a single resting height, one presented in the center, or one that
+       script cannot resize. */
+    & > :where(.grabber) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 11;
+      display: none;
+      inline-size: 5rem;
+      min-inline-size: 0;
+      block-size: 1.25rem;
+      min-block-size: 0;
+      margin-block: 0 -1.25rem;
+      margin-inline: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      touch-action: none;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 6px;
+        inset-inline: 0;
+        inline-size: 36px;
+        block-size: 5px;
+        margin-inline: auto;
+        border-radius: var(--radius-full);
+        background: var(--label-tertiary);
+      }
+
+      /* The hit region reaches down over the bar's title, which takes no input. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 -1.5rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: none;
+        }
+      }
+
+      &:active {
+        background: none;
+        scale: 1;
+      }
+    }
+
+    /* While a finger drags the sheet it follows without easing. */
+    &:where([data-dragging]) {
+      transition: none;
+    }
+
+    /* Compact widths present the sheet from the bottom edge, floating clear of the
+       screen's edges and its corners. */
+    @media (max-width: 37.5em) {
+      --sheet-edge: bottom;
+      --sheet-inset: var(--space-2);
+
+      inline-size: calc(100% - 2 * var(--sheet-inset));
+      max-inline-size: none;
+      max-block-size: calc(
+        100dvh - var(--space-7) - env(safe-area-inset-top) - var(--sheet-keyboard)
+      );
+      margin-block: auto
+        calc(max(var(--sheet-inset), env(safe-area-inset-bottom)) + var(--sheet-keyboard));
+      opacity: 1;
+      scale: 1;
+      translate: 0 calc(100% + 100px);
+
+      &:where([open]) {
+        translate: 0 var(--sheet-offset);
+
+        @starting-style {
+          opacity: 1;
+          scale: 1;
+          translate: 0 calc(100% + 100px);
+        }
+      }
+
+      &:where([data-leaving]) {
+        opacity: 1;
+        scale: 1;
+        translate: 0 calc(100% + 100px);
+      }
+
+      /* Detents. A sheet rests at medium, about half the screen, or at large,
+         its full height. One that carries a grabber moves between the two. */
+      &:where([data-detent]) {
+        block-size: var(--sheet-size);
+      }
+
+      &:where([data-detent='medium']) {
+        --sheet-size: 50dvh;
+      }
+
+      &:where([data-detent='large']) {
+        --sheet-size: 100dvh;
+      }
+
+      @media (scripting: enabled) {
+        &:where([data-detent]) > :where(.grabber) {
+          display: block;
+        }
+      }
+    }
+  }
+}

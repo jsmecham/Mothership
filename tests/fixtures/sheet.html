@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sheet</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <main>
+      <button commandfor="fixed" command="show-modal">Open Fixed</button>
+      <button commandfor="resizable" command="show-modal">Open Resizable</button>
+    </main>
+
+    <dialog class="sheet" id="fixed" closedby="any" aria-labelledby="fixed-title">
+      <header class="toolbar">
+        <button commandfor="fixed" command="request-close">Cancel</button>
+        <h2 id="fixed-title" tabindex="-1" autofocus>Fixed</h2>
+        <button class="primary" form="fixed-form" value="joined">Join</button>
+      </header>
+      <form method="dialog" id="fixed-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" />
+      </form>
+    </dialog>
+
+    <dialog
+      class="sheet"
+      id="resizable"
+      data-detent="medium"
+      closedby="any"
+      aria-labelledby="resizable-title"
+    >
+      <button class="grabber" aria-label="Resize" aria-expanded="false"></button>
+      <header class="toolbar">
+        <button commandfor="resizable" command="request-close">Cancel</button>
+        <h2 id="resizable-title" tabindex="-1" autofocus>Resizable</h2>
+      </header>
+      <ul class="list">
+        <li>One</li>
+        <li>Two</li>
+        <li>Three</li>
+        <li>Four</li>
+        <li>Five</li>
+        <li>Six</li>
+        <li>Seven</li>
+        <li>Eight</li>
+        <li>Nine</li>
+        <li>Ten</li>
+        <li>Eleven</li>
+        <li>Twelve</li>
+        <li>Thirteen</li>
+        <li>Fourteen</li>
+        <li>Fifteen</li>
+        <li>Sixteen</li>
+      </ul>
+    </dialog>
+  </body>
+</html>
