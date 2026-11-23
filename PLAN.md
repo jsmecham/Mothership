@@ -133,8 +133,6 @@ More menu for items that do not fit.
   toolbar is the draggable title bar.
 - The documented page head covers the manifest, icons, theme color per appearance
   and the status bar style. The examples are installable.
-- The docs site's touch icon is rendered from `brand/app-icon.svg` and linked
-  from every page.
 - No service worker is required or shipped; the docs give a recipe for offline
   start.
 
