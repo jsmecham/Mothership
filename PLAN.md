@@ -39,6 +39,7 @@ tests/
 scripts/
   <verb-noun>.js  <verb-noun>.test.js
 
+404.html                the docs site's page for an address that leads nowhere
 cloudflare.config.ts  .assetsignore  _headers  _redirects
                         the docs site's deployment
 ```

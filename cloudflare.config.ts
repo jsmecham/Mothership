@@ -15,6 +15,8 @@ export default {
       // Files are served by the paths they have on disk, as scripts/serve.js serves
       // them, so a page is never redirected to an address without its extension.
       htmlHandling: 'none',
+      // An address with no file is answered by 404.html, with the status that says so.
+      notFoundHandling: '404-page',
     },
   },
 };
