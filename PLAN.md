@@ -43,10 +43,6 @@ The foundations are built: layers, tokens, Dynamic Type, spacing, text layout, g
 and materials, motion and the environment. What follows is the design of what
 remains.
 
-### Dynamic Type
-
-- Text in fields never renders below 16px, so iOS does not zoom on focus.
-
 ### Foundations still to come
 
 - The standard text-scale opt-in, so engines other than Safari on iPhone and iPad
@@ -138,16 +134,16 @@ the top, clear of mobile Safari's own toolbar.
 
 ## What we build to start
 
-| Area         | Components                                                                                                                                                                                                                                                                                    |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style; an activity indicator), text fields with hint and error, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
-| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                                                                                                                                                  |
-| Navigation   | The patterns above                                                                                                                                                                                                                                                                            |
-| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                                                                      |
-| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                                          |
-| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                                              |
-| Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                                                 |
-| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                                       |
+| Area         | Components                                                                                                                                                                                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style; an activity indicator), text fields with hint, error and a clear button, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
+| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                                                                                                                                                                  |
+| Navigation   | The patterns above                                                                                                                                                                                                                                                                                            |
+| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                                                                                      |
+| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                                                          |
+| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                                                              |
+| Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                                                                 |
+| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                                                       |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
