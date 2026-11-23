@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Toggle</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <label id="long-check">
+        <input type="checkbox" />
+        Share diagnostics and usage information with the developer
+      </label>
+
+      <label id="long-radio">
+        <input type="radio" name="repeat" />
+        Repeat every week on the day the reminder was created
+      </label>
+
+      <ul class="list">
+        <li id="switch-row">
+          <label>Remind me <input type="checkbox" switch role="switch" /></label>
+        </li>
+        <li id="check-row">
+          <label>Flagged <input type="checkbox" checked /></label>
+        </li>
+        <li id="plain-row">Version</li>
+      </ul>
+    </main>
+  </body>
+</html>

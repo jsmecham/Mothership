@@ -183,9 +183,161 @@
     }
   }
 
+  /* A label that wraps a checkbox or radio keeps the two side by side, with the
+     text wrapping beside the control and never beneath it. */
+  :where(label):has(> input:is([type='checkbox']:not([switch]), [type='radio'])):where(
+      :not(.list > * > *)
+    ) {
+    display: inline-flex;
+    align-items: start;
+    gap: var(--space-2);
+  }
+
+  /* Toggle: checkbox and radio. An empty ring when off; filled with the accent and
+     marked when on. Each mark is drawn with gradients, so every engine paints it. */
+
+  :where(input:is([type='checkbox']:not([switch]), [type='radio'])) {
+    --size: 1.375rem;
+    --mark: transparent;
+
+    appearance: none;
+    flex: none;
+    inline-size: var(--size);
+    block-size: var(--size);
+    margin: 0;
+    border: 1.5px solid var(--label-tertiary);
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    /* The mark is laid out against the whole control, border included. */
+    background-origin: border-box;
+    touch-action: manipulation;
+    transition:
+      background-color var(--duration-hover) linear,
+      border-color var(--duration-hover) linear;
+
+    &:checked {
+      --mark: var(--accent-label);
+
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  /* The check is the outline of a stroke with rounded ends and a rounded corner,
+     cut from a filled box, so it stays sharp at any size. */
+  :where(input[type='checkbox']:not([switch])) {
+    display: inline-grid;
+    border-radius: calc(var(--size) * 0.24);
+
+    &::before {
+      content: '';
+      background: var(--mark);
+      clip-path: polygon(
+        28.9% 49.1%,
+        26.4% 47.7%,
+        23.6% 47.7%,
+        21.1% 49.1%,
+        19.7% 51.6%,
+        19.7% 54.4%,
+        21.1% 56.9%,
+        38.1% 73.9%,
+        39.2% 74.8%,
+        40.6% 75.3%,
+        42% 75.5%,
+        43.4% 75.3%,
+        44.8% 74.8%,
+        45.9% 73.9%,
+        80.9% 38.9%,
+        82.3% 36.4%,
+        82.3% 33.6%,
+        80.9% 31.1%,
+        78.4% 29.7%,
+        75.6% 29.7%,
+        73.1% 31.1%,
+        42% 62.2%
+      );
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  :where(input[type='radio']) {
+    background-image: radial-gradient(
+      circle closest-side,
+      var(--mark) calc(40% - 0.5px),
+      transparent 40%
+    );
+  }
+
+  /* Toggle: switch. Safari draws the native switch; other engines draw it here. */
+
+  :where(input[type='checkbox'][switch]) {
+    accent-color: var(--green);
+    touch-action: manipulation;
+  }
+
+  @supports not selector(input::thumb) {
+    :where(input[type='checkbox'][switch]) {
+      --switch-inline: 51px;
+      --switch-block: 31px;
+      --switch-inset: 2px;
+      --switch-thumb: calc(var(--switch-block) - 2 * var(--switch-inset));
+
+      appearance: none;
+      flex: none;
+      inline-size: var(--switch-inline);
+      block-size: var(--switch-block);
+      margin: 0;
+      border-radius: var(--radius-full);
+      background-color: var(--gray-4);
+      background-image: radial-gradient(circle closest-side, #fff 96%, transparent);
+      background-repeat: no-repeat;
+      background-size: var(--switch-thumb) var(--switch-thumb);
+      background-position: var(--switch-inset) center;
+      transition:
+        background-color var(--duration) var(--ease),
+        background-position var(--duration) var(--ease);
+
+      &:checked {
+        background-color: var(--green);
+        background-position: calc(100% - var(--switch-inset)) center;
+      }
+
+      &:dir(rtl) {
+        background-position: calc(100% - var(--switch-inset)) center;
+
+        &:checked {
+          background-position: var(--switch-inset) center;
+        }
+      }
+
+      &:disabled {
+        opacity: 0.42;
+      }
+
+      @media (forced-colors: active) {
+        appearance: auto;
+        background: none;
+      }
+    }
+  }
+
   /* A control at the end of a list row sits inside the row's height, so a row
-     with a button is no taller than one without. */
-  :where(.list > *) :where(button, select) {
+     with a switch is no taller than one without. */
+  :where(.list > *) :where(input:is([type='checkbox'], [type='radio']), button, select) {
     margin-block: calc(-1 * var(--space-2));
   }
 }
