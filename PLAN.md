@@ -59,9 +59,38 @@ remains.
   invisibly where the visual is smaller, with the HIG's spacing between targets.
 - **Response.** Pressed feedback starts on pointer down, and hover styles apply
   only where hover exists.
-- **Sheet gesture.** A sheet dismisses by swipe, tracking the finger and finishing
-  with the system spring. A sheet with unsaved changes confirms through an action
-  sheet first.
+- **Sheet exit.** A sheet leaves with the motion it arrived with, however it is
+  closed: its buttons, its form, Escape, a tap outside or a swipe. Engines that
+  can transition `overlay` do this in CSS alone; elsewhere the sheet behavior
+  holds the sheet open until its exit has played, and without script it closes
+  at once.
+- **Sheet detents.** A sheet presented from the bottom edge rests at large, its
+  full height, or at medium, about half the screen; `data-detent` names the one it
+  opens at. A sheet with a detent and a grabber is resizable: it moves between the
+  two when its handle (the grabber or the sheet's bar) is dragged, and returns to
+  its opening detent once closed. Its content scrolls in place at either height.
+  Native sheets also grow when their content is scrolled; Mothership keeps
+  scrolling and resizing apart, so a drag does the same thing a wheel does.
+- **Grabber.** The grabber is a labelled button and appears only on a sheet that
+  can resize. A tap, or its activation by keyboard or VoiceOver, moves the sheet
+  to its other detent, and it reports the sheet as expanded or not. It is hidden on
+  a sheet with one resting height, on one presented in the center, and without
+  script.
+- **Sheet gesture.** A sheet dismisses by swipe, tracking the finger and leaving
+  from where it is let go.
+- **Keeping a sheet open.** Every way of dismissing a sheet without confirming it
+  (Escape, a tap outside, a swipe, a Cancel button that requests the close) raises
+  the platform's `cancel` event first. A page that prevents it keeps the sheet
+  open, and a swiped sheet springs back; that is where a page asks before
+  discarding unsaved changes. A button that closes outright, and the sheet's own
+  form, are not asked.
+- **Sheet actions.** A sheet's bar holds Cancel on its leading edge and the
+  confirming action on its trailing edge. The confirming action has the primary
+  role: it is filled with the accent, submits the sheet's form, and answers
+  Return. The bar is set further in than a page bar, clear of the sheet's corners.
+- **Sheet focus.** A sheet's title carries `tabindex="-1"` and `autofocus`, so
+  opening the sheet focuses its title: no control shows a focus ring and no
+  keyboard rises until one is chosen, and Tab moves to the next control.
 - **On-screen keyboard.** A sheet keeps its focused field and its actions above the
   keyboard.
 - **Scroll lock.** A modal presentation locks the page behind it, including when
@@ -156,7 +185,7 @@ principle names, a working form without script, tests for
 the checkable guidance, and a place in an example.
 
 Candidates for later, added to the plan when we take them up: tab views, tooltips
-and tips, combo boxes, token fields, steppers, context menus, sheet detents, path
+and tips, combo boxes, token fields, steppers, context menus, path
 and page controls, outline and column views, rating indicators, charts, sortable
 tables, wide-gamut system colors, print styles, type declarations, registry
 publication.
