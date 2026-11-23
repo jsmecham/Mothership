@@ -427,3 +427,127 @@ section[id] {
 #todo-tasks [data-priority='3'] label::before {
   content: '!!!';
 }
+
+/* Wide viewports. A window with room to spare sets things side by side: the
+   reading column keeps its width and its place, and what would sit above it
+   moves beside it. */
+
+/* A page's contents, in the margin beside the column once there is room for a
+   margin on each side, and in view as the page scrolls. */
+@media (width >= 74rem) {
+  main:has(> .contents) {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 44rem) 12rem;
+    /* Rows are spaced by their own margins, so the rows the contents span add
+       no height of their own. */
+    gap: 0 var(--space-6);
+    max-inline-size: none;
+    justify-content: center;
+  }
+
+  main:has(> .contents) > * {
+    grid-column: 2;
+  }
+
+  main:has(> .contents) > :not(.contents) ~ :not(.contents) {
+    margin-block-start: var(--space-section);
+  }
+
+  main > .contents {
+    position: sticky;
+    inset-block-start: 5rem;
+    grid-row: 1 / span 40;
+    grid-column: 3;
+    align-self: start;
+    max-block-size: calc(100dvh - 7rem);
+    overflow-y: auto;
+  }
+
+  /* Beside the column the contents are a quiet list of links, not a surface. */
+  main > .contents .list {
+    border-radius: 0;
+    background: none;
+    font-size: var(--text-subheadline-size);
+    line-height: var(--text-subheadline-line);
+  }
+
+  main > .contents .list > * {
+    min-block-size: 0;
+  }
+
+  main > .contents .list > *::before {
+    content: none;
+  }
+
+  main > .contents .list a {
+    min-block-size: var(--target-size);
+    padding-block: var(--space-1);
+    border-radius: var(--radius-small);
+    color: var(--label-secondary);
+  }
+}
+
+/* The home page opens wider than a reading column. */
+@media (width >= 60rem) {
+  main.home {
+    max-inline-size: 64rem;
+  }
+
+  .hero {
+    padding-block: calc(2 * var(--space-8)) var(--space-8);
+  }
+
+  .hero .logotype {
+    inline-size: 17rem;
+  }
+
+  /* The playground's options sit beside the stage they dress. */
+  #try-it {
+    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    column-gap: var(--space-8);
+  }
+
+  #try-it > *,
+  #try-it .playground-options {
+    grid-column: 1;
+  }
+
+  #try-it .playground {
+    display: contents;
+  }
+
+  #try-it .playground-options {
+    justify-content: flex-start;
+  }
+
+  /* The last row takes the height the stage has to spare. */
+  #try-it > :last-child {
+    align-self: start;
+  }
+
+  #try-it .playground-stage {
+    grid-row: 1 / span 5;
+    grid-column: 2;
+  }
+
+  /* The documentation's three groups, side by side beneath the way in. */
+  #documentation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-group);
+  }
+
+  #documentation > h2,
+  #documentation > .list:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  #documentation > .list-header {
+    grid-row: 3;
+  }
+
+  #documentation > .list:not(:first-of-type) {
+    grid-row: 4;
+    align-self: start;
+  }
+}

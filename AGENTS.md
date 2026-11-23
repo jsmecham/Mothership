@@ -102,9 +102,10 @@ is not installed globally. It never touches what ships.
   text field, the toggle, the toolbar, the sheet, the transitions between pages, the
   back button, scrolling within a page and the docs. A test of styles also checks
   that its fixture fits from 320 to 1280 points wide and at the largest text sizes.
-  Every docs page found on disk is checked: it loads cleanly, fits from 320 to 1280
+  Every docs page found on disk is checked: it loads cleanly, fits from 320 to 1680
   points wide and at the largest text size, links only to pages that exist, and marks
-  one place in the site's navigation as current. The page for an address that leads
+  one place in the site's navigation as current. In a wide window a page's contents
+  sit beside its column and the overview's playground beside its options. The page for an address that leads
   nowhere is checked the same way at an address no file has, where it answers with
   a 404 status. The to-do example's page is held to the markup, styles and
   JavaScript it describes. A page test loads the fixture of its own name in
