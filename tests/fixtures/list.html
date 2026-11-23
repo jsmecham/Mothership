@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>List</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <h1>Reminders</h1>
+
+      <section class="stack">
+        <h2 class="list-header" id="header">My Lists</h2>
+        <ul class="list" id="rows">
+          <li id="link-row">
+            <a href="layout.html">List <span class="detail">Today</span></a>
+          </li>
+          <li id="plain-row">Version</li>
+          <li id="same-page-row"><a href="#filtered">Filtered</a></li>
+          <li id="long-row">
+            <a href="layout.html">
+              Reminders and Notifications for Everyone Sharing This List
+              <span class="detail" id="long-detail">Shared with 3 People</span>
+            </a>
+          </li>
+        </ul>
+        <p class="list-footer" id="footer">Lists appear on every device.</p>
+      </section>
+
+      <ul class="list" id="filtered">
+        <li hidden>Completed</li>
+        <li id="after-hidden">Scheduled</li>
+        <li id="after-shown">Flagged</li>
+      </ul>
+    </main>
+  </body>
+</html>
