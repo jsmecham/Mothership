@@ -99,17 +99,17 @@ is not installed globally. It never touches what ships.
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
   the document base, the utilities, the skip link, layout, the list, the button, the
-  text field, the toggle, the toolbar, the sheet, the transitions between pages, the
-  back button, scrolling within a page and the docs. A test of styles also checks
-  that its fixture fits from 320 to 1280 points wide and at the largest text sizes.
-  Every docs page found on disk is checked: it loads cleanly, fits from 320 to 1680
-  points wide and at the largest text size, links only to pages that exist, and marks
-  one place in the site's navigation as current. In a wide window a page's contents
-  sit beside its column and the overview's playground beside its options. The page for an address that leads
-  nowhere is checked the same way at an address no file has, where it answers with
-  a 404 status. The to-do example's page is held to the markup, styles and
-  JavaScript it describes. A page test loads the fixture of its own name in
-  `tests/fixtures`, or a docs page by its path.
+  text field, the toggle, the toolbar, the site header, the sheet, the transitions
+  between pages, the back button, scrolling within a page and the docs. A test of
+  styles also checks that its fixture fits from 320 to 1280 points wide and at the
+  largest text sizes. Every docs page found on disk is checked: it loads cleanly,
+  fits from 320 to 1680 points wide and at the largest text size, links only to pages
+  that exist, and marks one place in the site's navigation as current. In a wide
+  window a page's contents sit beside its column and the overview's playground beside
+  its options. The page for an address that leads nowhere is checked the same way at
+  an address no file has, where it answers with a 404 status. The to-do example's
+  page is held to the markup, styles and JavaScript it describes. A page test loads
+  the fixture of its own name in `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the
   deployed site answers it.
