@@ -38,6 +38,9 @@ tests/
   support/
 scripts/
   <verb-noun>.js  <verb-noun>.test.js
+
+cloudflare.config.ts  .assetsignore  _headers  _redirects
+                        the docs site's deployment
 ```
 
 The two entry files and `styles/`, `elements/` and `behaviors/` are everything a

@@ -119,6 +119,31 @@ is not installed globally. It never touches what ships.
   may carry fixups.
 - **Dependencies** install with lifecycle scripts disabled.
 
+## Deployment
+
+The docs site is a Cloudflare Worker named `mothership` that holds static assets
+only, with no Worker script, and is served at <https://mothership.style/>.
+Cloudflare's own builds watch the repository and run `npx cf@1.0.0-rc.3 deploy .`
+on every push to `main`, which publishes the repository as the asset directory.
+The version is pinned in the build's settings on Cloudflare. There is no build
+step, no deploy workflow and no secret in the repository, and the Cloudflare CLI
+is not a dependency.
+
+- **`cloudflare.config.ts`** names the Worker and its address. Files are served by
+  the paths they have on disk, as `scripts/serve.js` serves them. It exports a
+  plain object and imports nothing, so it loads without the Cloudflare CLI
+  installed.
+- **`.assetsignore`** leaves everything out, then names what is published: the two
+  entry files, `styles/`, `behaviors/`, `brand/` and `docs/`. A new shipped folder
+  is added there.
+- **`_headers`** carries the content security policy of `scripts/serve.js` to every
+  response, with two allowances for Cloudflare Web Analytics: its script, and the
+  report it sends to the site's own address. Cloudflare adds that script to each
+  page as it is served; no file in the repository names it. The test of
+  `scripts/serve.js` holds the rest of the policy equal.
+- **`_redirects`** sends the root to `docs/index.html`, so every page keeps the
+  relative paths it has in the repository.
+
 ## Documentation
 
 - **State present fact.** Documentation and comments describe the repository as it

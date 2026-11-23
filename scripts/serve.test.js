@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
@@ -47,5 +47,15 @@ describe('serve', () => {
   it('never serves a file outside its root', async () => {
     expect((await fetch(`${server.url}/%2e%2e/secret.txt`)).status).toBe(404);
     expect((await fetch(`${server.url}/docs/..%2f..%2fsecret.txt`)).status).toBe(404);
+  });
+
+  it('serves under the policy the deployed site declares, less its analytics', () => {
+    // The deployed site also loads the analytics script and lets it report home.
+    const deployed = POLICY.replace(
+      "script-src 'self'",
+      "script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'",
+    );
+    expect(deployed).not.toBe(POLICY);
+    expect(readFileSync('_headers', 'utf8')).toContain(`  Content-Security-Policy: ${deployed}\n`);
   });
 });

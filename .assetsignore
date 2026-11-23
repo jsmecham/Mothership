@@ -1,0 +1,10 @@
+# Only the site ships: the docs, and the library and artwork its pages load by
+# relative path. Everything else at the root is left out, and each published
+# file or folder is named here.
+/*
+!/mothership.css
+!/mothership.js
+!/styles
+!/behaviors
+!/brand
+!/docs
