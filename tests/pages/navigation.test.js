@@ -116,3 +116,33 @@ describe("a bar's back button", () => {
     expect(types).toEqual(['pop']);
   });
 });
+
+describe('a link to a place on the same page', () => {
+  it('travels there smoothly only once the page has opened', async () => {
+    const { context, page } = await pages.open('tests/fixtures/navigation/index.html', desktop);
+    await context.addInitScript(() => {
+      addEventListener('DOMContentLoaded', () => {
+        Object.assign(window, {
+          opening: getComputedStyle(document.documentElement).scrollBehavior,
+        });
+      });
+    });
+    await page.goto(`${page.url()}#to-other`);
+    await page.reload();
+    expect(await page.evaluate(() => /** @type {any} */ (window).opening)).toBe('auto');
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior))
+      .toBe('smooth');
+  });
+
+  it('jumps where motion is reduced', async () => {
+    const { page } = await pages.open('tests/fixtures/navigation/index.html', {
+      ...desktop,
+      reducedMotion: 'reduce',
+    });
+    await page.waitForTimeout(200);
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
+    ).toBe('auto');
+  });
+});
