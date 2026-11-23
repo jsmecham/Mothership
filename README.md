@@ -21,7 +21,7 @@ routing, data and autosave.
 ## What it holds
 
 The foundations: tokens, Dynamic Type, plain HTML, utilities and layout. The
-components: buttons, toggles, text fields and lists.
+components: buttons, toggles, text fields, lists and a toolbar.
 
 - [PLAN.md](PLAN.md) describes what is being built and in what order.
 - [AGENTS.md](AGENTS.md) holds the principles and conventions every change follows.
