@@ -74,6 +74,11 @@ artwork or code.
 - **No catch-alls.** No `utils`, `helpers`, `shared` or `misc`, and no barrel files
   besides the script entry.
 - **Shallow.** Folders of shipped files hold files only.
+- **The docs are a site built with the library.** `docs/index.html` is the
+  overview, `docs/get-started.html` the way in, and `docs/foundations/` and
+  `docs/components/` hold one page per topic, grouped and named as the Human
+  Interface Guidelines group them. `docs/docs.css` and `docs/docs.js` are the
+  site's own and sit outside the library's layers.
 - **Nothing generated is committed.** Tests never sit among shipped files; a
   script's test sits beside it.
 
@@ -92,9 +97,13 @@ is not installed globally. It never touches what ships.
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
   the document base, the utilities, the skip link, layout, the list, the button, the
   text field, the toggle, the toolbar, the sheet, the transitions between pages, the
-  back button and scrolling within a page. A test of styles also checks that its
-  fixture fits from 320 to 1280 points wide and at the largest text sizes. A page
-  test loads the fixture of its own name in `tests/fixtures`.
+  back button, scrolling within a page and the docs. A test of styles also checks
+  that its fixture fits from 320 to 1280 points wide and at the largest text sizes.
+  Every docs page found on disk is checked: it loads cleanly, fits from 320 to 1280
+  points wide and at the largest text size, links only to pages that exist, and marks
+  one place in the site's navigation as current. The to-do example's page is held to
+  the markup, styles and JavaScript it describes. A page test loads the fixture of
+  its own name in `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
@@ -122,6 +131,14 @@ is not installed globally. It never touches what ships.
   builds, changes, adds or drops planned work edits the plan in the same commit.
   Finished work leaves the plan and is described here, in the readme or in the
   docs. The plan has no fixed end; new work joins it when it is taken up.
+- **One word for one thing.** The docs site says "toolbar", never "bar"; "a
+  person" and "people", never "reader" or "user"; "Human Interface Guidelines" in
+  full wherever the text refers to them; and "JavaScript", never "script", so a pattern
+  works "without JavaScript".
+- **The site describes the library, not where it looked.** The docs site names
+  the Human Interface Guidelines as its guide and credits no value to Apple's
+  websites or frameworks. A value's source is recorded in the commit that
+  introduces it.
 - **This file is the only agent entry point.** There is no `CLAUDE.md`. It
   describes only checks and structure that exist.
 

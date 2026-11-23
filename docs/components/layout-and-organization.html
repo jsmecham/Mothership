@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The grouped list that holds the rows of a view." />
+    <title>Layout and Organization · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Components</a>
+      <span class="title">Layout and Organization</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Layout and Organization</h1>
+        <p class="secondary">The grouped list that holds the rows of a view.</p>
+      </section>
+
+      <section class="stack" id="lists">
+        <h2>Lists and tables</h2>
+        <p>
+          A grouped list holds related rows on one surface. A row can be plain text, a label with a
+          control, or a link that leads further in.
+        </p>
+        <p class="list-header">Task</p>
+        <ul class="list">
+          <li>Due <span class="detail">Friday</span></li>
+          <li>
+            <a href="index.html">List <span class="detail">Today</span></a>
+          </li>
+          <li>
+            <a href="index.html">Repeat <span class="detail">Never</span></a>
+          </li>
+        </ul>
+        <p class="list-footer">A repeating task returns each time it is completed.</p>
+        <pre><code>&lt;p class="list-header"&gt;Task&lt;/p&gt;
+&lt;ul class="list"&gt;
+  &lt;li&gt;Due &lt;span class="detail"&gt;Friday&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;
+    &lt;a href="/lists"&gt;List &lt;span class="detail"&gt;Today&lt;/span&gt;&lt;/a&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="list-footer"&gt;A repeating task returns each time it is completed.&lt;/p&gt;</code></pre>
+        <ul>
+          <li>
+            A row that is a link shows a disclosure indicator and responds across its whole width.
+          </li>
+          <li>
+            One line of text makes a row 44 points tall; a control at the end does not make it
+            taller.
+          </li>
+          <li>A value that does not fit beside its label moves below it, at the trailing edge.</li>
+          <li>A header names the group; a footer explains it.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+            >lists and tables</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="content.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Content
+        </a>
+        <a class="next" href="menus-and-actions.html" rel="next">
+          <small class="secondary">Next</small>
+          Menus and Actions
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html">Foundations</a>
+          <a href="../components/index.html" aria-current="true">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

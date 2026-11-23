@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Text fields and toggles: the native inputs, with the markup for each and the guidance it follows."
+    />
+    <title>Selection and Input · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Components</a>
+      <span class="title">Selection and Input</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Selection and Input</h1>
+        <p class="secondary">
+          Text fields and toggles: the native inputs, with the markup for each and the guidance it
+          follows.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#text-fields">Text fields</a></li>
+            <li><a href="#toggles">Toggles</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="text-fields">
+        <h2>Text fields</h2>
+        <p>A field is a filled surface. Its label and hint line up with the text inside it.</p>
+        <div class="field">
+          <label for="list-name">List name</label>
+          <input id="list-name" type="text" value="Today" autocomplete="off" />
+          <p class="hint">Shown at the top of the list.</p>
+        </div>
+        <div class="field">
+          <label for="contact">Send reminders to</label>
+          <input
+            id="contact"
+            type="email"
+            placeholder="name@example.com"
+            inputmode="email"
+            autocomplete="email"
+            enterkeyhint="done"
+          />
+        </div>
+        <pre><code>&lt;div class="field"&gt;
+  &lt;label for="list-name"&gt;List name&lt;/label&gt;
+  &lt;input id="list-name" type="text" autocomplete="off" /&gt;
+  &lt;p class="hint"&gt;Shown at the top of the list.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>Give every field a visible label; a placeholder is a hint, not a name.</li>
+          <li>
+            Say what keyboard and what completion a field wants with <code>inputmode</code>,
+            <code>enterkeyhint</code> and <code>autocomplete</code>.
+          </li>
+          <li>
+            Text in a field never renders below 16 points, so iPhone does not zoom when it takes
+            focus.
+          </li>
+          <li>
+            An invalid field shows its edge once the person has finished with it, not while they
+            type.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/text-fields"
+            >text fields</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="toggles">
+        <h2>Toggles</h2>
+        <p>
+          A switch, a checkbox and a radio button are the native inputs. Safari draws its own
+          switch; other browsers get one drawn to match.
+        </p>
+        <ul class="list">
+          <li>
+            <label>Hide completed <input type="checkbox" switch role="switch" checked /></label>
+          </li>
+          <li>
+            <label>Show due dates <input type="checkbox" switch role="switch" /></label>
+          </li>
+        </ul>
+        <div class="row">
+          <label><input type="checkbox" checked /> Draft the announcement</label>
+          <label><input type="checkbox" /> Record the walkthrough</label>
+        </div>
+        <div class="row">
+          <label><input type="radio" name="sort" checked /> Sort by due date</label>
+          <label><input type="radio" name="sort" /> Sort by name</label>
+        </div>
+        <pre><code>&lt;label&gt;Hide completed &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" /&gt; Draft the announcement&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="sort" /&gt; Sort by due date&lt;/label&gt;</code></pre>
+        <ul>
+          <li>A switch belongs in a list row, where the row names what it controls.</li>
+          <li>A switch is green when on, whatever the accent.</li>
+          <li>State never rests on color alone: a checkbox carries a mark and a radio a dot.</li>
+          <li>A label wraps beside its control, never beneath it.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/toggles">toggles</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="presentation.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Presentation
+        </a>
+        <span></span>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html">Foundations</a>
+          <a href="../components/index.html" aria-current="true">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

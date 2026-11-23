@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The text styles, how they follow a person's text size, and how text behaves when it runs long."
+    />
+    <title>Typography · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Foundations</a>
+      <span class="title">Typography</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Typography</h1>
+        <p class="secondary">
+          The text styles, how they follow a person's text size, and how text behaves when it runs
+          long.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#type">Type</a></li>
+            <li><a href="#text-layout">Text layout</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="type">
+        <h2>Type</h2>
+        <p>
+          The eleven text styles of the Human Interface Guidelines, in the system font. Sizes follow
+          the browser's text size, and on iPhone and iPad the system Dynamic Type setting. Titles
+          grow more slowly than body text, as the Human Interface Guidelines' table has them.
+        </p>
+        <ul class="list">
+          <li><span class="large-title">Large Title</span><span class="detail">34 / 41</span></li>
+          <li><span class="title-1">Title 1</span><span class="detail">28 / 34</span></li>
+          <li><span class="title-2">Title 2</span><span class="detail">22 / 28</span></li>
+          <li><span class="title-3">Title 3</span><span class="detail">20 / 25</span></li>
+          <li>
+            <span class="headline">Headline</span><span class="detail">17 / 22, semibold</span>
+          </li>
+          <li><span class="body">Body</span><span class="detail">17 / 22</span></li>
+          <li><span class="callout">Callout</span><span class="detail">16 / 21</span></li>
+          <li><span class="subheadline">Subheadline</span><span class="detail">15 / 20</span></li>
+          <li><span class="footnote">Footnote</span><span class="detail">13 / 18</span></li>
+          <li><span class="caption-1">Caption 1</span><span class="detail">12 / 16</span></li>
+          <li><span class="caption-2">Caption 2</span><span class="detail">11 / 13</span></li>
+        </ul>
+        <p class="list-footer">
+          Size and line height in points at the default text size. Each style has a class of its
+          name; headings one to six take Large Title, Title 2, Title 3, Headline, Subheadline and
+          Footnote.
+        </p>
+      </section>
+
+      <section class="stack" id="text-layout">
+        <h2>Text layout</h2>
+        <ul>
+          <li>
+            Page text and surfaces start at the page margin. Text inside a surface, and the header,
+            footer, label or hint that belongs to it, starts one margin further in.
+          </li>
+          <li>
+            One line of body text makes a row 44 points tall, and a control at the end of a row does
+            not make it taller.
+          </li>
+          <li>A value that does not fit beside its label moves below it, at the trailing edge.</li>
+          <li>
+            A toolbar has one line: a title too long for the space between its items is cut short,
+            and toolbar text stops growing well before the largest text sizes.
+          </li>
+          <li>
+            A long button label wraps inside the button. A checkbox or radio label wraps beside its
+            control. A word too long for its line breaks instead of widening the page.
+          </li>
+          <li>
+            Nothing overflows sideways from 320 to 1280 points wide, at twice the default text size,
+            or at the largest Dynamic Type size.
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="motion.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Motion
+        </a>
+        <a class="next" href="../components/index.html" rel="next">
+          <small class="secondary">Next</small>
+          Components
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html" aria-current="true">Foundations</a>
+          <a href="../components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

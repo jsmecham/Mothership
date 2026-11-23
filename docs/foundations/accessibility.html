@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="What the library does so a page works for everyone, with nothing to switch on."
+    />
+    <title>Accessibility · Mothership</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Foundations</a>
+      <span class="title">Accessibility</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Accessibility</h1>
+        <p class="secondary">
+          What the library does so a page works for everyone, with nothing to switch on.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#text-size">Text size</a></li>
+            <li><a href="#contrast">Color and contrast</a></li>
+            <li><a href="#motion">Motion</a></li>
+            <li><a href="#pointer-and-keyboard">Touch, pointer and keyboard</a></li>
+            <li><a href="#wayfinding">Wayfinding</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="text-size">
+        <h2>Text size</h2>
+        <p>
+          Every size follows the text size a person has chosen. Nothing is set in fixed pixels that
+          text should scale.
+        </p>
+        <ul>
+          <li>
+            Sizes follow the browser's text size, and on iPhone and iPad the system Dynamic Type
+            setting.
+          </li>
+          <li>
+            Titles grow more slowly than body text, and spacing more slowly still, so a page stays
+            in proportion.
+          </li>
+          <li>
+            Nothing overflows sideways at twice the default text size or at the largest Dynamic Type
+            size.
+          </li>
+          <li>
+            Text in a field never renders below 16 points, so iPhone does not zoom when it takes
+            focus.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="contrast">
+        <h2>Color and contrast</h2>
+        <p>Text meets WCAG 2.2 AA in light and dark, on every surface it is meant for.</p>
+        <ul>
+          <li>
+            Under increased contrast, secondary text and separators take stronger values, links are
+            underlined, and glass turns opaque.
+          </li>
+          <li>Under reduced transparency, glass and materials turn opaque.</li>
+          <li>
+            State never rests on color alone: a checkbox carries a mark, a radio button a dot, and a
+            switch moves.
+          </li>
+          <li>
+            Under forced colors, checkboxes, radio buttons and switches hand their drawing back to
+            the browser.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="motion">
+        <h2>Motion</h2>
+        <p>Under reduced motion, nothing travels.</p>
+        <ul>
+          <li>
+            Movement becomes a short dissolve: sheets fade, and a move between pages never slides.
+          </li>
+          <li>A link to a place on the same page jumps there without scrolling.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="pointer-and-keyboard">
+        <h2>Touch, pointer and keyboard</h2>
+        <p>Nothing depends on hover, and everything a finger can do a keyboard can do.</p>
+        <ul>
+          <li>
+            A control is at least 44 points tall wherever any pointer is a finger, and 28 under a
+            mouse.
+          </li>
+          <li>
+            A focus ring appears when a keyboard moves focus, and stays out of the way of a tap or
+            click.
+          </li>
+          <li>
+            Opening a sheet moves focus to its title; closing it returns focus to the control that
+            opened it.
+          </li>
+          <li>A sheet closes with Escape, and its confirming action answers Return.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="wayfinding">
+        <h2>Wayfinding</h2>
+        <p>
+          Two small things tell a person where they are and let a keyboard get past the toolbar.
+          Both are plain links.
+        </p>
+        <pre><code>&lt;body&gt;
+  &lt;a class="skip-link" href="#content"&gt;Skip to Content&lt;/a&gt;
+  …
+  &lt;main id="content"&gt;…&lt;/main&gt;
+  &lt;nav&gt;
+    &lt;a href="/"&gt;Overview&lt;/a&gt;
+    &lt;a href="/lists/" aria-current="true"&gt;Lists&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/body&gt;</code></pre>
+        <ul>
+          <li>
+            A link with <code>aria-current</code> takes the text color and more weight. Use
+            <code>page</code> for the page itself and <code>true</code> for the part of the site it
+            belongs to.
+          </li>
+          <li>
+            A <code>skip-link</code> is the first thing in the page. It stays out of sight until a
+            keyboard focuses it, then sits over the toolbar's leading edge.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/accessibility"
+            >accessibility</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="index.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Foundations
+        </a>
+        <a class="next" href="color.html" rel="next">
+          <small class="secondary">Next</small>
+          Color
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="../index.html">Overview</a>
+          <a href="../get-started.html">Get Started</a>
+          <a href="../foundations/index.html" aria-current="true">Foundations</a>
+          <a href="../components/index.html">Components</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership follows Apple's published Human Interface Guidelines. It is an independent
+          project, not affiliated with or endorsed by Apple, and it ships no Apple fonts, symbols,
+          artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
