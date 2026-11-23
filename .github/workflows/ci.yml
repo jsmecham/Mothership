@@ -36,6 +36,10 @@ jobs:
             - args: ['--frozen-lockfile']
 
       - run: vp check
+
+      - name: Install the browser the page tests drive
+        run: npx playwright install --with-deps chromium
+
       - run: vp test
 
       # A draft may carry fixups; history is judged once the branch is offered for review.

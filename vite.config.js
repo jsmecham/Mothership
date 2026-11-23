@@ -15,6 +15,22 @@ export default defineConfig({
     '*': 'vp check --fix',
   },
   test: {
-    include: ['scripts/**/*.test.js'],
+    projects: [
+      {
+        test: {
+          name: 'scripts',
+          include: ['scripts/**/*.test.js'],
+        },
+      },
+      {
+        // Page tests drive a real browser against the files as they are on disk.
+        test: {
+          name: 'pages',
+          include: ['tests/pages/**/*.test.js'],
+          testTimeout: 30_000,
+          hookTimeout: 30_000,
+        },
+      },
+    ],
   },
 });

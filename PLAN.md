@@ -248,47 +248,26 @@ and require the CI check before merging.
 
 ## Checks
 
-Vite+ is the development toolchain, used for everything: beyond the checks
-[AGENTS.md](AGENTS.md) describes, `vp dev` serves the docs and examples while
-developing. Playwright (as Vitest's browser provider) and axe-core are the only
-other dev dependencies, added with the first browser tests. None of this touches
-what ships.
+[AGENTS.md](AGENTS.md) describes the checks that exist. Still to come:
 
-Beside the unit tests for the repository's scripts, two groups of browser tests run
-in Chromium, Firefox and WebKit; real Safari is covered by the device checklist.
-
+- **Firefox and WebKit** for every browser test; real Safari is covered by the
+  device checklist. Swipes are sent through Chromium's input pipeline, so the
+  other engines need their own way to drag.
 - **Component tests** in Vitest's browser mode, for elements, behaviors and
-  stylesheet rules.
-- **Page tests** drive real browsers against a plain static server that serves the
-  shipped files untouched, for everything that needs a whole page: the form without
-  script, the security policy, navigation and view transitions, and device and
-  media emulation. This is what proves the files work as shipped, since the dev
-  server transforms what it serves.
-
-What they check:
-
-- **Behavior:** a test per element and behavior (keyboard model, ARIA after
-  upgrade, the form without script, children replaced after connect, registration
-  under a taken or different name), and environment boundaries inside `.dark`,
-  `.accent-*` and `.small` subtrees.
-- **Accessibility:** text contrast at WCAG AA across appearances and themes;
-  non-text 3:1 under increased contrast; axe on every docs page and example.
-- **Touch:** target sizes and spacing, no hover-only content and no zoom on field
-  focus, under iPhone and iPad emulation.
-- **Layout:** no horizontal overflow from 320 to 1280px, at 200% text and at the
-  largest Dynamic Type size.
-- **Stylesheet rules**, by walking the parsed CSSOM in every engine: no
-  `!important`, no asset URLs, no ids, flat specificity, logical properties only,
-  every rule in a `mothership` layer, and no declaration that every engine drops.
+  stylesheet rules, where a whole page is not needed.
+- **Accessibility:** axe on every docs page and example, with axe-core as a dev
+  dependency; text contrast across every role pair and theme, beyond the accents;
+  non-text 3:1 under increased contrast.
+- **Stylesheet rules** not yet checked: flat specificity, logical properties only,
+  and no declaration that every engine drops.
 - **Coexistence:** a fixture with a layered reset and foreign tokens, and the three
   ways of loading the library styling a page identically.
-- **Policy:** every page runs under a strict content security policy with Trusted
-  Types and zero violations.
 - **Structure and docs:** the structure rules hold, what ships is exactly the entry
-  files and the three shipped folders, and the names the docs reference match the
+  files and the shipped folders, and the names the docs reference match the
   stylesheets, modules and package manifest.
+- **Navigation patterns**, as page tests, as each is built.
 - **Visual review:** screenshots of the examples across appearances, widths,
-  contrast, forced colors, right-to-left and text size accompany each pull request.
+  contrast, forced colors, right-to-left and text size with each pull request.
   They render without Apple's fonts, so device checks are the authority on the
   real look.
 
