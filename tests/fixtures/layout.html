@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Layout</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body>
+    <main class="stack">
+      <h1>Reminders</h1>
+
+      <section class="stack" id="stack">
+        <h2 id="heading">Today</h2>
+        <p id="first">Call the studio.</p>
+        <p id="second">Order more paper.</p>
+        <pre id="wide">
+const reminders = await list.reminders({ due: today, sharedWith: everyone, sortedBy: priority });</pre>
+      </section>
+
+      <div class="row" id="row">
+        <span>Monday</span>
+        <span>Tuesday</span>
+        <span>Wednesday</span>
+        <span>Thursday</span>
+        <span>Friday</span>
+        <span>Saturday</span>
+        <span>Sunday</span>
+      </div>
+
+      <div class="grid" id="grid">
+        <p>Today</p>
+        <p>Scheduled</p>
+        <p>Flagged</p>
+        <p>Completed</p>
+      </div>
+
+      <p id="hidden" hidden class="stack">Hidden</p>
+    </main>
+  </body>
+</html>
