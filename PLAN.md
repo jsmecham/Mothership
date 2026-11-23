@@ -163,19 +163,13 @@ publication.
 ## Sequence
 
 Each stage is one pull request and carries a short device checklist (iPhone, iPad
-and Mac, including VoiceOver).
+and Mac, including VoiceOver). Its look is reviewed on real devices as it is
+built, and the review repeats until the direction is agreed.
 
-1. **Add the foundations.** This opens as a draft holding a spike: color and type
-   tokens, the document base, a button, a list, a text field, a toggle, a bar and a
-   sheet on one generic page. A **direction review on real devices** follows:
-   overall look, the type scale under Dynamic Type, the bar material, and the sheet
-   gesture and keyboard. The review repeats until the direction is agreed; the
-   remaining tokens, base styles, utilities and the foundations page then complete
-   the stage.
-2. **Add controls, layout, and status.**
-3. **Add navigation, installed-app presentation, and view transitions.**
-4. **Add presentations.**
-5. **Complete the examples and prepare the first release.** Every public name is
+1. **Add controls, layout, and status.**
+2. **Add navigation, installed-app presentation, and view transitions.**
+3. **Add presentations**: what remains beside the sheet.
+4. **Complete the examples and prepare the first release.** Every public name is
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 

@@ -1,0 +1,72 @@
+@layer mothership.utilities {
+  /* Hidden means hidden, whatever display a component gives the element. */
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none;
+  }
+
+  /* Present to assistive technology and absent from the page. */
+  :where(.visually-hidden) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Hand a subtree back to the browser's own styles, for content the library
+     should leave alone. */
+  :where(.unstyled, .unstyled *) {
+    all: revert;
+  }
+
+  /* Text styles, for content that is not a heading. */
+  :where(.large-title) {
+    font-size: var(--text-large-title-size);
+    line-height: var(--text-large-title-line);
+  }
+  :where(.title-1) {
+    font-size: var(--text-title-1-size);
+    line-height: var(--text-title-1-line);
+  }
+  :where(.title-2) {
+    font-size: var(--text-title-2-size);
+    line-height: var(--text-title-2-line);
+  }
+  :where(.title-3) {
+    font-size: var(--text-title-3-size);
+    line-height: var(--text-title-3-line);
+  }
+  :where(.headline) {
+    font-size: var(--text-headline-size);
+    line-height: var(--text-headline-line);
+    font-weight: 600;
+  }
+  :where(.body) {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+  }
+  :where(.callout) {
+    font-size: var(--text-callout-size);
+    line-height: var(--text-callout-line);
+  }
+  :where(.subheadline) {
+    font-size: var(--text-subheadline-size);
+    line-height: var(--text-subheadline-line);
+  }
+  :where(.footnote) {
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+  }
+  :where(.caption-1) {
+    font-size: var(--text-caption-1-size);
+    line-height: var(--text-caption-1-line);
+  }
+  :where(.caption-2) {
+    font-size: var(--text-caption-2-size);
+    line-height: var(--text-caption-2-line);
+  }
+  :where(.secondary) {
+    color: var(--label-secondary);
+  }
+}
