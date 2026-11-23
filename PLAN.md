@@ -39,47 +39,8 @@ browser loads and everything the package publishes.
 
 ## Design
 
-### Layers
-
-`@layer mothership.tokens, mothership.base, mothership.components, mothership.utilities;`
-is the one use of the name in CSS, so the layers cannot merge with a site's own.
-The docs give the layer-order statement a site needs beside other layered CSS, and
-`.unstyled` reverts a subtree. Variant classes are never styled bare
-(`:where(button, .button).prominent`), and element styles are written as
-`:where(copy-button, .copy-button)`, so an element registered under another name
-opts in by class. Global identifiers (keyframes, registered properties, anchor,
-container and view-transition names) are named `<component>-<purpose>`.
-
-### Tokens
-
-| Group                | Tokens                                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Labels               | `--label`, `--label-secondary`, `--label-tertiary`, `--label-quaternary`, `--placeholder`                                                              |
-| Backgrounds          | `--background`, `--background-grouped`, each with `-secondary` and `-tertiary`; `--background-elevated`                                                |
-| Fills, separators    | `--fill`, `--fill-secondary`, `--fill-tertiary`; `--separator`, `--separator-opaque`, `--separator-width`                                              |
-| Accent and roles     | `--accent`, `--accent-label`, `--link`, `--destructive`, `--selection`, `--focus-ring-color`, `-width`, `-offset`                                      |
-| System colors        | `--red`, `--orange`, `--yellow`, `--green`, `--mint`, `--teal`, `--cyan`, `--blue`, `--indigo`, `--purple`, `--pink`, `--brown`; `--gray` … `--gray-6` |
-| Materials, elevation | `--material`, `-thin`, `-thick`; `--bar-material`; `--shadow-popover`, `--shadow-sheet`                                                                |
-| Type                 | `--font`, `-rounded`, `-serif`, `-mono`; a size and line height for each of the eleven text styles                                                     |
-| Space, shape         | `--space-1` … `--space-8`, `--margin`; `--radius`, `-small`, `-control`, `-large`, `-full`; `--container-radius`, `--container-inset`                  |
-| Controls             | `--control-height`, `-padding`, `-font-size`, `-radius`; `--target-size`                                                                               |
-| Motion               | Curves, springs and durations; see Motion                                                                                                              |
-
-- Every color is `light-dark()` under `color-scheme: light dark`, so system
-  appearance needs no script.
-- The environment is set by `--accent` (or `.accent-red` … `.accent-pink`), by
-  `.mini`, `.small`, `.regular`, `.large` and `.extra-large`, and by `.light` and
-  `.dark`. Environment tokens are raw inputs; anything derived from them is
-  computed in the component rule, so a subtree override takes effect.
-- Each accent has an explicit label color. The switch is green when on, as the HIG
-  prefers.
-- Bars, menus, popovers and sheets use the translucent material Apple ships on its
-  own websites: a blurred, saturated backdrop under a mostly opaque surface.
-- Nested radii are concentric, and continuous corners apply where supported.
-- Increased contrast takes the HIG's increased-contrast colors, opaque separators
-  and materials, and underlined links. Forced colors map to system color keywords
-  and native control rendering. Reduced transparency makes materials opaque.
-- Wide-gamut displays get Display P3 system colors over an sRGB base.
+Of the foundations, the layers, tokens, spacing, glass and materials, motion and the
+environment are built. What follows is the design of what remains.
 
 ### Dynamic Type
 
@@ -96,7 +57,14 @@ container and view-transition names) are named `<component>-<purpose>`.
 - The root size is the library's one global side effect; a site overrides it in
   one line.
 
-### Touch
+### Foundations still to come
+
+- The HIG's increased-contrast variants for every system color; only green has
+  one.
+- Forced colors mapped to system color keywords throughout.
+- Continuous corners where an engine supports them.
+
+### Touch and sheets
 
 - **Targets.** 44px wherever any pointer is coarse and 28px otherwise, extended
   invisibly where the visual is smaller, with the HIG's spacing between targets.
@@ -151,21 +119,6 @@ the top, clear of mobile Safari's own toolbar.
   movement into a dissolve, a page opts out with one declaration, and engines
   without cross-document transitions simply navigate.
 
-### Motion
-
-No component declares a literal curve or duration.
-
-- From Apple's web CSS: standard `cubic-bezier(.4, 0, .6, 1)` at 240ms; expand and
-  collapse `cubic-bezier(.645, .045, .355, 1)` at 500ms; material and color
-  `cubic-bezier(.28, .11, .32, 1)` at 500ms; entrances
-  `cubic-bezier(.23, 1, .32, 1)`; hover 100ms linear; popovers 200ms.
-- From Apple's native frameworks: the SwiftUI spring presets as `linear()` curves
-  generated from each preset's duration and bounce; sheets use
-  `cubic-bezier(.32, .72, 0, 1)` at 500ms.
-- The HIG decides when: purposeful, brief, cancellable, never on frequent
-  interactions. Under reduced motion, travel becomes a dissolve and nothing
-  animates into or out of a blur.
-
 ### Script
 
 - **Elements** (`<pull-down-button>`, `<copy-button>`) are light-DOM classes with a
@@ -206,13 +159,14 @@ No component declares a literal curve or duration.
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
-principle names, a working form without script, its sources in the docs, tests for
+principle names, a working form without script, tests for
 the checkable guidance, and a place in an example.
 
 Candidates for later, added to the plan when we take them up: tab views, tooltips
 and tips, combo boxes, token fields, steppers, context menus, sheet detents, path
 and page controls, outline and column views, rating indicators, charts, sortable
-tables, a glass material, print styles, type declarations, registry publication.
+tables, wide-gamut system colors, print styles, type declarations, registry
+publication.
 
 ## Sequence
 
@@ -243,8 +197,10 @@ and require the CI check before merging.
 
 - Whether the root text style follows the system Dynamic Type setting in Safari as
   intended. Confirmed on a device at the direction review.
-- Whether the Vite dev server and Oxfmt leave the newest CSS syntax intact.
-  Verified when tooling lands.
+- Whether the spacing rhythm reads correctly with Apple's fonts. Settled at the
+  direction review.
+- Whether the Vite dev server leaves the newest CSS syntax intact. Verified with
+  the first browser tests.
 
 ## Checks
 

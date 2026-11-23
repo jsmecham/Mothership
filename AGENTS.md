@@ -40,13 +40,13 @@ says what Mothership is; [PLAN.md](PLAN.md) says what remains to be built.
 Every value and rule has a named source, never credited to a source that does not
 state it.
 
-| Source                    | Supplies                                                                                                                                                                                                                         |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HIG                       | Component vocabulary, roles and behavior rules; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
-| Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; bar materials; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation                |
-| Apple's native frameworks | Spring presets and timing functions                                                                                                                                                                                              |
-| WCAG 2.2 AA               | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values                                                                                     |
-| The web platform          | Everything else: native elements, URLs, the back button, selection, zoom                                                                                                                                                         |
+| Source                    | Supplies                                                                                                                                                                                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| HIG                       | Component vocabulary, roles and behavior rules; the layering of controls above content; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
+| Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; the blur behind glass; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation                                                |
+| Apple's native frameworks | Spring presets and timing functions                                                                                                                                                                                                                                      |
+| WCAG 2.2 AA               | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values                                                                                                                             |
+| The web platform          | Everything else: native elements, URLs, the back button, selection, zoom                                                                                                                                                                                                 |
 
 Where sources differ, the web platform and accessibility come first, then Apple's
 web practice, then the HIG. Choices inferred rather than stated, such as inline
@@ -88,10 +88,15 @@ is not installed globally. It never touches what ships.
   tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
-  or policy violation. A page test loads the fixture of its own name in
-  `tests/fixtures`.
+  or policy violation. They cover the stylesheet's own rules (every rule in a
+  `mothership` layer, no `!important`, no id selectors, no asset URLs) and the
+  tokens. A test of styles also checks that its fixture fits from 320 to 1280 points
+  wide and at the largest text sizes. A page test loads the fixture of its own name
+  in `tests/fixtures`.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand.
+- **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
+  derive; a test holds `styles/tokens.css` to them.
 - **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
   hook runs `vp check --fix` on the staged files, and the commit-msg hook checks
   the message against the commit conventions.
