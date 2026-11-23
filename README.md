@@ -18,10 +18,9 @@ native controls.
 Not in scope: marketing pages, framework wrappers, and application behavior such as
 routing, data and autosave.
 
-## Status
+## What it holds
 
-The repository holds the project's conventions and its implementation plan. No
-library files ship yet.
+The foundations: tokens.
 
 - [PLAN.md](PLAN.md) describes what is being built and in what order.
 - [AGENTS.md](AGENTS.md) holds the principles and conventions every change follows.

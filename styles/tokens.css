@@ -1,0 +1,434 @@
+@layer mothership.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Labels, backgrounds, fills and separators: Apple's web CSS. */
+    --label: light-dark(#1d1d1f, #f5f5f7);
+    --label-secondary: light-dark(#6e6e73, #86868b);
+    --label-tertiary: light-dark(#86868b, #6e6e73);
+    --label-quaternary: light-dark(#d2d2d7, #424245);
+    --placeholder: var(--label-tertiary);
+
+    --background: light-dark(#fff, #000);
+    --background-secondary: light-dark(#fbfbfd, #161617);
+    --background-tertiary: light-dark(#f5f5f7, #1d1d1f);
+    --background-grouped: light-dark(#f5f5f7, #000);
+    --background-grouped-secondary: light-dark(#fff, #1d1d1f);
+    --background-grouped-tertiary: light-dark(#f5f5f7, #333336);
+    --background-elevated: light-dark(#fff, #1d1d1f);
+
+    --fill: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
+    --fill-secondary: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
+    --fill-tertiary: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.06));
+
+    --separator: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.2));
+    --separator-opaque: light-dark(#d2d2d7, #424245);
+    --separator-width: 1px;
+
+    /* The accent fills controls; the link color is the accent as text, chosen to
+       meet the text contrast gate in each appearance. */
+    --accent: #0071e3;
+    --accent-label: #fff;
+    --link: light-dark(#06c, #2997ff);
+    --destructive: light-dark(#e30000, #ff3037);
+    --selection: color-mix(in srgb, var(--accent) 30%, transparent);
+    --focus-ring-color: light-dark(#0071e3, #2997ff);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    /* System colors: the HIG's specifications. */
+    --red: light-dark(rgb(255 56 60), rgb(255 66 69));
+    --orange: light-dark(rgb(255 141 40), rgb(255 146 48));
+    --yellow: light-dark(rgb(255 204 0), rgb(255 214 0));
+    --green: light-dark(rgb(52 199 89), rgb(48 209 88));
+    --mint: light-dark(rgb(0 200 179), rgb(0 218 195));
+    --teal: light-dark(rgb(0 195 208), rgb(0 210 224));
+    --cyan: light-dark(rgb(0 192 232), rgb(60 211 254));
+    --blue: light-dark(rgb(0 136 255), rgb(0 145 255));
+    --indigo: light-dark(rgb(97 85 245), rgb(109 124 255));
+    --purple: light-dark(rgb(203 48 224), rgb(219 52 242));
+    --pink: light-dark(rgb(255 45 85), rgb(255 55 95));
+    --brown: light-dark(rgb(172 127 94), rgb(183 138 102));
+    --gray: light-dark(rgb(142 142 147), rgb(142 142 147));
+    --gray-2: light-dark(rgb(174 174 178), rgb(99 99 102));
+    --gray-3: light-dark(rgb(199 199 204), rgb(72 72 74));
+    --gray-4: light-dark(rgb(209 209 214), rgb(58 58 60));
+    --gray-5: light-dark(rgb(229 229 234), rgb(44 44 46));
+    --gray-6: light-dark(rgb(242 242 247), rgb(28 28 30));
+
+    /* Glass is the surface of the layer that floats above content: frosted, with a
+       lit edge, and without refraction. Its blur is the one Apple's web bars use. */
+    --glass: light-dark(rgb(255 255 255 / 0.72), rgb(58 58 60 / 0.6));
+    --glass-thick: light-dark(rgb(245 245 247 / 0.86), rgb(29 29 31 / 0.84));
+    --glass-edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.16));
+    --glass-backdrop: saturate(180%) blur(20px);
+    /* Standard materials belong to the content layer: a surface that lets what is
+       behind it show through. Each needs the backdrop that blurs it. */
+    --material-thin: light-dark(rgb(255 255 255 / 0.5), rgb(40 40 42 / 0.5));
+    --material: light-dark(rgb(255 255 255 / 0.7), rgb(40 40 42 / 0.7));
+    --material-thick: light-dark(rgb(255 255 255 / 0.86), rgb(40 40 42 / 0.86));
+    --material-backdrop: saturate(180%) blur(20px);
+    --shadow-glass: 0 2px 12px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
+    --shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+    --shadow-popover: 0 4px 24px var(--shadow-color);
+    --shadow-sheet: 0 24px 60px var(--shadow-color);
+    --backdrop: rgb(0 0 0 / 0.32);
+
+    --font: system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-rounded: ui-rounded, var(--font);
+    --font-serif: ui-serif, 'New York', Georgia, serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    /* Text styles: the HIG's sizes at the default text size, each fitted to its
+       Dynamic Type table as a rem term plus a fixed term, so a title grows more
+       slowly than body text. Small styles keep the HIG's 11-point minimum. */
+    --text-large-title-size: calc(0.7222rem + 21.72px);
+    --text-large-title-line: 1.21;
+    --text-title-1-size: calc(0.8333rem + 13.83px);
+    --text-title-1-line: 1.21;
+    --text-title-2-size: calc(0.9444rem + 5.94px);
+    --text-title-2-line: 1.27;
+    --text-title-3-size: calc(0.9722rem + 3.47px);
+    --text-title-3-line: 1.25;
+    --text-headline-size: 1rem;
+    --text-headline-line: 1.29;
+    --text-body-size: 1rem;
+    --text-body-line: 1.29;
+    --text-callout-size: calc(0.9722rem - 0.53px);
+    --text-callout-line: 1.31;
+    --text-subheadline-size: calc(0.9444rem - 1.06px);
+    --text-subheadline-line: 1.33;
+    --text-footnote-size: max(11px, calc(0.8611rem - 1.64px));
+    --text-footnote-line: 1.38;
+    --text-caption-1-size: max(11px, calc(0.8611rem - 2.64px));
+    --text-caption-1-line: 1.33;
+    --text-caption-2-size: max(11px, calc(0.8056rem - 2.69px));
+    --text-caption-2-line: 1.18;
+    --line-prose: 1.47;
+
+    /* Spacing grows at a quarter of the rate text does, as native layouts do. */
+    --space-1: calc(0.0625rem + 2.94px);
+    --space-2: calc(0.125rem + 5.88px);
+    --space-3: calc(0.1875rem + 8.81px);
+    --space-4: calc(0.25rem + 11.75px);
+    --space-5: calc(0.3125rem + 14.69px);
+    --space-6: calc(0.375rem + 17.63px);
+    --space-7: calc(0.5rem + 23.5px);
+    --space-8: calc(0.75rem + 35.25px);
+    --margin: var(--space-4);
+
+    /* Rhythm: what belongs together sits close, groups stand apart, and sections
+       stand well apart. */
+    --space-related: var(--space-2);
+    --space-heading: var(--space-3);
+    --space-group: var(--space-5);
+    --space-section: var(--space-7);
+
+    --radius-small: 6px;
+    --radius-control: 12px;
+    --radius: 12px;
+    --radius-large: 22px;
+    --radius-sheet: 32px;
+    --radius-full: calc(infinity * 1px);
+
+    --control-height: calc(0.5rem + 27.5px);
+    --control-padding: var(--space-5);
+    --control-font-size: var(--text-body-size);
+    --control-radius: var(--radius-full);
+    --target-size: 28px;
+
+    /* Curves and durations from Apple's web CSS. */
+    --ease: cubic-bezier(0.4, 0, 0.6, 1);
+    --ease-expand: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-material: cubic-bezier(0.28, 0.11, 0.32, 1);
+    --ease-entrance: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-presentation: cubic-bezier(0.32, 0.72, 0, 1);
+    --duration-hover: 100ms;
+    --duration-popover: 200ms;
+    --duration: 240ms;
+    --duration-expand: 500ms;
+    --duration-presentation: 500ms;
+
+    /* SwiftUI's spring presets, each sampled until it settles. A spring is used
+       with its own duration. */
+    --spring-smooth: linear(
+      0,
+      0.027,
+      0.091,
+      0.175,
+      0.266,
+      0.358,
+      0.445,
+      0.525,
+      0.597,
+      0.66,
+      0.715,
+      0.763,
+      0.803,
+      0.837,
+      0.866,
+      0.89,
+      0.91,
+      0.926,
+      0.94,
+      0.951,
+      0.96,
+      0.968,
+      0.974,
+      0.979,
+      0.983,
+      0.986,
+      0.989,
+      0.991,
+      0.993,
+      0.994,
+      0.995,
+      0.996,
+      0.997,
+      0.998,
+      0.998,
+      0.999,
+      0.999,
+      1
+    );
+    --spring-smooth-duration: 740ms;
+    --spring-snappy: linear(
+      0,
+      0.027,
+      0.095,
+      0.185,
+      0.286,
+      0.388,
+      0.486,
+      0.576,
+      0.657,
+      0.727,
+      0.786,
+      0.836,
+      0.877,
+      0.91,
+      0.936,
+      0.956,
+      0.972,
+      0.983,
+      0.992,
+      0.998,
+      1.002,
+      1.004,
+      1.006,
+      1.006,
+      1.006,
+      1.006,
+      1.006,
+      1.005,
+      1.004,
+      1.004,
+      1.003,
+      1.003,
+      1.002,
+      1.002,
+      1.001,
+      1
+    );
+    --spring-snappy-duration: 700ms;
+    --spring-bouncy: linear(
+      0,
+      0.028,
+      0.099,
+      0.197,
+      0.308,
+      0.423,
+      0.535,
+      0.638,
+      0.729,
+      0.808,
+      0.874,
+      0.927,
+      0.968,
+      0.998,
+      1.02,
+      1.034,
+      1.042,
+      1.046,
+      1.046,
+      1.043,
+      1.039,
+      1.034,
+      1.029,
+      1.024,
+      1.019,
+      1.014,
+      1.011,
+      1.007,
+      1.005,
+      1.002,
+      1.001,
+      1,
+      0.999,
+      0.998,
+      0.998,
+      0.998,
+      0.998,
+      0.998,
+      0.998,
+      0.999,
+      0.999,
+      1
+    );
+    --spring-bouncy-duration: 820ms;
+
+    @media (any-pointer: coarse) {
+      --target-size: 44px;
+    }
+
+    @media (min-resolution: 2dppx) {
+      --separator-width: 0.5px;
+    }
+
+    @media (prefers-contrast: more) {
+      --label-secondary: light-dark(#424245, #d2d2d7);
+      --label-tertiary: light-dark(#6e6e73, #a1a1a6);
+      --separator: light-dark(#86868b, #a1a1a6);
+      --separator-opaque: light-dark(#86868b, #a1a1a6);
+      --separator-width: 1px;
+      --glass: var(--background-elevated);
+      --glass-thick: var(--background-elevated);
+      --glass-edge: var(--separator);
+      --glass-backdrop: none;
+      --material-thin: var(--background-elevated);
+      --material: var(--background-elevated);
+      --material-thick: var(--background-elevated);
+      --material-backdrop: none;
+      --link: light-dark(#004a94, #6cb4ff);
+      --green: light-dark(rgb(0 137 50), rgb(74 217 104));
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      --glass: var(--background-elevated);
+      --glass-thick: var(--background-elevated);
+      --glass-edge: var(--separator);
+      --glass-backdrop: none;
+      --material-thin: var(--background-elevated);
+      --material: var(--background-elevated);
+      --material-thick: var(--background-elevated);
+      --material-backdrop: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --duration: 1ms;
+      --duration-presentation: 160ms;
+    }
+  }
+
+  /* Appearance. A subtree can be held in one appearance; text color is restated
+     because the inherited value was resolved for the appearance outside. */
+  :where(.light) {
+    color-scheme: light;
+    color: var(--label);
+  }
+
+  :where(.dark) {
+    color-scheme: dark;
+    color: var(--label);
+  }
+
+  /* Accent. Each takes the HIG's increased-contrast variant of the color, which is
+     the one that carries a white label at 4.5:1, and a darker text color for the
+     light appearance so it reads on a grouped background too. */
+  :where(.accent-red) {
+    --accent: rgb(233 21 45);
+    --link: light-dark(color-mix(in srgb, rgb(233 21 45) 85%, black), rgb(255 66 69));
+  }
+
+  :where(.accent-orange) {
+    --accent: rgb(197 83 0);
+    --link: light-dark(color-mix(in srgb, rgb(197 83 0) 85%, black), rgb(255 146 48));
+  }
+
+  :where(.accent-yellow) {
+    --accent: rgb(161 106 0);
+    --link: light-dark(color-mix(in srgb, rgb(161 106 0) 85%, black), rgb(255 214 0));
+  }
+
+  :where(.accent-green) {
+    --accent: rgb(0 137 50);
+    --link: light-dark(color-mix(in srgb, rgb(0 137 50) 85%, black), rgb(48 209 88));
+  }
+
+  :where(.accent-mint) {
+    --accent: rgb(0 133 117);
+    --link: light-dark(color-mix(in srgb, rgb(0 133 117) 85%, black), rgb(0 218 195));
+  }
+
+  :where(.accent-teal) {
+    --accent: rgb(0 129 152);
+    --link: light-dark(color-mix(in srgb, rgb(0 129 152) 85%, black), rgb(0 210 224));
+  }
+
+  :where(.accent-cyan) {
+    --accent: rgb(0 126 174);
+    --link: light-dark(color-mix(in srgb, rgb(0 126 174) 85%, black), rgb(60 211 254));
+  }
+
+  :where(.accent-blue) {
+    --accent: rgb(30 110 244);
+    --link: light-dark(color-mix(in srgb, rgb(30 110 244) 85%, black), rgb(0 145 255));
+  }
+
+  :where(.accent-indigo) {
+    --accent: rgb(86 74 222);
+    --link: light-dark(rgb(86 74 222), rgb(109 124 255));
+  }
+
+  :where(.accent-purple) {
+    --accent: rgb(176 47 194);
+    --link: light-dark(rgb(176 47 194), rgb(219 52 242));
+  }
+
+  :where(.accent-pink) {
+    --accent: rgb(231 18 77);
+    --link: light-dark(color-mix(in srgb, rgb(231 18 77) 85%, black), rgb(255 55 95));
+  }
+
+  :where(.accent-brown) {
+    --accent: rgb(149 109 81);
+    --link: light-dark(color-mix(in srgb, rgb(149 109 81) 85%, black), rgb(183 138 102));
+  }
+
+  :where([class*='accent-']) {
+    --accent-label: #fff;
+    --focus-ring-color: var(--link);
+  }
+
+  /* Control size. The controls inside take their height, padding and text size
+     from the nearest of these. */
+  :where(.mini) {
+    --control-height: calc(0.25rem + 17.75px);
+    --control-padding: var(--space-2);
+    --control-font-size: var(--text-footnote-size);
+  }
+
+  :where(.small) {
+    --control-height: calc(0.375rem + 23.625px);
+    --control-padding: var(--space-3);
+    --control-font-size: var(--text-subheadline-size);
+  }
+
+  :where(.regular) {
+    --control-height: calc(0.5rem + 27.5px);
+    --control-padding: var(--space-5);
+    --control-font-size: var(--text-body-size);
+  }
+
+  :where(.large) {
+    --control-height: calc(0.75rem + 37.25px);
+    --control-padding: var(--space-6);
+    --control-font-size: var(--text-body-size);
+  }
+
+  :where(.extra-large) {
+    --control-height: calc(1rem + 47px);
+    --control-padding: var(--space-7);
+    --control-font-size: var(--text-title-3-size);
+  }
+}
