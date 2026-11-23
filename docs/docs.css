@@ -153,6 +153,14 @@
   --swatch: var(--gray-6);
 }
 
+.swatch.ink {
+  --swatch: #1d1d1f;
+}
+
+.swatch.mist {
+  --swatch: #f5f5f7;
+}
+
 .token {
   /* A name breaks at its hyphens, and inside a word only as a last resort. */
   overflow-wrap: break-word;
@@ -172,6 +180,70 @@
     inset 0 1px 0 var(--glass-edge),
     var(--shadow-glass);
   backdrop-filter: var(--glass-backdrop);
+}
+
+/* A ground the brand artwork is shown on. The grounds are fixed, not the page's
+   own, so each file is seen on the ground it is drawn for in either appearance. */
+.plate {
+  display: grid;
+  min-block-size: 12rem;
+  padding: var(--space-6);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-large);
+  background: #fff;
+  place-items: center;
+}
+
+.plate.dark {
+  background: #000;
+}
+
+.plate .sizes {
+  align-items: end;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+/* The app icon, with the corners a home screen gives it. */
+.app-icon {
+  border-radius: 22.37%;
+}
+
+/* The mark's outline and its measurements, drawn in the page's own colors. */
+.construction {
+  display: block;
+  inline-size: 100%;
+  /* No taller than a phone held sideways. */
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  color: var(--label);
+}
+
+.construction .measure {
+  stroke: var(--accent);
+}
+
+/* The figures are sized in the drawing's own units, and larger where the
+   drawing is small, so they stay legible on a phone. */
+.construction .dimension {
+  fill: var(--label-secondary);
+  font-family: var(--font-mono);
+  font-size: 2.6px;
+
+  @media (width < 30rem) {
+    font-size: 4.6px;
+  }
+}
+
+/* A list of names and their values. A name keeps its words whole, and the
+   value beside it gives way. */
+.list.values {
+  overflow-wrap: break-word;
+}
+
+/* A swatch stays beside its name. */
+.list.values .row {
+  flex-wrap: nowrap;
 }
 
 /* The opening of the home page. */
