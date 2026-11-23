@@ -1,0 +1,113 @@
+@layer mothership.components {
+  /* Button */
+
+  :where(button, .button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: max(var(--control-height), var(--target-size));
+    min-inline-size: max(var(--control-height), var(--target-size));
+    margin: 0;
+    /* Room above and below a label that wraps to a second line. */
+    padding: calc(var(--space-1) + 2px) var(--control-padding);
+    border: 0;
+    border-radius: var(--control-radius);
+    background: var(--fill);
+    color: var(--link);
+    font-size: var(--control-font-size);
+    line-height: var(--text-body-line);
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    cursor: default;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+      background-color var(--duration-hover) linear,
+      opacity var(--duration-hover) linear,
+      scale var(--duration) var(--ease);
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--fill), var(--label) 6%);
+        text-decoration: none;
+      }
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--fill), var(--label) 12%);
+      scale: 0.97;
+    }
+
+    &:where(:disabled, [aria-disabled='true']) {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+  }
+
+  :where(button, .button):where(.prominent) {
+    background: var(--accent);
+    color: var(--accent-label);
+    font-weight: 600;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--accent), white 8%);
+      }
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--accent), black 12%);
+    }
+  }
+
+  :where(button, .button):where(.tinted) {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+  }
+
+  :where(button, .button):where(.plain) {
+    background: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--fill-secondary);
+      }
+    }
+
+    &:active {
+      background: var(--fill);
+    }
+  }
+
+  /* Roles. The primary action is the one Return confirms. */
+
+  :where(button, .button):where(.primary) {
+    font-weight: 600;
+  }
+
+  :where(button, .button):where(.destructive) {
+    color: var(--destructive);
+  }
+
+  :where(button, .button):where(.prominent.destructive) {
+    background: var(--destructive);
+    color: #fff;
+  }
+
+  /* A control at the end of a list row sits inside the row's height, so a row
+     with a button is no taller than one without. */
+  :where(.list > *) :where(button) {
+    margin-block: calc(-1 * var(--space-2));
+  }
+}

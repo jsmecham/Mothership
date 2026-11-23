@@ -138,16 +138,16 @@ the top, clear of mobile Safari's own toolbar.
 
 ## What we build to start
 
-| Area         | Components                                                                                                                                                                                                                                                             |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style), text fields with hint and error, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
-| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                                                                                                                           |
-| Navigation   | The patterns above                                                                                                                                                                                                                                                     |
-| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                                               |
-| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                   |
-| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                       |
-| Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                          |
-| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                |
+| Area         | Components                                                                                                                                                                                                                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles; toggle-style; an activity indicator), text fields with hint and error, text views, search fields, pop-up buttons, toggles (switch, checkbox, radio), segmented controls, sliders, pickers and color wells |
+| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                                                                                                                                                  |
+| Navigation   | The patterns above                                                                                                                                                                                                                                                                            |
+| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                                                                      |
+| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                                                                                                                                          |
+| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                                                                                              |
+| Examples     | Generic apps that exercise everything: settings, list and detail, sign-in, a simple dashboard                                                                                                                                                                                                 |
+| Docs         | Get started and the page head; foundations; a component reference with one section each                                                                                                                                                                                                       |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -181,6 +181,8 @@ and require the CI check before merging.
 
 ## Open questions
 
+- Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
+  Guidelines list for visionOS. Decided with device values in hand.
 - Whether the root text style follows the system Dynamic Type setting in Safari as
   intended. Confirmed on a device at the direction review.
 - Which engines honor the text-scale opt-in, and from which version. Checked when
