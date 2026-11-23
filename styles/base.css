@@ -1,0 +1,273 @@
+@layer mothership.base {
+  :where(*, ::before, ::after) {
+    box-sizing: border-box;
+  }
+
+  /* 17px at the default browser size, following the browser's font-size setting. */
+  :where(:root) {
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* On iOS and iPadOS the root takes the system body style, so the system
+     Dynamic Type setting scales everything. The same keyword is 13px on macOS,
+     which the touch-only condition excludes. */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+    :where(:root) {
+      font: -apple-system-body;
+    }
+  }
+
+  :where(body) {
+    --scroll-edge: var(--background);
+
+    margin: 0;
+    background: var(--scroll-edge);
+    color: var(--label);
+    font-family: var(--font);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    font-synthesis: none;
+    /* A word too long for its line breaks instead of pushing the page wider, which
+       matters most at the largest text sizes. */
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--accent);
+  }
+
+  :where(body.grouped) {
+    --scroll-edge: var(--background-grouped);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    font-size: var(--text-large-title-size);
+    line-height: var(--text-large-title-line);
+    font-weight: 700;
+  }
+
+  :where(h2) {
+    font-size: var(--text-title-2-size);
+    line-height: var(--text-title-2-line);
+    font-weight: 700;
+  }
+
+  :where(h3) {
+    font-size: var(--text-title-3-size);
+    line-height: var(--text-title-3-line);
+  }
+
+  :where(h4) {
+    font-size: var(--text-headline-size);
+    line-height: var(--text-headline-line);
+  }
+
+  :where(h5) {
+    font-size: var(--text-subheadline-size);
+    line-height: var(--text-subheadline-line);
+  }
+
+  :where(h6) {
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+  }
+
+  :where(p) {
+    margin: 0;
+    line-height: var(--line-prose);
+    text-wrap: pretty;
+  }
+
+  :where(a) {
+    color: var(--link);
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      text-decoration: underline;
+    }
+  }
+
+  /* A link to the page being read, or to the part of the site it belongs to,
+     reads as the place the reader is: the text color, with more weight. */
+  :where(a[aria-current]:not([aria-current='false'], .button)) {
+    color: var(--label);
+    font-weight: 600;
+  }
+
+  :where(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  :where(::selection) {
+    background: var(--selection);
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* The rest of plain HTML. Block elements carry no margin of their own; a stack,
+     or the page's own CSS, spaces them. */
+
+  :where(ul, ol, dl, blockquote, figure, pre, address) {
+    margin: 0;
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5em;
+    line-height: var(--line-prose);
+  }
+
+  :where(li + li) {
+    margin-block-start: var(--space-1);
+  }
+
+  :where(dt) {
+    font-weight: 600;
+  }
+
+  :where(dd) {
+    margin-inline-start: 0;
+    color: var(--label-secondary);
+  }
+
+  :where(dd + dt) {
+    margin-block-start: var(--space-3);
+  }
+
+  :where(blockquote) {
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--separator-opaque);
+    color: var(--label-secondary);
+    line-height: var(--line-prose);
+  }
+
+  :where(hr) {
+    block-size: 0;
+    margin: 0;
+    border: 0;
+    border-block-start: var(--separator-width) solid var(--separator);
+  }
+
+  :where(small) {
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+  }
+
+  :where(b, strong) {
+    font-weight: 600;
+  }
+
+  :where(mark) {
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--yellow) 40%, transparent);
+    color: inherit;
+  }
+
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+    cursor: help;
+  }
+
+  :where(address) {
+    font-style: normal;
+  }
+
+  :where(sub, sup) {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  :where(code, kbd, samp) {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-small);
+    background: var(--fill-secondary);
+  }
+
+  :where(kbd) {
+    border: var(--separator-width) solid var(--separator);
+    background: var(--background-elevated);
+  }
+
+  :where(pre) {
+    padding: var(--space-3) var(--space-4);
+    overflow: auto;
+    border-radius: var(--radius);
+    background: var(--fill-secondary);
+    line-height: var(--line-prose);
+    overflow-wrap: normal;
+    tab-size: 2;
+  }
+
+  :where(pre) :where(code, kbd, samp) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  :where(img, svg, video, canvas, picture) {
+    max-inline-size: 100%;
+    block-size: auto;
+    vertical-align: middle;
+  }
+
+  :where(figcaption) {
+    margin-block-start: var(--space-2);
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+  }
+
+  :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(caption) {
+    padding-block-end: var(--space-2);
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+    text-align: start;
+  }
+
+  :where(th, td) {
+    padding: var(--space-2) var(--space-3);
+    border-block-end: var(--separator-width) solid var(--separator);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  :where(th) {
+    font-weight: 600;
+  }
+
+  :where(thead th) {
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+  }
+}

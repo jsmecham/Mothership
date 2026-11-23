@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Base</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body>
+    <h1>Reminders</h1>
+    <p>
+      <a id="here" href="#top" aria-current="page">Today</a> <a id="there" href="#top">Scheduled</a>
+    </p>
+    <h2>Shared lists</h2>
+    <p>
+      A list shared with other people shows who added each reminder, and
+      <code>Pneumonoultramicroscopicsilicovolcanoconiosis</code> is a word too long for a line.
+    </p>
+    <ul>
+      <li>Call the studio</li>
+      <li>Order more paper</li>
+    </ul>
+    <pre>
+const reminders = await list.reminders({ due: today, sharedWith: everyone, sortedBy: priority });</pre>
+    <table>
+      <thead>
+        <tr>
+          <th>List</th>
+          <th>Reminders</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Today</td>
+          <td>4</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
