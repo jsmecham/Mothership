@@ -1,0 +1,51 @@
+@layer mothership.components {
+  /* Page container */
+
+  :where(main) {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+    padding-block: var(--space-5) var(--space-8);
+    padding-inline: max(var(--margin), env(safe-area-inset-left))
+      max(var(--margin), env(safe-area-inset-right));
+  }
+
+  /* A stack spaces its children as separate groups. A heading belongs to what
+     it introduces, and pulls toward it. */
+  :where(.stack) {
+    --stack-gap: var(--space-group);
+
+    display: grid;
+    /* A child is as wide as the stack, however wide its content would like to be. */
+    grid-template-columns: minmax(0, 1fr);
+    /* A stack taller than its content keeps its children together at the start. */
+    align-content: start;
+    gap: var(--stack-gap);
+
+    & > :where(h1, h2, h3):not(:last-child) {
+      margin-block-end: calc(var(--space-heading) - var(--stack-gap));
+    }
+
+    & > :where(h1):has(+ p) {
+      margin-block-end: calc(var(--space-related) - var(--stack-gap));
+    }
+  }
+
+  :where(main.stack) {
+    --stack-gap: var(--space-section);
+  }
+
+  /* As many equal columns as fit, each wide enough to read, and one column where
+     only one fits. */
+  :where(.grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-group);
+  }
+
+  :where(.row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
