@@ -30,10 +30,13 @@ describe.each(docs)('%s', (path) => {
     },
   );
 
-  it('marks one place in the site navigation as current', async () => {
-    const { page } = await pages.open(path);
-    expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
-  });
+  // An example is an app of its own, with a toolbar where the site has its header.
+  if (!path.includes('/examples/')) {
+    it('marks one place in the site navigation as current', async () => {
+      const { page } = await pages.open(path);
+      expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
+    });
+  }
 
   it('links only to pages that exist', async () => {
     const { page } = await pages.open(path);
@@ -219,5 +222,44 @@ describe('a wide viewport', () => {
     const [narrow, below] = await edges('docs/index.html', 390, selectors);
     expect(below.top).toBeGreaterThan(narrow.top);
     expect(below.left).toBeLessThan(narrow.right);
+  });
+});
+
+describe('the Reminders example', () => {
+  const home = 'docs/examples/reminders/index.html';
+
+  it('opens a list and returns by the back button, which names where it leads', async () => {
+    const { page, problems } = await pages.open(home);
+    await page.getByRole('link', { name: 'Today' }).click();
+    await page.waitForURL('**/today.html');
+    const back = page.locator('.toolbar .back');
+    await expect.poll(() => back.textContent()).toBe('Lists');
+
+    const index = () => page.evaluate(() => navigation.currentEntry?.index);
+    const before = Number(await index());
+    await back.click();
+    await page.waitForURL('**/index.html');
+    expect(await index()).toBe(before - 1);
+    // A browser may reveal a page without the transition it was offered, and
+    // says so; the move itself still happens.
+    expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
+  });
+
+  it('adds a reminder named in its sheet', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    await page.getByRole('button', { name: 'New' }).click();
+    await page.getByRole('textbox', { name: 'Reminder' }).fill('Water the plants');
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect
+      .poll(() => page.locator('#reminders li').last().textContent())
+      .toContain('Water the plants');
+    // The sheet leaves with its own motion before it closes.
+    await expect.poll(() => page.locator('dialog[open]').count()).toBe(0);
+  });
+
+  it('leads back to the docs from its first page', async () => {
+    const { page } = await pages.open(home);
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/docs/index.html');
   });
 });
