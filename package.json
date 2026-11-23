@@ -4,8 +4,30 @@
   "private": true,
   "description": "A standards-oriented web component and design-system library.",
   "license": "MIT",
+  "files": [
+    "mothership.css",
+    "mothership.js",
+    "styles",
+    "behaviors"
+  ],
   "type": "module",
+  "sideEffects": [
+    "./mothership.js",
+    "./mothership.css",
+    "./styles/*.css"
+  ],
+  "imports": {
+    "#scripts/*": "./scripts/*",
+    "#support/*": "./tests/support/*"
+  },
+  "exports": {
+    ".": "./mothership.js",
+    "./mothership.css": "./mothership.css",
+    "./styles/*": "./styles/*",
+    "./behaviors/*": "./behaviors/*"
+  },
   "devDependencies": {
+    "playwright": "1.63.0",
     "vite-plus": "1.7.0"
   },
   "overrides": {

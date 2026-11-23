@@ -84,7 +84,14 @@ is not installed globally. It never touches what ships.
 
 - **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks the
   JSDoc-typed scripts. `vp check --fix` applies the formatting and the safe fixes.
-- **`vp test`** runs the tests with Vitest. A script's tests sit beside it.
+- **`vp test`** runs the tests with Vitest. A script's tests sit beside it. Page
+  tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
+  the repository's files exactly as they are on disk under a strict content security
+  policy, so a test loads what a consumer would ship, and fails on any console error
+  or policy violation. A page test loads the fixture of its own name in
+  `tests/fixtures`.
+- **`node scripts/serve.js`** serves the repository the same way, for looking at
+  a page by hand.
 - **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
   hook runs `vp check --fix` on the staged files, and the commit-msg hook checks
   the message against the commit conventions.

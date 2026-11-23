@@ -1,0 +1,45 @@
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { POLICY, serve } from './serve.js';
+
+describe('serve', () => {
+  /** @type {{ url: string, close: () => Promise<void> }} */
+  let server;
+
+  beforeAll(async () => {
+    const parent = mkdtempSync(join(tmpdir(), 'serve-'));
+    const root = join(parent, 'root');
+    mkdirSync(join(root, 'docs'), { recursive: true });
+    writeFileSync(join(root, 'page.css'), 'body { color: red }');
+    writeFileSync(join(root, 'docs', 'index.html'), '<!doctype html><title>Docs</title>');
+    writeFileSync(join(parent, 'secret.txt'), 'outside the root');
+    server = await serve(root);
+  });
+
+  afterAll(() => server.close());
+
+  it('serves a file untouched, under the strict policy', async () => {
+    const response = await fetch(`${server.url}/page.css`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/css; charset=utf-8');
+    expect(response.headers.get('content-security-policy')).toBe(POLICY);
+    expect(await response.text()).toBe('body { color: red }');
+  });
+
+  it('serves the index page of a directory', async () => {
+    const response = await fetch(`${server.url}/docs/`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
+  });
+
+  it('answers 404 for a missing file', async () => {
+    expect((await fetch(`${server.url}/missing.css`)).status).toBe(404);
+  });
+
+  it('never serves a file outside its root', async () => {
+    expect((await fetch(`${server.url}/%2e%2e/secret.txt`)).status).toBe(404);
+    expect((await fetch(`${server.url}/docs/..%2f..%2fsecret.txt`)).status).toBe(404);
+  });
+});
