@@ -33,7 +33,8 @@ between pages.
   the Human Interface Guidelines group them.
 - [brand](brand) holds the mark and the logotype as SVG artwork, each drawn once for
   light grounds and once for dark, and the icons that carry the mark on a ground of
-  its own.
+  its own. [docs/brand.html](docs/brand.html) shows every form and gives the rules
+  for using them.
 - [PLAN.md](PLAN.md) describes what remains to be built and in what order.
 - [AGENTS.md](AGENTS.md) holds the principles and conventions every change follows.
 

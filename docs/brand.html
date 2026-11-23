@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The Mothership mark and logotype: every form, how each is drawn, and how to use it."
+    />
+    <title>Brand · Mothership</title>
+    <link rel="stylesheet" href="../mothership.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <script type="module" src="../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Mothership</a>
+      <span class="title">Brand</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Brand</h1>
+        <p class="secondary">
+          The mark and the logotype: every form, how each is drawn, and how to use it. The artwork
+          in the repository's <code>brand</code> folder is the source of truth, and this page shows
+          those files as they are.
+        </p>
+        <nav class="stack" aria-label="On this page">
+          <p class="list-header">On this page</p>
+          <ul class="list">
+            <li><a href="#mark">The mark</a></li>
+            <li><a href="#construction">Construction</a></li>
+            <li><a href="#logotype">The logotype</a></li>
+            <li><a href="#space-and-size">Space and size</a></li>
+            <li><a href="#color">Color</a></li>
+            <li><a href="#icons">Icons</a></li>
+            <li><a href="#name">The name in text</a></li>
+            <li><a href="#misuse">Misuse</a></li>
+            <li><a href="#files">Files</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="stack" id="mark">
+        <h2>The mark</h2>
+        <p>
+          The mark is a ring seen from just above the horizon. Its roof is heavier on the side
+          nearest the viewer. A front wall and a far inner wall stand off from the roof by a thin
+          gap and are drawn at 70% of its color. Low and wide, the same shape reads as a hovering
+          ship.
+        </p>
+        <div class="grid">
+          <figure>
+            <div class="plate">
+              <img src="../brand/mark.svg" alt="The mark in ink" width="240" height="169" />
+            </div>
+            <figcaption>On a light ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <img
+                src="../brand/mark-on-dark.svg"
+                alt="The mark in mist"
+                width="240"
+                height="169"
+              />
+            </div>
+            <figcaption>On a dark ground</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="stack" id="construction">
+        <h2>Construction</h2>
+        <p>
+          Everything comes from two ellipses on a 64-unit grid. The courtyard sits above the roof's
+          center, which is what makes the near side heavier. The front wall is taller than the far
+          wall, as perspective makes it.
+        </p>
+        <div class="sample">
+          <svg
+            class="construction"
+            viewBox="-14 -2 108 66"
+            role="img"
+            aria-label="The mark's outline with its measurements, which the list below repeats"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="0.25">
+              <ellipse cx="32" cy="29.35" rx="30" ry="18.5" />
+              <ellipse cx="32" cy="26.1" rx="21.25" ry="11.25" />
+              <path
+                d="M2 30.65a30 18.5 0 0 0 60 0M2 34.65a30 18.5 0 0 0 60 0M2 29.35v5.3M62 29.35v5.3"
+              />
+              <path
+                d="M10.88 28.65A21.25 11.25 0 0 1 53.12 28.65M11.6 29.4A21.25 11.25 0 0 1 52.4 29.4"
+              />
+            </g>
+            <g class="measure" fill="none" stroke-width="0.3">
+              <path d="M2 5.5h60M2 4.3v2.4M62 4.3v2.4" />
+              <path d="M-6 10.85v37M-7.2 10.85h2.4M-7.2 47.85h2.4" />
+              <path d="M10.75 58.5h42.5M10.75 57.3v2.4M53.25 57.3v2.4" />
+              <path d="M66 49.15v4M64.8 49.15h2.4M64.8 53.15h2.4" />
+              <path d="M67.8 26.2H44.5L42 17.6" />
+            </g>
+            <g class="dimension">
+              <text x="32" y="3.4" text-anchor="middle">60</text>
+              <text x="-7.6" y="30.2" text-anchor="end">37</text>
+              <text x="32" y="62.4" text-anchor="middle">42.5</text>
+              <text x="68.5" y="52.2">4</text>
+              <text x="68.5" y="27.1">2.5</text>
+            </g>
+          </svg>
+        </div>
+        <ul class="list values">
+          <li>Roof<span class="detail">An ellipse 60 wide and 37 tall</span></li>
+          <li>
+            Courtyard<span class="detail">An ellipse 42.5 wide and 22.5 tall, set 3.25 high</span>
+          </li>
+          <li>Gap<span class="detail">1.3, between the roof and each wall</span></li>
+          <li>Front wall<span class="detail">4 tall</span></li>
+          <li>Far wall<span class="detail">2.5 tall</span></li>
+          <li>Walls<span class="detail">70% of the roof's color</span></li>
+        </ul>
+      </section>
+
+      <section class="stack" id="logotype">
+        <h2>The logotype</h2>
+        <p>
+          The logotype sets the mark beside the name. The name is Inter Display Semibold with tight
+          spacing, drawn as outlines, so the artwork never needs a font. The mark is centered on the
+          height of the capitals and sized so its roof matches the weight of the letters. A stacked
+          form puts the mark above the name for square spaces.
+        </p>
+        <div class="grid">
+          <figure>
+            <div class="plate">
+              <img src="../brand/logotype.svg" alt="The logotype in ink" width="258" height="40" />
+            </div>
+            <figcaption>Horizontal, on a light ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <img
+                src="../brand/logotype-on-dark.svg"
+                alt="The logotype in mist"
+                width="258"
+                height="40"
+              />
+            </div>
+            <figcaption>Horizontal, on a dark ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img
+                src="../brand/logotype-stacked.svg"
+                alt="The stacked logotype in ink"
+                width="196"
+                height="117"
+              />
+            </div>
+            <figcaption>Stacked, on a light ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <img
+                src="../brand/logotype-stacked-on-dark.svg"
+                alt="The stacked logotype in mist"
+                width="196"
+                height="117"
+              />
+            </div>
+            <figcaption>Stacked, on a dark ground</figcaption>
+          </figure>
+        </div>
+        <p class="list-header">Both forms</p>
+        <ul class="list values">
+          <li>Typeface<span class="detail">Inter Display Semibold 4.0, title case</span></li>
+          <li>Letter spacing<span class="detail">−0.022 em</span></li>
+        </ul>
+        <p class="list-header">Horizontal</p>
+        <ul class="list values">
+          <li>Mark height<span class="detail">0.86 em</span></li>
+          <li>Mark position<span class="detail">Leading, centered on the cap height</span></li>
+          <li>Gap to the name<span class="detail">0.28 em</span></li>
+        </ul>
+        <p class="list-header">Stacked</p>
+        <ul class="list values">
+          <li>Mark height<span class="detail">1.5 em</span></li>
+          <li>Mark position<span class="detail">Above, centered on the name</span></li>
+          <li>Gap to the name<span class="detail">0.5 em</span></li>
+        </ul>
+        <p class="list-footer">
+          Inter is by Rasmus Andersson and is licensed under the SIL Open Font License, which
+          permits its outlines in artwork.
+        </p>
+      </section>
+
+      <section class="stack" id="space-and-size">
+        <h2>Space and size</h2>
+        <p>
+          Keep clear space on every side at least as deep as the capital M is tall. Below 24 pixels
+          wide the walls and the gap blur, so the small mark takes over: the roof alone, with the
+          same outline and the same heavier near side.
+        </p>
+        <figure>
+          <div class="plate">
+            <div class="row sizes">
+              <img src="../brand/mark.svg" alt="The mark, 64 pixels wide" width="64" height="45" />
+              <img src="../brand/mark.svg" alt="The mark, 32 pixels wide" width="32" height="23" />
+              <img
+                src="../brand/mark-small.svg"
+                alt="The small mark, 20 pixels wide"
+                width="20"
+                height="12"
+              />
+              <img
+                src="../brand/mark-small.svg"
+                alt="The small mark, 16 pixels wide"
+                width="16"
+                height="10"
+              />
+            </div>
+          </div>
+          <figcaption>
+            The mark at 64 and 32 pixels wide, and the small mark at 20 and 16
+          </figcaption>
+        </figure>
+        <ul class="list values">
+          <li>Clear space<span class="detail">The height of the capital M, on every side</span></li>
+          <li>Mark<span class="detail">24 pixels wide or more</span></li>
+          <li>Small mark<span class="detail">From 16 pixels wide up to 24</span></li>
+          <li>Horizontal logotype<span class="detail">96 pixels wide or more</span></li>
+        </ul>
+      </section>
+
+      <section class="stack" id="color">
+        <h2>Color</h2>
+        <p>
+          The identity is neutral. The artwork is one color, ink on light grounds and mist on dark
+          ones, with the walls at 70%. It never takes the accent. A one-color mark, with the walls
+          as solid as the roof, serves only where a tone cannot be reproduced: single-ink print,
+          engraving, or a mask.
+        </p>
+        <ul class="list values">
+          <li>
+            <span class="row"><span class="swatch ink"></span>Ink</span
+            ><span class="detail"><span class="token">#1d1d1f</span> on light grounds</span>
+          </li>
+          <li>
+            <span class="row"><span class="swatch mist"></span>Mist</span
+            ><span class="detail"><span class="token">#f5f5f7</span> on dark grounds</span>
+          </li>
+        </ul>
+        <div class="grid">
+          <figure>
+            <div class="plate">
+              <img
+                src="../brand/mark-one-color.svg"
+                alt="The one-color mark in ink"
+                width="160"
+                height="113"
+              />
+            </div>
+            <figcaption>One color, on a light ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <img
+                src="../brand/mark-one-color-on-dark.svg"
+                alt="The one-color mark in mist"
+                width="160"
+                height="113"
+              />
+            </div>
+            <figcaption>One color, on a dark ground</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="stack" id="icons">
+        <h2>Icons</h2>
+        <p>
+          In a browser tab or on a home screen the ground belongs to the system and may be light or
+          dark, so the icons carry their own: the mark in mist on ink. The icon is a rounded square
+          with the small mark, for a tab. The app icon is a full square with the whole mark, and the
+          platform cuts its corners. A home screen takes no SVG, so the app icon is also rendered
+          once as PNG, at 180 and 512 pixels.
+        </p>
+        <div class="grid">
+          <figure>
+            <div class="plate">
+              <div class="row sizes">
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 64 pixels wide"
+                  width="64"
+                  height="64"
+                />
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 32 pixels wide"
+                  width="32"
+                  height="32"
+                />
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 16 pixels wide"
+                  width="16"
+                  height="16"
+                />
+              </div>
+            </div>
+            <figcaption>The icon at 64, 32 and 16 pixels</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <div class="row sizes">
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 64 pixels wide"
+                  width="64"
+                  height="64"
+                />
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 32 pixels wide"
+                  width="32"
+                  height="32"
+                />
+                <img
+                  src="../brand/icon.svg"
+                  alt="The icon, 16 pixels wide"
+                  width="16"
+                  height="16"
+                />
+              </div>
+            </div>
+            <figcaption>The same icon on a dark ground</figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img
+                class="app-icon"
+                src="../brand/app-icon.svg"
+                alt="The app icon"
+                width="128"
+                height="128"
+              />
+            </div>
+            <figcaption>The app icon, with corners cut as a home screen cuts them</figcaption>
+          </figure>
+          <figure>
+            <div class="plate dark">
+              <img
+                class="app-icon"
+                src="../brand/app-icon.svg"
+                alt="The app icon"
+                width="128"
+                height="128"
+              />
+            </div>
+            <figcaption>The same app icon on a dark ground</figcaption>
+          </figure>
+        </div>
+        <ul class="list values">
+          <li>Ground<span class="detail">Ink</span></li>
+          <li>Mark<span class="detail">Mist</span></li>
+          <li>Icon<span class="detail">The small mark at 74% of the width</span></li>
+          <li>App icon<span class="detail">The mark at 56% of the width</span></li>
+        </ul>
+      </section>
+
+      <section class="stack" id="name">
+        <h2>The name in text</h2>
+        <p>
+          In running text, write Mothership as a plain capitalized word in whatever typeface
+          surrounds it. Do not set it in capitals, in lowercase or in Inter to imitate the logotype,
+          and do not put the mark inside a sentence.
+        </p>
+      </section>
+
+      <section class="stack" id="misuse">
+        <h2>Misuse</h2>
+        <ul>
+          <li>Do not stretch, squash, rotate or tilt the artwork.</li>
+          <li>Do not add a shadow, an outline, a gradient or any other effect.</li>
+          <li>Do not color the roof and the walls separately.</li>
+          <li>Do not place ink on a dark ground or mist on a light one.</li>
+          <li>Do not set the name again in another typeface, weight or case.</li>
+          <li>Do not redraw the mark; use the files.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="files">
+        <h2>Files</h2>
+        <p>
+          Each form is drawn twice, once in ink and once in mist, because an SVG shown as an image
+          cannot take its color from the page.
+        </p>
+        <p class="list-header">For light grounds</p>
+        <ul class="list">
+          <li>
+            <a href="../brand/mark.svg">Mark <span class="detail">mark.svg</span></a>
+          </li>
+          <li>
+            <a href="../brand/mark-small.svg"
+              >Small mark <span class="detail">mark-small.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/mark-one-color.svg"
+              >One-color mark <span class="detail">mark-one-color.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/logotype.svg">Logotype <span class="detail">logotype.svg</span></a>
+          </li>
+          <li>
+            <a href="../brand/logotype-stacked.svg"
+              >Stacked logotype <span class="detail">logotype-stacked.svg</span></a
+            >
+          </li>
+        </ul>
+        <p class="list-header">For dark grounds</p>
+        <ul class="list">
+          <li>
+            <a href="../brand/mark-on-dark.svg"
+              >Mark <span class="detail">mark-on-dark.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/mark-small-on-dark.svg"
+              >Small mark <span class="detail">mark-small-on-dark.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/mark-one-color-on-dark.svg"
+              >One-color mark <span class="detail">mark-one-color-on-dark.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/logotype-on-dark.svg"
+              >Logotype <span class="detail">logotype-on-dark.svg</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/logotype-stacked-on-dark.svg"
+              >Stacked logotype <span class="detail">logotype-stacked-on-dark.svg</span></a
+            >
+          </li>
+        </ul>
+        <p class="list-header">On their own ground</p>
+        <ul class="list">
+          <li>
+            <a href="../brand/icon.svg">Icon <span class="detail">icon.svg</span></a>
+          </li>
+          <li>
+            <a href="../brand/app-icon.svg">App icon <span class="detail">app-icon.svg</span></a>
+          </li>
+          <li>
+            <a href="../brand/app-icon-180.png"
+              >App icon, 180 pixels <span class="detail">app-icon-180.png</span></a
+            >
+          </li>
+          <li>
+            <a href="../brand/app-icon-512.png"
+              >App icon, 512 pixels <span class="detail">app-icon-512.png</span></a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="components/selection-and-input.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Selection and Input
+        </a>
+        <span></span>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <nav class="row" aria-label="Site">
+          <a href="index.html">Overview</a>
+          <a href="get-started.html">Get Started</a>
+          <a href="foundations/index.html">Foundations</a>
+          <a href="components/index.html">Components</a>
+          <a href="brand.html" aria-current="page">Brand</a>
+        </nav>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
