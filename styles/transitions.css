@@ -1,0 +1,83 @@
+/* Moving between pages of one site animates. A page that wants none says
+   `@view-transition { navigation: none; }` after this stylesheet. */
+@view-transition {
+  navigation: auto;
+}
+
+@layer mothership.components {
+  /* Every navigation dissolves. The navigation behavior names the ones that go
+     deeper or come back, and those slide in the reading direction. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration);
+    animation-timing-function: var(--ease);
+  }
+
+  :where(:root) {
+    --view-transition-direction: 1;
+
+    &:dir(rtl) {
+      --view-transition-direction: -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:active-view-transition-type(push),
+    :root:active-view-transition-type(pop) {
+      &::view-transition-old(root),
+      &::view-transition-new(root) {
+        animation-duration: var(--duration-presentation);
+        animation-timing-function: var(--ease-presentation);
+        /* The pages pass over one another whole, not blended. */
+        mix-blend-mode: normal;
+      }
+    }
+
+    :root:active-view-transition-type(push) {
+      &::view-transition-old(root) {
+        animation-name: view-transition-recede;
+      }
+
+      &::view-transition-new(root) {
+        animation-name: view-transition-arrive;
+      }
+    }
+
+    :root:active-view-transition-type(pop) {
+      &::view-transition-old(root) {
+        z-index: 1;
+        animation-name: view-transition-leave;
+      }
+
+      &::view-transition-new(root) {
+        animation-name: view-transition-return;
+      }
+    }
+  }
+
+  /* The page beneath moves a third as far as the page above. */
+  @keyframes view-transition-arrive {
+    from {
+      translate: calc(var(--view-transition-direction) * 100%) 0;
+    }
+  }
+
+  @keyframes view-transition-recede {
+    to {
+      translate: calc(var(--view-transition-direction) * -30%) 0;
+    }
+  }
+
+  @keyframes view-transition-leave {
+    to {
+      translate: calc(var(--view-transition-direction) * 100%) 0;
+    }
+  }
+
+  @keyframes view-transition-return {
+    from {
+      translate: calc(var(--view-transition-direction) * -30%) 0;
+    }
+  }
+}

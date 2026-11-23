@@ -131,15 +131,16 @@ asks for it. Still to come for it: a More menu for items that do not fit.
 
 ### View transitions
 
-- **Across pages.** Cross-document transitions ship in the library. Push and pop
-  slide in the reading direction, section switches cross-dissolve, sheets rise from
-  the bottom edge, and bars hold still. The navigation behavior sets the direction;
-  without script every navigation is a dissolve.
+Transitions between pages are built: a move from an index page to a page beneath it
+pushes, the way back pops, and a move between neighbors dissolves. A toolbar travels
+with its page: a browser cannot hold a blurred surface still while the page beneath
+it moves. Still to come:
+
+- **Sheets across pages.** A page presented as a sheet rises from the bottom edge.
 - **Within a page.** List changes, disclosure and appearance switches animate where
   it helps continuity.
-- The browser's own back-swipe transition is left alone, reduced motion turns
-  movement into a dissolve, a page opts out with one declaration, and engines
-  without cross-document transitions simply navigate.
+- **Declared direction.** A way for a link to name its direction where the folder
+  structure does not say it.
 
 ### Script
 
@@ -215,6 +216,9 @@ and require the CI check before merging.
   the blur. Compared with a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
   Guidelines list for visionOS. Decided with device values in hand.
+- Whether Safari reveals a page without its transition while the page's module
+  script is still loading its imports, as Chromium sometimes does. Checked on a
+  device.
 - Whether the root text style follows the system Dynamic Type setting in Safari as
   intended. Confirmed on a device at the direction review.
 - Whether Firefox paints the check, which is a pseudo-element of the checkbox
