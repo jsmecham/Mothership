@@ -31,6 +31,8 @@ export const POLICY = [
 /**
  * Serve the files under `root` exactly as they are on disk, under the strict
  * policy. Nothing is transformed, so a page loads what a consumer would ship.
+ * An address with no file gets the root's `404.html` and a 404 status, as the
+ * deployed site answers it.
  *
  * @param {string} root
  * @param {number} [port] Any free port when omitted.
@@ -44,13 +46,16 @@ export function serve(root, port = 0) {
     if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
 
     const inside = file === base || file.startsWith(base + sep);
-    if (!inside || !existsSync(file) || !statSync(file).isFile()) {
+    const found = inside && existsSync(file) && statSync(file).isFile();
+    // An address with no file is answered by the root's 404.html, where it has one.
+    if (!found) file = resolve(base, '404.html');
+    if (!existsSync(file)) {
       response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       response.end('Not found');
       return;
     }
 
-    response.writeHead(200, {
+    response.writeHead(found ? 200 : 404, {
       'cache-control': 'no-store',
       'content-security-policy': POLICY,
       'content-type':

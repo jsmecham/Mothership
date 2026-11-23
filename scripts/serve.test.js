@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
@@ -7,10 +7,12 @@ import { POLICY, serve } from './serve.js';
 describe('serve', () => {
   /** @type {{ url: string, close: () => Promise<void> }} */
   let server;
+  /** @type {string} */
+  let root;
 
   beforeAll(async () => {
     const parent = mkdtempSync(join(tmpdir(), 'serve-'));
-    const root = join(parent, 'root');
+    root = join(parent, 'root');
     mkdirSync(join(root, 'docs'), { recursive: true });
     writeFileSync(join(root, 'page.css'), 'body { color: red }');
     writeFileSync(join(root, 'icon.png'), 'not really an image');
@@ -42,6 +44,16 @@ describe('serve', () => {
 
   it('answers 404 for a missing file', async () => {
     expect((await fetch(`${server.url}/missing.css`)).status).toBe(404);
+  });
+
+  it("answers a missing file with the root's 404.html, where it has one", async () => {
+    writeFileSync(join(root, '404.html'), '<!doctype html><title>Nowhere</title>');
+    const response = await fetch(`${server.url}/docs/missing.html`);
+    expect(response.status).toBe(404);
+    expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
+    expect(response.headers.get('content-security-policy')).toBe(POLICY);
+    expect(await response.text()).toContain('Nowhere');
+    rmSync(join(root, '404.html'));
   });
 
   it('never serves a file outside its root', async () => {

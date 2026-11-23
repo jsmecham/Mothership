@@ -1,6 +1,6 @@
-# Only the site ships: the docs, and the library and artwork its pages load by
-# relative path. Everything else at the root is left out, and each published
-# file or folder is named here.
+# Only the site ships: the docs, the page for an address that leads nowhere, and
+# the library and artwork its pages load. Everything else at the root is left
+# out, and each published file or folder is named here.
 /*
 !/mothership.css
 !/mothership.js
@@ -8,3 +8,4 @@
 !/behaviors
 !/brand
 !/docs
+!/404.html

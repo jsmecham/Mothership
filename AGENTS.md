@@ -78,7 +78,9 @@ artwork or code.
   overview, `docs/get-started.html` the way in, and `docs/foundations/` and
   `docs/components/` hold one page per topic, grouped and named as the Human
   Interface Guidelines group them. `docs/docs.css` and `docs/docs.js` are the
-  site's own and sit outside the library's layers.
+  site's own and sit outside the library's layers. `404.html`, at the root, is the
+  site's page for an address that leads nowhere; it is shown at any address, so
+  it reaches every file by a path from the root.
 - **Nothing generated is committed**, except brand artwork rendered once from its
   SVG source where a platform takes no SVG. Tests never sit among shipped files; a
   script's test sits beside it.
@@ -102,11 +104,14 @@ is not installed globally. It never touches what ships.
   that its fixture fits from 320 to 1280 points wide and at the largest text sizes.
   Every docs page found on disk is checked: it loads cleanly, fits from 320 to 1280
   points wide and at the largest text size, links only to pages that exist, and marks
-  one place in the site's navigation as current. The to-do example's page is held to
-  the markup, styles and JavaScript it describes. A page test loads the fixture of
-  its own name in `tests/fixtures`, or a docs page by its path.
+  one place in the site's navigation as current. The page for an address that leads
+  nowhere is checked the same way at an address no file has, where it answers with
+  a 404 status. The to-do example's page is held to the markup, styles and
+  JavaScript it describes. A page test loads the fixture of its own name in
+  `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
-  a page by hand.
+  a page by hand. An address with no file gets `404.html` and a 404 status, as the
+  deployed site answers it.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
   derive; a test holds `styles/tokens.css` to them.
 - **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
@@ -130,12 +135,12 @@ step, no deploy workflow and no secret in the repository, and the Cloudflare CLI
 is not a dependency.
 
 - **`cloudflare.config.ts`** names the Worker and its address. Files are served by
-  the paths they have on disk, as `scripts/serve.js` serves them. It exports a
-  plain object and imports nothing, so it loads without the Cloudflare CLI
-  installed.
+  the paths they have on disk, as `scripts/serve.js` serves them, and an address
+  with no file is answered by `404.html` with a 404 status. It exports a plain
+  object and imports nothing, so it loads without the Cloudflare CLI installed.
 - **`.assetsignore`** leaves everything out, then names what is published: the two
-  entry files, `styles/`, `behaviors/`, `brand/` and `docs/`. A new shipped folder
-  is added there.
+  entry files, `styles/`, `behaviors/`, `brand/`, `docs/` and `404.html`. A new
+  shipped folder is added there.
 - **`_headers`** carries the content security policy of `scripts/serve.js` to every
   response, with two allowances for Cloudflare Web Analytics: its script, and the
   report it sends to the site's own address. Cloudflare adds that script to each
