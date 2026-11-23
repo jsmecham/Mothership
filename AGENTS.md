@@ -90,9 +90,9 @@ is not installed globally. It never touches what ships.
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
-  the document base and the utilities. A test of styles also checks that its fixture
-  fits from 320 to 1280 points wide and at the largest text sizes. A page test loads
-  the fixture of its own name in `tests/fixtures`.
+  the document base, the utilities and the skip link. A test of styles also checks
+  that its fixture fits from 320 to 1280 points wide and at the largest text sizes. A
+  page test loads the fixture of its own name in `tests/fixtures`.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
