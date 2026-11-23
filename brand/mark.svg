@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 10.85 60 42.3" fill="#1d1d1f">
+  <title>Mothership</title>
+  <path fill-rule="evenodd" d="M2 29.35a30 18.5 0 1 0 60 0a30 18.5 0 1 0 -60 0zm8.75 -3.25a21.25 11.25 0 1 0 42.5 0a21.25 11.25 0 1 0 -42.5 0z"/>
+  <path opacity=".7" d="M2 30.65a30 18.5 0 0 0 60 0v4a30 18.5 0 0 1 -60 0zM10.88 28.65A21.25 11.25 0 1 1 53.12 28.65A21.25 11.25 0 0 0 10.88 28.65z"/>
+</svg>
