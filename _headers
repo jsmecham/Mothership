@@ -1,0 +1,7 @@
+# The policy scripts/serve.js serves every page under, and two allowances for
+# Cloudflare Web Analytics, which Cloudflare adds to each page as it is served: its
+# script, and the report it sends to this site's own address. A test holds the rest
+# equal to that policy.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; require-trusted-types-for 'script'
+  X-Content-Type-Options: nosniff

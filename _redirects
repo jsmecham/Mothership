@@ -1,0 +1,5 @@
+# The site's pages live in docs/ and load the library by relative path, so the
+# root leads to the overview where it is instead of serving it from elsewhere.
+/ /docs/index.html 302
+/docs /docs/index.html 302
+/docs/ /docs/index.html 302

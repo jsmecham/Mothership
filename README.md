@@ -28,7 +28,8 @@ The foundations: tokens, Dynamic Type, plain HTML, utilities and layout. The
 components: buttons, toggles, text fields, lists, a toolbar, sheets, and transitions
 between pages.
 
-- [docs/index.html](docs/index.html) introduces the library and links to its
+- [docs/index.html](docs/index.html), published at
+  <https://mothership.style/>, introduces the library and links to its
   documentation: getting started, the foundations, and the components grouped as
   the Human Interface Guidelines group them.
 - [brand](brand) holds the mark and the logotype as SVG artwork, each drawn once for
