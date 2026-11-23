@@ -105,9 +105,87 @@
     color: #fff;
   }
 
+  /* Text field */
+
+  :where(
+    input:not([type]),
+    input:is(
+      [type='text'],
+      [type='email'],
+      [type='password'],
+      [type='search'],
+      [type='tel'],
+      [type='url'],
+      [type='number']
+    ),
+    textarea,
+    select
+  ) {
+    inline-size: 100%;
+    min-block-size: max(var(--control-height), var(--target-size));
+    margin: 0;
+    /* The border's width comes off the padding, so the text inside lines up with
+       the label and hint outside. */
+    padding: var(--space-2) calc(var(--space-4) - 1px);
+    /* A field is a filled surface. Its edge is drawn only where a boundary must
+       be seen: under increased contrast, and when invalid. */
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: var(--fill);
+    /* Text below 16px makes iOS zoom the page when the field takes focus. */
+    font-size: max(16px, var(--text-body-size));
+    line-height: var(--text-body-line);
+    transition:
+      border-color var(--duration-hover) linear,
+      background-color var(--duration-hover) linear;
+
+    @media (prefers-contrast: more) {
+      border-color: var(--separator);
+    }
+
+    &::placeholder {
+      color: var(--placeholder);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &:user-invalid {
+      border-color: var(--destructive);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+    }
+  }
+
+  :where(.field) {
+    display: grid;
+    gap: var(--space-related);
+
+    /* A field's label and hint line up with the text inside the field, as a
+       list's header and footer line up with its rows. */
+    & > :where(label, .hint, .error) {
+      padding-inline: var(--space-4);
+      color: var(--label-secondary);
+      font-size: var(--text-footnote-size);
+      line-height: var(--text-footnote-line);
+    }
+
+    & > :where(label) {
+      font-weight: 600;
+    }
+
+    & > :where(.error) {
+      color: var(--destructive);
+    }
+  }
+
   /* A control at the end of a list row sits inside the row's height, so a row
      with a button is no taller than one without. */
-  :where(.list > *) :where(button) {
+  :where(.list > *) :where(button, select) {
     margin-block: calc(-1 * var(--space-2));
   }
 }
