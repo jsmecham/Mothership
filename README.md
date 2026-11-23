@@ -25,8 +25,8 @@ routing, data and autosave.
 ## What it holds
 
 The foundations: tokens, Dynamic Type, plain HTML, utilities and layout. The
-components: buttons, toggles, text fields, lists, a toolbar, sheets, and transitions
-between pages.
+components: buttons, toggles, text fields, lists, a toolbar, a site header, sheets,
+and transitions between pages.
 
 - [docs/index.html](docs/index.html), published at
   <https://mothership.style/>, introduces the library and links to its

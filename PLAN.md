@@ -114,13 +114,13 @@ the design of what remains, and of what is built but has no page of its own yet.
 
 Navigation is a set of patterns chosen by context.
 
-| Pattern               | Use                                                                        | Source               |
-| --------------------- | -------------------------------------------------------------------------- | -------------------- |
-| Tab bar               | Up to five top-level sections; bottom edge when compact, top when regular  | HIG                  |
-| Sidebar               | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG                  |
-| Tab bar and sidebar   | One landmark that offers both, with a control to switch                    | HIG                  |
-| Toolbar               | A title, one prominent action on the trailing side, at most three groups   | HIG                  |
-| Global and local bars | A site bar that scrolls away and a pinned local bar with underline tabs    | Apple's web practice |
+| Pattern             | Use                                                                        | Source               |
+| ------------------- | -------------------------------------------------------------------------- | -------------------- |
+| Tab bar             | Up to five top-level sections; bottom edge when compact, top when regular  | HIG                  |
+| Sidebar             | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG                  |
+| Tab bar and sidebar | One landmark that offers both, with a control to switch                    | HIG                  |
+| Toolbar             | A title, one prominent action on the trailing side, at most three groups   | HIG                  |
+| Local bar           | A pinned bar with underline tabs, beneath a site header                    | Apple's web practice |
 
 A tab bar takes the bottom edge in an installed app. In a browser tab it sits at
 the top, clear of mobile Safari's own toolbar.
@@ -129,6 +129,10 @@ The toolbar is built: its title waits for the page's own title to scroll away, i
 back button returns to the page before, and content passes beneath it under a hard
 scroll edge, or a soft one where a toolbar asks for it. Still to come for it: a
 More menu for items that do not fit.
+
+The site header is built: the site's name and its sections at the top of a page
+that is read more than it is operated, scrolling away with the page or pinned
+above it.
 
 ### Installed web apps
 
