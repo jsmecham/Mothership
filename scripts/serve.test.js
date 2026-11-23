@@ -13,6 +13,7 @@ describe('serve', () => {
     const root = join(parent, 'root');
     mkdirSync(join(root, 'docs'), { recursive: true });
     writeFileSync(join(root, 'page.css'), 'body { color: red }');
+    writeFileSync(join(root, 'icon.png'), 'not really an image');
     writeFileSync(join(root, 'docs', 'index.html'), '<!doctype html><title>Docs</title>');
     writeFileSync(join(parent, 'secret.txt'), 'outside the root');
     server = await serve(root);
@@ -26,6 +27,11 @@ describe('serve', () => {
     expect(response.headers.get('content-type')).toBe('text/css; charset=utf-8');
     expect(response.headers.get('content-security-policy')).toBe(POLICY);
     expect(await response.text()).toBe('body { color: red }');
+  });
+
+  it('serves an image as its own type', async () => {
+    const response = await fetch(`${server.url}/icon.png`);
+    expect(response.headers.get('content-type')).toBe('image/png');
   });
 
   it('serves the index page of a directory', async () => {
