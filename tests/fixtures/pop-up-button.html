@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pop-Up Button</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <div class="field">
+        <label for="repeat">Repeat</label>
+        <select id="repeat">
+          <option>Never</option>
+          <option selected>Every Week on the Day the Reminder Was Created</option>
+        </select>
+      </div>
+      <ul class="list">
+        <li id="row">
+          <label>
+            Sort by
+            <select id="sort">
+              <option>Due Date</option>
+              <option>Priority</option>
+              <option>Title</option>
+            </select>
+          </label>
+        </li>
+        <li id="plain-row">Version</li>
+      </ul>
+      <div dir="rtl">
+        <select id="mirrored" aria-label="Order">
+          <option>Manual</option>
+        </select>
+      </div>
+      <select id="listbox" size="3" aria-label="Lists">
+        <option>Today</option>
+        <option>Groceries</option>
+        <option>Work</option>
+      </select>
+    </main>
+  </body>
+</html>
