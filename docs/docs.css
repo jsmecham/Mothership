@@ -828,9 +828,13 @@ section[id] {
     view-timeline: --hero block;
   }
 
+  /* Hidden until the scrolling says otherwise, so the header cannot show for
+     the moment before the browser has measured the page. */
   body:has(.hero) > .site-header {
     position: fixed;
     inset-inline: 0;
+    visibility: hidden;
+    opacity: 0;
     animation: site-header-appear linear both;
     animation-timeline: --hero;
     animation-range: exit 70% exit 100%;
@@ -838,9 +842,9 @@ section[id] {
 }
 
 @keyframes site-header-appear {
-  from {
-    visibility: hidden;
-    opacity: 0;
+  to {
+    visibility: visible;
+    opacity: 1;
   }
 }
 
