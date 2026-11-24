@@ -1026,11 +1026,16 @@ section[id] {
     inline-size: 17rem;
   }
 
-  /* The playground's options sit beside the stage they dress. */
+  /* The playground is a surface of its own, with its options beside the stage
+     they dress and room around both. */
   #try-it {
-    grid-template-rows: repeat(4, auto) 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    /* The words and options sit at the middle of the stage's height. */
+    grid-template-rows: 1fr repeat(5, auto) 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
     column-gap: var(--space-8);
+    padding: var(--space-8);
+    border-radius: calc(1.5 * var(--radius-large));
+    background: var(--background-grouped-secondary);
   }
 
   #try-it > *,
@@ -1046,33 +1051,72 @@ section[id] {
     justify-content: flex-start;
   }
 
-  /* The last row takes the height the stage has to spare. */
+  #try-it > h2 {
+    grid-row: 2;
+  }
+
+  #try-it > p {
+    grid-row: 3;
+  }
+
+  #try-it .playground-options {
+    grid-row: 4;
+  }
+
+  #try-it .playground-options + .playground-options {
+    grid-row: 5;
+  }
+
   #try-it > :last-child {
-    align-self: start;
+    grid-row: 6;
   }
 
   #try-it .playground-stage {
-    grid-row: 1 / span 5;
+    grid-row: 1 / -1;
     grid-column: 2;
   }
 
-  /* The documentation's three groups, side by side beneath the way in. */
+  /* The documentation's four groups in three columns: the two short ones share
+     the first, and the two long ones take one each. */
   #documentation {
+    grid-template-rows: repeat(4, auto) 1fr;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--space-group);
   }
 
-  #documentation > h2,
-  #documentation > .list:first-of-type {
+  #documentation > h2 {
     grid-column: 1 / -1;
   }
 
   #documentation > .list-header {
+    grid-row: 2;
+  }
+
+  #documentation > .list {
+    grid-row: 3 / span 3;
+    align-self: start;
+  }
+
+  #documentation > .list:nth-of-type(1) {
     grid-row: 3;
   }
 
-  #documentation > .list:not(:first-of-type) {
+  #documentation > :is(.list-header, .list):nth-of-type(n + 2) {
+    grid-column: 2;
+  }
+
+  #documentation > :is(.list-header, .list):nth-of-type(n + 3) {
+    grid-column: 3;
+  }
+
+  /* The last, short group sits beneath the first. */
+  #documentation > .list-header:nth-of-type(4) {
     grid-row: 4;
-    align-self: start;
+    grid-column: 1;
+  }
+
+  #documentation > .list:nth-of-type(4) {
+    grid-row: 5;
+    grid-column: 1;
   }
 }
