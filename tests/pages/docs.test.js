@@ -31,7 +31,7 @@ describe.each(docs)('%s', (path) => {
   );
 
   // An example is an app of its own, with a toolbar where the site has its header.
-  if (!path.includes('/examples/')) {
+  if (!/\/examples\/[^/]+\//.test(path)) {
     it('marks one place in the site navigation as current', async () => {
       const { page } = await pages.open(path);
       expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
@@ -257,9 +257,9 @@ describe('the Reminders example', () => {
     await expect.poll(() => page.locator('dialog[open]').count()).toBe(0);
   });
 
-  it('leads back to the docs from its first page', async () => {
+  it('leads back to the examples from its first page', async () => {
     const { page } = await pages.open(home);
     await page.locator('.toolbar .back').click();
-    await page.waitForURL('**/docs/index.html');
+    await page.waitForURL('**/docs/examples/index.html');
   });
 });
