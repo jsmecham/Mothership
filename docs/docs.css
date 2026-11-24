@@ -182,6 +182,471 @@
   backdrop-filter: var(--glass-backdrop);
 }
 
+/* The points the overview makes. Each opens with a scene: the library itself
+   at work on a ground of color, there to be looked at and not used. */
+.points {
+  display: grid;
+  /* A point is as wide as its column, however wide its scene would like to be. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-group);
+}
+
+/* Where there is room for two side by side, the first point takes the full
+   width and the other two share the row beneath it. */
+@media (width >= 40rem) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .point.lead {
+    grid-column: 1 / -1;
+  }
+
+  .point.lead .scene {
+    flex-basis: 20rem;
+  }
+}
+
+.point {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  padding-block-end: var(--space-5);
+  overflow: clip;
+  border-radius: calc(1.5 * var(--radius-large));
+  background: var(--background-grouped-secondary);
+}
+
+.point > :not(.scene) {
+  margin-inline: var(--space-5);
+}
+
+.point .scene {
+  --ground: var(--blue);
+  --ground-end: var(--cyan);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: var(--space-3);
+  /* A point taller than its text needs gives the room to its scene. */
+  flex: 1 0 13rem;
+  margin-block-end: var(--space-4);
+  padding: var(--space-5);
+  overflow: clip;
+  background: linear-gradient(135deg, var(--ground), var(--ground-end));
+  color: #fff;
+}
+
+/* One small app as two devices show it: a window on a desktop behind, and a
+   phone in front with a sheet rising over its list. Each is the library's own
+   toolbar, list and controls, drawn at the size that device gives them. */
+.point.platforms .scene {
+  display: block;
+  padding: 0;
+}
+
+.point .window,
+.point .phone {
+  position: absolute;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  overflow: clip;
+  background: var(--background-grouped);
+  color: var(--label);
+}
+
+.point .window > :not(.toolbar),
+.point .phone > :not(.toolbar, .sample) {
+  margin-inline: var(--margin);
+}
+
+/* A toolbar here sits on its device's own ground, with no page passing beneath. */
+.point .scene .toolbar::before {
+  content: none;
+}
+
+/* A window, with the three controls every window has at its leading corner. */
+.point .window {
+  inset-block-start: 14%;
+  inset-inline-start: 5%;
+  inline-size: 31rem;
+  block-size: 30rem;
+  padding-block-start: 1.75rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 1.5rem 3rem color-mix(in srgb, #000 28%, transparent);
+  zoom: 0.62;
+}
+
+.point .window::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-start: 1rem;
+  inline-size: 3.9rem;
+  block-size: 0.8rem;
+  background: radial-gradient(circle closest-side, var(--gray-3) 96%, transparent) 0 / 1.3rem 100%;
+}
+
+/* A phone, cut off by the edge of its scene. */
+.point .phone {
+  inset-block-start: 9%;
+  inset-inline-end: 8%;
+  inline-size: 21rem;
+  block-size: 44rem;
+  padding-block-start: var(--space-4);
+  border-radius: 3rem;
+  box-shadow:
+    0 0 0 0.55rem #1d1d1f,
+    0 1.5rem 3rem color-mix(in srgb, #000 40%, transparent);
+  zoom: 0.62;
+}
+
+/* A sheet, risen over most of the phone's screen, with its own toolbar: Cancel
+   on the leading side and the action that adds on the trailing side. */
+.point .phone .sample {
+  position: absolute;
+  inset: 5.5rem 0 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 0;
+  border-radius: 2rem 2rem 0 0;
+  /* Above the dimmed screen. */
+  z-index: 2;
+  background: var(--background-grouped);
+  box-shadow: 0 -0.5rem 2rem color-mix(in srgb, #000 22%, transparent);
+}
+
+/* The screen behind the sheet dims, as the page does behind the library's own
+   sheet, and by the same token. */
+.point .phone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--backdrop);
+}
+
+.point .phone .sample > :not(.toolbar) {
+  margin-inline: var(--margin);
+}
+
+.point .phone .sample > input {
+  inline-size: auto;
+}
+
+.point .phone .sample::before {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: calc(50% - 1.25rem);
+  inline-size: 2.5rem;
+  block-size: 0.3rem;
+  border-radius: 1rem;
+  background: var(--gray-3);
+}
+
+/* The button that makes a new reminder: a circle, with a plus drawn as two
+   strokes so it sits at the exact center, which a typed plus does not. */
+.point .phone .toolbar .prominent {
+  padding: 0;
+}
+
+.point .phone .toolbar .prominent::before {
+  content: '';
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 0.15rem no-repeat,
+    linear-gradient(currentColor 0 0) center / 0.15rem 100% no-repeat;
+}
+
+/* As the page scrolls, the plus is pressed, darkening and giving as a button
+   does under a finger, and the sheet rises. It follows the page's own
+   scrolling from the top, so a page just opened always shows the list at rest,
+   whatever the height of its window. Nothing moves on its own; where there is
+   no scrolling to follow, and under reduced motion, the sheet is simply up. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .point .phone::before,
+    .point .phone .toolbar .prominent,
+    .point .phone .sample {
+      animation: linear both;
+      animation-timeline: scroll(root block);
+      /* These lengths are the phone's own, which is drawn at a reduced scale:
+         from the first of the page's scrolling to about 17rem of it. */
+      animation-range: 2rem 28rem;
+    }
+
+    .point .phone .toolbar .prominent {
+      animation-name: points-press;
+    }
+
+    .point .phone::before {
+      opacity: 0;
+      animation-name: points-dim;
+    }
+
+    /* Down, just out of the scene, until the scrolling says otherwise, so the
+       sheet cannot show for the moment before the browser has measured the page. */
+    .point .phone .sample {
+      translate: 0 32rem;
+      animation-name: points-rise;
+    }
+  }
+}
+
+@keyframes points-press {
+  0%,
+  4% {
+    background: var(--accent);
+    scale: 1;
+  }
+
+  9%,
+  18% {
+    background: color-mix(in srgb, var(--accent), black 28%);
+    scale: 0.84;
+  }
+
+  26%,
+  100% {
+    background: var(--accent);
+    scale: 1;
+  }
+}
+
+@keyframes points-dim {
+  0%,
+  18% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes points-rise {
+  0%,
+  18% {
+    translate: 0 32rem;
+  }
+
+  100% {
+    translate: 0;
+  }
+}
+
+/* On a phone there is room for the phone alone. */
+@media (width < 40rem) {
+  .point .window {
+    display: none;
+  }
+
+  .point.platforms .scene {
+    flex-basis: 17rem;
+  }
+
+  .point .phone {
+    inset-inline: calc(50% - 10.5rem * 0.62) auto;
+  }
+}
+
+/* The standards the library is made of, as rows of names wider than their
+   scene. As the page scrolls the rows drift past one another, each the other
+   way from its neighbor, by a scroll-driven animation: one of the standards
+   named. Nothing moves on its own, and under reduced motion nothing moves. */
+.point.standards .scene {
+  --ground: var(--indigo);
+  --ground-end: var(--purple);
+
+  flex-flow: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-inline: 0;
+  container-type: inline-size;
+}
+
+.point.standards .scene p {
+  display: flex;
+  gap: var(--space-3);
+  inline-size: max-content;
+  margin: 0;
+  /* At rest a row is centered on its scene. */
+  translate: calc((100cqi - 100%) / 2);
+}
+
+.point.standards .scene :is(span, code) {
+  padding: 0.4em 0.9em;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, #fff 20%, transparent);
+  font-size: var(--text-title-3-size);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.point.standards .scene :is(span, code):nth-child(3n + 2) {
+  background: #fff;
+  color: var(--indigo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .point.standards .scene p {
+      animation: points-drift linear both;
+      animation-timeline: view(block);
+    }
+
+    .point.standards .scene p:nth-child(even) {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes points-drift {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: calc(100cqi - 100%);
+  }
+}
+
+/* The same text in the light and the dark appearance, at three sizes, and a
+   control with the keyboard's focus. */
+.point.accessibility .scene {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-items: baseline;
+  gap: var(--space-5);
+  /* A ground three times the scene's width, light on one side and dark on the
+     other, so moving it moves the line between them. */
+  background: linear-gradient(115deg, #e8e8ed 50%, #1d1d1f 50%) 50% / 300% 100%;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.point.accessibility .scene :is(span, kbd) {
+  mix-blend-mode: difference;
+}
+
+.point.accessibility .scene span:nth-child(2) {
+  font-size: 2.75rem;
+}
+
+.point.accessibility .scene span:nth-child(3) {
+  font-size: 5.5rem;
+}
+
+.point.accessibility .scene kbd {
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid;
+  border-radius: 0.5rem;
+  background: none;
+  font-size: var(--text-subheadline-size);
+  /* The key and the control it reaches share the row beneath the text. */
+  grid-column: 1 / span 2;
+  justify-self: end;
+}
+
+.point.accessibility .scene button {
+  justify-self: start;
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 3px;
+}
+
+/* As the page scrolls, the dark appearance sweeps across the scene, the text
+   turning as the line passes it, and each size of text grows into place in
+   turn. Nothing moves on its own, and under reduced motion nothing moves. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .point.accessibility .scene {
+      animation: points-sweep linear both;
+      animation-timeline: view(block);
+    }
+
+    .point.accessibility .scene span {
+      transform-origin: 50% 85%;
+      animation: points-grow linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 35%;
+    }
+
+    .point.accessibility .scene span:nth-child(2) {
+      animation-range: entry 0% cover 50%;
+    }
+
+    .point.accessibility .scene span:nth-child(3) {
+      animation-range: entry 0% cover 65%;
+    }
+  }
+}
+
+@keyframes points-sweep {
+  from {
+    background-position: 25%;
+  }
+
+  to {
+    background-position: 75%;
+  }
+}
+
+@keyframes points-grow {
+  from {
+    scale: 0.5;
+  }
+}
+
+/* In a wide window the first point's scene sits beside its words. */
+@media (width >= 60rem) {
+  .point.lead {
+    display: grid;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-block-end: 0;
+  }
+
+  .point.lead .scene {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    min-block-size: 22rem;
+    margin-block-end: 0;
+  }
+
+  .point.lead h3 {
+    grid-row: 2;
+    font-size: var(--text-title-1-size);
+    line-height: var(--text-title-1-line);
+  }
+
+  .point.lead p {
+    grid-row: 3;
+    font-size: var(--text-title-3-size);
+    line-height: var(--text-title-3-line);
+  }
+
+  .point.lead a {
+    grid-row: 4;
+  }
+
+  .point.lead > :not(.scene) {
+    margin-inline: var(--space-7);
+  }
+
+  .point:not(.lead) .scene {
+    flex-basis: 16rem;
+  }
+}
+
 /* A ground the brand artwork is shown on. The grounds are fixed, not the page's
    own, so each file is seen on the ground it is drawn for in either appearance. */
 .plate {

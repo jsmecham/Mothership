@@ -148,6 +148,163 @@ describe('the to-do example page', () => {
 });
 
 describe('the overview', () => {
+  it('drifts its rows of standards past one another as the page scrolls', async () => {
+    const { page } = await pages.open('docs/index.html', {
+      viewport: { width: 1280, height: 800 },
+    });
+    const rows = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.point.standards .scene p')].map(
+          (row) => row.getBoundingClientRect().left,
+        ),
+      );
+    const scrollBy = (/** @type {number} */ offset) =>
+      page.evaluate((offset) => {
+        const scene = /** @type {Element} */ (document.querySelector('.point.standards .scene'));
+        scrollTo({
+          top: scene.getBoundingClientRect().top + scrollY + offset,
+          behavior: 'instant',
+        });
+        // A scroll-driven animation takes its new value on the frame after.
+        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      }, offset);
+
+    await scrollBy(-600);
+    const before = await rows();
+    await scrollBy(-100);
+    const after = await rows();
+
+    expect(before).toHaveLength(3);
+    // Each row moves, and the middle one the other way from its neighbors.
+    const moved = after.map((left, row) => Math.sign(left - before[row]));
+    expect(moved[0]).not.toBe(0);
+    expect(moved[1]).toBe(-moved[0]);
+    expect(moved[2]).toBe(moved[0]);
+  });
+
+  it('sweeps the dark appearance across its accessibility scene as the page scrolls', async () => {
+    const ground = async (/** @type {import('playwright').BrowserContextOptions} */ options) => {
+      const { page } = await pages.open('docs/index.html', {
+        viewport: { width: 1280, height: 800 },
+        ...options,
+      });
+      const read = () =>
+        page.evaluate(() => {
+          const scene = /** @type {Element} */ (
+            document.querySelector('.point.accessibility .scene')
+          );
+          return parseFloat(getComputedStyle(scene).backgroundPositionX);
+        });
+      const scrollBy = (/** @type {number} */ offset) =>
+        page.evaluate((offset) => {
+          const scene = /** @type {Element} */ (
+            document.querySelector('.point.accessibility .scene')
+          );
+          scrollTo({
+            top: scene.getBoundingClientRect().top + scrollY + offset,
+            behavior: 'instant',
+          });
+          return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        }, offset);
+      await scrollBy(-600);
+      const before = await read();
+      await scrollBy(-100);
+      return [before, await read()];
+    };
+
+    const [before, after] = await ground({});
+    expect(after).toBeGreaterThan(before);
+
+    // Under reduced motion the line stays in the middle.
+    expect(await ground({ reducedMotion: 'reduce' })).toEqual([50, 50]);
+  });
+
+  it('raises the sheet in its first scene as the page scrolls', async () => {
+    /** How far down its phone the sheet sits, at the top of the page and further down it. */
+    const sheet = async (/** @type {import('playwright').BrowserContextOptions} */ options) => {
+      const { page } = await pages.open('docs/index.html', {
+        viewport: { width: 1280, height: 800 },
+        ...options,
+      });
+      const read = () =>
+        page.evaluate(() => {
+          const top = (/** @type {string} */ selector) =>
+            /** @type {Element} */ (document.querySelector(selector)).getBoundingClientRect().top;
+          return Math.round(top('.point .phone .sample') - top('.point .phone'));
+        });
+      const waiting = await read();
+      await page.evaluate(() => {
+        scrollTo({ top: 600, behavior: 'instant' });
+        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      return [waiting, await read()];
+    };
+
+    const [waiting, risen] = await sheet({});
+    expect(waiting).toBeGreaterThan(risen);
+
+    // Under reduced motion the sheet is up from the start.
+    expect(await sheet({ reducedMotion: 'reduce' })).toEqual([risen, risen]);
+  });
+
+  it.each([700, 820, 1000, 1280])(
+    'gives its first point the full width and sets the other two beneath, %i wide',
+    async (width) => {
+      const { page } = await pages.open('docs/index.html', { viewport: { width, height: 800 } });
+      const [lead, second, third] = await page.evaluate(() =>
+        [...document.querySelectorAll('.point')].map((point) => {
+          const { left, right, top } = point.getBoundingClientRect();
+          return { left, right, top };
+        }),
+      );
+      expect(lead.left).toBe(second.left);
+      expect(lead.right).toBe(third.right);
+      expect(second.top).toBe(third.top);
+      expect(second.top).toBeGreaterThan(lead.top);
+    },
+  );
+
+  it('holds its rows of standards still where motion is reduced', async () => {
+    const { page } = await pages.open('docs/index.html', {
+      viewport: { width: 1280, height: 800 },
+      reducedMotion: 'reduce',
+    });
+    const first = () =>
+      page.evaluate(() => {
+        const row = /** @type {Element} */ (document.querySelector('.point.standards .scene p'));
+        return row.getBoundingClientRect().left;
+      });
+    const before = await first();
+    await page.evaluate(() => scrollBy({ top: 300, behavior: 'instant' }));
+    expect(await first()).toBe(before);
+  });
+
+  it('opens each of its points with a scene to look at, not to use', async () => {
+    const { page } = await pages.open('docs/index.html');
+    const scenes = await page.evaluate(() =>
+      [...document.querySelectorAll('.point')].map((point) => {
+        const scene = point.querySelector('.scene');
+        return {
+          inert: scene instanceof HTMLElement && scene.inert,
+          height: scene?.getBoundingClientRect().height ?? 0,
+          ground: scene ? getComputedStyle(scene).backgroundImage : '',
+        };
+      }),
+    );
+    expect(scenes).toHaveLength(3);
+    for (const { inert, height, ground } of scenes) {
+      expect(inert).toBe(true);
+      expect(height).toBeGreaterThan(150);
+      expect(ground).toContain('gradient');
+    }
+
+    // Nothing in a scene takes the keyboard: the first stops are the page's own.
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('.scene'))).toBeNull();
+  });
+
   it('holds its header back until the logotype has scrolled away', async () => {
     const { page } = await pages.open('docs/index.html');
     const shown = () =>

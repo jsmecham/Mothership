@@ -5,9 +5,9 @@
 
 # Mothership
 
-Mothership is a standards-oriented web component and design-system library for
-sites that feel like apps: pure CSS, JavaScript and web standards, with no runtime
-dependencies and no bundler.
+Mothership is a lightweight design system that feels at home on Apple platforms,
+built on web standards and accessible by default. It is pure CSS, JavaScript and web
+standards, with no runtime dependencies and no bundler.
 
 Building an app-like site that feels native to the device in hand means either a
 heavy framework or hand-rolling the same tokens, controls, sheets and navigation for
