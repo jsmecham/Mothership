@@ -282,6 +282,35 @@ describe('the overview', () => {
     },
   );
 
+  it('pushes a list in over the lists in its first scene as the page scrolls', async () => {
+    /** Where the second page sits across its window, at the top of the page and further down it. */
+    const pushed = async (/** @type {import('playwright').BrowserContextOptions} */ options) => {
+      const { page } = await pages.open('docs/index.html', {
+        viewport: { width: 1280, height: 800 },
+        ...options,
+      });
+      const read = () =>
+        page.evaluate(() => {
+          const left = (/** @type {string} */ selector) =>
+            /** @type {Element} */ (document.querySelector(selector)).getBoundingClientRect().left;
+          return Math.round(left('.point .window .page + .page') - left('.point .window'));
+        });
+      const waiting = await read();
+      await page.evaluate(() => {
+        scrollTo({ top: 600, behavior: 'instant' });
+        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      return [waiting, await read()];
+    };
+
+    const [waiting, arrived] = await pushed({});
+    expect(waiting).toBeGreaterThan(0);
+    expect(arrived).toBe(0);
+
+    // Under reduced motion the window stays on its lists.
+    expect(await pushed({ reducedMotion: 'reduce' })).toEqual([waiting, waiting]);
+  });
+
   it('holds its rows of standards still where motion is reduced', async () => {
     const { page } = await pages.open('docs/index.html', {
       viewport: { width: 1280, height: 800 },

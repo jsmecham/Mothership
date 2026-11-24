@@ -241,9 +241,10 @@
   color: #fff;
 }
 
-/* One small app as two devices show it: a window on a desktop behind, and a
-   phone in front with a sheet rising over its list. Each is the library's own
-   toolbar, list and controls, drawn at the size that device gives them. */
+/* One small app on two devices: a window on a desktop behind, and a phone in
+   front. Each holds the library's own toolbar, list and controls at the size
+   that device gives them. The window moves from its lists to one of them, and
+   the phone raises a sheet over that list. */
 .point.platforms .scene {
   display: block;
   padding: 0;
@@ -252,6 +253,8 @@
 .point .window,
 .point .phone {
   position: absolute;
+  /* What is layered inside a device stays inside it. */
+  isolation: isolate;
   display: grid;
   align-content: start;
   gap: var(--space-4);
@@ -260,7 +263,7 @@
   color: var(--label);
 }
 
-.point .window > :not(.toolbar),
+.point .window .page > :not(.toolbar),
 .point .phone > :not(.toolbar, .sample) {
   margin-inline: var(--margin);
 }
@@ -273,12 +276,16 @@
 /* A window, with the three controls every window has at its leading corner. */
 .point .window {
   inset-block-start: 14%;
-  inset-inline-start: 5%;
-  inline-size: 31rem;
+  /* Wide enough to run on beneath the phone, whatever the scene's width. */
+  inset-inline: 5% 28%;
   block-size: 30rem;
   padding-block-start: 1.75rem;
   border-radius: 0.9rem;
-  box-shadow: 0 1.5rem 3rem color-mix(in srgb, #000 28%, transparent);
+  /* A hairline, so the window keeps its edge where its ground is as dark as
+     what lies behind it. */
+  box-shadow:
+    0 0 0 1px var(--separator),
+    0 1.5rem 3rem color-mix(in srgb, #000 36%, transparent);
   zoom: 0.62;
 }
 
@@ -300,9 +307,12 @@
   block-size: 44rem;
   padding-block-start: var(--space-4);
   border-radius: 3rem;
+  /* The phone's body is lighter in the dark appearance, so it stands apart
+     from its own dark screen and from the window behind it. */
   box-shadow:
-    0 0 0 0.55rem #1d1d1f,
-    0 1.5rem 3rem color-mix(in srgb, #000 40%, transparent);
+    0 0 0 0.55rem light-dark(#1d1d1f, #48484a),
+    0 0 0 calc(0.55rem + 1px) light-dark(transparent, #636366),
+    0 2rem 4rem color-mix(in srgb, #000 55%, transparent);
   zoom: 0.62;
 }
 
@@ -318,7 +328,7 @@
   border-radius: 2rem 2rem 0 0;
   /* Above the dimmed screen. */
   z-index: 2;
-  background: var(--background-grouped);
+  background: var(--background-elevated);
   box-shadow: 0 -0.5rem 2rem color-mix(in srgb, #000 22%, transparent);
 }
 
@@ -340,24 +350,42 @@
   inline-size: auto;
 }
 
-.point .phone .sample::before {
+/* The window holds two pages, one over the other: its lists, and the list a
+   person opens from them, which waits beyond the trailing edge. */
+.point .window .page {
+  position: absolute;
+  inset: 1.75rem 0 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  background: var(--background-grouped);
+}
+
+/* The page above casts a shadow on the page beneath, and keeps a hairline at
+   its leading edge where the two are the same dark ground. */
+.point .window .page + .page {
+  box-shadow:
+    -1px 0 0 var(--separator),
+    -2rem 0 4rem color-mix(in srgb, #000 40%, transparent);
+  translate: 100%;
+}
+
+/* The page beneath darkens as it is covered. */
+.point .window .page:first-child::after {
   content: '';
   position: absolute;
-  inset-block-start: var(--space-2);
-  inset-inline-start: calc(50% - 1.25rem);
-  inline-size: 2.5rem;
-  block-size: 0.3rem;
-  border-radius: 1rem;
-  background: var(--gray-3);
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
 }
 
 /* The button that makes a new reminder: a circle, with a plus drawn as two
    strokes so it sits at the exact center, which a typed plus does not. */
-.point .phone .toolbar .prominent {
+.point .scene [aria-label='New Reminder'] {
   padding: 0;
 }
 
-.point .phone .toolbar .prominent::before {
+.point .scene [aria-label='New Reminder']::before {
   content: '';
   inline-size: 1.15rem;
   block-size: 1.15rem;
@@ -374,7 +402,10 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .point .phone::before,
-    .point .phone .toolbar .prominent,
+    .point .window .page,
+    .point .window .page:first-child::after,
+    .point .window .page:first-child li:first-child a,
+    .point .phone [aria-label='New Reminder'],
     .point .phone .sample {
       animation: linear both;
       animation-timeline: scroll(root block);
@@ -383,8 +414,27 @@
       animation-range: 2rem 28rem;
     }
 
-    .point .phone .toolbar .prominent {
+    .point .phone [aria-label='New Reminder'] {
       animation-name: points-press;
+    }
+
+    /* In the window a row is pressed, and its page pushes in over the lists as
+       the library's own move between pages does: the page beneath travels a
+       third as far as the page above. */
+    .point .window .page:first-child li:first-child a {
+      animation-name: points-choose;
+    }
+
+    .point .window .page:first-child {
+      animation-name: points-recede;
+    }
+
+    .point .window .page + .page {
+      animation-name: points-push;
+    }
+
+    .point .window .page:first-child::after {
+      animation-name: points-shade;
     }
 
     .point .phone::before {
@@ -418,6 +468,56 @@
   100% {
     background: var(--accent);
     scale: 1;
+  }
+}
+
+@keyframes points-choose {
+  0%,
+  4% {
+    background: none;
+  }
+
+  9%,
+  22% {
+    background: var(--fill);
+  }
+
+  30%,
+  100% {
+    background: none;
+  }
+}
+
+@keyframes points-recede {
+  0%,
+  18% {
+    translate: 0;
+  }
+
+  100% {
+    translate: -30%;
+  }
+}
+
+@keyframes points-shade {
+  0%,
+  18% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes points-push {
+  0%,
+  18% {
+    translate: 100%;
+  }
+
+  100% {
+    translate: 0;
   }
 }
 
