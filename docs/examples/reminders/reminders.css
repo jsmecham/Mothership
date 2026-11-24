@@ -14,3 +14,31 @@
     linear-gradient(currentColor 0 0) center / 100% 0.15rem no-repeat,
     linear-gradient(currentColor 0 0) center / 0.15rem 100% no-repeat;
 }
+
+/* A reminder's priority, marked before its name. The mark and the name sit
+   together, and the checkbox keeps the trailing edge. */
+#reminders label {
+  justify-content: flex-start;
+  gap: 0.35em;
+}
+
+#reminders input {
+  margin-inline-start: auto;
+}
+
+#reminders [data-priority] label::before {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#reminders [data-priority='1'] label::before {
+  content: '!';
+}
+
+#reminders [data-priority='2'] label::before {
+  content: '!!';
+}
+
+#reminders [data-priority='3'] label::before {
+  content: '!!!';
+}

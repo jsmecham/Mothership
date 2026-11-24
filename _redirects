@@ -3,3 +3,5 @@
 / /docs/index.html 302
 /docs /docs/index.html 302
 /docs/ /docs/index.html 302
+# The example's page moved in among the examples.
+/docs/example.html /docs/examples/reminders.html 301

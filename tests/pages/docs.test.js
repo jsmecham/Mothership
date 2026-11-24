@@ -122,46 +122,25 @@ describe('the page for an address that leads nowhere', () => {
   });
 });
 
-describe('the to-do example page', () => {
-  it('adds a task named in its sheet to its own list', async () => {
-    const { page, problems } = await pages.open('docs/example.html');
-    await page.getByRole('button', { name: 'New Reminder' }).click();
-    await page.getByRole('textbox', { name: 'Title' }).fill('Water the plants');
-    await page.getByRole('button', { name: 'Add' }).click();
+describe("the overview's playground", () => {
+  it("runs the Reminders example's own styles and JavaScript", async () => {
+    const { page, problems } = await pages.open('docs/index.html');
+    const stage = page.locator('.playground-stage');
+    await stage.getByRole('button', { name: 'New Reminder' }).click();
+    await stage.getByRole('textbox', { name: 'Title' }).fill('Water the plants');
+    await stage.getByRole('button', { name: 'Add' }).click();
     await expect
-      .poll(() => page.locator('#todo-tasks').textContent())
+      .poll(() => stage.locator('#reminders').textContent())
       .toContain('Water the plants');
-    await expect.poll(() => page.locator('#todo-status').textContent()).toBe('2 of 5 done');
+    await expect.poll(() => stage.locator('#reminders-status').textContent()).toBe('2 of 5 done');
+    const sources = await page.evaluate(() =>
+      [...document.querySelectorAll('link[rel=stylesheet], script[src]')].map(
+        (element) => element.getAttribute('href') ?? element.getAttribute('src'),
+      ),
+    );
+    expect(sources).toContain('examples/reminders/reminders.css');
+    expect(sources).toContain('examples/reminders/reminders.js');
     expect(problems).toEqual([]);
-  });
-
-  it('runs the to-do list and shows the markup, styles and JavaScript behind it', () => {
-    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
-    /** Markup without the line breaks and indentation a formatter chooses. */
-    const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
-    /** The text a code sample shows, from its place in the page's source. */
-    const shown = (/** @type {string} */ id) => {
-      const [, code = ''] =
-        read('docs/example.html').match(new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`)) ??
-        [];
-      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-    };
-    const [stage = ''] =
-      read('docs/index.html').match(
-        /^( *)<div class="playground-stage stack">[\s\S]*?\n\1<\/div>/m,
-      ) ?? [];
-
-    expect(stage).not.toBe('');
-    expect(shape(shown('example-markup'))).toBe(shape(stage));
-    // The page also runs the list it describes, from the same markup.
-    const [live = ''] =
-      read('docs/example.html').match(
-        /^( *)<div class="playground-stage stack">[\s\S]*?\n\1<\/div>/m,
-      ) ?? [];
-    expect(shape(live)).toBe(shape(stage));
-    expect(shown('example-javascript').trim()).toBe(read('docs/docs.js').trim());
-    expect(read('docs/docs.css')).toContain(shown('example-styles').trim());
   });
 });
 
@@ -430,6 +409,40 @@ describe('a wide viewport', () => {
 });
 
 describe('the Reminders example', () => {
+  it('has a page in the docs that shows the markup, styles and JavaScript it runs', () => {
+    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
+    /** Markup without the line breaks and indentation a formatter chooses. */
+    const shape = (/** @type {string} */ html) =>
+      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+    /** The text a code sample shows, from its place in the page's source. */
+    const shown = (/** @type {string} */ id) => {
+      const [, code = ''] =
+        read('docs/examples/reminders.html').match(
+          new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`),
+        ) ?? [];
+      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    };
+    const [, body = ''] =
+      read('docs/examples/reminders/today.html').match(
+        /(<header class="toolbar">[\s\S]*<\/dialog>)\s*<\/body>/,
+      ) ?? [];
+
+    expect(body).not.toBe('');
+    expect(shape(shown('reminders-markup'))).toBe(shape(body));
+    expect(shown('reminders-styles').trim()).toBe(
+      read('docs/examples/reminders/reminders.css').trim(),
+    );
+    expect(shown('reminders-javascript').trim()).toBe(
+      read('docs/examples/reminders/reminders.js').trim(),
+    );
+  });
+
+  it('opens from its page in the docs', async () => {
+    const { page } = await pages.open('docs/examples/reminders.html');
+    await page.getByRole('link', { name: 'Open Reminders' }).click();
+    await page.waitForURL('**/examples/reminders/index.html');
+  });
+
   const home = 'docs/examples/reminders/index.html';
 
   it('opens a list and returns by the back button, which names where it leads', async () => {
@@ -449,16 +462,30 @@ describe('the Reminders example', () => {
     expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
   });
 
-  it('adds a reminder named in its sheet', async () => {
+  it('adds a reminder named in its sheet, above those that matter less', async () => {
     const { page } = await pages.open('docs/examples/reminders/today.html');
     await page.getByRole('button', { name: 'New Reminder' }).click();
     await page.getByRole('textbox', { name: 'Title' }).fill('Water the plants');
+    await page.getByRole('radio', { name: 'Medium' }).check();
     await page.getByRole('button', { name: 'Add' }).click();
     await expect
-      .poll(() => page.locator('#reminders li').last().textContent())
+      .poll(() => page.locator('#reminders li').nth(1).textContent())
       .toContain('Water the plants');
+    await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('2 of 5 done');
     // The sheet leaves with its own motion before it closes.
     await expect.poll(() => page.locator('dialog[open]').count()).toBe(0);
+  });
+
+  it('hides the completed reminders, and clears them', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    const showing = () => page.locator('#reminders li:not([hidden])').count();
+    await page.getByRole('switch', { name: 'Hide completed' }).check();
+    await expect.poll(showing).toBe(2);
+    await page.getByRole('switch', { name: 'Hide completed' }).uncheck();
+    await expect.poll(showing).toBe(4);
+    await page.getByRole('button', { name: 'Clear Completed' }).click();
+    await expect.poll(() => page.locator('#reminders li').count()).toBe(2);
+    await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('0 of 2 done');
   });
 
   it('leads back to the examples from its first page', async () => {

@@ -41,18 +41,18 @@
           on a phone, and sits in the center on a larger screen.
         </p>
         <div class="row">
-          <button commandfor="new-task" command="show-modal">New Reminder…</button>
+          <button commandfor="new-reminder" command="show-modal">New Reminder…</button>
           <button commandfor="lists" command="show-modal">Move to a List…</button>
         </div>
-        <pre><code>&lt;button commandfor="new-task" command="show-modal"&gt;New Reminder…&lt;/button&gt;
+        <pre><code>&lt;button commandfor="new-reminder" command="show-modal"&gt;New Reminder…&lt;/button&gt;
 
-&lt;dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title"&gt;
+&lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
   &lt;header class="toolbar"&gt;
-    &lt;button commandfor="new-task" command="request-close"&gt;Cancel&lt;/button&gt;
-    &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
-    &lt;button class="primary" form="new-task-form"&gt;Add&lt;/button&gt;
+    &lt;button commandfor="new-reminder" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;h2 id="new-reminder-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
+    &lt;button class="primary" form="new-reminder-form"&gt;Add&lt;/button&gt;
   &lt;/header&gt;
-  &lt;form method="dialog" id="new-task-form"&gt;…&lt;/form&gt;
+  &lt;form method="dialog" id="new-reminder-form"&gt;…&lt;/form&gt;
 &lt;/dialog&gt;</code></pre>
         <ul>
           <li>
@@ -100,17 +100,17 @@
         </p>
       </footer>
     </main>
-    <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
+    <dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title">
       <header class="toolbar">
-        <button commandfor="new-task" command="request-close">Cancel</button>
-        <h2 id="new-task-title" tabindex="-1" autofocus>New Reminder</h2>
-        <button class="primary" form="new-task-form">Add</button>
+        <button commandfor="new-reminder" command="request-close">Cancel</button>
+        <h2 id="new-reminder-title" tabindex="-1" autofocus>New Reminder</h2>
+        <button class="primary" form="new-reminder-form">Add</button>
       </header>
-      <form method="dialog" class="stack" id="new-task-form">
+      <form method="dialog" class="stack" id="new-reminder-form">
         <div class="field">
-          <label for="task-name">Title</label>
+          <label for="reminder-name">Title</label>
           <input
-            id="task-name"
+            id="reminder-name"
             type="text"
             placeholder="What needs doing?"
             autocomplete="off"
@@ -118,8 +118,8 @@
           />
         </div>
         <div class="field">
-          <label for="task-notes">Notes</label>
-          <input id="task-notes" type="text" autocomplete="off" enterkeyhint="done" />
+          <label for="reminder-notes">Notes</label>
+          <input id="reminder-notes" type="text" autocomplete="off" enterkeyhint="done" />
         </div>
         <ul class="list">
           <li>
