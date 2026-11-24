@@ -28,7 +28,7 @@ brand/
   app-icon-<size>.png     the app icon rendered once, where a platform takes no SVG
 
 docs/  index.html  get-started.html  example.html  brand.html
-  docs.css  docs.js       the site's own styles and JavaScript
+  docs.css  docs.js  site.js   the site's own styles and JavaScript
   foundations/<topic>.html  components/<category>.html
   examples/index.html  examples/<name>/
 tests/
