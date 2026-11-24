@@ -30,7 +30,7 @@ brand/
 docs/  index.html  get-started.html  example.html  brand.html
   docs.css  docs.js       the site's own styles and JavaScript
   foundations/<topic>.html  components/<category>.html
-  examples/<name>/
+  examples/index.html  examples/<name>/
 tests/
   <name>.test.js          component tests, run in the browser
   pages/<name>.test.js    page tests, run against the plain static server
