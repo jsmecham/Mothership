@@ -514,6 +514,66 @@
     }
   }
 
+  /* Pop-up button. The native select, closed: it shows the current choice, with a
+     pair of chevrons drawn at its trailing edge, each of two strokes. The menu
+     it opens is the browser's own. */
+
+  :where(select:not([multiple], [size])) {
+    --glyph: var(--label-secondary);
+    --glyph-inset: var(--space-3);
+    --stroke: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.055em),
+      var(--glyph) calc(50% - 0.055em + 0.5px) calc(50% + 0.055em - 0.5px),
+      transparent calc(50% + 0.055em)
+    );
+    --stroke-across: linear-gradient(
+      to top left,
+      transparent calc(50% - 0.055em),
+      var(--glyph) calc(50% - 0.055em + 0.5px) calc(50% + 0.055em - 0.5px),
+      transparent calc(50% + 0.055em)
+    );
+
+    appearance: none;
+    padding-inline-end: calc(var(--glyph-inset) + 1.1em);
+    background-image: var(--stroke-across), var(--stroke), var(--stroke), var(--stroke-across);
+    background-repeat: no-repeat;
+    background-size: 0.3em 0.3em;
+    background-position:
+      right calc(var(--glyph-inset) + 0.24em) top calc(50% - 0.25em),
+      right var(--glyph-inset) top calc(50% - 0.25em),
+      right calc(var(--glyph-inset) + 0.24em) top calc(50% + 0.25em),
+      right var(--glyph-inset) top calc(50% + 0.25em);
+    text-overflow: ellipsis;
+
+    &:dir(rtl) {
+      background-position:
+        left var(--glyph-inset) top calc(50% - 0.25em),
+        left calc(var(--glyph-inset) + 0.24em) top calc(50% - 0.25em),
+        left var(--glyph-inset) top calc(50% + 0.25em),
+        left calc(var(--glyph-inset) + 0.24em) top calc(50% + 0.25em);
+    }
+
+    @media (forced-colors: active) {
+      --glyph: FieldText;
+    }
+  }
+
+  /* In a list row a pop-up button is as wide as its choice and sits at the row's
+     trailing edge, without a surface of its own. */
+  :where(.list > *) :where(select:not([multiple], [size])) {
+    --glyph-inset: 0px;
+
+    inline-size: auto;
+    max-inline-size: 60%;
+    min-block-size: 0;
+    padding-block: 0;
+    padding-inline-start: 0;
+    border-radius: var(--radius-small);
+    background-color: transparent;
+    color: var(--label-secondary);
+  }
+
   /* Slider. The native range input, drawn as a track with a capsule for a thumb. The
      thumb draws the track as well, as an image of its own border that reaches
      far to either side: filled with the accent up to the thumb, and plain

@@ -1,0 +1,49 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { box, overflowing, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+describe('a pop-up button', () => {
+  it('draws its own chevrons at the trailing edge, and keeps the choice clear of them', async () => {
+    const { page, problems } = await pages.open('pop-up-button');
+    expect(await style(page, '#repeat', 'appearance')).toBe('none');
+    expect(await style(page, '#repeat', 'background-image')).toContain('linear-gradient');
+    const room = parseFloat(await style(page, '#repeat', 'padding-right'));
+    expect(room).toBeGreaterThan(parseFloat(await style(page, '#repeat', 'padding-left')));
+    expect(parseFloat(await style(page, '#mirrored', 'padding-left'))).toBe(room);
+    expect(problems).toEqual([]);
+  });
+
+  it('keeps a long choice inside the width it is given', async () => {
+    const { page } = await pages.open('pop-up-button');
+    const button = await box(page, '#repeat');
+    expect(button.width).toBe(390 - 2 * button.left);
+    expect(await style(page, '#repeat', 'text-overflow')).toBe('ellipsis');
+  });
+
+  it('sits at the trailing edge of a list row, as wide as its choice, inside the row', async () => {
+    const { page } = await pages.open('pop-up-button');
+    const row = await box(page, '#row');
+    const button = await box(page, '#sort');
+    expect(button.width).toBeLessThan(row.width / 2);
+    expect(row.right - button.right).toBeLessThan(24);
+    expect(row.height).toBe((await box(page, '#plain-row')).height);
+    expect(await style(page, '#sort', 'background-color')).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('leaves a select that shows its choices as a list without chevrons', async () => {
+    const { page } = await pages.open('pop-up-button');
+    expect(await style(page, '#listbox', 'background-image')).toBe('none');
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'pop-up-button')).toEqual([]);
+  });
+});

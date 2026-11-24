@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Buttons and toolbars: what a person can do, and where those actions live."
+      content="Buttons, pop-up buttons and toolbars: what a person can do, and where those actions live."
     />
     <title>Menus and Actions · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,7 +32,7 @@
       <section class="stack">
         <h1>Menus and Actions</h1>
         <p class="secondary">
-          Buttons and toolbars: what a person can do, and where those actions live.
+          Buttons, pop-up buttons and toolbars: what a person can do, and where those actions live.
         </p>
       </section>
 
@@ -40,6 +40,7 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#pop-up-buttons">Pop-up buttons</a></li>
           <li><a href="#toolbars">Toolbars</a></li>
         </ul>
       </nav>
@@ -79,6 +80,59 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/buttons">buttons</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="pop-up-buttons">
+        <h2>Pop-up buttons</h2>
+        <p>
+          A pop-up button is the native select: it shows the current choice, and opens the browser's
+          own menu of the others. In a list row it sits at the trailing edge.
+        </p>
+        <ul class="list">
+          <li>
+            <label>
+              Sort by
+              <select>
+                <option>Due Date</option>
+                <option>Priority</option>
+                <option>Title</option>
+              </select>
+            </label>
+          </li>
+        </ul>
+        <div class="field">
+          <label for="repeat">Repeat</label>
+          <select id="repeat">
+            <option>Never</option>
+            <option>Every Day</option>
+            <option>Every Week</option>
+          </select>
+        </div>
+        <pre><code>&lt;li&gt;
+  &lt;label&gt;
+    Sort by
+    &lt;select&gt;
+      &lt;option&gt;Due Date&lt;/option&gt;
+      &lt;option&gt;Priority&lt;/option&gt;
+      &lt;option&gt;Title&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+&lt;/li&gt;</code></pre>
+        <ul>
+          <li>Use one for a flat list of choices where only one holds at a time.</li>
+          <li>Start on the choice most people want.</li>
+          <li>Give it a label, so a person can tell what the choices are before opening it.</li>
+          <li>
+            For a few choices that deserve to be seen at once, use a
+            <a href="selection-and-input.html#segmented-controls">segmented control</a>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+            >pop-up buttons</a
           >.
         </p>
       </section>
