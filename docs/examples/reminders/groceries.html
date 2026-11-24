@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="../../../brand/icon.svg" />
     <link rel="apple-touch-icon" href="../../../brand/app-icon-180.png" />
     <link rel="stylesheet" href="../../../mothership.css" />
+    <link rel="stylesheet" href="reminders.css" />
     <script type="module" src="../../../mothership.js" blocking="render" async></script>
     <script type="module" src="reminders.js"></script>
   </head>
@@ -17,7 +18,12 @@
     <header class="toolbar">
       <a class="button back" href="index.html">Lists</a>
       <span class="title">Groceries</span>
-      <button class="prominent" commandfor="new-reminder" command="show-modal">New</button>
+      <button
+        class="prominent"
+        commandfor="new-reminder"
+        command="show-modal"
+        aria-label="New Reminder"
+      ></button>
     </header>
 
     <main class="stack" id="content">
@@ -58,7 +64,7 @@
       </header>
       <form method="dialog" class="stack" id="new-reminder-form">
         <div class="field">
-          <label for="reminder-name">Reminder</label>
+          <label for="reminder-name">Title</label>
           <input
             id="reminder-name"
             name="reminder"

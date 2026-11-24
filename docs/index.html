@@ -48,14 +48,9 @@
           <div class="point lead platforms">
             <div class="scene" inert>
               <div class="window">
-                <header class="toolbar static">
-                  <span class="title">Reminders</span>
-                  <button class="prominent">New List</button>
-                </header>
+                <header class="toolbar static"><span class="title">Lists</span></header>
                 <ul class="list">
                   <li>Today <span class="detail">4</span></li>
-                  <li>Scheduled <span class="detail">2</span></li>
-                  <li>Flagged <span class="detail">1</span></li>
                   <li>Groceries <span class="detail">3</span></li>
                 </ul>
               </div>
@@ -67,13 +62,21 @@
                 </header>
                 <ul class="list">
                   <li>
-                    <label>Record the walkthrough <input type="checkbox" checked /></label>
+                    <label>Record the walkthrough <input type="checkbox" /></label>
                   </li>
                   <li>
-                    <label>Draft the announcement <input type="checkbox" /></label>
+                    <label>Draft the announcement <input type="checkbox" checked /></label>
                   </li>
                   <li>
-                    <label>Review the pricing page <input type="checkbox" /></label>
+                    <label>Review the pricing page <input type="checkbox" checked /></label>
+                  </li>
+                  <li>
+                    <label>Brief the support team <input type="checkbox" /></label>
+                  </li>
+                </ul>
+                <ul class="list">
+                  <li>
+                    <label>Hide completed <input type="checkbox" switch role="switch" /></label>
                   </li>
                 </ul>
                 <div class="sample">
@@ -82,12 +85,16 @@
                     <span class="title">New Reminder</span>
                     <button class="primary">Add</button>
                   </header>
-                  <input placeholder="Title" aria-label="Title" />
+                  <input placeholder="What needs doing?" aria-label="Title" />
                   <ul class="list">
                     <li>
-                      <label
-                        >Remind me <input type="checkbox" switch role="switch" checked
-                      /></label>
+                      <label>None <input type="radio" checked /></label>
+                    </li>
+                    <li>
+                      <label>Low <input type="radio" /></label>
+                    </li>
+                    <li>
+                      <label>Medium <input type="radio" /></label>
                     </li>
                   </ul>
                 </div>
@@ -225,19 +232,19 @@
             </ul>
             <div class="row">
               <button class="prominent" commandfor="new-task" command="show-modal">
-                New Task…
+                New Reminder…
               </button>
               <button class="tinted" id="todo-clear">Clear Completed</button>
             </div>
             <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
               <header class="toolbar">
                 <button commandfor="new-task" command="request-close">Cancel</button>
-                <h2 id="new-task-title" tabindex="-1" autofocus>New Task</h2>
+                <h2 id="new-task-title" tabindex="-1" autofocus>New Reminder</h2>
                 <button class="primary" form="new-task-form">Add</button>
               </header>
               <form method="dialog" class="stack" id="new-task-form">
                 <div class="field">
-                  <label for="todo-name">Task</label>
+                  <label for="todo-name">Title</label>
                   <input
                     id="todo-name"
                     name="task"

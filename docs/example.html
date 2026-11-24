@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../mothership.css" />
     <link rel="stylesheet" href="docs.css" />
     <script type="module" src="site.js"></script>
+    <script type="module" src="docs.js"></script>
   </head>
   <body class="grouped">
     <a class="skip-link" href="#content">Skip to Content</a>
@@ -32,19 +33,100 @@
       <section class="stack">
         <h1>To-Do Example</h1>
         <p class="secondary">
-          The markup and JavaScript behind the to-do list on the overview, exactly as that page runs
-          them.
+          The to-do list from the overview, working, and the markup, styles and JavaScript behind it
+          exactly as they run.
         </p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
+          <li><a href="#example">The Example</a></li>
           <li><a href="#markup">Markup</a></li>
           <li><a href="#styles">Styles</a></li>
           <li><a href="#javascript">JavaScript</a></li>
         </ul>
       </nav>
+
+      <section class="stack" id="example">
+        <h2>The Example</h2>
+        <div class="playground-stage stack">
+          <div class="stack">
+            <h3>Today</h3>
+            <p class="secondary" id="todo-status" role="status">2 of 4 done</p>
+          </div>
+          <ul class="list" id="todo-tasks">
+            <li data-priority="3">
+              <label>Record the walkthrough <input type="checkbox" /></label>
+            </li>
+            <li>
+              <label>Draft the announcement <input type="checkbox" checked /></label>
+            </li>
+            <li>
+              <label>Review the pricing page <input type="checkbox" checked /></label>
+            </li>
+            <li>
+              <label>Brief the support team <input type="checkbox" /></label>
+            </li>
+          </ul>
+          <template id="todo-task">
+            <li>
+              <label><input type="checkbox" /></label>
+            </li>
+          </template>
+          <p class="secondary" id="todo-empty" hidden>Nothing left to do.</p>
+          <ul class="list">
+            <li>
+              <label>
+                Hide completed
+                <input type="checkbox" switch role="switch" id="todo-hide" />
+              </label>
+            </li>
+          </ul>
+          <div class="row">
+            <button class="prominent" commandfor="new-task" command="show-modal">
+              New Reminder…
+            </button>
+            <button class="tinted" id="todo-clear">Clear Completed</button>
+          </div>
+          <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
+            <header class="toolbar">
+              <button commandfor="new-task" command="request-close">Cancel</button>
+              <h2 id="new-task-title" tabindex="-1" autofocus>New Reminder</h2>
+              <button class="primary" form="new-task-form">Add</button>
+            </header>
+            <form method="dialog" class="stack" id="new-task-form">
+              <div class="field">
+                <label for="todo-name">Title</label>
+                <input
+                  id="todo-name"
+                  name="task"
+                  type="text"
+                  placeholder="What needs doing?"
+                  autocomplete="off"
+                  enterkeyhint="done"
+                  required
+                />
+              </div>
+              <p class="list-header">Priority</p>
+              <ul class="list">
+                <li>
+                  <label>None <input type="radio" name="priority" value="0" checked /></label>
+                </li>
+                <li>
+                  <label>Low <input type="radio" name="priority" value="1" /></label>
+                </li>
+                <li>
+                  <label>Medium <input type="radio" name="priority" value="2" /></label>
+                </li>
+                <li>
+                  <label>High <input type="radio" name="priority" value="3" /></label>
+                </li>
+              </ul>
+            </form>
+          </dialog>
+        </div>
+      </section>
 
       <section class="stack" id="markup">
         <h2>Markup</h2>
@@ -88,19 +170,19 @@
   &lt;/ul&gt;
   &lt;div class="row"&gt;
     &lt;button class="prominent" commandfor="new-task" command="show-modal"&gt;
-      New Task…
+      New Reminder…
     &lt;/button&gt;
     &lt;button class="tinted" id="todo-clear"&gt;Clear Completed&lt;/button&gt;
   &lt;/div&gt;
   &lt;dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title"&gt;
     &lt;header class="toolbar"&gt;
       &lt;button commandfor="new-task" command="request-close"&gt;Cancel&lt;/button&gt;
-      &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Task&lt;/h2&gt;
+      &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
       &lt;button class="primary" form="new-task-form"&gt;Add&lt;/button&gt;
     &lt;/header&gt;
     &lt;form method="dialog" class="stack" id="new-task-form"&gt;
       &lt;div class="field"&gt;
-        &lt;label for="todo-name"&gt;Task&lt;/label&gt;
+        &lt;label for="todo-name"&gt;Title&lt;/label&gt;
         &lt;input
           id="todo-name"
           name="task"
@@ -135,7 +217,7 @@
         <h2>Styles</h2>
         <p>
           The library knows nothing about priority. These few rules are the example's own: they draw
-          the marks from an attribute and keep each mark beside its task.
+          the marks from an attribute and keep each mark beside its reminder.
         </p>
         <pre><code id="example-styles">/* A task's priority, marked before its name as a reminder app marks it. The
    mark and the name sit together, and the checkbox keeps the trailing edge. */
@@ -170,8 +252,8 @@
         <h2>JavaScript</h2>
         <p>
           The library opens the sheet, animates it and lays everything out. This is the page's own
-          JavaScript: it counts the tasks, adds one, clears the completed ones, and sets the class
-          each option names.
+          JavaScript: it counts the reminders, adds one, clears the completed ones, and sets the
+          class each option names.
         </p>
         <pre><code id="example-javascript">// The docs site's own script, for the overview's playground: a small to-do
 // list, dressed by the classes its options name, as a site would set them.
@@ -190,7 +272,7 @@ function refresh() {
   if (!tasks || !status || !empty || !clear || !hide) return;
   const boxes = [...tasks.querySelectorAll('input')];
   const done = boxes.filter((box) =&gt; box.checked);
-  status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No tasks';
+  status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
   clear.disabled = done.length === 0;
   for (const box of boxes) {
     const row = /** @type {HTMLElement} */ (box.closest('li'));

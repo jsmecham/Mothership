@@ -1,0 +1,16 @@
+/* The Reminders example's own styles. The library does the rest. */
+
+/* The button that makes a new reminder: a circle, with a plus drawn as two
+   strokes so it sits at the exact center. */
+.toolbar > [aria-label='New Reminder'] {
+  padding: 0;
+}
+
+.toolbar > [aria-label='New Reminder']::before {
+  content: '';
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 0.15rem no-repeat,
+    linear-gradient(currentColor 0 0) center / 0.15rem 100% no-repeat;
+}
