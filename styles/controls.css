@@ -184,9 +184,10 @@
   }
 
   /* A label that wraps a checkbox or radio keeps the two side by side, with the
-     text wrapping beside the control and never beneath it. */
+     text wrapping beside the control and never beneath it. A segment of a
+     segmented control lays itself out. */
   :where(label):has(> input:is([type='checkbox']:not([switch]), [type='radio'])):where(
-      :not(.list > * > *)
+      :not(.list > * > *, .segmented > *)
     ) {
     display: inline-flex;
     align-items: start;
@@ -331,6 +332,128 @@
       @media (forced-colors: active) {
         appearance: auto;
         background: none;
+      }
+    }
+  }
+
+  /* Segmented control. A group of radio buttons, one to a segment: the group is a
+     filled track and the chosen segment a raised surface on it. Segments share
+     the width equally. */
+
+  :where(.segmented) {
+    /* The room between the track's edge and the chosen segment. */
+    --segmented-inset: 2px;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--segmented-inset);
+    border: 0;
+    border-radius: var(--control-radius);
+    /* An edge that shows only where a boundary must be seen. */
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background: var(--fill);
+    font-size: var(--control-font-size);
+    line-height: var(--text-body-line);
+    /* One weight for every segment, so choosing one moves no label. */
+    font-weight: 500;
+    user-select: none;
+
+    @media (prefers-contrast: more) {
+      outline-color: var(--separator);
+    }
+
+    & > :where(label) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-block-size: calc(
+        max(var(--control-height), var(--target-size)) - 2 * var(--segmented-inset)
+      );
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--control-radius);
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: default;
+      touch-action: manipulation;
+      transition:
+        background-color var(--duration) var(--ease),
+        box-shadow var(--duration) var(--ease);
+    }
+
+    @media (hover: hover) {
+      & > :where(label):hover:not(:has(:checked, :disabled)) {
+        background: var(--fill-secondary);
+      }
+    }
+
+    & > :where(label):has(:checked) {
+      background: light-dark(var(--background-elevated), var(--gray-2));
+      box-shadow: 0 1px 4px var(--shadow-color);
+
+      @media (forced-colors: active) {
+        background: SelectedItem;
+        color: SelectedItemText;
+        forced-color-adjust: none;
+      }
+    }
+
+    /* Where an element can be placed by another's position, the raised surface
+       is one shape that follows the chosen segment, so it slides from the last
+       choice to the next. Elsewhere each segment raises itself, as above. */
+    @supports (anchor-scope: --segmented-choice) {
+      @media not (forced-colors: active) {
+        anchor-scope: --segmented-choice;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          position-anchor: --segmented-choice;
+          inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+          border-radius: var(--control-radius);
+          background: light-dark(var(--background-elevated), var(--gray-2));
+          box-shadow: 0 1px 4px var(--shadow-color);
+          transition: inset var(--duration) var(--ease);
+        }
+
+        &:not(:has(:checked))::before {
+          display: none;
+        }
+
+        & > :where(label):has(:checked) {
+          anchor-name: --segmented-choice;
+          background: none;
+          box-shadow: none;
+        }
+      }
+    }
+
+    & > :where(label):has(:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    & > :where(label):has(:disabled) {
+      opacity: 0.42;
+    }
+
+    /* The radio button itself is not seen. It covers its segment, so the whole
+       segment is its target, and it keeps its place in the keyboard's order. */
+    & > :where(label) > :where(input) {
+      position: absolute;
+      inset: 0;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      opacity: 0;
+
+      &:disabled {
+        opacity: 0;
       }
     }
   }

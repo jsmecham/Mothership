@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Text fields and toggles: the native inputs, with the markup for each and the guidance it follows."
+      content="Text fields, toggles and segmented controls: the native inputs, with the markup for each and the guidance it follows."
     />
     <title>Selection and Input · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Selection and Input</h1>
         <p class="secondary">
-          Text fields and toggles: the native inputs, with the markup for each and the guidance it
-          follows.
+          Text fields, toggles and segmented controls: the native inputs, with the markup for each
+          and the guidance it follows.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#text-fields">Text fields</a></li>
           <li><a href="#toggles">Toggles</a></li>
+          <li><a href="#segmented-controls">Segmented controls</a></li>
         </ul>
       </nav>
 
@@ -126,6 +127,44 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/toggles">toggles</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="segmented-controls">
+        <h2>Segmented controls</h2>
+        <p>
+          A segmented control is a group of radio buttons, one to a segment. The segments share the
+          width equally, and the chosen one is raised.
+        </p>
+        <div class="segmented" role="radiogroup" aria-label="Priority">
+          <label><input type="radio" name="priority" checked /> None</label>
+          <label><input type="radio" name="priority" /> Low</label>
+          <label><input type="radio" name="priority" /> Medium</label>
+          <label><input type="radio" name="priority" /> High</label>
+        </div>
+        <pre><code>&lt;div class="segmented" role="radiogroup" aria-label="Priority"&gt;
+  &lt;label&gt;&lt;input type="radio" name="priority" checked /&gt; None&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="priority" /&gt; Low&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="priority" /&gt; Medium&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="priority" /&gt; High&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Use one for a few closely related choices that change a view or a value. A
+            <code>fieldset</code> with a <code>legend</code> names the group as well.
+          </li>
+          <li>Keep to about five segments, and fewer on iPhone.</li>
+          <li>
+            Label each segment with a noun or a short noun phrase of a similar length, in
+            title-style capitalization.
+          </li>
+          <li>The arrow keys move the choice, as they do among any radio buttons.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+            >segmented controls</a
           >.
         </p>
       </section>

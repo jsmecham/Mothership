@@ -89,8 +89,8 @@ artwork or code.
   JavaScript the overview's playground runs. The scenes that open the overview's
   points are made of the library's own components, are inert, and move only with the
   page's scrolling, holding still under reduced motion. `docs/examples/index.html`
-  lists the examples, and each has a page of its own beside it, `docs/examples/<name>.html`, that runs it
-  or opens it and shows the markup, styles and JavaScript it is made of. An example
+  lists the examples, and each has a page of its own beside it,
+  `docs/examples/<name>.html`, that runs it or opens it and shows the markup, styles and JavaScript it is made of. An example
   that is an app of its own lives in `docs/examples/<name>/`: it links the whole
   library and opens with a toolbar, and its first page leads back to the list.
   `404.html`, at the root, is the site's page for an address that leads nowhere; it
@@ -113,7 +113,8 @@ is not installed globally. It never touches what ships.
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
   the document base, the utilities, the skip link, layout, the list, the button, the
-  text field, the toggle, the toolbar, the site header, the sheet, the transitions
+  text field, the toggle, the segmented control, the toolbar, the site header, the
+  sheet, the transitions
   between pages, the back button, scrolling within a page and the docs. A test of
   styles also checks that its fixture fits from 320 to 1280 points wide and at the
   largest text sizes. Every docs page found on disk is checked: it loads cleanly,

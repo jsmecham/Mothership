@@ -91,21 +91,12 @@
             required
           />
         </div>
-        <p class="list-header">Priority</p>
-        <ul class="list">
-          <li>
-            <label>None <input type="radio" name="priority" value="0" checked /></label>
-          </li>
-          <li>
-            <label>Low <input type="radio" name="priority" value="1" /></label>
-          </li>
-          <li>
-            <label>Medium <input type="radio" name="priority" value="2" /></label>
-          </li>
-          <li>
-            <label>High <input type="radio" name="priority" value="3" /></label>
-          </li>
-        </ul>
+        <div class="segmented" role="radiogroup" aria-label="Priority">
+          <label><input type="radio" name="priority" value="0" checked /> None</label>
+          <label><input type="radio" name="priority" value="1" /> Low</label>
+          <label><input type="radio" name="priority" value="2" /> Medium</label>
+          <label><input type="radio" name="priority" value="3" /> High</label>
+        </div>
       </form>
     </dialog>
   </body>
