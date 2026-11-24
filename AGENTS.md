@@ -114,8 +114,8 @@ is not installed globally. It never touches what ships.
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
   the document base, the utilities, the skip link, layout, the list, the button, the
   text field, the toggle, the segmented control, the search field, the slider, the
-  pop-up button, the toolbar, the site header, the sheet, the transitions between
-  pages, the back button, scrolling within a page and the docs. A test of
+  pop-up button, the picker, the toolbar, the site header, the sheet, the transitions
+  between pages, the back button, scrolling within a page and the docs. A test of
   styles also checks that its fixture fits from 320 to 1280 points wide and at the
   largest text sizes. Every docs page found on disk is checked: it loads cleanly,
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
