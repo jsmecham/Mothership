@@ -319,9 +319,11 @@ body > .site-header > a::before {
   max-inline-size: 34em;
 }
 
-/* A bar shown as an example, in the flow of the page. */
+/* A toolbar shown as an example, in the flow of the page. Its scroll edge is
+   drawn against the toolbar itself, not against the window. */
 .toolbar.static {
-  position: static;
+  position: relative;
+  z-index: 0;
 }
 
 .site-footer {
