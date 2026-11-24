@@ -488,6 +488,18 @@ describe('the Reminders example', () => {
     await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('0 of 2 done');
   });
 
+  it('searches its reminders as a person types', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    const showing = () => page.locator('#reminders li:not([hidden])').allTextContents();
+    await page.getByRole('searchbox', { name: 'Search' }).fill('pricing');
+    await expect.poll(async () => (await showing()).length).toBe(1);
+    expect((await showing())[0]).toContain('Review the pricing page');
+    await page.getByRole('searchbox', { name: 'Search' }).fill('nothing like this');
+    await expect.poll(() => page.locator('#reminders-empty').textContent()).toBe('No Results');
+    await page.getByRole('searchbox', { name: 'Search' }).fill('');
+    await expect.poll(async () => (await showing()).length).toBe(4);
+  });
+
   it('leads back to the examples from its first page', async () => {
     const { page } = await pages.open(home);
     await page.locator('.toolbar .back').click();

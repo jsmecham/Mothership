@@ -77,8 +77,8 @@
       <section class="stack" id="markup">
         <h2>Markup</h2>
         <p>
-          The Today list, whole: a toolbar, a list of checkboxes, a switch, a button, a list of
-          links, and a sheet that a button opens by its command.
+          The Today list, whole: a toolbar, a search field, a list of checkboxes, a switch, a
+          button, a list of links, and a sheet that a button opens by its command.
         </p>
         <pre><code id="reminders-markup">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="index.html"&gt;Lists&lt;/a&gt;
@@ -95,6 +95,9 @@
   &lt;h1&gt;Today&lt;/h1&gt;
   &lt;section class="stack"&gt;
     &lt;p class="secondary" id="reminders-status" role="status"&gt;2 of 4 done&lt;/p&gt;
+    &lt;search&gt;
+      &lt;input type="search" id="reminders-search" placeholder="Search" aria-label="Search" /&gt;
+    &lt;/search&gt;
     &lt;ul class="list" id="reminders"&gt;
       &lt;li data-priority="3"&gt;
         &lt;label&gt;Record the walkthrough &lt;input type="checkbox" /&gt;&lt;/label&gt;
@@ -222,18 +225,19 @@
         <h2>JavaScript</h2>
         <p>
           The pages, the back button and the sheet need none of the example's own. This counts the
-          reminders, adds the one a person names in the sheet, and hides or clears the completed
-          ones.
+          reminders, searches them, adds the one a person names in the sheet, and hides or clears
+          the completed ones.
         </p>
-        <pre><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, adds the one
-// named in the sheet where its priority puts it, and hides or clears the
-// completed ones. The library does the rest.
+        <pre><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, searches
+// them, adds the one named in the sheet where its priority puts it, and hides
+// or clears the completed ones. The library does the rest.
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
 const empty = document.getElementById('reminders-empty');
 const clear = /** @type {HTMLButtonElement | null} */ (document.getElementById('clear-completed'));
 const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hide-completed'));
+const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
 const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById('reminder'));
 const form = /** @type {HTMLFormElement | null} */ (document.getElementById('new-reminder-form'));
 
@@ -244,16 +248,21 @@ function refresh() {
   const done = boxes.filter((box) =&gt; box.checked);
   status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
   clear.disabled = done.length === 0;
+  const term = search?.value.trim().toLowerCase() ?? '';
+  let showing = false;
   for (const box of boxes) {
     const row = /** @type {HTMLElement} */ (box.closest('li'));
-    row.hidden = hide.checked &amp;&amp; box.checked;
+    const found = (row.textContent ?? '').toLowerCase().includes(term);
+    row.hidden = !found || (hide.checked &amp;&amp; box.checked);
+    showing ||= !row.hidden;
   }
-  const showing = boxes.some((box) =&gt; !(hide.checked &amp;&amp; box.checked));
   reminders.hidden = !showing;
   empty.hidden = showing;
+  empty.textContent = term ? 'No Results' : 'Nothing left to do.';
 }
 
 document.addEventListener('change', refresh);
+search?.addEventListener('input', refresh);
 
 clear?.addEventListener('click', () =&gt; {
   for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();
