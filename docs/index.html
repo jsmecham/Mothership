@@ -48,11 +48,47 @@
           <div class="point lead platforms">
             <div class="scene" inert>
               <div class="window">
-                <header class="toolbar static"><span class="title">Lists</span></header>
-                <ul class="list">
-                  <li>Today <span class="detail">4</span></li>
-                  <li>Groceries <span class="detail">3</span></li>
-                </ul>
+                <div class="page">
+                  <header class="toolbar static"><span class="title">Lists</span></header>
+                  <ul class="list">
+                    <li>
+                      <a href="examples/reminders/today.html"
+                        >Today <span class="detail">4</span></a
+                      >
+                    </li>
+                    <li>
+                      <a href="examples/reminders/groceries.html"
+                        >Groceries <span class="detail">3</span></a
+                      >
+                    </li>
+                  </ul>
+                </div>
+                <div class="page">
+                  <header class="toolbar static">
+                    <button class="back">Lists</button>
+                    <span class="title">Today</span>
+                    <button class="prominent" aria-label="New Reminder"></button>
+                  </header>
+                  <ul class="list">
+                    <li>
+                      <label>Record the walkthrough <input type="checkbox" /></label>
+                    </li>
+                    <li>
+                      <label>Draft the announcement <input type="checkbox" checked /></label>
+                    </li>
+                    <li>
+                      <label>Review the pricing page <input type="checkbox" checked /></label>
+                    </li>
+                    <li>
+                      <label>Brief the support team <input type="checkbox" /></label>
+                    </li>
+                  </ul>
+                  <ul class="list">
+                    <li>
+                      <label>Hide completed <input type="checkbox" switch role="switch" /></label>
+                    </li>
+                  </ul>
+                </div>
               </div>
               <div class="phone">
                 <header class="toolbar static">
