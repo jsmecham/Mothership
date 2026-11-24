@@ -13,8 +13,10 @@
     <link rel="apple-touch-icon" href="../brand/app-icon-180.png" />
     <link rel="stylesheet" href="../mothership.css" />
     <link rel="stylesheet" href="docs.css" />
+    <link rel="stylesheet" href="examples/reminders/reminders.css" />
     <script type="module" src="site.js"></script>
     <script type="module" src="docs.js"></script>
+    <script type="module" src="examples/reminders/reminders.js"></script>
   </head>
   <body class="grouped">
     <a class="skip-link" href="#content">Skip to Content</a>
@@ -236,9 +238,9 @@
           <div class="playground-stage stack">
             <div class="stack">
               <h3>Today</h3>
-              <p class="secondary" id="todo-status" role="status">2 of 4 done</p>
+              <p class="secondary" id="reminders-status" role="status">2 of 4 done</p>
             </div>
-            <ul class="list" id="todo-tasks">
+            <ul class="list" id="reminders">
               <li data-priority="3">
                 <label>Record the walkthrough <input type="checkbox" /></label>
               </li>
@@ -252,38 +254,43 @@
                 <label>Brief the support team <input type="checkbox" /></label>
               </li>
             </ul>
-            <template id="todo-task">
+            <template id="reminder">
               <li>
                 <label><input type="checkbox" /></label>
               </li>
             </template>
-            <p class="secondary" id="todo-empty" hidden>Nothing left to do.</p>
+            <p class="secondary" id="reminders-empty" hidden>Nothing left to do.</p>
             <ul class="list">
               <li>
                 <label>
                   Hide completed
-                  <input type="checkbox" switch role="switch" id="todo-hide" />
+                  <input type="checkbox" switch role="switch" id="hide-completed" />
                 </label>
               </li>
             </ul>
             <div class="row">
-              <button class="prominent" commandfor="new-task" command="show-modal">
+              <button class="prominent" commandfor="new-reminder" command="show-modal">
                 New Reminder…
               </button>
-              <button class="tinted" id="todo-clear">Clear Completed</button>
+              <button class="tinted" id="clear-completed">Clear Completed</button>
             </div>
-            <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
+            <dialog
+              class="sheet"
+              id="new-reminder"
+              closedby="any"
+              aria-labelledby="new-reminder-title"
+            >
               <header class="toolbar">
-                <button commandfor="new-task" command="request-close">Cancel</button>
-                <h2 id="new-task-title" tabindex="-1" autofocus>New Reminder</h2>
-                <button class="primary" form="new-task-form">Add</button>
+                <button commandfor="new-reminder" command="request-close">Cancel</button>
+                <h2 id="new-reminder-title" tabindex="-1" autofocus>New Reminder</h2>
+                <button class="primary" form="new-reminder-form">Add</button>
               </header>
-              <form method="dialog" class="stack" id="new-task-form">
+              <form method="dialog" class="stack" id="new-reminder-form">
                 <div class="field">
-                  <label for="todo-name">Title</label>
+                  <label for="reminder-name">Title</label>
                   <input
-                    id="todo-name"
-                    name="task"
+                    id="reminder-name"
+                    name="reminder"
                     type="text"
                     placeholder="What needs doing?"
                     autocomplete="off"
@@ -311,7 +318,7 @@
           </div>
         </div>
         <div class="row">
-          <a href="example.html">View the Code</a>
+          <a href="examples/reminders.html">View the Code</a>
         </div>
       </section>
 

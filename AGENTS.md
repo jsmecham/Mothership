@@ -83,14 +83,16 @@ artwork or code.
   them. It is a site to read, not an app: each page opens with the site header, and
   it links the stylesheet and, through `docs/site.js`, only the behaviors it uses, so
   its pages dissolve into one another. `docs/docs.css` and `docs/docs.js` are the
-  site's own and sit outside the library's layers. The site shows one to-do list
-  throughout: the same reminders, in the same states, with the same words, in the
-  overview's first scene, in its playground, on the to-do example's page and in the
-  Reminders example. The scenes that open the overview's points are made of the
-  library's own components, are inert, and move only with the page's scrolling,
-  holding still under reduced motion. `docs/examples/index.html` lists the examples,
-  and `docs/examples/<name>/` holds one: an app of its own, which links the whole
-  library and opens with a toolbar, and whose first page leads back to that list.
+  site's own and sit outside the library's layers. The site shows one list of
+  reminders throughout: the same reminders, in the same states, with the same words,
+  in the overview's first scene and in the Reminders example, whose own styles and
+  JavaScript the overview's playground runs. The scenes that open the overview's
+  points are made of the library's own components, are inert, and move only with the
+  page's scrolling, holding still under reduced motion. `docs/examples/index.html`
+  lists the examples, and each has a page of its own beside it, `docs/examples/<name>.html`, that runs it
+  or opens it and shows the markup, styles and JavaScript it is made of. An example
+  that is an app of its own lives in `docs/examples/<name>/`: it links the whole
+  library and opens with a toolbar, and its first page leads back to the list.
   `404.html`, at the root, is the site's page for an address that leads nowhere; it
   is shown at any address, so it reaches every file by a path from the root.
 - **Nothing generated is committed**, except brand artwork rendered once from its
@@ -123,11 +125,11 @@ is not installed globally. It never touches what ships.
   overview's header waits until its logotype has scrolled away, and a link to a place
   on a docs page travels there. The page for an address that leads nowhere is checked
   the same way at an address no file has, where it answers with a 404 status. The
-  to-do example's page runs the list it describes, and is held to the overview's
-  markup, styles and JavaScript, both in what it runs and in what it shows. The
+  overview's playground runs the Reminders example's own styles and JavaScript. The
   Reminders example is walked through: into a list and back by its back button, a
-  reminder added from its sheet, and out to the list of examples. A page test loads
-  the fixture of its own name in `tests/fixtures`, or a docs page by its path.
+  reminder added from its sheet, and out to the list of examples; its page in the
+  docs is held to the markup, styles and JavaScript it shows. A page test loads the
+  fixture of its own name in `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the
   deployed site answers it.

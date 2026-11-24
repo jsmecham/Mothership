@@ -29,8 +29,9 @@
     <main class="stack" id="content">
       <h1>Today</h1>
       <section class="stack">
+        <p class="secondary" id="reminders-status" role="status">2 of 4 done</p>
         <ul class="list" id="reminders">
-          <li>
+          <li data-priority="3">
             <label>Record the walkthrough <input type="checkbox" /></label>
           </li>
           <li>
@@ -48,6 +49,18 @@
             <label><input type="checkbox" /></label>
           </li>
         </template>
+        <p class="secondary" id="reminders-empty" hidden>Nothing left to do.</p>
+        <ul class="list">
+          <li>
+            <label>
+              Hide completed
+              <input type="checkbox" switch role="switch" id="hide-completed" />
+            </label>
+          </li>
+        </ul>
+        <div class="row">
+          <button class="tinted" id="clear-completed">Clear Completed</button>
+        </div>
       </section>
 
       <section class="stack">
@@ -78,6 +91,21 @@
             required
           />
         </div>
+        <p class="list-header">Priority</p>
+        <ul class="list">
+          <li>
+            <label>None <input type="radio" name="priority" value="0" checked /></label>
+          </li>
+          <li>
+            <label>Low <input type="radio" name="priority" value="1" /></label>
+          </li>
+          <li>
+            <label>Medium <input type="radio" name="priority" value="2" /></label>
+          </li>
+          <li>
+            <label>High <input type="radio" name="priority" value="3" /></label>
+          </li>
+        </ul>
       </form>
     </dialog>
   </body>

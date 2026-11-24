@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A small app built with Mothership: lists of reminders, each a page of its own, and how it is made."
+    />
+    <title>Reminders · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html" aria-current="true">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Reminders</h1>
+        <p class="secondary">
+          A small app across three pages: a page of lists, and a page for each list. Opening a list
+          pushes, its back button pops, and a sheet adds a reminder. The overview runs its Today
+          list.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="reminders/index.html">Open Reminders</a>
+        </div>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#markup">Markup</a></li>
+          <li><a href="#styles">Styles</a></li>
+          <li><a href="#javascript">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="pages">
+        <h2>Pages</h2>
+        <p>
+          Three files in one folder. The page of lists is the folder's index, so the library reads a
+          move from it to a list as going deeper, and the way back as coming up: the pages push and
+          pop with nothing written for it.
+        </p>
+        <pre><code>reminders/
+  index.html      the lists
+  today.html      a list
+  groceries.html  a list</code></pre>
+        <ul>
+          <li>
+            Each page links the library's stylesheet and its JavaScript, and nothing else of it.
+          </li>
+          <li>
+            A list's back button is a link to the page of lists. Where a person came from another
+            page, it takes that page's name and returns to it.
+          </li>
+          <li>A move between the two lists dissolves: neither is beneath the other.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="markup">
+        <h2>Markup</h2>
+        <p>
+          The Today list, whole: a toolbar, a list of checkboxes, a switch, a button, a list of
+          links, and a sheet that a button opens by its command.
+        </p>
+        <pre><code id="reminders-markup">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="index.html"&gt;Lists&lt;/a&gt;
+  &lt;span class="title"&gt;Today&lt;/span&gt;
+  &lt;button
+    class="prominent"
+    commandfor="new-reminder"
+    command="show-modal"
+    aria-label="New Reminder"
+  &gt;&lt;/button&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1&gt;Today&lt;/h1&gt;
+  &lt;section class="stack"&gt;
+    &lt;p class="secondary" id="reminders-status" role="status"&gt;2 of 4 done&lt;/p&gt;
+    &lt;ul class="list" id="reminders"&gt;
+      &lt;li data-priority="3"&gt;
+        &lt;label&gt;Record the walkthrough &lt;input type="checkbox" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Draft the announcement &lt;input type="checkbox" checked /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Review the pricing page &lt;input type="checkbox" checked /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Brief the support team &lt;input type="checkbox" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;template id="reminder"&gt;
+      &lt;li&gt;
+        &lt;label&gt;&lt;input type="checkbox" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/template&gt;
+    &lt;p class="secondary" id="reminders-empty" hidden&gt;Nothing left to do.&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          Hide completed
+          &lt;input type="checkbox" switch role="switch" id="hide-completed" /&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="row"&gt;
+      &lt;button class="tinted" id="clear-completed"&gt;Clear Completed&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Other lists&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;&lt;a href="groceries.html"&gt;Groceries&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="list-footer"&gt;A move between two lists dissolves: neither is beneath the other.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
+  &lt;header class="toolbar"&gt;
+    &lt;button commandfor="new-reminder" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;h2 id="new-reminder-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
+    &lt;button class="primary" form="new-reminder-form"&gt;Add&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;form method="dialog" class="stack" id="new-reminder-form"&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="reminder-name"&gt;Title&lt;/label&gt;
+      &lt;input
+        id="reminder-name"
+        name="reminder"
+        type="text"
+        placeholder="What needs doing?"
+        autocomplete="off"
+        enterkeyhint="done"
+        required
+      /&gt;
+    &lt;/div&gt;
+    &lt;p class="list-header"&gt;Priority&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;
+        &lt;label&gt;None &lt;input type="radio" name="priority" value="0" checked /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Low &lt;input type="radio" name="priority" value="1" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Medium &lt;input type="radio" name="priority" value="2" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;High &lt;input type="radio" name="priority" value="3" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="styles">
+        <h2>Styles</h2>
+        <p>
+          The library draws everything but the plus and the marks of priority, which are the
+          example's own.
+        </p>
+        <pre><code id="reminders-styles">/* The Reminders example's own styles. The library does the rest. */
+
+/* The button that makes a new reminder: a circle, with a plus drawn as two
+   strokes so it sits at the exact center. */
+.toolbar &gt; [aria-label='New Reminder'] {
+  padding: 0;
+}
+
+.toolbar &gt; [aria-label='New Reminder']::before {
+  content: '';
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 0.15rem no-repeat,
+    linear-gradient(currentColor 0 0) center / 0.15rem 100% no-repeat;
+}
+
+/* A reminder's priority, marked before its name. The mark and the name sit
+   together, and the checkbox keeps the trailing edge. */
+#reminders label {
+  justify-content: flex-start;
+  gap: 0.35em;
+}
+
+#reminders input {
+  margin-inline-start: auto;
+}
+
+#reminders [data-priority] label::before {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#reminders [data-priority='1'] label::before {
+  content: '!';
+}
+
+#reminders [data-priority='2'] label::before {
+  content: '!!';
+}
+
+#reminders [data-priority='3'] label::before {
+  content: '!!!';
+}</code></pre>
+      </section>
+
+      <section class="stack" id="javascript">
+        <h2>JavaScript</h2>
+        <p>
+          The pages, the back button and the sheet need none of the example's own. This counts the
+          reminders, adds the one a person names in the sheet, and hides or clears the completed
+          ones.
+        </p>
+        <pre><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, adds the one
+// named in the sheet where its priority puts it, and hides or clears the
+// completed ones. The library does the rest.
+
+const reminders = document.getElementById('reminders');
+const status = document.getElementById('reminders-status');
+const empty = document.getElementById('reminders-empty');
+const clear = /** @type {HTMLButtonElement | null} */ (document.getElementById('clear-completed'));
+const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hide-completed'));
+const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById('reminder'));
+const form = /** @type {HTMLFormElement | null} */ (document.getElementById('new-reminder-form'));
+
+/** Bring the count, the empty state and the rows in line with the reminders. */
+function refresh() {
+  if (!reminders || !status || !empty || !clear || !hide) return;
+  const boxes = [...reminders.querySelectorAll('input')];
+  const done = boxes.filter((box) =&gt; box.checked);
+  status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
+  clear.disabled = done.length === 0;
+  for (const box of boxes) {
+    const row = /** @type {HTMLElement} */ (box.closest('li'));
+    row.hidden = hide.checked &amp;&amp; box.checked;
+  }
+  const showing = boxes.some((box) =&gt; !(hide.checked &amp;&amp; box.checked));
+  reminders.hidden = !showing;
+  empty.hidden = showing;
+}
+
+document.addEventListener('change', refresh);
+
+clear?.addEventListener('click', () =&gt; {
+  for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();
+  refresh();
+});
+
+form?.addEventListener('submit', () =&gt; {
+  const data = new FormData(form);
+  const value = data.get('reminder');
+  const name = typeof value === 'string' ? value.trim() : '';
+  const priority = Number(data.get('priority'));
+  const row = template?.content.firstElementChild?.cloneNode(true);
+  if (!name || !reminders || !(row instanceof HTMLElement)) return;
+  if (priority) row.dataset.priority = String(priority);
+  row.querySelector('label')?.prepend(`${name} `);
+  // A reminder goes below those that matter as much or more, and above the rest.
+  const below = [...reminders.children].find(
+    (other) =&gt; Number(/** @type {HTMLElement} */ (other).dataset.priority ?? 0) &lt; priority,
+  );
+  reminders.insertBefore(row, below ?? null);
+  form.reset();
+  refresh();
+});
+
+refresh();</code></pre>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

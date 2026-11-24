@@ -379,21 +379,6 @@
   opacity: 0;
 }
 
-/* The button that makes a new reminder: a circle, with a plus drawn as two
-   strokes so it sits at the exact center, which a typed plus does not. */
-.point .scene [aria-label='New Reminder'] {
-  padding: 0;
-}
-
-.point .scene [aria-label='New Reminder']::before {
-  content: '';
-  inline-size: 1.15rem;
-  block-size: 1.15rem;
-  background:
-    linear-gradient(currentColor 0 0) center / 100% 0.15rem no-repeat,
-    linear-gradient(currentColor 0 0) center / 0.15rem 100% no-repeat;
-}
-
 /* As the page scrolls, the plus is pressed, darkening and giving as a button
    does under a finger, and the sheet rises. It follows the page's own
    scrolling from the top, so a page just opened always shows the list at rest,
@@ -1023,34 +1008,6 @@ section[id] {
 
 .playground-options input[value='indigo'] {
   --swatch: var(--indigo);
-}
-
-/* A task's priority, marked before its name as a reminder app marks it. The
-   mark and the name sit together, and the checkbox keeps the trailing edge. */
-#todo-tasks label {
-  justify-content: flex-start;
-  gap: 0.35em;
-}
-
-#todo-tasks input {
-  margin-inline-start: auto;
-}
-
-#todo-tasks [data-priority] label::before {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-#todo-tasks [data-priority='1'] label::before {
-  content: '!';
-}
-
-#todo-tasks [data-priority='2'] label::before {
-  content: '!!';
-}
-
-#todo-tasks [data-priority='3'] label::before {
-  content: '!!!';
 }
 
 /* Wide viewports. A window with room to spare sets things side by side: the
