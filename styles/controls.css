@@ -116,7 +116,12 @@
       [type='search'],
       [type='tel'],
       [type='url'],
-      [type='number']
+      [type='number'],
+      [type='date'],
+      [type='time'],
+      [type='datetime-local'],
+      [type='month'],
+      [type='week']
     ),
     textarea,
     select
@@ -572,6 +577,76 @@
     border-radius: var(--radius-small);
     background-color: transparent;
     color: var(--label-secondary);
+  }
+
+  /* Picker. The native date and time inputs, compact: a field as wide as the
+     value it shows. The calendar or the wheels it opens are the browser's own. */
+
+  :where(
+    input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
+  ) {
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    /* Numbers of one width, so the field keeps its size as the value changes. */
+    font-variant-numeric: tabular-nums;
+
+    /* The button some browsers draw to open the calendar sits close to the value. */
+    &::-webkit-calendar-picker-indicator {
+      margin-inline-start: var(--space-1);
+      padding: 0;
+    }
+  }
+
+  /* In a list row a picker is a filled capsule at the row's trailing edge, shorter
+     than the row. Two in one row sit side by side, as a date and a time do. */
+  :where(.list > *)
+    :where(
+      input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
+    ) {
+    /* One height, set outright: a browser gives the value inside a height of its
+       own, which would make the capsule as tall as the row. */
+    box-sizing: border-box;
+    block-size: calc(1lh + var(--space-3));
+    min-block-size: 0;
+    /* Tucked into the row far enough to leave the capsule the room above and
+       below that the system's has, in a row a little taller than one of text. */
+    margin-block: calc(-1 * var(--space-1));
+    padding-block: 0;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
+    background-color: var(--fill);
+  }
+
+  /* The first picker in a row takes the room the label leaves, so the pickers
+     keep together at the trailing edge. */
+  :where(.list > *, .list > * > label)
+    > :where(
+      input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
+    ):first-of-type {
+    margin-inline-start: auto;
+  }
+
+  /* Where a row has no room for its label and its pickers side by side, the
+     pickers go beneath the label, still at the trailing edge. */
+  :where(.list > *, .list > * > label):has(
+    > input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
+  ) {
+    flex-wrap: wrap;
+    /* Room between lines, over the margins that tuck a picker into its row. */
+    row-gap: calc(2 * var(--space-2));
+  }
+
+  /* A row of several pickers names them in a span, which keeps the leading edge
+     while each line of pickers keeps the trailing one. */
+  :where(.list > *):has(
+    > input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
+  ) {
+    justify-content: flex-end;
+
+    & > :where(span:first-child) {
+      margin-inline-end: auto;
+    }
   }
 
   /* Slider. The native range input, drawn as a track with a capsule for a thumb. The

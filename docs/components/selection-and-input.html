@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#text-fields">Text fields</a></li>
           <li><a href="#toggles">Toggles</a></li>
+          <li><a href="#pickers">Pickers</a></li>
           <li><a href="#segmented-controls">Segmented controls</a></li>
           <li><a href="#sliders">Sliders</a></li>
         </ul>
@@ -128,6 +129,52 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/toggles">toggles</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="pickers">
+        <h2>Pickers</h2>
+        <p>
+          A picker is a native date or time input: a compact field that shows its value and opens
+          the browser's own calendar or wheels. In a list row it is a capsule at the trailing edge.
+        </p>
+        <ul class="list">
+          <li>
+            <label>Due <input type="date" value="2026-11-24" /></label>
+          </li>
+          <li>
+            <span>Starts</span>
+            <input type="date" value="2026-11-24" aria-label="Start date" />
+            <input type="time" value="09:00" step="900" aria-label="Start time" />
+          </li>
+        </ul>
+        <pre><code>&lt;li&gt;
+  &lt;label&gt;Due &lt;input type="date" value="2026-11-24" /&gt;&lt;/label&gt;
+&lt;/li&gt;
+&lt;li&gt;
+  &lt;span&gt;Starts&lt;/span&gt;
+  &lt;input type="date" value="2026-11-24" aria-label="Start date" /&gt;
+  &lt;input type="time" value="09:00" step="900" aria-label="Start time" /&gt;
+&lt;/li&gt;</code></pre>
+        <ul>
+          <li>Keep the picker in place, beside what it sets, instead of on a page of its own.</li>
+          <li>
+            A date and a time that belong together share a row: a <code>span</code> names the row,
+            and each picker has its own <code>aria-label</code>.
+          </li>
+          <li>
+            Ask for no finer a time than is needed: <code>step</code> sets the interval between
+            minutes.
+          </li>
+          <li>
+            For a short list of choices that are not dates, use a
+            <a href="menus-and-actions.html#pop-up-buttons">pop-up button</a>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/pickers">pickers</a
           >.
         </p>
       </section>
