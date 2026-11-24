@@ -38,6 +38,26 @@ describe('a search field', () => {
     expect(await style(page, '#search', 'background-position')).not.toContain('100%');
   });
 
+  it('rests on glass in a toolbar, beside a pop-up button that does the same', async () => {
+    const { page } = await pages.open('search-field');
+    for (const control of ['#in-toolbar', '#scope']) {
+      expect(await style(page, control, 'backdrop-filter')).not.toBe('none');
+      expect(await style(page, control, 'background-color')).not.toBe(
+        await style(page, '#search', 'background-color'),
+      );
+      expect((await box(page, control)).height).toBe(44);
+    }
+    expect(await style(page, '#search', 'backdrop-filter')).toBe('none');
+    // On glass the magnifying glass is as dark as the text.
+    expect(await style(page, '#in-toolbar', '--glyph')).toBe(await style(page, 'body', '--label'));
+    expect(await style(page, '#search', '--glyph')).not.toBe(await style(page, 'body', '--label'));
+    // The field takes the room the pop-up button leaves.
+    const field = await box(page, '#in-toolbar');
+    const scope = await box(page, '#scope');
+    expect(field.width).toBeGreaterThan(scope.width);
+    expect(field.right).toBeLessThanOrEqual(scope.left);
+  });
+
   it('never sets its text below 16px', async () => {
     const { page } = await pages.open('search-field');
     expect(parseFloat(await style(page, '#search', 'font-size'))).toBeGreaterThanOrEqual(16);

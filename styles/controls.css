@@ -402,6 +402,9 @@
      the width equally. */
 
   :where(.segmented) {
+    /* The surface of the chosen segment, which a toolbar draws its own way. */
+    --segmented-surface: light-dark(var(--background-elevated), var(--gray-2));
+    --segmented-shadow: 0 1px 4px var(--shadow-color);
     /* The room between the track's edge and the chosen segment. */
     --segmented-inset: 2px;
 
@@ -453,8 +456,8 @@
     }
 
     & > :where(label):has(:checked) {
-      background: light-dark(var(--background-elevated), var(--gray-2));
-      box-shadow: 0 1px 4px var(--shadow-color);
+      background: var(--segmented-surface);
+      box-shadow: var(--segmented-shadow);
 
       @media (forced-colors: active) {
         background: SelectedItem;
@@ -477,8 +480,8 @@
           position-anchor: --segmented-choice;
           inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
           border-radius: var(--control-radius);
-          background: light-dark(var(--background-elevated), var(--gray-2));
-          box-shadow: 0 1px 4px var(--shadow-color);
+          background: var(--segmented-surface);
+          box-shadow: var(--segmented-shadow);
           transition: inset var(--duration) var(--ease);
         }
 

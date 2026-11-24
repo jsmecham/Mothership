@@ -122,6 +122,50 @@
       }
     }
 
+    /* A search field, a pop-up button and a segmented control in a toolbar rest
+       on glass as its buttons do. A toolbar with a search field is one row in
+       which the field takes the room its other items leave. */
+    &:has(> :where(search)) {
+      display: flex;
+    }
+
+    & > :where(search) {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    & :where(input[type='search'], select, .segmented) {
+      min-block-size: 44px;
+      background-color: var(--glass);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        inset 0 0 0 var(--separator-width) var(--glass-edge),
+        var(--shadow-glass);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      backdrop-filter: var(--glass-backdrop);
+    }
+
+    & :where(select) {
+      inline-size: auto;
+      border-radius: var(--radius-full);
+    }
+
+    /* A segmented control on glass has smaller labels and more room around its
+       chosen segment, which is set into the track, darker than it, where among
+       content it is raised and lighter. */
+    & :where(.segmented) {
+      --segmented-inset: 4px;
+      --segmented-surface: light-dark(var(--fill), rgb(0 0 0 / 0.4));
+      --segmented-shadow: none;
+
+      font-size: min(var(--text-subheadline-size), 1.375 * 15px);
+    }
+
+    /* On glass the magnifying glass is as dark as the text a person types. */
+    & :where(input[type='search']) {
+      --glyph: var(--label);
+    }
+
     & > :where(button, .button):where(.prominent, .primary) {
       background: var(--accent);
       color: var(--accent-label);

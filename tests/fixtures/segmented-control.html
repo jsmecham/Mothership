@@ -8,6 +8,14 @@
     <link rel="stylesheet" href="../../mothership.css" />
   </head>
   <body class="grouped">
+    <header class="toolbar">
+      <button aria-label="Close">Close</button>
+      <div class="segmented" id="in-toolbar" role="radiogroup" aria-label="Kind">
+        <label><input type="radio" name="kind" checked /> Event</label>
+        <label><input type="radio" name="kind" /> Reminder</label>
+      </div>
+      <button class="primary">Add</button>
+    </header>
     <main class="stack">
       <div class="segmented" id="priority" role="radiogroup" aria-label="Priority">
         <label id="none"><input type="radio" name="priority" value="0" checked /> None</label>
