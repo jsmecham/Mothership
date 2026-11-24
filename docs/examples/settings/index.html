@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An example app built with Mothership: a page of settings, each made with a native control."
+    />
+    <title>Settings · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="../index.html">Examples</a>
+      <span class="title">Settings</span>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Settings</h1>
+
+      <section class="stack">
+        <p class="list-header">Appearance</p>
+        <div class="segmented" role="radiogroup" aria-label="Appearance">
+          <label><input type="radio" name="appearance" value="" checked /> System</label>
+          <label><input type="radio" name="appearance" value="light" /> Light</label>
+          <label><input type="radio" name="appearance" value="dark" /> Dark</label>
+        </div>
+        <ul class="list">
+          <li>
+            <label>
+              Accent
+              <select name="accent">
+                <option value="">Blue</option>
+                <option value="green">Green</option>
+                <option value="orange">Orange</option>
+                <option value="red">Red</option>
+                <option value="pink">Pink</option>
+                <option value="purple">Purple</option>
+                <option value="indigo">Indigo</option>
+              </select>
+            </label>
+          </li>
+          <li>
+            <label>Highlight color <input type="color" name="highlight" value="#ffcc00" /></label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack">
+        <div class="field">
+          <label for="text-size">Text size</label>
+          <input id="text-size" name="text-size" type="range" min="14" max="22" value="17" />
+          <p class="hint">Everything on this page follows as the slider moves.</p>
+        </div>
+      </section>
+
+      <section class="stack">
+        <p class="list-header">Notifications</p>
+        <ul class="list">
+          <li>
+            <label>
+              Allow notifications
+              <input type="checkbox" switch role="switch" name="notifications" checked />
+            </label>
+          </li>
+          <li>
+            <label>
+              Daily summary <input type="time" name="summary" value="09:00" step="900" />
+            </label>
+          </li>
+          <li>
+            <label>
+              Sound
+              <select name="sound">
+                <option>Chime</option>
+                <option>Note</option>
+                <option>Pulse</option>
+                <option>None</option>
+              </select>
+            </label>
+          </li>
+        </ul>
+        <p class="list-footer">The daily summary arrives at the time set here.</p>
+      </section>
+
+      <section class="stack">
+        <ul class="list">
+          <li>Version <span class="detail">1.0</span></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

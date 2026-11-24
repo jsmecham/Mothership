@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { startPages } from '#support/pages.js';
+import { startPages, style } from '#support/pages.js';
 
 /** Every docs page, by its path from the repository root. */
 const docs = readdirSync('docs', { recursive: true, encoding: 'utf8' })
@@ -504,5 +504,77 @@ describe('the Reminders example', () => {
     const { page } = await pages.open(home);
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/docs/examples/index.html');
+  });
+});
+
+describe('the Settings example', () => {
+  const app = 'docs/examples/settings/index.html';
+
+  it('has a page in the docs that shows the markup and JavaScript it runs', () => {
+    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
+    /** Markup without the line breaks and indentation a formatter chooses. */
+    const shape = (/** @type {string} */ html) =>
+      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+    /** The text a code sample shows, from its place in the page's source. */
+    const shown = (/** @type {string} */ id) => {
+      const [, code = ''] =
+        read('docs/examples/settings.html').match(
+          new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`),
+        ) ?? [];
+      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    };
+    const [, body = ''] =
+      read(app).match(/(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+
+    expect(body).not.toBe('');
+    expect(shape(shown('settings-markup'))).toBe(shape(body));
+    expect(shown('settings-javascript').trim()).toBe(
+      read('docs/examples/settings/settings.js').trim(),
+    );
+  });
+
+  it('opens from its page in the docs', async () => {
+    const { page } = await pages.open('docs/examples/settings.html');
+    await page.getByRole('link', { name: 'Open Settings' }).click();
+    await page.waitForURL('**/examples/settings/index.html');
+  });
+
+  it('leads back to the examples', async () => {
+    const { page } = await pages.open(app);
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/docs/examples/index.html');
+  });
+
+  it('applies the appearance and the accent as they are chosen', async () => {
+    const { page, problems } = await pages.open(app);
+    const ground = () => style(page, 'body', 'background-color');
+    const light = await ground();
+    await page.getByRole('radio', { name: 'Dark' }).check();
+    await expect.poll(ground).not.toBe(light);
+    await page.getByRole('radio', { name: 'Light' }).check();
+    await expect.poll(ground).toBe(light);
+
+    const accent = () => style(page, 'body', '--accent');
+    const blue = await accent();
+    await page.getByRole('combobox', { name: 'Accent' }).selectOption('Green');
+    await expect.poll(accent).not.toBe(blue);
+    await page.getByRole('combobox', { name: 'Accent' }).selectOption('Blue');
+    await expect.poll(accent).toBe(blue);
+    expect(problems).toEqual([]);
+  });
+
+  it('sets the size of the text as its slider moves', async () => {
+    const { page } = await pages.open(app);
+    const size = () => style(page, 'h1', 'font-size');
+    const before = parseFloat(await size());
+    await page.getByRole('slider', { name: 'Text size' }).fill('22');
+    await expect.poll(async () => parseFloat(await size())).toBeGreaterThan(before);
+  });
+
+  it('turns off what depends on a switch that is off', async () => {
+    const { page } = await pages.open(app);
+    await page.getByRole('switch', { name: 'Allow notifications' }).uncheck();
+    await expect.poll(() => page.locator('[name="summary"]').isDisabled()).toBe(true);
+    await expect.poll(() => page.locator('[name="sound"]').isDisabled()).toBe(true);
   });
 });
