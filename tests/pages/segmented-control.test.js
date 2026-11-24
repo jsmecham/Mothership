@@ -1,0 +1,108 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { box, desktop, overflowing, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+describe('a segmented control', () => {
+  it('gives its segments equal widths, in one row as tall as a button', async () => {
+    const { page, problems } = await pages.open('segmented-control');
+    const segments = await Promise.all(
+      ['#none', '#low', '#medium', '#high'].map((segment) => box(page, segment)),
+    );
+    expect(new Set(segments.map((segment) => segment.width)).size).toBe(1);
+    expect(new Set(segments.map((segment) => segment.top)).size).toBe(1);
+    expect((await box(page, '#priority')).height).toBe((await box(page, '#button')).height);
+    expect(problems).toEqual([]);
+  });
+
+  it('centers a label in its segment, however tall the segment is', async () => {
+    const { page } = await pages.open('segmented-control');
+    const segment = await box(page, '#tall');
+    // The words alone: the radio button covers the whole segment.
+    const text = await page.evaluate(() => {
+      const label = /** @type {HTMLElement} */ (document.getElementById('tall'));
+      const range = document.createRange();
+      range.selectNodeContents(/** @type {Node} */ (label.lastChild));
+      const { left, right, top, bottom, height } = range.getBoundingClientRect();
+      return { left, right, top, bottom, height };
+    });
+    expect(segment.height).toBeGreaterThan(text.height + 8);
+    // Within the room a line leaves above and below its letters.
+    expect(Math.abs(text.top - segment.top - (segment.bottom - text.bottom))).toBeLessThan(2);
+    expect(Math.abs(text.left - segment.left - (segment.right - text.right))).toBeLessThan(2);
+  });
+
+  it('raises one surface beneath the chosen segment, which slides to the next choice', async () => {
+    const { page } = await pages.open('segmented-control');
+    /** Where the raised surface is, measured from the control's own edge. */
+    const surface = () =>
+      page.evaluate(() => {
+        const control = /** @type {HTMLElement} */ (document.getElementById('priority'));
+        const style = getComputedStyle(control, '::before');
+        return {
+          left: control.getBoundingClientRect().left + parseFloat(style.left),
+          width: parseFloat(style.width),
+          raised: style.boxShadow !== 'none',
+        };
+      });
+    const none = await box(page, '#none');
+    const medium = await box(page, '#medium');
+    const rest = await surface();
+    expect(rest.raised).toBe(true);
+    expect(rest.left).toBeCloseTo(none.left, 0);
+    expect(rest.width).toBeCloseTo(none.width, 0);
+
+    await page.getByRole('radio', { name: 'Medium' }).check();
+    // On its way, the surface is between the two segments.
+    await expect
+      .poll(async () => {
+        const { left } = await surface();
+        return left > none.left + 1 && left < medium.left - 1;
+      })
+      .toBe(true);
+    await expect.poll(async () => Math.round((await surface()).left)).toBe(Math.round(medium.left));
+    // The segments themselves stay flat.
+    expect(await style(page, '#medium', 'box-shadow')).toBe('none');
+  });
+
+  it('moves the surface at once under reduced motion', async () => {
+    const { page } = await pages.open('segmented-control', { reducedMotion: 'reduce' });
+    const duration = await page.evaluate(() => {
+      const control = /** @type {HTMLElement} */ (document.getElementById('priority'));
+      return parseFloat(getComputedStyle(control, '::before').transitionDuration);
+    });
+    expect(duration).toBeLessThan(0.01);
+  });
+
+  it('takes a tap anywhere in a segment', async () => {
+    const { page } = await pages.open('segmented-control');
+    const high = await box(page, '#high');
+    await page.touchscreen.tap(high.right - 4, high.top + high.height / 2);
+    expect(await page.getByRole('radio', { name: 'High' }).isChecked()).toBe(true);
+  });
+
+  it('moves the choice with the arrow keys, and shows where focus is', async () => {
+    const { page } = await pages.open('segmented-control');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('ArrowRight');
+    expect(await page.getByRole('radio', { name: 'Low' }).isChecked()).toBe(true);
+    expect(await style(page, '#low', 'outline-style')).toBe('solid');
+    expect(await style(page, '#none', 'outline-style')).toBe('none');
+  });
+
+  it('follows the control size around it', async () => {
+    const { page } = await pages.open('segmented-control', desktop);
+    expect((await box(page, '#range')).height).toBeLessThan((await box(page, '#priority')).height);
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'segmented-control')).toEqual([]);
+  });
+});
