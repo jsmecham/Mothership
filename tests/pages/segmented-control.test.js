@@ -81,6 +81,46 @@ describe('a segmented control', () => {
     expect(duration).toBeLessThan(0.01);
   });
 
+  it('sets the chosen segment into the glass of a toolbar, where among content it is raised', async () => {
+    const surface = (
+      /** @type {import('playwright').Page} */ page,
+      /** @type {string} */ control,
+    ) =>
+      page.evaluate((control) => {
+        const element = /** @type {HTMLElement} */ (document.querySelector(control));
+        const style = getComputedStyle(element, '::before');
+        return { color: style.backgroundColor, shadow: style.boxShadow };
+      }, control);
+
+    for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
+      const { page } = await pages.open('segmented-control', { colorScheme });
+      expect(await style(page, '#in-toolbar', 'backdrop-filter')).not.toBe('none');
+      const set = await surface(page, '#in-toolbar');
+      const raised = await surface(page, '#priority');
+      expect(set.color).not.toBe(raised.color);
+      expect(set.shadow).toBe('none');
+      expect(raised.shadow).not.toBe('none');
+    }
+  });
+
+  it('keeps every label at one weight, so choosing a segment moves none', async () => {
+    const { page } = await pages.open('segmented-control');
+    expect(await style(page, '#none', 'font-weight')).toBe(
+      await style(page, '#low', 'font-weight'),
+    );
+  });
+
+  it('gives its chosen segment more room, and its labels less size, on glass', async () => {
+    const { page } = await pages.open('segmented-control');
+    expect(parseFloat(await style(page, '#in-toolbar', 'padding-top'))).toBeGreaterThan(
+      parseFloat(await style(page, '#priority', 'padding-top')),
+    );
+    expect(parseFloat(await style(page, '#in-toolbar', 'font-size'))).toBeLessThan(
+      parseFloat(await style(page, '#priority', 'font-size')),
+    );
+    expect((await box(page, '#in-toolbar')).height).toBe(44);
+  });
+
   it('takes a tap anywhere in a segment', async () => {
     const { page } = await pages.open('segmented-control');
     const high = await box(page, '#high');
@@ -90,7 +130,14 @@ describe('a segmented control', () => {
 
   it('moves the choice with the arrow keys, and shows where focus is', async () => {
     const { page } = await pages.open('segmented-control');
-    await page.keyboard.press('Tab');
+    // Tab reaches the control once, at its chosen segment.
+    while (
+      !(await page
+        .getByRole('radio', { name: 'None' })
+        .evaluate((radio) => radio.matches(':focus')))
+    ) {
+      await page.keyboard.press('Tab');
+    }
     await page.keyboard.press('ArrowRight');
     expect(await page.getByRole('radio', { name: 'Low' }).isChecked()).toBe(true);
     expect(await style(page, '#low', 'outline-style')).toBe('solid');
