@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Text fields, toggles and segmented controls: the native inputs, with the markup for each and the guidance it follows."
+      content="Controls for choosing and entering: the native inputs, with the markup for each and the guidance it follows."
     />
     <title>Selection and Input · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Selection and Input</h1>
         <p class="secondary">
-          Text fields, toggles and segmented controls: the native inputs, with the markup for each
-          and the guidance it follows.
+          Controls for choosing and entering: the native inputs, with the markup for each and the
+          guidance it follows.
         </p>
       </section>
 
@@ -43,6 +43,7 @@
           <li><a href="#text-fields">Text fields</a></li>
           <li><a href="#toggles">Toggles</a></li>
           <li><a href="#segmented-controls">Segmented controls</a></li>
+          <li><a href="#sliders">Sliders</a></li>
         </ul>
       </nav>
 
@@ -165,6 +166,40 @@
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
             >segmented controls</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="sliders">
+        <h2>Sliders</h2>
+        <p>A slider is the native range input: a track filled with the accent up to its thumb.</p>
+        <div class="field">
+          <label for="text-size">Text size</label>
+          <input id="text-size" type="range" min="12" max="24" value="17" />
+        </div>
+        <pre><code>&lt;div class="field"&gt;
+  &lt;label for="text-size"&gt;Text size&lt;/label&gt;
+  &lt;input id="text-size" type="range" min="12" max="24" value="17" /&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Keep the least value at the leading edge and the greatest at the trailing edge. A
+            right-to-left page mirrors the slider with everything else.
+          </li>
+          <li>Show what the value does as the thumb moves, where it can be shown.</li>
+          <li>
+            Where the exact value matters, set a number field beside the slider and keep the two in
+            step.
+          </li>
+          <li>Give the slider a label that says what it adjusts.</li>
+          <li>
+            The library's JavaScript rounds the ends of the track. The slider works the same without
+            it.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/sliders">sliders</a
           >.
         </p>
       </section>

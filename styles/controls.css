@@ -514,6 +514,121 @@
     }
   }
 
+  /* Slider. The native range input, drawn as a track with a capsule for a thumb. The
+     thumb draws the track as well, as an image of its own border that reaches
+     far to either side: filled with the accent up to the thumb, and plain
+     beyond it. The slider clips what runs past its ends. */
+
+  :where(input[type='range']) {
+    --slider-track: 0.375rem;
+    --slider-thumb: 1.5rem;
+    --slider-fill: 90deg;
+
+    appearance: none;
+    inline-size: 100%;
+    block-size: max(var(--slider-thumb) + 0.5rem, var(--target-size));
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-small);
+    background: none;
+    touch-action: pan-y;
+
+    &:dir(rtl) {
+      --slider-fill: 270deg;
+    }
+
+    &::-webkit-slider-runnable-track {
+      block-size: var(--slider-thumb);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: calc(var(--slider-thumb) * 1.5);
+      block-size: var(--slider-thumb);
+      border-radius: var(--radius-full);
+      border-image: linear-gradient(var(--slider-fill), var(--accent) 50%, var(--fill) 0) 0 1 /
+        calc(50% - var(--slider-track) / 2) 100vw / 0 100vw;
+      background: #fff;
+      box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 0.08),
+        0 1px 4px var(--shadow-color);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: calc(var(--slider-thumb) * 1.5);
+      block-size: var(--slider-thumb);
+      border: 0;
+      border-radius: var(--radius-full);
+      border-image: linear-gradient(var(--slider-fill), var(--accent) 50%, var(--fill) 0) 0 1 /
+        calc(50% - var(--slider-track) / 2) 100vw / 0 100vw;
+      background: #fff;
+      box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 0.08),
+        0 1px 4px var(--shadow-color);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+      overflow: visible;
+    }
+  }
+
+  /* A slider that knows how far along its thumb is, from the library's
+     JavaScript, draws its own track: a capsule filled to the middle of the
+     thumb. The thumb is then only a thumb, and nothing is clipped. */
+  :where(input[type='range'][style*='--slider-value']) {
+    --slider-along: calc(
+      var(--slider-thumb) * 0.75 + var(--slider-value) * (100% - var(--slider-thumb) * 1.5)
+    );
+
+    overflow: visible;
+
+    &::-webkit-slider-runnable-track {
+      block-size: var(--slider-track);
+      border-radius: var(--radius-full);
+      background: linear-gradient(
+        var(--slider-fill),
+        var(--accent) var(--slider-along),
+        var(--fill) 0
+      );
+    }
+
+    &::-webkit-slider-thumb {
+      margin-block-start: calc((var(--slider-track) - var(--slider-thumb)) / 2);
+      border-image: none;
+    }
+
+    &::-moz-range-track {
+      block-size: var(--slider-track);
+      border-radius: var(--radius-full);
+      background: linear-gradient(
+        var(--slider-fill),
+        var(--accent) var(--slider-along),
+        var(--fill) 0
+      );
+    }
+
+    &::-moz-range-thumb {
+      border-image: none;
+    }
+
+    @media (forced-colors: active) {
+      &::-webkit-slider-runnable-track {
+        background: none;
+      }
+
+      &::-moz-range-track {
+        background: none;
+      }
+    }
+  }
+
   /* A control at the end of a list row sits inside the row's height, so a row
      with a switch is no taller than one without. */
   :where(.list > *) :where(input:is([type='checkbox'], [type='radio']), button, select) {
