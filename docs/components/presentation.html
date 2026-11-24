@@ -41,15 +41,15 @@
           on a phone, and sits in the center on a larger screen.
         </p>
         <div class="row">
-          <button commandfor="new-task" command="show-modal">New Task…</button>
+          <button commandfor="new-task" command="show-modal">New Reminder…</button>
           <button commandfor="lists" command="show-modal">Move to a List…</button>
         </div>
-        <pre><code>&lt;button commandfor="new-task" command="show-modal"&gt;New Task…&lt;/button&gt;
+        <pre><code>&lt;button commandfor="new-task" command="show-modal"&gt;New Reminder…&lt;/button&gt;
 
 &lt;dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title"&gt;
   &lt;header class="toolbar"&gt;
     &lt;button commandfor="new-task" command="request-close"&gt;Cancel&lt;/button&gt;
-    &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Task&lt;/h2&gt;
+    &lt;h2 id="new-task-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
     &lt;button class="primary" form="new-task-form"&gt;Add&lt;/button&gt;
   &lt;/header&gt;
   &lt;form method="dialog" id="new-task-form"&gt;…&lt;/form&gt;
@@ -103,12 +103,12 @@
     <dialog class="sheet" id="new-task" closedby="any" aria-labelledby="new-task-title">
       <header class="toolbar">
         <button commandfor="new-task" command="request-close">Cancel</button>
-        <h2 id="new-task-title" tabindex="-1" autofocus>New Task</h2>
+        <h2 id="new-task-title" tabindex="-1" autofocus>New Reminder</h2>
         <button class="primary" form="new-task-form">Add</button>
       </header>
       <form method="dialog" class="stack" id="new-task-form">
         <div class="field">
-          <label for="task-name">Task</label>
+          <label for="task-name">Title</label>
           <input
             id="task-name"
             type="text"

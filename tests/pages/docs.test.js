@@ -123,7 +123,19 @@ describe('the page for an address that leads nowhere', () => {
 });
 
 describe('the to-do example page', () => {
-  it('shows the markup, styles and JavaScript the overview runs', () => {
+  it('adds a task named in its sheet to its own list', async () => {
+    const { page, problems } = await pages.open('docs/example.html');
+    await page.getByRole('button', { name: 'New Reminder' }).click();
+    await page.getByRole('textbox', { name: 'Title' }).fill('Water the plants');
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect
+      .poll(() => page.locator('#todo-tasks').textContent())
+      .toContain('Water the plants');
+    await expect.poll(() => page.locator('#todo-status').textContent()).toBe('2 of 5 done');
+    expect(problems).toEqual([]);
+  });
+
+  it('runs the to-do list and shows the markup, styles and JavaScript behind it', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
@@ -142,6 +154,12 @@ describe('the to-do example page', () => {
 
     expect(stage).not.toBe('');
     expect(shape(shown('example-markup'))).toBe(shape(stage));
+    // The page also runs the list it describes, from the same markup.
+    const [live = ''] =
+      read('docs/example.html').match(
+        /^( *)<div class="playground-stage stack">[\s\S]*?\n\1<\/div>/m,
+      ) ?? [];
+    expect(shape(live)).toBe(shape(stage));
     expect(shown('example-javascript').trim()).toBe(read('docs/docs.js').trim());
     expect(read('docs/docs.css')).toContain(shown('example-styles').trim());
   });
@@ -404,8 +422,8 @@ describe('the Reminders example', () => {
 
   it('adds a reminder named in its sheet', async () => {
     const { page } = await pages.open('docs/examples/reminders/today.html');
-    await page.getByRole('button', { name: 'New' }).click();
-    await page.getByRole('textbox', { name: 'Reminder' }).fill('Water the plants');
+    await page.getByRole('button', { name: 'New Reminder' }).click();
+    await page.getByRole('textbox', { name: 'Title' }).fill('Water the plants');
     await page.getByRole('button', { name: 'Add' }).click();
     await expect
       .poll(() => page.locator('#reminders li').last().textContent())

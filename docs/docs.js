@@ -15,7 +15,7 @@ function refresh() {
   if (!tasks || !status || !empty || !clear || !hide) return;
   const boxes = [...tasks.querySelectorAll('input')];
   const done = boxes.filter((box) => box.checked);
-  status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No tasks';
+  status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
   clear.disabled = done.length === 0;
   for (const box of boxes) {
     const row = /** @type {HTMLElement} */ (box.closest('li'));
