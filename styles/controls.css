@@ -183,6 +183,62 @@
     }
   }
 
+  /* Search field. A text field shaped as a capsule, with a magnifying glass
+     drawn at its leading edge: a ring and a handle, each a gradient. The clear
+     button is the browser's own. */
+
+  :where(input[type='search']) {
+    --glyph: var(--label-secondary);
+    --glyph-inset: var(--space-3);
+
+    appearance: none;
+    padding-inline-start: calc(var(--glyph-inset) + 1.5em);
+    border-radius: var(--radius-full);
+    background-image:
+      radial-gradient(
+        circle closest-side,
+        transparent calc(100% - 0.11em),
+        var(--glyph) calc(100% - 0.11em + 0.5px) calc(100% - 0.5px),
+        transparent
+      ),
+      linear-gradient(
+        to top right,
+        transparent calc(50% - 0.055em),
+        var(--glyph) calc(50% - 0.055em + 0.5px) calc(50% + 0.055em - 0.5px),
+        transparent calc(50% + 0.055em)
+      );
+    background-repeat: no-repeat;
+    background-size:
+      0.74em 0.74em,
+      0.36em 0.36em;
+    background-position:
+      left var(--glyph-inset) top calc(50% - 0.09em),
+      left calc(var(--glyph-inset) + 0.6em) top calc(50% + 0.42em);
+
+    &:dir(rtl) {
+      background-image:
+        radial-gradient(
+          circle closest-side,
+          transparent calc(100% - 0.11em),
+          var(--glyph) calc(100% - 0.11em + 0.5px) calc(100% - 0.5px),
+          transparent
+        ),
+        linear-gradient(
+          to top left,
+          transparent calc(50% - 0.055em),
+          var(--glyph) calc(50% - 0.055em + 0.5px) calc(50% + 0.055em - 0.5px),
+          transparent calc(50% + 0.055em)
+        );
+      background-position:
+        right var(--glyph-inset) top calc(50% - 0.09em),
+        right calc(var(--glyph-inset) + 0.6em) top calc(50% + 0.42em);
+    }
+
+    @media (forced-colors: active) {
+      --glyph: FieldText;
+    }
+  }
+
   /* A label that wraps a checkbox or radio keeps the two side by side, with the
      text wrapping beside the control and never beneath it. A segment of a
      segmented control lays itself out. */

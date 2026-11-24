@@ -1,12 +1,13 @@
-// The Reminders example's own JavaScript: it counts the reminders, adds the one
-// named in the sheet where its priority puts it, and hides or clears the
-// completed ones. The library does the rest.
+// The Reminders example's own JavaScript: it counts the reminders, searches
+// them, adds the one named in the sheet where its priority puts it, and hides
+// or clears the completed ones. The library does the rest.
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
 const empty = document.getElementById('reminders-empty');
 const clear = /** @type {HTMLButtonElement | null} */ (document.getElementById('clear-completed'));
 const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hide-completed'));
+const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
 const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById('reminder'));
 const form = /** @type {HTMLFormElement | null} */ (document.getElementById('new-reminder-form'));
 
@@ -17,16 +18,21 @@ function refresh() {
   const done = boxes.filter((box) => box.checked);
   status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
   clear.disabled = done.length === 0;
+  const term = search?.value.trim().toLowerCase() ?? '';
+  let showing = false;
   for (const box of boxes) {
     const row = /** @type {HTMLElement} */ (box.closest('li'));
-    row.hidden = hide.checked && box.checked;
+    const found = (row.textContent ?? '').toLowerCase().includes(term);
+    row.hidden = !found || (hide.checked && box.checked);
+    showing ||= !row.hidden;
   }
-  const showing = boxes.some((box) => !(hide.checked && box.checked));
   reminders.hidden = !showing;
   empty.hidden = showing;
+  empty.textContent = term ? 'No Results' : 'Nothing left to do.';
 }
 
 document.addEventListener('change', refresh);
+search?.addEventListener('input', refresh);
 
 clear?.addEventListener('click', () => {
   for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();

@@ -28,8 +28,19 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Navigation and Search</h1>
-        <p class="secondary">Site headers: how a person finds their way around a site.</p>
+        <p class="secondary">
+          Site headers and search fields: how a person finds their way around a site, and finds a
+          thing in it.
+        </p>
       </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#site-headers">Site headers</a></li>
+          <li><a href="#search-fields">Search fields</a></li>
+        </ul>
+      </nav>
 
       <section class="stack" id="site-headers">
         <h2>Site headers</h2>
@@ -73,6 +84,41 @@
           <li>A page that is operated like an app takes a toolbar in its place.</li>
           <li>Its text stops growing before the largest text sizes.</li>
         </ul>
+      </section>
+
+      <section class="stack" id="search-fields">
+        <h2>Search fields</h2>
+        <p>
+          A search field is the native search input: a text field shaped as a capsule, with a
+          magnifying glass at its leading edge and the browser's own button to clear it.
+        </p>
+        <search>
+          <input type="search" placeholder="Search Reminders" aria-label="Search" />
+        </search>
+        <pre><code>&lt;search&gt;
+  &lt;input type="search" placeholder="Search Reminders" aria-label="Search" /&gt;
+&lt;/search&gt;</code></pre>
+        <ul>
+          <li>Say what can be searched in the placeholder, and name the field with a label.</li>
+          <li>
+            Search as a person types where it can be done, and show the likeliest results first.
+          </li>
+          <li>
+            Wrap the field in <code>search</code>, so it is a landmark a person can move straight
+            to.
+          </li>
+          <li>
+            Offer a <a href="selection-and-input.html#segmented-controls">segmented control</a>
+            beside the results to narrow a search among a few clear categories, starting from the
+            broadest.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/search-fields"
+            >search fields</a
+          >.
+        </p>
       </section>
 
       <nav class="pager" aria-label="Previous and next">
