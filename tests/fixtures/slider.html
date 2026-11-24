@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Slider</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <div class="field">
+        <label for="size">Text size</label>
+        <input id="size" type="range" min="0" max="100" value="25" />
+      </div>
+      <input id="full" type="range" value="100" aria-label="Brightness" />
+      <input id="empty" type="range" value="0" aria-label="Volume" />
+      <input id="off" type="range" value="50" aria-label="Balance" disabled />
+      <div dir="rtl">
+        <input id="mirrored" type="range" value="25" aria-label="Size" />
+      </div>
+      <ul class="list">
+        <li><input id="row" type="range" value="60" aria-label="Opacity" /></li>
+      </ul>
+    </main>
+  </body>
+</html>

@@ -3,6 +3,8 @@
 
 import { enhanceScrolling } from '../behaviors/scrolling.js';
 import { enhanceSheets } from '../behaviors/sheet.js';
+import { enhanceSliders } from '../behaviors/slider.js';
 
 enhanceScrolling();
 enhanceSheets();
+enhanceSliders();
