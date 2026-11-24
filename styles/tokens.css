@@ -72,6 +72,7 @@
     --shadow-color: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
     --shadow-popover: 0 4px 24px var(--shadow-color);
     --shadow-sheet: 0 24px 60px var(--shadow-color);
+    /* The dimming behind a sheet: a value of the library's own, not a published one. */
     --backdrop: rgb(0 0 0 / 0.32);
 
     --font: system-ui, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -142,6 +143,7 @@
     --ease-expand: cubic-bezier(0.645, 0.045, 0.355, 1);
     --ease-material: cubic-bezier(0.28, 0.11, 0.32, 1);
     --ease-entrance: cubic-bezier(0.23, 1, 0.32, 1);
+    /* A fit to the system's sheet spring, which is not published as a curve. */
     --ease-presentation: cubic-bezier(0.32, 0.72, 0, 1);
     --duration-hover: 100ms;
     --duration-popover: 200ms;

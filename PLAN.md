@@ -227,6 +227,10 @@ and require the CI check before merging.
 
 ## Open questions
 
+- Whether a sheet's curve and duration, and the dimming behind it, match the
+  system's in the light and the dark appearance, and whether a sheet let go
+  mid-swipe should carry on at the finger's speed as the system's does. Measured
+  from a recording of a device.
 - Whether the hard scroll edge is a drawn hairline, as built, or the crisp end of
   the blur. Compared with a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface

@@ -44,13 +44,16 @@ state it.
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | HIG                       | Component vocabulary, roles and behavior rules; the layering of controls above content; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
 | Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; the blur behind glass; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation                                                |
-| Apple's native frameworks | Spring presets and timing functions                                                                                                                                                                                                                                      |
+| Apple's native frameworks | Spring presets, by their published duration and bounce                                                                                                                                                                                                                   |
 | WCAG 2.2 AA               | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values                                                                                                                             |
 | The web platform          | Everything else: native elements, URLs, the back button, selection, zoom                                                                                                                                                                                                 |
 
-Where sources differ, the web platform and accessibility come first, then Apple's
-web practice, then the HIG. Choices inferred rather than stated, such as inline
-feedback in place of toasts, are labelled as Mothership's own.
+Where sources differ, the web platform and accessibility come first, then Apple's web
+practice, then the HIG. Choices inferred rather than stated, such as inline feedback
+in place of toasts, are labelled as Mothership's own. Two values fit what Apple does
+not publish, and are recorded as fits, not as Apple's: the curve and duration a sheet
+moves with, which approximate the system's sheet spring, and the dimming behind a
+sheet.
 
 Guidance is read, not remembered: build or change a component against the current
 text of its HIG page (`https://developer.apple.com/design/human-interface-guidelines/<page>.md`),
