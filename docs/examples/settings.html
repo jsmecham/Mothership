@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A page of settings built with Mothership, each made with a native control, and how it is made."
+    />
+    <title>Settings · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html" aria-current="true">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Settings</h1>
+        <p class="secondary">
+          One page of settings, each made with a native control: a segmented control, pop-up
+          buttons, a color well, a slider, a switch and a picker. Each takes effect as it is
+          changed.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="settings/index.html">Open Settings</a>
+        </div>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#markup">Markup</a></li>
+          <li><a href="#javascript">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="markup">
+        <h2>Markup</h2>
+        <p>
+          The page, whole: a toolbar and lists of rows, where each row is a label and the control it
+          names. It has no styles of its own.
+        </p>
+        <pre><code id="settings-markup">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
+  &lt;span class="title"&gt;Settings&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1&gt;Settings&lt;/h1&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Appearance&lt;/p&gt;
+    &lt;div class="segmented" role="radiogroup" aria-label="Appearance"&gt;
+      &lt;label&gt;&lt;input type="radio" name="appearance" value="" checked /&gt; System&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="appearance" value="light" /&gt; Light&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="appearance" value="dark" /&gt; Dark&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          Accent
+          &lt;select name="accent"&gt;
+            &lt;option value=""&gt;Blue&lt;/option&gt;
+            &lt;option value="green"&gt;Green&lt;/option&gt;
+            &lt;option value="orange"&gt;Orange&lt;/option&gt;
+            &lt;option value="red"&gt;Red&lt;/option&gt;
+            &lt;option value="pink"&gt;Pink&lt;/option&gt;
+            &lt;option value="purple"&gt;Purple&lt;/option&gt;
+            &lt;option value="indigo"&gt;Indigo&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;Highlight color &lt;input type="color" name="highlight" value="#ffcc00" /&gt;&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="text-size"&gt;Text size&lt;/label&gt;
+      &lt;input id="text-size" name="text-size" type="range" min="14" max="22" value="17" /&gt;
+      &lt;p class="hint"&gt;Everything on this page follows as the slider moves.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Notifications&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          Allow notifications
+          &lt;input type="checkbox" switch role="switch" name="notifications" checked /&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          Daily summary &lt;input type="time" name="summary" value="09:00" step="900" /&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;label&gt;
+          Sound
+          &lt;select name="sound"&gt;
+            &lt;option&gt;Chime&lt;/option&gt;
+            &lt;option&gt;Note&lt;/option&gt;
+            &lt;option&gt;Pulse&lt;/option&gt;
+            &lt;option&gt;None&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="list-footer"&gt;The daily summary arrives at the time set here.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;Version &lt;span class="detail"&gt;1.0&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="javascript">
+        <h2>JavaScript</h2>
+        <p>
+          The controls need none. This applies each setting as it changes: the appearance and the
+          accent are classes on the page, and the text size is the size of the root's text.
+        </p>
+        <pre><code id="settings-javascript">// The Settings example's own JavaScript: each setting takes effect as it is
+// changed. The appearance and the accent are classes on the page, and the text
+// size is the size of the root's text. The library does the rest.
+
+const root = document.documentElement;
+const page = document.body;
+
+/** Replace the classes one setting chose with the one it chooses now. */
+function choose(/** @type {string[]} */ names, /** @type {string} */ name) {
+  page.classList.remove(...names);
+  if (name) page.classList.add(name);
+}
+
+document.addEventListener('input', (event) =&gt; {
+  const control = event.target;
+  if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return;
+  if (control.name === 'appearance') choose(['light', 'dark'], control.value);
+  if (control.name === 'accent') {
+    const accents = [...control.options].map((option) =&gt; option.value &amp;&amp; `accent-${option.value}`);
+    choose(accents.filter(Boolean), control.value &amp;&amp; `accent-${control.value}`);
+  }
+  if (control.name === 'text-size') root.style.fontSize = `${control.value}px`;
+  if (control.name === 'notifications' &amp;&amp; control instanceof HTMLInputElement) {
+    for (const name of ['summary', 'sound']) {
+      const other = document.querySelector(`[name="${name}"]`);
+      if (other instanceof HTMLInputElement || other instanceof HTMLSelectElement) {
+        other.disabled = !control.checked;
+      }
+    }
+  }
+});</code></pre>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
