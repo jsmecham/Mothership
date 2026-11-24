@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#text-fields">Text fields</a></li>
           <li><a href="#toggles">Toggles</a></li>
+          <li><a href="#color-wells">Color wells</a></li>
           <li><a href="#pickers">Pickers</a></li>
           <li><a href="#segmented-controls">Segmented controls</a></li>
           <li><a href="#sliders">Sliders</a></li>
@@ -129,6 +130,35 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/toggles">toggles</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="color-wells">
+        <h2>Color wells</h2>
+        <p>
+          A color well is the native color input: a disc of the current color in a ring, which opens
+          the browser's own color picker.
+        </p>
+        <ul class="list">
+          <li>
+            <label>List color <input type="color" value="#ff9500" /></label>
+          </li>
+        </ul>
+        <pre><code>&lt;li&gt;
+  &lt;label&gt;List color &lt;input type="color" value="#ff9500" /&gt;&lt;/label&gt;
+&lt;/li&gt;</code></pre>
+        <ul>
+          <li>
+            Leave the picker to the browser, so a person meets the one they know and the colors they
+            have saved.
+          </li>
+          <li>Name what the color is for in the label beside the well.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/color-wells"
+            >color wells</a
           >.
         </p>
       </section>
