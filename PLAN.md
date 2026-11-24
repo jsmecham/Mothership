@@ -224,9 +224,6 @@ built, and the review repeats until the direction is agreed.
 The first release is ready when the four examples pass every check and the device
 checklist on iPhone, iPad and Mac.
 
-Two repository settings remain to be applied on GitHub: allow rebase merges only,
-and require the CI check before merging.
-
 ## Open questions
 
 - Whether a sheet's curve and duration, and the dimming behind it, match the
