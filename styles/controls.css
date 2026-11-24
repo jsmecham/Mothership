@@ -649,6 +649,42 @@
     }
   }
 
+  /* Color well. The native color input, drawn as a disc of its color inside a
+     ring. The color picker it opens is the browser's own. */
+
+  :where(input[type='color']) {
+    --size: 1.75rem;
+
+    appearance: none;
+    flex: none;
+    inline-size: var(--size);
+    block-size: var(--size);
+    margin: 0;
+    padding: 3px;
+    border: 1.5px solid var(--label-tertiary);
+    border-radius: var(--radius-full);
+    background: none;
+    touch-action: manipulation;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    &::-webkit-color-swatch {
+      border: 0;
+      border-radius: var(--radius-full);
+    }
+
+    &::-moz-color-swatch {
+      border: 0;
+      border-radius: var(--radius-full);
+    }
+
+    &:disabled {
+      opacity: 0.42;
+    }
+  }
+
   /* Slider. The native range input, drawn as a track with a capsule for a thumb. The
      thumb draws the track as well, as an image of its own border that reaches
      far to either side: filled with the accent up to the thumb, and plain
@@ -766,7 +802,8 @@
 
   /* A control at the end of a list row sits inside the row's height, so a row
      with a switch is no taller than one without. */
-  :where(.list > *) :where(input:is([type='checkbox'], [type='radio']), button, select) {
+  :where(.list > *)
+    :where(input:is([type='checkbox'], [type='radio'], [type='color']), button, select) {
     margin-block: calc(-1 * var(--space-2));
   }
 }
