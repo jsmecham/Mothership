@@ -186,16 +186,16 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 
 ## What we build to start
 
-| Area         | Components                                                                                                                                                              |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Controls     | Buttons (plain, bordered, tinted, prominent; primary, cancel and destructive roles), text fields with hint, error and a clear button, toggles (switch, checkbox, radio) |
-| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                            |
-| Navigation   | The patterns above                                                                                                                                                      |
-| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                |
-| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                    |
-| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                        |
-| Examples     | Generic apps that exercise everything: sign-in, a simple dashboard; Reminders, the list and detail, and Settings take each new component as it is built, where it fits  |
-| Docs         | The page head for an installed app; a section on its topic's page for each component as it is built; syntax highlighting for code samples                               |
+| Area         | Components                                                                                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Controls     | A clear button for text fields                                                                                                                                         |
+| Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                           |
+| Navigation   | The patterns above                                                                                                                                                     |
+| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                               |
+| Status       | Progress and activity indicators, gauges, notices, badges, empty states, copy button                                                                                   |
+| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                       |
+| Examples     | Generic apps that exercise everything: sign-in, a simple dashboard; Reminders, the list and detail, and Settings take each new component as it is built, where it fits |
+| Docs         | The page head for an installed app; a section on its topic's page for each component as it is built; syntax highlighting for code samples                              |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
