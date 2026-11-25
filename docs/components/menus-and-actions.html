@@ -58,6 +58,7 @@
           <button class="plain">Learn More</button>
           <button class="destructive">Delete</button>
           <button disabled>Unavailable</button>
+          <button class="tinted" aria-busy="true">Saving</button>
         </div>
         <pre><code>&lt;button class="prominent"&gt;Continue&lt;/button&gt;
 &lt;button&gt;Not Now&lt;/button&gt;
@@ -75,6 +76,10 @@
             <code>destructive</code> marks one that destroys.
           </li>
           <li>Labels are verbs in title case. A long label wraps inside the button.</li>
+          <li>
+            A button at work carries <code>aria-busy</code>: it shows an activity indicator before
+            its label and takes no presses until it is done.
+          </li>
           <li>
             A button that holds a state carries <code>aria-pressed</code>, and is filled with the
             accent while it is pressed. The page's own JavaScript changes the attribute.

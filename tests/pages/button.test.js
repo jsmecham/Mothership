@@ -69,6 +69,31 @@ describe('a button', () => {
     expect((await box(page, '#pressed')).width).toBe((await box(page, '#unpressed')).width);
   });
 
+  it('shows an activity indicator before the label of a busy button, and takes no presses', async () => {
+    const { page } = await pages.open('button');
+    const indicator = (/** @type {string} */ id) =>
+      page.evaluate((id) => {
+        const style = getComputedStyle(
+          /** @type {Element} */ (document.getElementById(id)),
+          '::before',
+        );
+        return {
+          shown: style.content !== 'none',
+          turning: style.animationName,
+          width: style.width,
+        };
+      }, id);
+    const busy = await indicator('busy');
+    expect(busy.shown).toBe(true);
+    expect(busy.turning).toBe('activity-indicator-turn');
+    expect(parseFloat(busy.width)).toBeGreaterThan(12);
+    expect((await indicator('idle')).shown).toBe(false);
+    expect(await style(page, '#busy', 'pointer-events')).toBe('none');
+    // The indicator is beside the label, in the button's one line.
+    expect((await box(page, '#busy')).height).toBe((await box(page, '#idle')).height);
+    expect((await box(page, '#busy')).width).toBeGreaterThan((await box(page, '#idle')).width);
+  });
+
   it('gives a link the same shape as a button', async () => {
     const { page } = await pages.open('button', desktop);
     for (const property of ['min-block-size', 'border-top-left-radius', 'background-color']) {

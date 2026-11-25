@@ -129,6 +129,38 @@
     }
   }
 
+  /* A busy button says so with `aria-busy`, and shows an activity indicator
+     before its label: eight spokes that fade around a ring, turning a spoke at
+     a time. It takes no presses while it is busy. */
+
+  :where(button, .button):where([aria-busy='true']) {
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 1.1em;
+      block-size: 1.1em;
+      border-radius: var(--radius-full);
+      background: conic-gradient(transparent 12%, currentColor);
+      -webkit-mask:
+        repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
+        radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
+      -webkit-mask-composite: source-in;
+      mask:
+        repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
+        radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
+      mask-composite: intersect;
+      animation: activity-indicator-turn 0.8s steps(8) infinite;
+    }
+  }
+
+  @keyframes activity-indicator-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
   /* Text field */
 
   :where(
