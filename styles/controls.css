@@ -353,10 +353,22 @@
 
   @supports not selector(input::thumb) {
     :where(input[type='checkbox'][switch]) {
-      --switch-inline: 51px;
-      --switch-block: 31px;
+      --switch-inline: 64px;
+      --switch-block: 28px;
       --switch-inset: 2px;
       --switch-thumb: calc(var(--switch-block) - 2 * var(--switch-inset));
+      --switch-thumb-inline: 39px;
+      /* The thumb is a capsule: a disc at each end and a bar between them, which
+         move as one. At rest they are measured from the leading edge; on, from
+         the trailing one. */
+      --switch-disc: radial-gradient(circle closest-side, #fff 96%, transparent);
+      --switch-off:
+        var(--switch-inset) center, calc(var(--switch-inset) + var(--switch-thumb) / 2) center,
+        calc(var(--switch-inset) + var(--switch-thumb-inline) - var(--switch-thumb)) center;
+      --switch-on:
+        calc(100% - (var(--switch-inset) + var(--switch-thumb-inline) - var(--switch-thumb))) center,
+        calc(100% - (var(--switch-inset) + var(--switch-thumb) / 2)) center,
+        calc(100% - var(--switch-inset)) center;
 
       appearance: none;
       flex: none;
@@ -365,24 +377,27 @@
       margin: 0;
       border-radius: var(--radius-full);
       background-color: var(--gray-4);
-      background-image: radial-gradient(circle closest-side, #fff 96%, transparent);
+      background-image: var(--switch-disc), linear-gradient(#fff 0 0), var(--switch-disc);
       background-repeat: no-repeat;
-      background-size: var(--switch-thumb) var(--switch-thumb);
-      background-position: var(--switch-inset) center;
+      background-size:
+        var(--switch-thumb) var(--switch-thumb),
+        calc(var(--switch-thumb-inline) - var(--switch-thumb)) var(--switch-thumb),
+        var(--switch-thumb) var(--switch-thumb);
+      background-position: var(--switch-off);
       transition:
         background-color var(--duration) var(--ease),
         background-position var(--duration) var(--ease);
 
       &:checked {
         background-color: var(--green);
-        background-position: calc(100% - var(--switch-inset)) center;
+        background-position: var(--switch-on);
       }
 
       &:dir(rtl) {
-        background-position: calc(100% - var(--switch-inset)) center;
+        background-position: var(--switch-on);
 
         &:checked {
-          background-position: var(--switch-inset) center;
+          background-position: var(--switch-off);
         }
       }
 

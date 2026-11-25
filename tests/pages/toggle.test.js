@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages } from '#support/pages.js';
+import { box, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -29,6 +29,20 @@ describe('a toggle', () => {
       ['#switch-row', '#check-row', '#plain-row'].map(async (row) => (await box(page, row)).height),
     );
     expect(heights).toEqual([50, 50, 50]);
+  });
+
+  it("draws a switch the size of the system's where the browser has none of its own", async () => {
+    const { page } = await pages.open('toggle');
+    const drawn = await page.evaluate(() => !CSS.supports('selector(input::thumb)'));
+    if (!drawn) return;
+    const control = await box(page, '#switch-row input');
+    expect([control.width, control.height]).toEqual([64, 28]);
+    // The thumb rests at the leading edge, and crosses to the trailing one.
+    const position = () => style(page, '#switch-row input', 'background-position');
+    const off = await position();
+    await page.locator('#switch-row input').check();
+    await expect.poll(position).toContain('calc(100% - 2px)');
+    expect(off).not.toContain('100%');
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
