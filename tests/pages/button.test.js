@@ -57,6 +57,18 @@ describe('a button', () => {
     );
   });
 
+  it('fills a button that is pressed, and leaves one that is not as any other', async () => {
+    const { page } = await pages.open('button');
+    expect(await style(page, '#pressed', 'background-color')).toBe(
+      await style(page, '#default', 'background-color'),
+    );
+    expect(await style(page, '#unpressed', 'background-color')).toBe(
+      await style(page, '#regular', 'background-color'),
+    );
+    // The two are one size, so pressing it moves nothing.
+    expect((await box(page, '#pressed')).width).toBe((await box(page, '#unpressed')).width);
+  });
+
   it('gives a link the same shape as a button', async () => {
     const { page } = await pages.open('button', desktop);
     for (const property of ['min-block-size', 'border-top-left-radius', 'background-color']) {

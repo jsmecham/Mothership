@@ -105,6 +105,30 @@
     color: #fff;
   }
 
+  /* A button that holds a state says so with `aria-pressed`. Pressed, it is
+     filled with the accent, as a prominent button is. */
+
+  :where(button, .button):where([aria-pressed='true']) {
+    background: var(--accent);
+    color: var(--accent-label);
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--accent), white 8%);
+      }
+    }
+
+    &:active {
+      background: color-mix(in srgb, var(--accent), black 12%);
+    }
+
+    @media (forced-colors: active) {
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+  }
+
   /* Text field */
 
   :where(
