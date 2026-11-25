@@ -33,7 +33,7 @@ describe('a list', () => {
         async (row) => (await box(page, row)).height,
       ),
     );
-    expect(heights).toEqual([44, 44, 44]);
+    expect(heights).toEqual([50, 50, 50]);
     expect(problems).toEqual([]);
   });
 

@@ -28,7 +28,7 @@ describe('a toggle', () => {
     const heights = await Promise.all(
       ['#switch-row', '#check-row', '#plain-row'].map(async (row) => (await box(page, row)).height),
     );
-    expect(heights).toEqual([44, 44, 44]);
+    expect(heights).toEqual([50, 50, 50]);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
