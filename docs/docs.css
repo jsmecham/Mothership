@@ -538,8 +538,11 @@
     flex-basis: 17rem;
   }
 
+  /* Centered by its margins, which every browser shares out evenly whatever
+     scale the phone is drawn at. */
   .point .phone {
-    inset-inline: calc(50% - 10.5rem * 0.62) auto;
+    inset-inline: 0;
+    margin-inline: auto;
   }
 }
 
@@ -874,6 +877,9 @@ body > .site-header > a::before {
 .toolbar.static {
   position: relative;
   z-index: 0;
+  /* It is not at the top of the window, so it keeps clear of nothing there. */
+  padding-block-start: var(--space-2);
+  padding-inline: var(--margin);
 }
 
 .site-footer {
