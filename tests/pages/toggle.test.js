@@ -23,6 +23,29 @@ describe('a toggle', () => {
     },
   );
 
+  it('marks a mixed checkbox with a bar, filled as a checked one is', async () => {
+    const { page } = await pages.open('toggle');
+    const mark = (/** @type {string} */ id) =>
+      page.evaluate((id) => {
+        const box = /** @type {HTMLInputElement} */ (document.getElementById(id));
+        return getComputedStyle(box, '::before').clipPath;
+      }, id);
+    const check = await mark('on');
+    expect(await mark('mixed')).toBe(check);
+
+    await page.evaluate(() => {
+      /** @type {HTMLInputElement} */ (document.getElementById('mixed')).indeterminate = true;
+    });
+    expect(await mark('mixed')).toContain('inset');
+    expect(await mark('mixed')).not.toBe(check);
+    await expect
+      .poll(() => style(page, '#mixed', 'background-color'))
+      .toBe(await style(page, '#on', 'background-color'));
+    expect(await style(page, '#off', 'background-color')).not.toBe(
+      await style(page, '#on', 'background-color'),
+    );
+  });
+
   it('sits inside the height of a list row', async () => {
     const { page } = await pages.open('toggle');
     const heights = await Promise.all(

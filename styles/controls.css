@@ -334,7 +334,8 @@
       background-color var(--duration-hover) linear,
       border-color var(--duration-hover) linear;
 
-    &:checked {
+    &:checked,
+    &:indeterminate {
       --mark: var(--accent-label);
 
       border-color: var(--accent);
@@ -383,6 +384,12 @@
         73.1% 31.1%,
         42% 62.2%
       );
+    }
+
+    /* Mixed: some of what it stands for is on and some is off. The mark is a
+       bar, whatever the box is checked or not. */
+    &:indeterminate::before {
+      clip-path: inset(43% 22% round 1em);
     }
 
     @media (forced-colors: active) {
