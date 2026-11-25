@@ -27,10 +27,10 @@ describe('a picker', () => {
     const picker = await box(page, '#time');
     expect(row.right - picker.right).toBeLessThan(24);
     expect(picker.width).toBeLessThan(row.width / 2);
-    // A capsule with room above and below it, in a row a little taller for it.
+    // A capsule with room above and below it, in a row no taller for it.
     expect(picker.top - row.top).toBeGreaterThanOrEqual(7);
     expect(row.bottom - picker.bottom).toBeGreaterThanOrEqual(7);
-    expect(row.height).toBeLessThanOrEqual(50);
+    expect(row.height).toBe((await box(page, '#plain-row')).height);
     expect(parseFloat(await style(page, '#time', 'border-radius'))).toBeGreaterThanOrEqual(
       picker.height / 2,
     );

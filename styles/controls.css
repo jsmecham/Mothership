@@ -612,9 +612,7 @@
     box-sizing: border-box;
     block-size: calc(1lh + var(--space-3));
     min-block-size: 0;
-    /* Tucked into the row far enough to leave the capsule the room above and
-       below that the system's has, in a row a little taller than one of text. */
-    margin-block: calc(-1 * var(--space-1));
+    margin-block: calc(-1 * var(--space-2));
     padding-block: 0;
     padding-inline: var(--space-3);
     border-radius: var(--radius-full);
@@ -637,7 +635,7 @@
   ) {
     flex-wrap: wrap;
     /* Room between lines, over the margins that tuck a picker into its row. */
-    row-gap: calc(2 * var(--space-2));
+    row-gap: calc(3 * var(--space-2));
   }
 
   /* A row of several pickers names them in a span, which keeps the leading edge
