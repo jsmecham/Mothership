@@ -166,7 +166,7 @@
       --glyph: var(--label);
     }
 
-    & > :where(button, .button):where(.prominent, .primary) {
+    & > :where(button, .button):where(.prominent, .primary, [aria-pressed='true']) {
       background: var(--accent);
       color: var(--accent-label);
 
