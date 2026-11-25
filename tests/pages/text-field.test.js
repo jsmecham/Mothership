@@ -43,6 +43,28 @@ describe('a text field', () => {
     );
   });
 
+  it('opens a text view three lines tall, and grows it with what is typed', async () => {
+    const { page } = await pages.open('text-field');
+    const line = parseFloat(await style(page, '#view', 'line-height'));
+    const height = async () => (await box(page, '#view')).height;
+    const empty = await height();
+    expect(empty).toBeGreaterThan(3 * line);
+    expect(empty).toBeLessThan(4 * line + 20);
+    if (!(await page.evaluate(() => CSS.supports('field-sizing: content')))) return;
+
+    await page.locator('#view').fill(Array.from({ length: 6 }, (_, at) => `Line ${at}`).join('\n'));
+    const six = await height();
+    expect(six).toBeGreaterThan(empty + 2 * line);
+    // Past twelve lines it stops growing and scrolls.
+    await page
+      .locator('#view')
+      .fill(Array.from({ length: 40 }, (_, at) => `Line ${at}`).join('\n'));
+    expect(await height()).toBeLessThan(13 * line + 20);
+    expect(
+      await page.locator('#view').evaluate((view) => view.scrollHeight > view.clientHeight),
+    ).toBe(true);
+  });
+
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'text-field')).toEqual([]);
   });

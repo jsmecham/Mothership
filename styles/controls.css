@@ -222,6 +222,18 @@
     }
   }
 
+  /* Text view. A textarea: a field of several lines, three to begin with, that
+     grows with what is typed in it up to twelve and scrolls beyond that. A
+     person can drag it taller. */
+
+  :where(textarea) {
+    display: block;
+    field-sizing: content;
+    min-block-size: calc(3lh + 2 * var(--space-2) + 2px);
+    max-block-size: calc(12lh + 2 * var(--space-2) + 2px);
+    resize: vertical;
+  }
+
   :where(.field) {
     display: grid;
     gap: var(--space-related);
