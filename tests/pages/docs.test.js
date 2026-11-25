@@ -145,6 +145,26 @@ describe("the overview's playground", () => {
 });
 
 describe('the overview', () => {
+  it('centers the phone of its first scene where there is no room for the window', async () => {
+    const { page } = await pages.open('docs/index.html');
+    const [scene, phone, shown] = await page.evaluate(() => {
+      const edges = (/** @type {string} */ selector) => {
+        const box = /** @type {Element} */ (
+          document.querySelector(selector)
+        ).getBoundingClientRect();
+        return { left: box.left, right: box.right };
+      };
+      const window = /** @type {Element} */ (document.querySelector('.point .window'));
+      return [
+        edges('.point.platforms .scene'),
+        edges('.point .phone'),
+        getComputedStyle(window).display !== 'none',
+      ];
+    });
+    expect(shown).toBe(false);
+    expect(Math.abs(phone.left - scene.left - (scene.right - phone.right))).toBeLessThan(2);
+  });
+
   it('drifts its rows of standards past one another as the page scrolls', async () => {
     const { page } = await pages.open('docs/index.html', {
       viewport: { width: 1280, height: 800 },
