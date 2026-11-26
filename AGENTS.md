@@ -146,7 +146,8 @@ is not installed globally. It never touches what ships.
   to take effect. The Storage example is held to its page too, and is seen to show
   each of the status components. The Photos example is held to its page as well: its
   sections are moved between by its tab bar, an album is opened and left, a picture is opened among those of the library or its album, at the
-  one chosen, and the next is scrolled to, each picture is seen to load, and its manifest is held to the app it installs. A page test loads the
+  one chosen, and the next is scrolled to, each picture is seen to load, and its manifest is held to the app it installs. Each example is
+  held to a manifest and an icon of its own, the same on its pages as in its manifest. A page test loads the
   fixture of its own name in `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the
