@@ -58,6 +58,10 @@
           move from it to a list as going deeper, and the way back as coming up: the pages push and
           pop with nothing written for it.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>reminders/
   index.html      the lists
   today.html      a list
@@ -80,6 +84,10 @@
           The Today list, whole: a toolbar, a search field, a list of checkboxes, a switch, a
           button, a list of links, and a sheet that a button opens by its command.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code id="reminders-markup">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="index.html"&gt;Lists&lt;/a&gt;
   &lt;span class="title"&gt;Today&lt;/span&gt;
@@ -182,6 +190,10 @@
           The library draws everything but the plus and the marks of priority, which are the
           example's own.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code id="reminders-styles">/* The Reminders example's own styles. The library does the rest. */
 
 /* The button that makes a new reminder: a circle, with a plus drawn as two
@@ -235,6 +247,10 @@
           reminders, searches them, adds the one a person names in the sheet, and hides or clears
           the completed ones.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, searches
 // them, adds the one named in the sheet where its priority puts it, and hides
 // or clears the completed ones. The library does the rest.
