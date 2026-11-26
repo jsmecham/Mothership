@@ -27,6 +27,9 @@ export default defineConfig({
         test: {
           name: 'pages',
           include: ['tests/pages/**/*.test.js'],
+          // A file keeps its state in its own browser, so the files share a process
+          // and none loads the browser's driver again.
+          isolate: false,
           testTimeout: 30_000,
           hookTimeout: 30_000,
         },
