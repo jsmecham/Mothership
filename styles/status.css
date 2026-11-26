@@ -156,4 +156,35 @@
       appearance: auto;
     }
   }
+
+  /* Badge. A count of what waits to be seen: a red capsule, a circle around a
+     single digit, with numbers of one width. At the end of a list row it sits
+     at the trailing edge. */
+
+  :where(.badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    /* Little enough that one digit, in any font, leaves the badge a circle. */
+    padding-inline: 0.28rem;
+    border-radius: var(--radius-full);
+    background: var(--red);
+    color: #fff;
+    font-size: var(--text-footnote-size);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+
+    @media (forced-colors: active) {
+      border: 1px solid;
+    }
+  }
+
+  :where(.list > *) :where(.badge) {
+    margin-inline-start: auto;
+  }
 }
