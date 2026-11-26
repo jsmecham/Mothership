@@ -21,7 +21,7 @@ elements/
   copy-button.js  pull-down-button.js
 behaviors/
   button.js  checkbox.js  navigation.js  page-control.js  scrolling.js  sheet.js
-  slider.js  text-field.js
+  sidebar.js  slider.js  text-field.js
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
@@ -140,11 +140,12 @@ above it.
 The tab bar is built: a capsule of glass that floats at the bottom edge of a narrow
 window, and at the top of a wide one with a toolbar beneath it. Its
 look is drawn before the system's has been measured from a device. Still to come
-for it: a badge on a tab, and the control that turns it into a sidebar.
+for it: a badge on a tab.
 
 The sidebar is built: a panel of glass at the leading side of a wide window, and a
-popover that a button brings in from the leading edge of a narrow one. Still to
-come for it: a way to hide it in a wide window, and a swipe from the edge to bring
+popover that a button brings in from the leading edge of a narrow one. In a wide
+window a button puts it away and brings it back, and on a page with a tab bar the
+two take each other's place. Still to come for it: a swipe from the edge to bring
 it in.
 
 ### Installed web apps

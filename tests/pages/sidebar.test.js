@@ -117,6 +117,80 @@ describe('a sidebar in a narrow window', () => {
   });
 });
 
+describe('a sidebar on a page with a tab bar', () => {
+  const both = 'tests/fixtures/sidebar-with-tab-bar.html';
+  /** Whether each of the two is shown. */
+  const shown = (/** @type {import('playwright').Page} */ page) =>
+    page.evaluate(() => ({
+      tabs: getComputedStyle(/** @type {Element} */ (document.querySelector('#tabs'))).display,
+      sidebar: getComputedStyle(/** @type {Element} */ (document.querySelector('#sidebar')))
+        .display,
+    }));
+
+  it('leaves the top of a wide window to the tab bar until it is brought in', async () => {
+    const { page, problems } = await pages.open(both, desktop);
+    expect(await shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+    // The page has the whole width, and the button waits on the tab bar's glass.
+    expect((await box(page, '#main')).left).toBeLessThan(200);
+    const button = await box(page, '#bring-in');
+    const tabs = await box(page, '#tabs');
+    expect(button.left).toBeGreaterThanOrEqual(tabs.left);
+    expect(button.right).toBeLessThanOrEqual((await box(page, '#tab-today')).left);
+    expect(problems).toEqual([]);
+  });
+
+  it("takes the tab bar's place when its button is pressed, and gives it back", async () => {
+    const { page } = await pages.open(both, desktop);
+    await page.locator('#bring-in').click();
+    expect(await shown(page)).toEqual({ tabs: 'none', sidebar: 'block' });
+    // In view beside the page, not over it as a popover is.
+    expect(await page.locator('#sidebar').evaluate((s) => s.matches(':popover-open'))).toBe(false);
+    const sidebar = await box(page, '#sidebar');
+    expect((await box(page, '#main')).left).toBeGreaterThanOrEqual(sidebar.right);
+    // With the tab bar gone the toolbar has the top edge.
+    expect((await box(page, '#toolbar')).top).toBe(0);
+    expect(await page.locator('#put-away').getAttribute('aria-expanded')).toBe('true');
+    expect(await page.locator('#bring-in').getAttribute('aria-expanded')).toBe('true');
+
+    await page.locator('#put-away').click();
+    expect(await page.locator('#put-away').getAttribute('aria-expanded')).toBe('false');
+    // The sidebar leaves as a popover does, toward the leading edge.
+    await expect.poll(() => shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+  });
+
+  it('remembers which of the two was chosen on the next page', async () => {
+    const { page } = await pages.open(both, desktop);
+    await page.locator('#bring-in').click();
+    await page.reload();
+    await expect.poll(() => shown(page)).toEqual({ tabs: 'none', sidebar: 'block' });
+    await page.locator('#put-away').click();
+    await page.reload();
+    await expect.poll(() => shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+  });
+
+  it('leaves a narrow window to the tab bar alone', async () => {
+    const { page } = await pages.open(both, still);
+    expect(await shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+    expect(await style(page, '#bring-in', 'display')).toBe('none');
+    // Even where a wide window chose the sidebar.
+    await page.evaluate(() => localStorage.setItem('mothership-sidebar-shown', 'true'));
+    await page.reload();
+    expect(await shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+  });
+
+  it('comes in as a popover in a wide window without JavaScript', async () => {
+    const { page } = await pages.open(both, { ...desktop, javaScriptEnabled: false });
+    expect(await shown(page)).toEqual({ tabs: 'flex', sidebar: 'none' });
+    await page.locator('#bring-in').click();
+    expect(await open(page)).toBe(true);
+    expect((await shown(page)).tabs).toBe('flex');
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, both)).toEqual([]);
+  });
+});
+
 describe('a sidebar', () => {
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'sidebar')).toEqual([]);

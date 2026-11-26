@@ -597,6 +597,40 @@
     }
   }
 
+  /* In a tab bar the button is one more thing on its glass, before the tabs. At
+     the head of a sidebar it sits at the trailing side, beside the app's name. */
+  :where(.tab-bar, .sidebar) > :where(.sidebar-toggle) {
+    flex: none;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--label);
+    box-shadow: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--fill-tertiary);
+      }
+    }
+
+    &:active {
+      background: var(--fill-secondary);
+    }
+  }
+
+  :where(.sidebar) > :where(.sidebar-toggle) {
+    float: inline-end;
+  }
+
+  /* A narrow window has its tab bar at the bottom edge and no room beside the
+     page, so the tab bar is the whole of the way around and offers no sidebar. */
+  @media (width <= 37.5em) {
+    :where(.tab-bar) > :where(.sidebar-toggle) {
+      display: none;
+    }
+  }
+
   /* As a popover, a sidebar waits out of sight in a narrow window and comes in
      from the leading edge, over the page, when its button is pressed. */
   :where(.sidebar[popover]) {
@@ -665,14 +699,16 @@
   }
 
   /* Where the window is wide a sidebar stays in view: a panel of glass that
-     floats at the leading side, with the page beside it. */
+     floats at the leading side, with the page beside it. A button that says the
+     sidebar is put away, with `aria-expanded="false"`, puts it away: it is then
+     the popover it is in a narrow window. */
   @media (min-width: 48em) {
-    :where(body:has(> .sidebar)) {
+    :where(body:has(> .sidebar):not(:has(.sidebar-toggle[aria-expanded='false']))) {
       --sidebar-size: min(17.5rem, 40vw);
       padding-inline-start: var(--sidebar-size);
     }
 
-    :where(body) > :where(.sidebar) {
+    :where(body:not(:has(.sidebar-toggle[aria-expanded='false']))) > :where(.sidebar) {
       position: fixed;
       inset-block: calc(var(--space-2) + env(safe-area-inset-top))
         calc(var(--space-2) + env(safe-area-inset-bottom));
@@ -697,9 +733,23 @@
       translate: none;
     }
 
-    /* It is in view, so nothing needs to bring it in. */
-    :where(body:has(> .sidebar)) :where(.sidebar-toggle) {
+    /* A button that only brings the sidebar in has nothing to do while it is in
+       view. One that also puts it away says which with `aria-expanded`, and stays. */
+    :where(body:has(> .sidebar)) :where(.sidebar-toggle:not([aria-expanded])) {
       display: none;
+    }
+
+    /* A page with a tab bar and a sidebar shows one of them: while the sidebar is
+       in view it leads to every section, so the tab bar gives way to it and a
+       toolbar has the top edge to itself. */
+    :where(body:has(> .sidebar):not(:has(.sidebar-toggle[aria-expanded='false'])))
+      > :where(.tab-bar) {
+      display: none;
+
+      & ~ :where(.toolbar) {
+        --tab-bar-size: 0px;
+        padding-block-start: calc(var(--space-2) + env(safe-area-inset-top));
+      }
     }
   }
 
