@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sidebar</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body>
+    <nav class="sidebar" id="sidebar" popover aria-label="Lists">
+      <h2 id="name">Reminders</h2>
+      <ul>
+        <li>
+          <a id="today" href="#top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+            Today
+          </a>
+        </li>
+        <li>
+          <a id="scheduled" href="#top" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="4" />
+            </svg>
+            Scheduled
+          </a>
+        </li>
+      </ul>
+      <h3 id="group">My Lists</h3>
+      <ul>
+        <li><a id="groceries" href="#top">Groceries</a></li>
+        <li>
+          <a id="long" href="#top">Shared Lists and Reminder Preferences for the Whole Household</a>
+        </li>
+      </ul>
+      <details id="more" open>
+        <summary>Archived</summary>
+        <ul>
+          <li><a id="nested" href="#top">Last Year</a></li>
+        </ul>
+      </details>
+    </nav>
+    <header class="toolbar" id="toolbar">
+      <button
+        class="sidebar-toggle"
+        id="toggle"
+        popovertarget="sidebar"
+        aria-label="Lists"
+      ></button>
+      <span class="title">Scheduled</span>
+      <button class="prominent" id="add">Add</button>
+    </header>
+    <main class="stack" id="main">
+      <h1>Scheduled</h1>
+      <p>One.</p>
+      <p>Two.</p>
+      <p>Three.</p>
+      <p>Four.</p>
+      <p>Five.</p>
+      <p>Six.</p>
+      <p>Seven.</p>
+      <p>Eight.</p>
+      <p>Nine.</p>
+      <p>Ten.</p>
+      <p>Eleven.</p>
+      <p>Twelve.</p>
+      <p>Thirteen.</p>
+      <p>Fourteen.</p>
+      <p>Fifteen.</p>
+      <p>Sixteen.</p>
+      <p>Seventeen.</p>
+      <p>Eighteen.</p>
+      <p>Nineteen.</p>
+      <p>Twenty.</p>
+      <nav class="sidebar" id="plain" aria-label="Plain">
+        <ul>
+          <li><a id="plain-link" href="#top">In the Page</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>
