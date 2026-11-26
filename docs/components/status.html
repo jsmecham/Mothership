@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#badges">Badges</a></li>
           <li><a href="#gauges">Gauges</a></li>
+          <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
         </ul>
       </nav>
@@ -103,6 +104,44 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/gauges">gauges</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="notices">
+        <h2>Notices</h2>
+        <p>
+          A notice says something a person should know, in place, where it applies. It is a tinted
+          surface with a few words on it.
+        </p>
+        <div class="notice" role="status">
+          <strong>Shared with Sam and two others</strong>
+          <p>Everyone on this list is told when a reminder is added or completed.</p>
+        </div>
+        <p class="notice destructive" role="alert">
+          This list could not be saved. Check the connection and try again.
+        </p>
+        <pre><code>&lt;div class="notice" role="status"&gt;
+  &lt;strong&gt;Shared with Sam and two others&lt;/strong&gt;
+  &lt;p&gt;Everyone on this list is told when a reminder is added or completed.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p class="notice destructive" role="alert"&gt;
+  This list could not be saved. Check the connection and try again.
+&lt;/p&gt;</code></pre>
+        <ul>
+          <li>
+            Put a notice beside what it is about, and leave it there until it no longer holds. It
+            does not appear over the page and leave by itself.
+          </li>
+          <li>
+            Give it <code>role="status"</code> so it is read out when it appears, or
+            <code>role="alert"</code> where it cannot wait.
+          </li>
+          <li>Say what happened and what to do about it, in a sentence or two.</li>
+          <li>Keep <code>destructive</code> for what has gone wrong.</li>
+        </ul>
+        <p class="list-footer">
+          An inline notice in place of a passing message is Mothership's own choice.
         </p>
       </section>
 

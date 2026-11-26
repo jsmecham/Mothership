@@ -191,7 +191,7 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 | Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                           |
 | Navigation   | The patterns above                                                                                                                                                     |
 | Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                               |
-| Status       | Notices, empty states, copy button                                                                                                                                     |
+| Status       | Empty states, copy button                                                                                                                                              |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                       |
 | Examples     | Generic apps that exercise everything: sign-in, a simple dashboard; Reminders, the list and detail, and Settings take each new component as it is built, where it fits |
 | Docs         | The page head for an installed app; a section on its topic's page for each component as it is built; syntax highlighting for code samples                              |
