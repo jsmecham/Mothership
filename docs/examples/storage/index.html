@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An example app built with Mothership: a page that reports on an account's storage."
+    />
+    <title>Storage · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="../index.html">Examples</a>
+      <span class="title">Storage</span>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Storage</h1>
+
+      <section class="stack">
+        <div class="notice" role="status">
+          <strong>Storage is almost full</strong>
+          <p>Free up space or change your plan to keep backing up.</p>
+        </div>
+        <div class="field">
+          <label for="used">172 of 200 GB used</label>
+          <meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"></meter>
+        </div>
+        <ul class="list">
+          <li>Photos <span class="detail">96 GB</span></li>
+          <li>Messages <span class="detail">41 GB</span></li>
+          <li>Documents <span class="detail">28 GB</span></li>
+          <li>Backups <span class="detail">7 GB</span></li>
+        </ul>
+      </section>
+
+      <section class="stack">
+        <p class="list-header">Backup</p>
+        <div class="field">
+          <label for="backup">Backing up 3 of 8 photos</label>
+          <progress id="backup" value="3" max="8"></progress>
+        </div>
+        <ul class="list">
+          <li>Last backup <span class="detail">Today, 9:41 AM</span></li>
+          <li>
+            Looking for other devices
+            <progress aria-label="Looking for other devices"></progress>
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack">
+        <p class="list-header">Devices</p>
+        <ul class="list">
+          <li>
+            <a href="#content">iPhone <span class="badge">2</span></a>
+          </li>
+          <li>
+            <a href="#content">iPad</a>
+          </li>
+          <li>
+            <a href="#content">Mac</a>
+          </li>
+        </ul>
+        <p class="list-footer">A badge counts the backups a device has missed.</p>
+      </section>
+
+      <section class="stack">
+        <p class="list-header">Family</p>
+        <div class="empty">
+          <h2>No One to Share With</h2>
+          <p>People you invite share this storage and keep their own files private.</p>
+          <copy-button value="https://example.com/invite/storage">
+            <button class="prominent">Copy Invitation Link</button>
+            <span role="status" hidden>Copied</span>
+          </copy-button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

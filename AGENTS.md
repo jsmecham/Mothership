@@ -133,7 +133,8 @@ is not installed globally. It never touches what ships.
   reminder added from its sheet, its reminders searched, and out to the list of examples; its page in the
   docs is held to the markup, styles and JavaScript it shows. The Settings example
   is held to its page in the same way, and each of its settings is changed and seen
-  to take effect. A page test loads the
+  to take effect. The Storage example is held to its page too, and is seen to show
+  each of the status components. A page test loads the
   fixture of its own name in `tests/fixtures`, or a docs page by its path.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the

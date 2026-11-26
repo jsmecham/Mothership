@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A page that reports on an account's storage, built with Mothership, and how it is made."
+    />
+    <title>Storage · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html" aria-current="true">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Storage</h1>
+        <p class="secondary">
+          One page that reports on an account's storage: a notice, a gauge, a progress bar, an
+          activity indicator, a badge, an empty state and a copy button, among lists. It has no
+          styles and no JavaScript of its own.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="storage/index.html">Open Storage</a>
+        </div>
+      </section>
+
+      <section class="stack" id="markup">
+        <h2>Markup</h2>
+        <p>The page, whole: a toolbar, then sections that each say one thing about the account.</p>
+        <pre><code id="storage-markup">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
+  &lt;span class="title"&gt;Storage&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1&gt;Storage&lt;/h1&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;div class="notice" role="status"&gt;
+      &lt;strong&gt;Storage is almost full&lt;/strong&gt;
+      &lt;p&gt;Free up space or change your plan to keep backing up.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="used"&gt;172 of 200 GB used&lt;/label&gt;
+      &lt;meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"&gt;&lt;/meter&gt;
+    &lt;/div&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;Photos &lt;span class="detail"&gt;96 GB&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;Messages &lt;span class="detail"&gt;41 GB&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;Documents &lt;span class="detail"&gt;28 GB&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;Backups &lt;span class="detail"&gt;7 GB&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Backup&lt;/p&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="backup"&gt;Backing up 3 of 8 photos&lt;/label&gt;
+      &lt;progress id="backup" value="3" max="8"&gt;&lt;/progress&gt;
+    &lt;/div&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;Last backup &lt;span class="detail"&gt;Today, 9:41 AM&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;
+        Looking for other devices
+        &lt;progress aria-label="Looking for other devices"&gt;&lt;/progress&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Devices&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;
+        &lt;a href="#content"&gt;iPhone &lt;span class="badge"&gt;2&lt;/span&gt;&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href="#content"&gt;iPad&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href="#content"&gt;Mac&lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="list-footer"&gt;A badge counts the backups a device has missed.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;Family&lt;/p&gt;
+    &lt;div class="empty"&gt;
+      &lt;h2&gt;No One to Share With&lt;/h2&gt;
+      &lt;p&gt;People you invite share this storage and keep their own files private.&lt;/p&gt;
+      &lt;copy-button value="https://example.com/invite/storage"&gt;
+        &lt;button class="prominent"&gt;Copy Invitation Link&lt;/button&gt;
+        &lt;span role="status" hidden&gt;Copied&lt;/span&gt;
+      &lt;/copy-button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
