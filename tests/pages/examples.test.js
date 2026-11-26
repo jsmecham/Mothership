@@ -114,6 +114,55 @@ describe('the Reminders example', () => {
     await expect.poll(async () => (await showing()).length).toBe(4);
   });
 
+  it.each(['index.html', 'today.html', 'groceries.html'])(
+    'can be installed as an app from %s',
+    async (name) => {
+      const { page, problems } = await pages.open(`docs/examples/reminders/${name}`);
+      const url = await page
+        .locator('link[rel="manifest"]')
+        .evaluate((link) => /** @type {HTMLLinkElement} */ (link).href);
+      // Asked for from outside the page, whose policy lets it fetch nothing.
+      const response = await page.request.get(url);
+      const manifest = {
+        url,
+        type: response.headers()['content-type'],
+        ...(await response.json()),
+      };
+      expect(manifest.type).toBe('application/manifest+json');
+      expect(manifest.display).toBe('standalone');
+      expect(manifest.name).toBe('Reminders');
+      // It opens at the example's first page, and holds every page of the example.
+      expect(new URL(manifest.start_url, manifest.url).pathname).toMatch(
+        /\/examples\/reminders\/index\.html$/,
+      );
+      expect(page.url().startsWith(new URL(manifest.scope, manifest.url).href)).toBe(true);
+      for (const icon of manifest.icons) {
+        const response = await page.request.get(new URL(icon.src, manifest.url).href);
+        expect(response.status(), icon.src).toBe(200);
+        expect(response.headers()['content-type'], icon.src).toContain(icon.type);
+      }
+      expect(problems).toEqual([]);
+    },
+  );
+
+  it.each(/** @type {const} */ (['light', 'dark']))(
+    "gives the window's frame the color of the page in the %s appearance",
+    async (colorScheme) => {
+      const { page } = await pages.open(home, { colorScheme });
+      const color = await page.evaluate(() => {
+        const meta = [...document.querySelectorAll('meta[name="theme-color"]')].find(
+          (meta) => matchMedia(meta.getAttribute('media') ?? '').matches,
+        );
+        // The browser's own reading of the color the page names.
+        const probe = document.createElement('span');
+        probe.style.color = meta?.getAttribute('content') ?? '';
+        document.body.append(probe);
+        return getComputedStyle(probe).color;
+      });
+      expect(color).toBe(await style(page, 'body', 'background-color'));
+    },
+  );
+
   it('leads back to the examples from its first page', async () => {
     const { page } = await pages.open(home);
     await page.locator('.toolbar .back').click();

@@ -140,7 +140,7 @@ is not installed globally. It never touches what ships.
   the same way at an address no file has, where it answers with a 404 status. The
   overview's playground runs the Reminders example's own styles and JavaScript. The
   Reminders example is walked through: into a list and back by its back button, a
-  reminder added from its sheet, its reminders searched, and out to the list of examples; its page in the
+  reminder added from its sheet, its reminders searched, and out to the list of examples; its manifest is held to the example it installs, and the color its pages give the window's frame to their background; its page in the
   docs is held to the markup, styles and JavaScript it shows. The Settings example
   is held to its page in the same way, and each of its settings is changed and seen
   to take effect. The Storage example is held to its page too, and is seen to show
