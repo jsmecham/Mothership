@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Progress indicators: what an app is doing, and how far it has got."
+      content="Progress indicators and gauges: what an app is doing, how far it has got, and where a level stands."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -31,15 +31,51 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Status</h1>
-        <p class="secondary">Progress indicators: what an app is doing, and how far it has got.</p>
+        <p class="secondary">
+          Progress indicators and gauges: what an app is doing, how far it has got, and where a
+          level stands.
+        </p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
+          <li><a href="#gauges">Gauges</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
         </ul>
       </nav>
+
+      <section class="stack" id="gauges">
+        <h2>Gauges</h2>
+        <p>
+          A gauge is the native meter element: a track filled as far as a level stands. Its color
+          says how good the level is, from the range the meter is given.
+        </p>
+        <div class="field">
+          <label for="storage">Storage: 72 of 100 GB used</label>
+          <meter id="storage" min="0" max="100" low="60" high="85" optimum="10" value="72"></meter>
+        </div>
+        <pre><code>&lt;label for="storage"&gt;Storage: 72 of 100 GB used&lt;/label&gt;
+&lt;meter id="storage" min="0" max="100" low="60" high="85" optimum="10" value="72"&gt;&lt;/meter&gt;</code></pre>
+        <ul>
+          <li>
+            Use a gauge for a level a person reads, and a progress bar for work that advances.
+          </li>
+          <li>
+            Say the value and both ends of the range in the label, so the gauge is understood
+            without being seen.
+          </li>
+          <li>
+            Name the good part of the range with <code>low</code>, <code>high</code> and
+            <code>optimum</code>, and the fill turns from green to yellow to red as the level leaves
+            it.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/gauges">gauges</a>.
+        </p>
+      </section>
 
       <section class="stack" id="progress-indicators">
         <h2>Progress indicators</h2>

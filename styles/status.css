@@ -78,4 +78,82 @@
       rotate: 1turn;
     }
   }
+
+  /* Gauge. The native meter element: a track filled as far as its value, for a
+     level that is read, not a task that advances. The fill is green in the part
+     of the range the meter is told is best, yellow beside it and red beyond. */
+
+  :where(meter) {
+    --gauge-thickness: 0.5rem;
+
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--gauge-thickness);
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--fill);
+
+    /* A browser builds a meter of an element, a bar inside it and the value
+       inside that. Each is given the gauge's thickness outright, since a
+       percentage of the meter's height does not reach them, and the value is
+       pinned to the bar's edges, where a browser would set it off center. */
+    &::-webkit-meter-inner-element {
+      display: block;
+      block-size: var(--gauge-thickness);
+    }
+
+    &::-webkit-meter-bar {
+      position: relative;
+      block-size: var(--gauge-thickness);
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    &::-webkit-meter-optimum-value {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      block-size: var(--gauge-thickness);
+      border-radius: var(--radius-full);
+      background: var(--green);
+    }
+
+    &::-webkit-meter-suboptimum-value {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      block-size: var(--gauge-thickness);
+      border-radius: var(--radius-full);
+      background: var(--yellow);
+    }
+
+    &::-webkit-meter-even-less-good-value {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      block-size: var(--gauge-thickness);
+      border-radius: var(--radius-full);
+      background: var(--red);
+    }
+
+    &::-moz-meter-bar {
+      border-radius: var(--radius-full);
+      background: var(--green);
+    }
+
+    &:-moz-meter-sub-optimum::-moz-meter-bar {
+      background: var(--yellow);
+    }
+
+    &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background: var(--red);
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
 }
