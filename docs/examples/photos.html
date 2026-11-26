@@ -73,7 +73,63 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code id="photos-markup">&lt;nav class="tab-bar" aria-label="Sections"&gt;
+        <pre><code id="photos-markup">&lt;nav class="sidebar" id="sidebar" popover aria-label="Photos"&gt;
+  &lt;button
+    class="sidebar-toggle"
+    popovertarget="sidebar"
+    aria-controls="sidebar"
+    aria-expanded="false"
+    aria-label="Hide Sidebar"
+  &gt;&lt;/button&gt;
+  &lt;h2&gt;Photos&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;a href="../library/index.html" aria-current="page"&gt;
+        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+          &lt;path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /&gt;
+        &lt;/svg&gt;
+        Library
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href="../favorites/index.html"&gt;
+        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+          &lt;path
+            d="M12 21C6 16.5 3 13.2 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5c0 3.7-3 7-9 11.5z"
+          /&gt;
+        &lt;/svg&gt;
+        Favorites
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3&gt;Albums&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;a href="../albums/index.html"&gt;
+        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+          &lt;path
+            d="M7 3h10v2H7zM5 6h14v2H5zM4 9h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z"
+          /&gt;
+        &lt;/svg&gt;
+        All Albums
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href="../albums/coast/index.html"&gt; Coast &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href="../albums/mountains/index.html"&gt; Mountains &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;nav class="tab-bar" aria-label="Sections"&gt;
+  &lt;button
+    class="sidebar-toggle"
+    popovertarget="sidebar"
+    aria-controls="sidebar"
+    aria-expanded="false"
+    aria-label="Show Sidebar"
+  &gt;&lt;/button&gt;
   &lt;a href="../library/index.html" aria-current="page"&gt;
     &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
       &lt;path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /&gt;

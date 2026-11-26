@@ -320,7 +320,7 @@ describe('the Photos example', () => {
       return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
     };
     const [, body = ''] =
-      read(library).match(/(<nav class="tab-bar"[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+      read(library).match(/(<nav class="sidebar"[\s\S]*<\/main>)\s*<\/body>/) ?? [];
     const [, pictures = ''] =
       read('docs/examples/photos/albums/coast/pictures.html').match(
         /(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/,
@@ -353,6 +353,22 @@ describe('the Photos example', () => {
     await page.getByRole('link', { name: 'Open Library' }).click();
     await page.waitForURL('**/library/index.html');
     expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
+  });
+
+  it('turns its tab bar into a sidebar in a wide window, and keeps it from page to page', async () => {
+    const { page } = await pages.open(library, { viewport: { width: 1100, height: 800 } });
+    const display = (/** @type {string} */ selector) => style(page, selector, 'display');
+    expect(await display('.tab-bar')).toBe('flex');
+    await page.locator('.tab-bar .sidebar-toggle').click();
+    expect(await display('.tab-bar')).toBe('none');
+    expect(await display('.sidebar')).toBe('block');
+    expect((await page.locator('.sidebar [aria-current]').textContent())?.trim()).toBe('Library');
+
+    // An album is a place of its own in the sidebar, and the sidebar is there on arriving.
+    await page.locator('.sidebar').getByRole('link', { name: 'Coast' }).click();
+    await page.waitForURL('**/albums/coast/index.html');
+    await expect.poll(() => display('.sidebar')).toBe('block');
+    expect((await page.locator('.sidebar [aria-current]').textContent())?.trim()).toBe('Coast');
   });
 
   it('opens an album beneath Albums, which stays marked, and returns by the back button', async () => {

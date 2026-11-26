@@ -20,7 +20,63 @@
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to Content</a>
+    <nav class="sidebar" id="sidebar" popover aria-label="Photos">
+      <button
+        class="sidebar-toggle"
+        popovertarget="sidebar"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Hide Sidebar"
+      ></button>
+      <h2>Photos</h2>
+      <ul>
+        <li>
+          <a href="../../library/index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+            </svg>
+            Library
+          </a>
+        </li>
+        <li>
+          <a href="../../favorites/index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 21C6 16.5 3 13.2 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5c0 3.7-3 7-9 11.5z"
+              />
+            </svg>
+            Favorites
+          </a>
+        </li>
+      </ul>
+      <h3>Albums</h3>
+      <ul>
+        <li>
+          <a href="../../albums/index.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7 3h10v2H7zM5 6h14v2H5zM4 9h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z"
+              />
+            </svg>
+            All Albums
+          </a>
+        </li>
+        <li>
+          <a href="../../albums/coast/index.html" aria-current="page"> Coast </a>
+        </li>
+        <li>
+          <a href="../../albums/mountains/index.html"> Mountains </a>
+        </li>
+      </ul>
+    </nav>
     <nav class="tab-bar" aria-label="Sections">
+      <button
+        class="sidebar-toggle"
+        popovertarget="sidebar"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Show Sidebar"
+      ></button>
       <a href="../../library/index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
