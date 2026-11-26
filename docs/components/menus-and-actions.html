@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Buttons, pop-up buttons and toolbars: what a person can do, and where those actions live."
+      content="Buttons, copy buttons, pop-up buttons and toolbars: what a person can do, and where those actions live."
     />
     <title>Menus and Actions · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,7 +32,8 @@
       <section class="stack">
         <h1>Menus and Actions</h1>
         <p class="secondary">
-          Buttons, pop-up buttons and toolbars: what a person can do, and where those actions live.
+          Buttons, copy buttons, pop-up buttons and toolbars: what a person can do, and where those
+          actions live.
         </p>
       </section>
 
@@ -40,6 +41,7 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#copy-buttons">Copy buttons</a></li>
           <li><a href="#pop-up-buttons">Pop-up buttons</a></li>
           <li><a href="#toolbars">Toolbars</a></li>
         </ul>
@@ -64,6 +66,10 @@
           <button aria-pressed="true">Flagged</button>
           <button aria-pressed="false">Shared</button>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;button class="prominent"&gt;Continue&lt;/button&gt;
 &lt;button&gt;Not Now&lt;/button&gt;
 &lt;button class="tinted"&gt;Share&lt;/button&gt;
@@ -99,6 +105,58 @@
         </p>
       </section>
 
+      <section class="stack" id="copy-buttons">
+        <h2>Copy buttons</h2>
+        <p>
+          A copy button is an element that wraps a button and copies what it is pointed at. For a
+          moment after a copy the button carries a check, and the words the element holds for that
+          moment are read out. Before a block of code it copies the code, from the block's corner,
+          as it does on every sample on this site.
+        </p>
+        <div class="field">
+          <label for="share-link">Link to this list</label>
+          <input id="share-link" type="text" value="https://example.com/lists/today" readonly />
+        </div>
+        <copy-button value="https://example.com/lists/today">
+          <button>Copy Link</button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;copy-button value="https://example.com/lists/today"&gt;
+  &lt;button&gt;Copy Link&lt;/button&gt;
+  &lt;span role="status" hidden&gt;Copied&lt;/span&gt;
+&lt;/copy-button&gt;
+
+&lt;copy-button&gt;
+  &lt;button aria-label="Copy"&gt;&lt;/button&gt;
+  &lt;span role="status" hidden&gt;Copied&lt;/span&gt;
+&lt;/copy-button&gt;
+&lt;pre&gt;&lt;code&gt;npm install mothership&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        <ul>
+          <li>
+            Point it at what to copy with <code>for</code>, the id of an element whose text is
+            copied, or give it the text in <code>value</code>. With neither, directly before a
+            <code>pre</code>, it copies that block.
+          </li>
+          <li>
+            A button with no label of its own shows two sheets of paper; give it an
+            <code>aria-label</code>.
+          </li>
+          <li>
+            The button inside is any button, with whatever class and label it would have anywhere.
+          </li>
+          <li>
+            Say that the copy happened in a child with <code>role="status"</code>, in the page's own
+            words. The check shows it; the words are for a screen reader.
+          </li>
+          <li>The element is shown once the library's JavaScript has defined it.</li>
+        </ul>
+        <p class="list-footer">The copy button is Mothership's own.</p>
+      </section>
+
       <section class="stack" id="pop-up-buttons">
         <h2>Pop-up buttons</h2>
         <p>
@@ -125,6 +183,10 @@
             <option>Every Week</option>
           </select>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;li&gt;
   &lt;label&gt;
     Sort by
@@ -165,6 +227,10 @@
             <button class="prominent">Done</button>
           </header>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;header class="toolbar"&gt;
   &lt;button&gt;Back&lt;/button&gt;
   &lt;span class="title"&gt;Today&lt;/span&gt;
