@@ -301,3 +301,108 @@ describe('the Storage example', () => {
     expect(problems).toEqual([]);
   });
 });
+
+describe('the Photos example', () => {
+  const library = 'docs/examples/photos/library/index.html';
+  const albums = 'docs/examples/photos/albums/index.html';
+
+  it('has a page in the docs that shows the markup and styles it is made of', () => {
+    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
+    /** Markup without the line breaks and indentation a formatter chooses. */
+    const shape = (/** @type {string} */ html) =>
+      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+    /** The text a code sample shows, from its place in the page's source. */
+    const shown = (/** @type {string} */ id) => {
+      const [, code = ''] =
+        read('docs/examples/photos.html').match(
+          new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`),
+        ) ?? [];
+      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    };
+    const [, body = ''] =
+      read(library).match(/(<nav class="tab-bar"[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+
+    expect(body).not.toBe('');
+    expect(shape(shown('photos-markup'))).toBe(shape(body));
+    expect(shown('photos-styles').trim()).toBe(read('docs/examples/photos/photos.css').trim());
+  });
+
+  it('opens from its page in the docs', async () => {
+    const { page } = await pages.open('docs/examples/photos.html');
+    await page.getByRole('link', { name: 'Open Photos' }).click();
+    await page.waitForURL('**/examples/photos/library/index.html');
+  });
+
+  it('moves between its sections by its tab bar, which marks the one a person is in', async () => {
+    const { page, problems } = await pages.open(library);
+    const current = () => page.locator('.tab-bar [aria-current]').textContent();
+    expect((await current())?.trim()).toBe('Library');
+    await page.getByRole('link', { name: 'Albums' }).click();
+    await page.waitForURL('**/albums/index.html');
+    expect((await current())?.trim()).toBe('Albums');
+    await page.getByRole('link', { name: 'Favorites' }).click();
+    await page.waitForURL('**/favorites/index.html');
+    expect((await current())?.trim()).toBe('Favorites');
+    // Favorites has nothing to show, says so, and leads back to the pictures.
+    await page.getByRole('link', { name: 'Open Library' }).click();
+    await page.waitForURL('**/library/index.html');
+    expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
+  });
+
+  it('opens an album beneath Albums, which stays marked, and returns by the back button', async () => {
+    const { page } = await pages.open(albums);
+    await page.getByRole('link', { name: 'Coast' }).click();
+    await page.waitForURL('**/albums/coast.html');
+    expect((await page.locator('.tab-bar [aria-current]').textContent())?.trim()).toBe('Albums');
+    expect(await page.locator('.photos img').count()).toBe(4);
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/albums/index.html');
+  });
+
+  it('shows every picture, each square and described', async () => {
+    const { page, problems } = await pages.open(library);
+    const pictures = await page.locator('.photos img').evaluateAll((images) =>
+      images.map((image) => {
+        const picture = /** @type {HTMLImageElement} */ (image);
+        const box = picture.getBoundingClientRect();
+        return {
+          loaded: picture.complete && picture.naturalWidth > 0,
+          square: Math.abs(box.width - box.height) < 1,
+          described: picture.alt.length > 0,
+          top: Math.round(box.top),
+        };
+      }),
+    );
+    expect(pictures).toHaveLength(12);
+    for (const picture of pictures) {
+      expect(picture).toMatchObject({ loaded: true, square: true, described: true });
+    }
+    // The pictures of a row stand at one height.
+    expect(pictures[0].top).toBe(pictures[1].top);
+    expect(problems).toEqual([]);
+  });
+
+  it('leads back to the examples from each section', async () => {
+    const { page } = await pages.open(library);
+    await page.getByRole('link', { name: 'Examples' }).click();
+    await page.waitForURL('**/docs/examples/index.html');
+  });
+
+  it('can be installed as an app that opens at its Library', async () => {
+    const { page } = await pages.open(albums);
+    const url = await page
+      .locator('link[rel="manifest"]')
+      .evaluate((link) => /** @type {HTMLLinkElement} */ (link).href);
+    const response = await page.request.get(url);
+    const manifest = await response.json();
+    expect(response.headers()['content-type']).toBe('application/manifest+json');
+    expect(manifest.display).toBe('standalone');
+    expect(new URL(manifest.start_url, url).pathname).toMatch(
+      /\/examples\/photos\/library\/index\.html$/,
+    );
+    expect(page.url().startsWith(new URL(manifest.scope, url).href)).toBe(true);
+    for (const icon of manifest.icons) {
+      expect((await page.request.get(new URL(icon.src, url).href)).status(), icon.src).toBe(200);
+    }
+  });
+});

@@ -149,8 +149,9 @@ it in.
 ### Installed web apps
 
 The page head for an installed app is documented: the manifest, its icons, and the
-theme color in each appearance. The Reminders example can be installed, and in an
-app installed on a phone the tab bar takes the bottom edge. Still to come:
+theme color in each appearance. The Reminders and Photos examples can be installed,
+and in an app installed on a phone the tab bar takes the bottom edge. Still to
+come:
 
 - **The other examples** can be installed.
 - **The title bar.** On a desktop the toolbar is the window's draggable title bar.
@@ -197,13 +198,13 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 
 ## What we build to start
 
-| Area         | Components                                                                                                                                                                 |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Navigation   | The patterns above                                                                                                                                                         |
-| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                   |
-| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                           |
-| Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, take each new component as it is built, where it fits |
-| Docs         | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                      |
+| Area         | Components                                                                                                                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navigation   | The patterns above                                                                                                                                                                                               |
+| Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                         |
+| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
+| Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
+| Docs         | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                            |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
