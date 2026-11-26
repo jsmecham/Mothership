@@ -11,6 +11,14 @@ beforeAll(async () => {
 afterAll(() => pages.stop());
 
 /**
+ * A phone and a desktop where motion is reduced, so a sheet arrives and leaves
+ * in a third of the time. Most tests check where a sheet ends up and not how it
+ * travels; those that check its travel open the fixture as it comes.
+ */
+const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
+const stillDesktop = { ...desktop, reducedMotion: /** @type {const} */ ('reduce') };
+
+/**
  * @param {import('playwright').Page} page
  * @param {string} id
  */
@@ -59,7 +67,7 @@ async function present(page, id, button) {
 
 describe('a sheet', () => {
   it('opens from an invoker command and focuses its title', async () => {
-    const { page, problems } = await pages.open('sheet');
+    const { page, problems } = await pages.open('sheet', still);
     await present(page, 'fixed', 'Open Fixed');
 
     expect(await read(page, 'fixed')).toMatchObject({ open: true, focus: 'fixed-title' });
@@ -67,12 +75,12 @@ describe('a sheet', () => {
   });
 
   it('rises from the bottom edge on a phone and sits in the center on a desktop', async () => {
-    const compact = await pages.open('sheet', phone);
+    const compact = await pages.open('sheet', still);
     await present(compact.page, 'fixed', 'Open Fixed');
     const low = await read(compact.page, 'fixed');
     expect(low.top + low.height).toBeGreaterThan(phone.viewport.height - 40);
 
-    const regular = await pages.open('sheet', desktop);
+    const regular = await pages.open('sheet', stillDesktop);
     await present(regular.page, 'fixed', 'Open Fixed');
     const centered = await read(regular.page, 'fixed');
     const gapBelow = desktop.viewport.height - centered.top - centered.height;
@@ -86,7 +94,8 @@ describe('a sheet', () => {
     ['Escape', 'escape'],
     ['a tap outside', 'outside'],
   ])('plays its exit before closing by %s', async (_name, how) => {
-    const { page, problems } = await pages.open('sheet');
+    // Once at full length, by the button most people leave with.
+    const { page, problems } = await pages.open('sheet', how === 'cancel' ? phone : still);
     await present(page, 'fixed', 'Open Fixed');
 
     if (how === 'cancel') await page.getByRole('button', { name: 'Cancel' }).click();
@@ -123,11 +132,11 @@ describe('a sheet', () => {
   });
 
   it('shows a grabber only where it can resize', async () => {
-    const compact = await pages.open('sheet', phone);
+    const compact = await pages.open('sheet', still);
     await present(compact.page, 'resizable', 'Open Resizable');
     expect(await read(compact.page, 'resizable')).toMatchObject({ grabber: 'block' });
 
-    const regular = await pages.open('sheet', desktop);
+    const regular = await pages.open('sheet', stillDesktop);
     await present(regular.page, 'resizable', 'Open Resizable');
     expect(await read(regular.page, 'resizable')).toMatchObject({ grabber: 'none' });
 
@@ -140,7 +149,7 @@ describe('a sheet', () => {
   });
 
   it('moves between its detents by its grabber, by pointer or keyboard', async () => {
-    const { page, problems } = await pages.open('sheet');
+    const { page, problems } = await pages.open('sheet', still);
     await present(page, 'resizable', 'Open Resizable');
     const medium = await read(page, 'resizable');
     expect(medium).toMatchObject({ detent: 'medium', expanded: 'false' });
@@ -162,7 +171,7 @@ describe('a sheet', () => {
   });
 
   it('resizes under a drag, leaves when dragged past medium, and reopens at medium', async () => {
-    const { page } = await pages.open('sheet');
+    const { page } = await pages.open('sheet', still);
     await present(page, 'resizable', 'Open Resizable');
     const medium = await read(page, 'resizable');
     const handle = (/** @type {{ top: number }} */ at) => ({ x: 195, y: at.top + 10 });
@@ -199,7 +208,7 @@ describe('a sheet', () => {
     ['a Cancel button that requests the close', 'cancel'],
     ['a swipe', 'swipe'],
   ])('stays open when the page prevents its dismissal by %s', async (_name, how) => {
-    const { page, problems } = await pages.open('sheet');
+    const { page, problems } = await pages.open('sheet', still);
     await present(page, 'fixed', 'Open Fixed');
     await page.locator('#fixed').evaluate((sheet) => {
       sheet.addEventListener('cancel', (event) => event.preventDefault());
@@ -220,7 +229,7 @@ describe('a sheet', () => {
   });
 
   it('closes by its own form even when the page prevents dismissal', async () => {
-    const { page } = await pages.open('sheet');
+    const { page } = await pages.open('sheet', still);
     await present(page, 'fixed', 'Open Fixed');
     await page.locator('#fixed').evaluate((sheet) => {
       sheet.addEventListener('cancel', (event) => event.preventDefault());
@@ -232,7 +241,7 @@ describe('a sheet', () => {
   });
 
   it('scrolls its content in place instead of growing', async () => {
-    const { page } = await pages.open('sheet');
+    const { page } = await pages.open('sheet', still);
     await present(page, 'resizable', 'Open Resizable');
     const medium = await read(page, 'resizable');
 
