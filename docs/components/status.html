@@ -40,10 +40,39 @@
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
+          <li><a href="#badges">Badges</a></li>
           <li><a href="#gauges">Gauges</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
         </ul>
       </nav>
+
+      <section class="stack" id="badges">
+        <h2>Badges</h2>
+        <p>
+          A badge is a count of what waits to be seen: a red capsule with white numbers. At the end
+          of a list row it sits at the trailing edge.
+        </p>
+        <ul class="list">
+          <li>
+            <a href="#badges">Today <span class="badge">4</span></a>
+          </li>
+          <li>
+            <a href="#badges">Shared with Me <span class="badge">12</span></a>
+          </li>
+          <li>
+            <a href="#badges">Completed</a>
+          </li>
+        </ul>
+        <pre><code>&lt;a href="/today"&gt;Today &lt;span class="badge"&gt;4&lt;/span&gt;&lt;/a&gt;</code></pre>
+        <ul>
+          <li>Use a badge only for a count that asks for attention, and show none at zero.</li>
+          <li>
+            For a count that only informs, such as how many reminders a list holds, use a row's
+            <code>detail</code>.
+          </li>
+          <li>Keep to the number alone, and say what it counts in the row's own words.</li>
+        </ul>
+      </section>
 
       <section class="stack" id="gauges">
         <h2>Gauges</h2>
