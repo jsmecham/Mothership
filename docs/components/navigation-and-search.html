@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Site headers and tab bars: how a person finds their way around a site or an app."
+      content="Site headers, tab bars and sidebars: how a person finds their way around a site or an app."
     />
     <title>Navigation and Search · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Navigation and Search</h1>
         <p class="secondary">
-          Site headers, tab bars and search fields: how a person finds their way around a site or an
-          app, and finds a thing in it.
+          Site headers, tab bars, sidebars and search fields: how a person finds their way around a
+          site or an app, and finds a thing in it.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#site-headers">Site headers</a></li>
           <li><a href="#tab-bars">Tab bars</a></li>
+          <li><a href="#sidebars">Sidebars</a></li>
           <li><a href="#search-fields">Search fields</a></li>
         </ul>
       </nav>
@@ -177,6 +178,122 @@
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/tab-bars"
             >tab bars</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="sidebars">
+        <h2>Sidebars</h2>
+        <p>
+          A sidebar leads around an app with more places than a tab bar holds, or with two levels of
+          them. It is a column of links at the leading side that stays in view in a wide window, and
+          that a button brings in over the page in a narrow one.
+        </p>
+        <div class="sample">
+          <nav class="sidebar" aria-label="Example lists">
+            <h2>Reminders</h2>
+            <ul>
+              <li>
+                <a href="#sidebars">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                      d="M12 2v3M12 19v3M2 12h3M19 12h3"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Today
+                </a>
+              </li>
+              <li>
+                <a href="#sidebars" aria-current="page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm-1 6v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9z"
+                    />
+                  </svg>
+                  Scheduled
+                </a>
+              </li>
+            </ul>
+            <h3>My Lists</h3>
+            <ul>
+              <li><a href="#sidebars">Groceries</a></li>
+              <li><a href="#sidebars">Household</a></li>
+            </ul>
+          </nav>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;body&gt;
+  &lt;nav class="sidebar" id="lists" popover aria-label="Lists"&gt;
+    &lt;h2&gt;Reminders&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;
+        &lt;a href="/today"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+          Today
+        &lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href="/scheduled" aria-current="page"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+          Scheduled
+        &lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;h3&gt;My Lists&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/groceries"&gt;Groceries&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/household"&gt;Household&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;header class="toolbar"&gt;
+    &lt;button class="sidebar-toggle" popovertarget="lists" aria-label="Lists"&gt;&lt;/button&gt;
+    &lt;span class="title"&gt;Scheduled&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;main&gt;…&lt;/main&gt;
+&lt;/body&gt;</code></pre>
+        <ul>
+          <li>
+            Put the sidebar first in the page's body. In a wide window it floats at the leading side
+            on glass, as tall as the window, and the page takes the room beside it.
+          </li>
+          <li>
+            Make it a <code>popover</code>, and in a narrow window it waits out of sight until a
+            button with <code>popovertarget</code> brings it in from the leading edge. Escape, or a
+            tap outside it, sends it back.
+          </li>
+          <li>
+            Give that button the class <code>sidebar-toggle</code>. With no label of its own it
+            draws a window with its leading column filled, and it is hidden while the sidebar is in
+            view.
+          </li>
+          <li>
+            Without <code>popover</code>, a sidebar in a narrow window is part of the page, where it
+            is put.
+          </li>
+          <li>Mark the place a person is in with <code>aria-current="page"</code>.</li>
+          <li>
+            Give a place a symbol where one is familiar. A symbol is any SVG, and is set in the
+            accent.
+          </li>
+          <li>
+            Show no more than two levels. Name a group with a heading, or make it a
+            <a href="layout-and-organization.html#disclosure-controls">disclosure control</a> where
+            there is a lot to hold.
+          </li>
+          <li>Try a tab bar first: it leaves more room for the page.</li>
+          <li>Its text stops growing before the largest text sizes.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/sidebars"
+            >sidebars</a
           >.
         </p>
       </section>

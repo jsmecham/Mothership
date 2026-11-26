@@ -141,6 +141,11 @@ at the bottom edge of an app installed on a phone, with a toolbar beneath it. It
 look is drawn before the system's has been measured from a device. Still to come
 for it: a badge on a tab, and the control that turns it into a sidebar.
 
+The sidebar is built: a panel of glass at the leading side of a wide window, and a
+popover that a button brings in from the leading edge of a narrow one. Still to
+come for it: a way to hide it in a wide window, and a swipe from the edge to bring
+it in.
+
 ### Installed web apps
 
 - In standalone display the layout owns the screen: bars extend under the status

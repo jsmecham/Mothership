@@ -126,7 +126,7 @@ is not installed globally. It never touches what ships.
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the notice, the empty state,
-  the copy button, the toolbar, the tab bar, the site header, the sheet, the transitions between
+  the copy button, the toolbar, the tab bar, the sidebar, the site header, the sheet, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Every docs page found on disk is checked: it loads cleanly,

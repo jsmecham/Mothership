@@ -474,6 +474,240 @@
     }
   }
 
+  /* Sidebar. The way around an app with more places than a tab bar holds, or two
+     levels of them: a column of links at the leading side, with the place a
+     person is in marked. In a narrow window it is part of the page, or, as a
+     popover, a panel a button brings in from the leading edge. */
+
+  :where(.sidebar) {
+    box-sizing: border-box;
+    padding: var(--space-3);
+    /* Its text stops growing well before the largest text sizes. */
+    font-size: min(var(--text-body-size), 1.375 * 17px);
+    line-height: var(--text-body-line);
+
+    & :where(ul, ol) {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* A place: a symbol in the accent beside its name. */
+    & :where(a) {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-block-size: max(var(--target-size), 2.25rem);
+      padding-inline: var(--space-3);
+      border-radius: var(--radius-control);
+      color: var(--label);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      -webkit-tap-highlight-color: transparent;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--fill-tertiary);
+        }
+      }
+
+      &:active {
+        background: var(--fill-secondary);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+      }
+    }
+
+    & :where(a) > :where(svg, img) {
+      flex: none;
+      inline-size: min(1.25rem, 28px);
+      block-size: min(1.25rem, 28px);
+      color: var(--accent);
+      fill: currentColor;
+    }
+
+    /* The place a person is in stays marked, so they know where they are. */
+    & :where(a[aria-current]:not([aria-current='false'])) {
+      background: var(--fill);
+      font-weight: 600;
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+
+    /* The app's name, and beneath it the names of its groups of places. */
+    & :where(h1, h2) {
+      margin-block: var(--space-2) var(--space-3);
+      padding-inline: var(--space-3);
+      font-size: min(var(--text-title-3-size), 1.375 * 20px);
+      line-height: var(--text-title-3-line);
+      font-weight: 700;
+    }
+
+    & :where(h3, h4, .list-header) {
+      margin-block: var(--space-4) var(--space-1);
+      padding-inline: var(--space-3);
+      color: var(--label-secondary);
+      font-size: min(var(--text-footnote-size), 1.375 * 13px);
+      line-height: var(--text-footnote-line);
+      font-weight: 600;
+    }
+
+    /* A group that opens and closes is a disclosure control, and what it holds
+       is set in from its name. */
+    & :where(details) {
+      margin-block-start: var(--space-2);
+    }
+
+    & :where(summary) {
+      min-block-size: max(var(--target-size), 2.25rem);
+      padding-inline: var(--space-3);
+    }
+
+    & :where(details) > :where(ul, ol) {
+      margin-block-start: 2px;
+      padding-inline-start: var(--space-4);
+    }
+  }
+
+  /* The button that brings a sidebar in. With no label of its own it shows a
+     window with its leading column filled. */
+  :where(.sidebar-toggle:empty) {
+    position: relative;
+    min-inline-size: 44px;
+    padding: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      inline-size: 1.3em;
+      block-size: 1em;
+      margin: auto;
+      border: 1.5px solid currentColor;
+      border-radius: 0.25em;
+      background: linear-gradient(to right, currentColor 36%, transparent 36%);
+    }
+
+    &:dir(rtl)::before {
+      background: linear-gradient(to left, currentColor 36%, transparent 36%);
+    }
+  }
+
+  /* As a popover, a sidebar waits out of sight in a narrow window and comes in
+     from the leading edge, over the page, when its button is pressed. */
+  :where(.sidebar[popover]) {
+    position: fixed;
+    inset-block: calc(var(--space-2) + env(safe-area-inset-top))
+      calc(var(--space-2) + env(safe-area-inset-bottom));
+    inset-inline: calc(var(--space-2) + env(safe-area-inset-left)) auto;
+    inline-size: min(20rem, 100% - 4rem);
+    block-size: auto;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-large);
+    background: var(--glass-thick);
+    color: var(--label);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 0 0 var(--separator-width) var(--glass-edge),
+      var(--shadow-sheet);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    translate: calc(-100% - var(--space-4));
+    transition:
+      translate var(--duration-presentation) var(--ease-presentation),
+      display var(--duration-presentation) allow-discrete,
+      overlay var(--duration-presentation) allow-discrete;
+
+    &:dir(rtl) {
+      translate: calc(100% + var(--space-4));
+    }
+
+    &:popover-open {
+      translate: 0;
+
+      @starting-style {
+        translate: calc(-100% - var(--space-4));
+      }
+
+      &:dir(rtl) {
+        @starting-style {
+          translate: calc(100% + var(--space-4));
+        }
+      }
+    }
+
+    &::backdrop {
+      background: transparent;
+      transition:
+        background-color var(--duration-presentation) var(--ease-presentation),
+        display var(--duration-presentation) allow-discrete,
+        overlay var(--duration-presentation) allow-discrete;
+    }
+
+    &:popover-open::backdrop {
+      background: var(--backdrop);
+
+      @starting-style {
+        background: transparent;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-property: display, overlay;
+    }
+  }
+
+  /* Where the window is wide a sidebar stays in view: a panel of glass that
+     floats at the leading side, with the page beside it. */
+  @media (min-width: 48em) {
+    :where(body:has(> .sidebar)) {
+      --sidebar-size: min(17.5rem, 40vw);
+      padding-inline-start: var(--sidebar-size);
+    }
+
+    :where(body) > :where(.sidebar) {
+      position: fixed;
+      inset-block: calc(var(--space-2) + env(safe-area-inset-top))
+        calc(var(--space-2) + env(safe-area-inset-bottom));
+      inset-inline: calc(var(--space-2) + env(safe-area-inset-left)) auto;
+      z-index: 12;
+      display: block;
+      inline-size: calc(var(--sidebar-size) - var(--space-2) - env(safe-area-inset-left));
+      block-size: auto;
+      margin: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      border-radius: var(--radius-large);
+      background: var(--glass);
+      color: var(--label);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        inset 0 0 0 var(--separator-width) var(--glass-edge),
+        var(--shadow-glass);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      backdrop-filter: var(--glass-backdrop);
+      translate: none;
+    }
+
+    /* It is in view, so nothing needs to bring it in. */
+    :where(body:has(> .sidebar)) :where(.sidebar-toggle) {
+      display: none;
+    }
+  }
+
   @keyframes toolbar-edge-appear {
     from {
       opacity: 0;
