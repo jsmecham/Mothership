@@ -211,10 +211,9 @@ Each stage is one pull request and carries a short device checklist (iPhone, iPa
 and Mac, including VoiceOver). Its look is reviewed on real devices as it is
 built, and the review repeats until the direction is agreed.
 
-1. **Add controls, layout, and status.**
-2. **Add navigation, installed-app presentation, and view transitions.**
-3. **Add presentations**: what remains beside the sheet.
-4. **Complete the examples and prepare the first release.** Every public name is
+1. **Add navigation, installed-app presentation, and view transitions.**
+2. **Add presentations**: what remains beside the sheet.
+3. **Complete the examples and prepare the first release.** Every public name is
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 
