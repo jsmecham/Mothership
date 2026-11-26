@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Progress indicators and gauges: what an app is doing, how far it has got, and where a level stands."
+      content="Badges, empty states, gauges, notices and progress indicators: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Status</h1>
         <p class="secondary">
-          Progress indicators and gauges: what an app is doing, how far it has got, and where a
-          level stands.
+          Badges, empty states, gauges, notices and progress indicators: what an app has to tell a
+          person about its state.
         </p>
       </section>
 
@@ -41,6 +41,7 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#badges">Badges</a></li>
+          <li><a href="#empty-states">Empty states</a></li>
           <li><a href="#gauges">Gauges</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
@@ -72,6 +73,35 @@
             <code>detail</code>.
           </li>
           <li>Keep to the number alone, and say what it counts in the row's own words.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="empty-states">
+        <h2>Empty states</h2>
+        <p>
+          An empty state is what a view says when it has nothing to show: a title, a line of
+          explanation and, where there is one, the action that would fill it.
+        </p>
+        <div class="sample">
+          <div class="empty">
+            <h3>No Reminders</h3>
+            <p>Reminders you add to this list appear here.</p>
+            <button class="prominent">New Reminder</button>
+          </div>
+        </div>
+        <pre><code>&lt;div class="empty"&gt;
+  &lt;h2&gt;No Reminders&lt;/h2&gt;
+  &lt;p&gt;Reminders you add to this list appear here.&lt;/p&gt;
+  &lt;button class="prominent"&gt;New Reminder&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>Say what is missing in the title, in a few words in title-style capitalization.</li>
+          <li>Say in a sentence what would appear here, or why nothing does.</li>
+          <li>Offer the one action that would fill the view, where a person can take it.</li>
+          <li>
+            Tell a view with nothing in it yet from a search that found nothing, and say which it
+            is.
+          </li>
         </ul>
       </section>
 

@@ -222,4 +222,35 @@
   :where(.notice.destructive) {
     --notice-tint: var(--destructive);
   }
+
+  /* Empty state. What a view says when it has nothing to show: a title, a line
+     of explanation and, where there is one, the action that would fill it, in
+     the middle of the room the content would take. */
+
+  :where(.empty) {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-2);
+    padding: var(--space-8) var(--margin);
+    text-align: center;
+    text-wrap: balance;
+
+    & > :where(h2, h3, h4, strong) {
+      margin: 0;
+      font-size: var(--text-title-2-size);
+      font-weight: 700;
+      line-height: var(--text-title-2-line);
+    }
+
+    & > :where(p) {
+      max-inline-size: 28rem;
+      margin: 0;
+      color: var(--label-secondary);
+    }
+
+    & > :where(button, .button) {
+      margin-block-start: var(--space-3);
+    }
+  }
 }
