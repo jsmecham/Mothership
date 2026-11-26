@@ -136,6 +136,11 @@ The site header is built: the site's name and its sections at the top of a page
 that is read more than it is operated, scrolling away with the page or pinned
 above it.
 
+The tab bar is built: a capsule of glass that floats at the top of the window, or
+at the bottom edge of an app installed on a phone, with a toolbar beneath it. Its
+look is drawn before the system's has been measured from a device. Still to come
+for it: a badge on a tab, and the control that turns it into a sidebar.
+
 ### Installed web apps
 
 - In standalone display the layout owns the screen: bars extend under the status

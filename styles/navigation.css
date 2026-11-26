@@ -327,6 +327,153 @@
     }
   }
 
+  /* Tab bar. The way between an app's top-level sections: a row of links on one
+     capsule of glass, with the section a person is in marked on it. It floats at
+     the top of the window; in an installed app on a phone it takes the bottom
+     edge, where a thumb reaches it. */
+
+  :where(.tab-bar) {
+    --tab-bar-inset: 4px;
+    /* How far the capsule stands from the edge it floats at. */
+    --tab-bar-edge: var(--space-2);
+    position: sticky;
+    inset-block-start: calc(var(--tab-bar-edge) + env(safe-area-inset-top));
+    z-index: 11;
+    display: flex;
+    gap: 2px;
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: calc(
+      100% - 2 * var(--margin) - env(safe-area-inset-left) - env(safe-area-inset-right)
+    );
+    margin-block: calc(var(--tab-bar-edge) + env(safe-area-inset-top)) var(--tab-bar-edge);
+    margin-inline: auto;
+    padding: var(--tab-bar-inset);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    /* Glass catches light along its top edge. */
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 0 0 var(--separator-width) var(--glass-edge),
+      var(--shadow-glass);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+
+    /* A tab: a symbol beside its name. Its text stops growing well before the
+       largest text sizes, and a name too long for its tab is cut short. */
+    & > :where(a) {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-inline-size: 0;
+      min-block-size: 44px;
+      padding-inline: var(--space-4);
+      border-radius: var(--radius-full);
+      color: var(--label);
+      font-size: min(var(--text-subheadline-size), 1.375 * 15px);
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--fill-tertiary);
+        }
+      }
+
+      &:active {
+        background: var(--fill-secondary);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+      }
+    }
+
+    & > :where(a) > :where(span) {
+      max-inline-size: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & > :where(a) > :where(svg, img) {
+      flex: none;
+      inline-size: min(1.5rem, 33px);
+      block-size: min(1.5rem, 33px);
+      fill: currentColor;
+    }
+
+    /* The section a person is in is set into the glass, in the accent. */
+    & > :where(a[aria-current]:not([aria-current='false'])) {
+      background: var(--fill);
+      color: var(--accent);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+
+    /* Where the window is narrow the tabs share its width, each with its symbol
+       above its name. */
+    @media (max-width: 37.5em) {
+      inline-size: auto;
+      margin-inline: max(var(--margin), env(safe-area-inset-left))
+        max(var(--margin), env(safe-area-inset-right));
+
+      & > :where(a) {
+        flex-direction: column;
+        gap: 1px;
+        min-block-size: 3.25rem;
+        padding-inline: var(--space-1);
+        font-size: min(var(--text-caption-2-size), 1.375 * 11px);
+      }
+    }
+
+    /* An installed app owns the screen, so on a phone its tab bar takes the
+       bottom edge, above the home indicator. */
+    @media (display-mode: standalone) and (max-width: 37.5em) {
+      position: fixed;
+      inset-block: auto max(var(--tab-bar-edge), env(safe-area-inset-bottom));
+      inset-inline: 0;
+      margin-block: 0;
+    }
+  }
+
+  /* A toolbar beneath a tab bar stays beneath it as the page scrolls. */
+  :where(.tab-bar) ~ :where(.toolbar) {
+    --tab-bar-size: calc(44px + 8px + 2 * var(--space-2) + env(safe-area-inset-top));
+    inset-block-start: var(--tab-bar-size);
+    padding-block-start: var(--space-2);
+
+    /* Its scroll edge reaches the top of the window, behind the tab bar. */
+    &::before {
+      inset-block-start: calc(-1 * var(--tab-bar-size));
+    }
+
+    @media (max-width: 37.5em) {
+      --tab-bar-size: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-top));
+    }
+  }
+
+  @media (display-mode: standalone) and (max-width: 37.5em) {
+    /* The bar is out of the page's flow at the bottom edge, so the page ends
+       clear of it and a toolbar has the top edge to itself. */
+    :where(body:has(> .tab-bar)) {
+      padding-block-end: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-bottom));
+    }
+
+    :where(.tab-bar) ~ :where(.toolbar) {
+      --tab-bar-size: 0px;
+      padding-block-start: calc(var(--space-2) + env(safe-area-inset-top));
+    }
+  }
+
   @keyframes toolbar-edge-appear {
     from {
       opacity: 0;
