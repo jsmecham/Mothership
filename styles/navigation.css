@@ -329,8 +329,7 @@
 
   /* Tab bar. The way between an app's top-level sections: a row of links on one
      capsule of glass, with the section a person is in marked on it. It floats at
-     the top of the window; in an installed app on a phone it takes the bottom
-     edge, where a thumb reaches it. */
+     the top of a wide window and at the bottom of a narrow one. */
 
   :where(.tab-bar) {
     --tab-bar-inset: 4px;
@@ -422,7 +421,7 @@
 
     /* Where the window is narrow the tabs share its width, each with its symbol
        above its name. */
-    @media (max-width: 37.5em) {
+    @media (width <= 37.5em) {
       inline-size: auto;
       margin-inline: max(var(--margin), env(safe-area-inset-left))
         max(var(--margin), env(safe-area-inset-right));
@@ -436,43 +435,35 @@
         font-size: min(var(--text-caption-2-size), 1.375 * 11px);
       }
     }
+  }
 
-    /* An installed app owns the screen, so on a phone its tab bar takes the
-       bottom edge, above the home indicator. */
-    @media (display-mode: standalone) and (max-width: 37.5em) {
+  /* A toolbar beneath a tab bar stays beneath it as the page scrolls. */
+  @media (width > 37.5em) {
+    :where(.tab-bar) ~ :where(.toolbar) {
+      --tab-bar-size: calc(44px + 8px + 2 * var(--space-2) + env(safe-area-inset-top));
+      inset-block-start: var(--tab-bar-size);
+      padding-block-start: var(--space-2);
+
+      /* Its scroll edge reaches the top of the window, behind the tab bar. */
+      &::before {
+        inset-block-start: calc(-1 * var(--tab-bar-size));
+      }
+    }
+  }
+
+  /* In a narrow window the page's tab bar takes the bottom edge, where a thumb
+     reaches it and a toolbar has the top edge to itself. It is out of the page's
+     flow there, so the page ends clear of it. */
+  @media (width <= 37.5em) {
+    :where(body) > :where(.tab-bar) {
       position: fixed;
       inset-block: auto max(var(--tab-bar-edge), env(safe-area-inset-bottom));
       inset-inline: 0;
       margin-block: 0;
     }
-  }
 
-  /* A toolbar beneath a tab bar stays beneath it as the page scrolls. */
-  :where(.tab-bar) ~ :where(.toolbar) {
-    --tab-bar-size: calc(44px + 8px + 2 * var(--space-2) + env(safe-area-inset-top));
-    inset-block-start: var(--tab-bar-size);
-    padding-block-start: var(--space-2);
-
-    /* Its scroll edge reaches the top of the window, behind the tab bar. */
-    &::before {
-      inset-block-start: calc(-1 * var(--tab-bar-size));
-    }
-
-    @media (max-width: 37.5em) {
-      --tab-bar-size: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-top));
-    }
-  }
-
-  @media (display-mode: standalone) and (max-width: 37.5em) {
-    /* The bar is out of the page's flow at the bottom edge, so the page ends
-       clear of it and a toolbar has the top edge to itself. */
     :where(body:has(> .tab-bar)) {
       padding-block-end: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-bottom));
-    }
-
-    :where(.tab-bar) ~ :where(.toolbar) {
-      --tab-bar-size: 0px;
-      padding-block-start: calc(var(--space-2) + env(safe-area-inset-top));
     }
   }
 

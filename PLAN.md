@@ -124,8 +124,8 @@ Navigation is a set of patterns chosen by context.
 | Toolbar             | A title, one prominent action on the trailing side, at most three groups   | HIG                  |
 | Local bar           | A pinned bar with underline tabs, beneath a site header                    | Apple's web practice |
 
-A tab bar takes the bottom edge in an installed app. In a browser tab it sits at
-the top, clear of mobile Safari's own toolbar.
+A tab bar takes the bottom edge of a narrow window, in a browser as in an installed
+app, and the top of a wide one.
 
 The toolbar is built: its title waits for the page's own title to scroll away, its
 back button returns to the page before, and content passes beneath it under a hard
@@ -136,8 +136,8 @@ The site header is built: the site's name and its sections at the top of a page
 that is read more than it is operated, scrolling away with the page or pinned
 above it.
 
-The tab bar is built: a capsule of glass that floats at the top of the window, or
-at the bottom edge of an app installed on a phone, with a toolbar beneath it. Its
+The tab bar is built: a capsule of glass that floats at the bottom edge of a narrow
+window, and at the top of a wide one with a toolbar beneath it. Its
 look is drawn before the system's has been measured from a device. Still to come
 for it: a badge on a tab, and the control that turns it into a sidebar.
 
@@ -149,9 +149,8 @@ it in.
 ### Installed web apps
 
 The page head for an installed app is documented: the manifest, its icons, and the
-theme color in each appearance. The Reminders and Photos examples can be installed,
-and in an app installed on a phone the tab bar takes the bottom edge. Still to
-come:
+theme color in each appearance. The Reminders and Photos examples can be installed.
+Still to come:
 
 - **The other examples** can be installed.
 - **The title bar.** On a desktop the toolbar is the window's draggable title bar.
