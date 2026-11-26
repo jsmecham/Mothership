@@ -188,7 +188,6 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 
 | Area         | Components                                                                                                                                                                 |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Layout       | Page container, stack, row, grid; lists (grouped, plain), tables                                                                                                           |
 | Navigation   | The patterns above                                                                                                                                                         |
 | Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                   |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                           |

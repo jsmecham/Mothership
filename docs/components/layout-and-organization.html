@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Boxes, disclosure controls and lists: how a view groups what belongs together, and keeps back what is not yet needed."
+      content="Boxes, disclosure controls, lists and tables: how a view groups what belongs together, and keeps back what is not yet needed."
     />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Layout and Organization</h1>
         <p class="secondary">
-          Boxes, disclosure controls and lists: how a view groups what belongs together, and keeps
-          back what is not yet needed.
+          Boxes, disclosure controls, lists and tables: how a view groups what belongs together, and
+          keeps back what is not yet needed.
         </p>
       </section>
 
@@ -42,7 +42,8 @@
         <ul class="list">
           <li><a href="#boxes">Boxes</a></li>
           <li><a href="#disclosure-controls">Disclosure controls</a></li>
-          <li><a href="#lists">Lists and tables</a></li>
+          <li><a href="#lists">Lists</a></li>
+          <li><a href="#tables">Tables</a></li>
         </ul>
       </nav>
 
@@ -139,7 +140,7 @@
       </section>
 
       <section class="stack" id="lists">
-        <h2>Lists and tables</h2>
+        <h2>Lists</h2>
         <p>
           A grouped list holds related rows on one surface. A row can be plain text, a label with a
           control, or a link that leads further in.
@@ -177,6 +178,96 @@
           </li>
           <li>A value that does not fit beside its label moves below it, at the trailing edge.</li>
           <li>A header names the group; a footer explains it.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+            >lists and tables</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="tables">
+        <h2>Tables</h2>
+        <p>
+          A table is the native table: values in columns under quiet headings, with a line under
+          each row. In a figure it scrolls sideways where it is too wide for its place.
+        </p>
+        <figure>
+          <table>
+            <caption>
+              Largest files
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Kind</th>
+                <th scope="col" class="number">Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Walkthrough.mov</th>
+                <td>Movie</td>
+                <td class="number">4.2 GB</td>
+              </tr>
+              <tr>
+                <th scope="row">Announcement.pages</th>
+                <td>Document</td>
+                <td class="number">310 MB</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                <td></td>
+                <td class="number">4.5 GB</td>
+              </tr>
+            </tfoot>
+          </table>
+        </figure>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;figure&gt;
+  &lt;table&gt;
+    &lt;caption&gt;Largest files&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope="col"&gt;Name&lt;/th&gt;
+        &lt;th scope="col" class="number"&gt;Size&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;Walkthrough.mov&lt;/th&gt;
+        &lt;td class="number"&gt;4.2 GB&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;Total&lt;/th&gt;
+        &lt;td class="number"&gt;4.5 GB&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/figure&gt;</code></pre>
+        <ul>
+          <li>
+            Use a table for values a person compares across columns, and a list for rows of one
+            thing each.
+          </li>
+          <li>
+            Mark the cell that names each row as a header with <code>scope="row"</code>, and each
+            column's heading with <code>scope="col"</code>.
+          </li>
+          <li>
+            Give a column of numbers the class <code>number</code>, so they line up at the trailing
+            edge and stay on one line with their units.
+          </li>
+          <li>Put a total in the table's footer, which is set off from the rows above it.</li>
+          <li>Hold the table in a figure, so a wide one scrolls without widening the page.</li>
         </ul>
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
