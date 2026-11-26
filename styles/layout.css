@@ -216,4 +216,83 @@
       border: 1px solid var(--separator);
     }
   }
+
+  /* Disclosure control. The native details element: its summary is a label with
+     a chevron before it, which points inward from the leading edge while what
+     it discloses is hidden and down while it is shown. What is disclosed lines
+     up with the label, past the chevron; a list it discloses keeps the full width. */
+
+  :where(details) {
+    --disclosure-indent: calc(var(--margin) + 0.6em + var(--space-2));
+  }
+
+  :where(summary) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target-size);
+    /* In line with a list's header and the text of its rows. */
+    padding-inline: var(--margin);
+    list-style: none;
+    cursor: default;
+    user-select: none;
+    touch-action: manipulation;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: '';
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 0.5em;
+      block-size: 0.5em;
+      margin-inline: 0.05em;
+      border: solid var(--label-secondary);
+      border-width: 0 1.5px 1.5px 0;
+      border-end-end-radius: 1px;
+      rotate: -45deg;
+      transition: rotate var(--duration) var(--ease);
+    }
+
+    &:dir(rtl)::before {
+      rotate: 135deg;
+    }
+  }
+
+  :where(details[open]) > :where(summary)::before {
+    rotate: 45deg;
+    translate: 0 -0.12em;
+  }
+
+  :where(details) > :where(:not(summary)) {
+    margin-block: var(--space-2) 0;
+    margin-inline-start: var(--disclosure-indent);
+  }
+
+  /* A list keeps the full width: its rows already begin where the label does. */
+  :where(details) > :where(.list) {
+    margin-inline-start: 0;
+  }
+
+  /* Where a browser can size the disclosed part between nothing and its own
+     height, it opens and closes over a moment. */
+  @supports (interpolate-size: allow-keywords) {
+    :where(details) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--duration-expand) var(--ease-expand),
+          content-visibility var(--duration-expand) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
 }
