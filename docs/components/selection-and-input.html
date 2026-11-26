@@ -83,6 +83,10 @@
           <label for="list-notes">Notes</label>
           <textarea id="list-notes" placeholder="Add notes"></textarea>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;div class="field"&gt;
   &lt;label for="list-name"&gt;List name&lt;/label&gt;
   &lt;input id="list-name" type="text" autocomplete="off" /&gt;
@@ -170,6 +174,10 @@
           <label><input type="radio" name="sort" checked /> Sort by due date</label>
           <label><input type="radio" name="sort" /> Sort by name</label>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;label&gt;Hide completed &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
 &lt;label&gt;&lt;input type="checkbox" /&gt; Draft the announcement&lt;/label&gt;
 &lt;label&gt;&lt;input type="radio" name="sort" /&gt; Sort by due date&lt;/label&gt;
@@ -206,6 +214,10 @@
             <label>List color <input type="color" value="#ff9500" /></label>
           </li>
         </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;li&gt;
   &lt;label&gt;List color &lt;input type="color" value="#ff9500" /&gt;&lt;/label&gt;
 &lt;/li&gt;</code></pre>
@@ -240,6 +252,10 @@
             <input type="time" value="09:00" step="900" aria-label="Start time" />
           </li>
         </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;li&gt;
   &lt;label&gt;Due &lt;input type="date" value="2026-11-24" /&gt;&lt;/label&gt;
 &lt;/li&gt;
@@ -282,6 +298,10 @@
           <label><input type="radio" name="priority" /> Medium</label>
           <label><input type="radio" name="priority" /> High</label>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;div class="segmented" role="radiogroup" aria-label="Priority"&gt;
   &lt;label&gt;&lt;input type="radio" name="priority" checked /&gt; None&lt;/label&gt;
   &lt;label&gt;&lt;input type="radio" name="priority" /&gt; Low&lt;/label&gt;
@@ -319,6 +339,10 @@
           <label for="text-size">Text size</label>
           <input id="text-size" type="range" min="12" max="24" value="17" />
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;div class="field"&gt;
   &lt;label for="text-size"&gt;Text size&lt;/label&gt;
   &lt;input id="text-size" type="range" min="12" max="24" value="17" /&gt;

@@ -51,6 +51,10 @@
       <section class="stack" id="page-head">
         <h2>1. Link the two files</h2>
         <p>A page opts in with four lines in its head. Pinch zoom stays on.</p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /&gt;
 &lt;meta name="color-scheme" content="light dark" /&gt;
 &lt;link rel="stylesheet" href="mothership.css" /&gt;
@@ -67,6 +71,10 @@
           Plain elements are styled with no classes at all. A class asks for a variant or a
           component.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;ul class="list"&gt;
   &lt;li&gt;
     &lt;label&gt;Hide completed &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
@@ -82,6 +90,10 @@
           A custom property set on any element reaches everything inside it. The
           <a href="foundations/environment.html">environment</a> page lists what can be set.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>:root {
   --accent: #0a7d4f;
 }</code></pre>
@@ -93,6 +105,10 @@
           Everything sits in one cascade layer at flat specificity, so a page's own CSS always wins.
           A page that layers its own CSS names the order once.
         </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>@layer mothership, site;</code></pre>
         <ul class="list">
           <li>

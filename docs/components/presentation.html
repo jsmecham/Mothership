@@ -44,6 +44,10 @@
           <button commandfor="new-reminder" command="show-modal">New Reminder…</button>
           <button commandfor="lists" command="show-modal">Move to a List…</button>
         </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
         <pre><code>&lt;button commandfor="new-reminder" command="show-modal"&gt;New Reminder…&lt;/button&gt;
 
 &lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
