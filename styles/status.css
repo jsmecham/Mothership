@@ -34,6 +34,13 @@
     }
   }
 
+  /* A bar has no text inside it to line up with, so in a field its own ends
+     line up with its label. */
+  :where(.field) > :where(progress[value]) {
+    inline-size: auto;
+    margin-inline: var(--space-4);
+  }
+
   :where(progress:not([value])) {
     appearance: none;
     flex: none;
@@ -155,6 +162,12 @@
     @media (forced-colors: active) {
       appearance: auto;
     }
+  }
+
+  /* In a field its ends line up with its label, as a progress bar's do. */
+  :where(.field) > :where(meter) {
+    inline-size: auto;
+    margin-inline: var(--space-4);
   }
 
   /* Badge. A count of what waits to be seen: a red capsule, a circle around a

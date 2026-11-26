@@ -21,6 +21,18 @@ describe('a gauge', () => {
     expect(problems).toEqual([]);
   });
 
+  it('lines up with its label in a field', async () => {
+    const { page } = await pages.open('gauge');
+    const text = await page.locator('label[for="good"]').evaluate((label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getBoundingClientRect().left;
+    });
+    const bar = await box(page, '#good');
+    expect(bar.left).toBe(text);
+    expect(bar.right).toBe(390 - text);
+  });
+
   it('fills as far as its value, in a color that says how good the level is', async () => {
     const { page } = await pages.open('gauge');
     /** The color painted a part of the way along a gauge. */
