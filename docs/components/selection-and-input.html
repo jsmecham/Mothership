@@ -110,6 +110,7 @@
           A switch, a checkbox and a radio button are the native inputs. Safari draws its own
           switch; other browsers get one drawn to match.
         </p>
+        <p class="list-header">Switches</p>
         <ul class="list">
           <li>
             <label>Hide completed <input type="checkbox" switch role="switch" checked /></label>
@@ -118,25 +119,57 @@
             <label>Show due dates <input type="checkbox" switch role="switch" /></label>
           </li>
         </ul>
-        <div class="row">
+        <p class="list-header">Checkboxes</p>
+        <div class="choices">
           <label><input type="checkbox" checked /> Draft the announcement</label>
           <label><input type="checkbox" /> Record the walkthrough</label>
         </div>
-        <div class="row">
+        <p class="list-header">A checkbox that stands for others</p>
+        <div class="choices">
+          <label>
+            <input
+              type="checkbox"
+              aria-controls="notify-due notify-shared notify-done"
+              autocomplete="off"
+            />
+            All notifications
+          </label>
+          <div class="choices">
+            <label>
+              <input type="checkbox" id="notify-due" autocomplete="off" checked />
+              When a reminder is due
+            </label>
+            <label>
+              <input type="checkbox" id="notify-shared" autocomplete="off" />
+              When a list is shared
+            </label>
+            <label>
+              <input type="checkbox" id="notify-done" autocomplete="off" />
+              When a reminder is completed
+            </label>
+          </div>
+        </div>
+        <p class="list-header">Radio buttons</p>
+        <div class="choices">
           <label><input type="radio" name="sort" checked /> Sort by due date</label>
           <label><input type="radio" name="sort" /> Sort by name</label>
         </div>
         <pre><code>&lt;label&gt;Hide completed &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
 &lt;label&gt;&lt;input type="checkbox" /&gt; Draft the announcement&lt;/label&gt;
-&lt;label&gt;&lt;input type="radio" name="sort" /&gt; Sort by due date&lt;/label&gt;</code></pre>
+&lt;label&gt;&lt;input type="radio" name="sort" /&gt; Sort by due date&lt;/label&gt;
+
+&lt;label&gt;&lt;input type="checkbox" aria-controls="due shared" /&gt; All notifications&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" id="due" /&gt; When a reminder is due&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" id="shared" /&gt; When a list is shared&lt;/label&gt;</code></pre>
         <ul>
           <li>A switch belongs in a list row, where the row names what it controls.</li>
           <li>A switch is green when on, whatever the accent.</li>
           <li>State never rests on color alone: a checkbox carries a mark and a radio a dot.</li>
           <li>A label wraps beside its control, never beneath it.</li>
           <li>
-            A checkbox that stands for several things, some on and some off, is mixed: its mark is a
-            bar. The page's own JavaScript sets <code>indeterminate</code> on it.
+            A checkbox that stands for others names them in <code>aria-controls</code>. The
+            library's JavaScript keeps it in step: checked when all of them are, mixed, with a bar
+            for its mark, when only some are, and checking it checks them all.
           </li>
         </ul>
         <p class="list-footer">
