@@ -22,6 +22,18 @@ describe('a progress indicator', () => {
     expect(problems).toEqual([]);
   });
 
+  it('lines up with its label in a field', async () => {
+    const { page } = await pages.open('progress-indicator');
+    const text = await page.locator('label[for="bar"]').evaluate((label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      return range.getBoundingClientRect().left;
+    });
+    const bar = await box(page, '#bar');
+    expect(bar.left).toBe(text);
+    expect(bar.right).toBe(390 - text);
+  });
+
   it('fills its bar with the nearest accent, as far as the work has got', async () => {
     const { page } = await pages.open('progress-indicator');
     /** The color painted a part of the way along a bar. */
