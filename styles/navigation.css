@@ -363,6 +363,8 @@
     /* A tab: a symbol beside its name. Its text stops growing well before the
        largest text sizes, and a name too long for its tab is cut short. */
     & > :where(a) {
+      /* A badge is placed against its tab. */
+      position: relative;
       display: flex;
       /* A tab is as wide as its name, and gives way only where the bar is full. */
       flex: 0 1 auto;
@@ -397,7 +399,7 @@
       }
     }
 
-    & > :where(a) > :where(span) {
+    & > :where(a) > :where(span:not(.badge)) {
       max-inline-size: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
