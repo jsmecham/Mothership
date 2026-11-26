@@ -112,7 +112,9 @@ is not installed globally. It never touches what ships.
   touches, and the docs tests where it touches the site. Run the whole suite on each
   commit once, when the branch is made ready, and not after each edit. Vitest cannot
   find the affected files itself, since a page test loads its styles in a browser
-  and does not import them. A script's tests sit beside it. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
+  and does not import them. `vp test --watch tests/pages/<name>.test.js` runs a file
+  again whenever a stylesheet, a behavior, an element, a fixture or a docs page
+  changes. A script's tests sit beside it. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
