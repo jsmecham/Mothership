@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gauge</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <div class="field">
+        <label for="good">Storage: 20 of 100 GB used</label>
+        <meter id="good" min="0" max="100" low="60" high="85" optimum="10" value="20"></meter>
+      </div>
+      <meter
+        id="fair"
+        min="0"
+        max="100"
+        low="60"
+        high="85"
+        optimum="10"
+        value="75"
+        aria-label="Storage"
+      ></meter>
+      <meter
+        id="poor"
+        min="0"
+        max="100"
+        low="60"
+        high="85"
+        optimum="10"
+        value="95"
+        aria-label="Storage"
+      ></meter>
+      <meter id="plain" value="0.5" aria-label="Battery"></meter>
+    </main>
+  </body>
+</html>
