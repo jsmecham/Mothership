@@ -83,6 +83,15 @@ describe('a tab bar', () => {
     const symbol = await box(page, '#today svg');
     const name = await box(page, '#today span');
     expect(symbol.right).toBeLessThanOrEqual(name.left);
+    // A tab is as wide as its own name, so a short one is not cut short to make
+    // every tab the width of the longest.
+    for (const tab of ['#today', '#scheduled', '#lists']) {
+      const cut = await page
+        .locator(`${tab} span`)
+        .evaluate((name) => name.scrollWidth > name.clientWidth);
+      expect(cut, tab).toBe(false);
+    }
+    expect((await box(page, '#lists')).width).toBeLessThan((await box(page, '#scheduled')).width);
   });
 
   it('cuts a long name short inside its tab', async () => {
