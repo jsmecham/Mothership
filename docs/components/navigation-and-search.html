@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Navigation and Search</h1>
         <p class="secondary">
-          Site headers, tab bars, sidebars and search fields: how a person finds their way around a
-          site or an app, and finds a thing in it.
+          Site headers, local bars, tab bars, sidebars and search fields: how a person finds their
+          way around a site or an app, and finds a thing in it.
         </p>
       </section>
 
@@ -41,6 +41,7 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#site-headers">Site headers</a></li>
+          <li><a href="#local-bars">Local bars</a></li>
           <li><a href="#tab-bars">Tab bars</a></li>
           <li><a href="#sidebars">Sidebars</a></li>
           <li><a href="#search-fields">Search fields</a></li>
@@ -91,6 +92,52 @@
             it stays at the top of the window, with content passing beneath it.
           </li>
           <li>A page that is operated like an app takes a toolbar in its place.</li>
+          <li>Its text stops growing before the largest text sizes.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="local-bars">
+        <h2>Local bars</h2>
+        <p>
+          A local bar leads around one part of a site: a product, a guide, a set of pages that
+          belong together. It sits beneath the site header, and stays at the top of the window when
+          the header has scrolled away.
+        </p>
+        <div class="sample">
+          <header class="local-bar">
+            <a href="#local-bars">Reminders</a>
+            <nav aria-label="Example pages">
+              <a href="#local-bars">Overview</a>
+              <a href="#local-bars" aria-current="page">Shared Lists</a>
+              <a href="#local-bars">Notifications</a>
+            </nav>
+          </header>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;header class="site-header"&gt;…&lt;/header&gt;
+
+&lt;header class="local-bar"&gt;
+  &lt;a href="/reminders"&gt;Reminders&lt;/a&gt;
+  &lt;nav aria-label="Reminders"&gt;
+    &lt;a href="/reminders"&gt;Overview&lt;/a&gt;
+    &lt;a href="/reminders/shared-lists" aria-current="page"&gt;Shared Lists&lt;/a&gt;
+    &lt;a href="/reminders/notifications"&gt;Notifications&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+        <ul>
+          <li>The first link names the part, and leads to its first page.</li>
+          <li>
+            Mark the page a person is on with <code>aria-current="page"</code>. It is underlined
+            along the bar's lower edge.
+          </li>
+          <li>
+            Leave the site header above it unpinned, so the header scrolls away and the local bar
+            takes the top of the window.
+          </li>
+          <li>Where the pages do not fit beside the name they scroll sideways.</li>
           <li>Its text stops growing before the largest text sizes.</li>
         </ul>
       </section>
