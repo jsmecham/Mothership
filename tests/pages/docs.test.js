@@ -602,6 +602,14 @@ describe('the Settings example', () => {
     await expect.poll(async () => parseFloat(await size())).toBeGreaterThan(before);
   });
 
+  it('keeps its advanced settings behind a disclosure control', async () => {
+    const { page } = await pages.open(app);
+    const kept = page.getByRole('combobox', { name: 'Keep completed reminders' });
+    expect(await kept.isVisible()).toBe(false);
+    await page.getByText('Advanced', { exact: true }).click();
+    await expect.poll(() => kept.isVisible()).toBe(true);
+  });
+
   it('turns off what depends on a switch that is off', async () => {
     const { page } = await pages.open(app);
     await page.getByRole('switch', { name: 'Allow notifications' }).uncheck();
@@ -646,7 +654,15 @@ describe('the Storage example', () => {
   it('reports with the status components, each in its place', async () => {
     const { page, problems } = await pages.open(app);
     await page.waitForFunction(() => customElements.get('copy-button'));
-    for (const part of ['.notice', 'meter', 'progress[value]', 'progress:not([value])', '.badge']) {
+    for (const part of [
+      '.notice',
+      'meter',
+      '.box',
+      'table',
+      'progress[value]',
+      'progress:not([value])',
+      '.badge',
+    ]) {
       expect(await page.locator(part).first().isVisible(), part).toBe(true);
     }
     expect(await page.locator('.empty copy-button button').isVisible()).toBe(true);
