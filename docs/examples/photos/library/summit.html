@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An example app built with Mothership: a summit at sunrise, a picture in a library."
+    />
+    <title>Summit · Photos · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../../brand/app-icon-180.png" />
+    <link rel="manifest" href="../photos.webmanifest" />
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="../../../../mothership.css" />
+    <link rel="stylesheet" href="../photos.css" />
+    <script type="module" src="../../../../mothership.js" blocking="render" async></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Library</a>
+      <span class="title">Summit</span>
+    </header>
+
+    <main class="stack" id="content">
+      <figure class="picture">
+        <img src="../pictures/summit.svg" alt="A summit at sunrise" width="400" height="400" />
+        <figcaption>
+          <h1>Summit</h1>
+          <p class="secondary">October 29</p>
+        </figcaption>
+      </figure>
+    </main>
+  </body>
+</html>

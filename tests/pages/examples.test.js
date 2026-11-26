@@ -354,9 +354,39 @@ describe('the Photos example', () => {
     await page.getByRole('link', { name: 'Coast' }).click();
     await page.waitForURL('**/albums/coast.html');
     expect((await page.locator('.tab-bar [aria-current]').textContent())?.trim()).toBe('Albums');
-    expect(await page.locator('.photos img').count()).toBe(4);
+    expect(await page.locator('.photos a img').count()).toBe(4);
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/albums/index.html');
+  });
+
+  it('opens a picture edge to edge on a page of its own, and returns to the grid', async () => {
+    const { page, problems } = await pages.open(library);
+    await page.getByRole('link', { name: 'A sailboat in the harbor at dusk' }).click();
+    await page.waitForURL('**/library/harbor.html');
+    expect(await page.locator('.tab-bar').count()).toBe(0);
+    expect(await page.locator('h1').textContent()).toBe('Harbor');
+    // The picture reaches the top and both sides of the window, whole, and the
+    // toolbar floats over it.
+    const picture = await page.locator('.picture img').boundingBox();
+    const window = page.viewportSize();
+    expect(picture).toMatchObject({ x: 0, y: 0, width: window?.width });
+    expect(picture?.height).toBeLessThanOrEqual(window?.height ?? 0);
+    const back = await page.locator('.toolbar .back').boundingBox();
+    expect((back?.y ?? 0) + (back?.height ?? 0)).toBeLessThan(picture?.height ?? 0);
+
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/library/index.html');
+    expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
+  });
+
+  it('opens a picture from an album, and returns to that album', async () => {
+    const { page } = await pages.open('docs/examples/photos/albums/coast.html');
+    await page.getByRole('link', { name: 'The tide coming in' }).click();
+    await page.waitForURL('**/library/tide.html');
+    const back = page.locator('.toolbar .back');
+    await expect.poll(() => back.textContent()).toBe('Coast');
+    await back.click();
+    await page.waitForURL('**/albums/coast.html');
   });
 
   it('shows every picture, each square and described', async () => {

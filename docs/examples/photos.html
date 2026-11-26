@@ -45,11 +45,13 @@
         <h2>Pages</h2>
         <p>
           Each section is the first page of a folder of its own, so moving between sections
-          dissolves. An album is a page beneath Albums, so opening it pushes and its back button
-          pops.
+          dissolves. An album is a page beneath Albums and a picture is a page beneath Library, so
+          opening one pushes and its back button pops. A picture has its page to itself: it reaches
+          the edges of the window, with the toolbar floating over it and no tab bar.
         </p>
         <ul class="list">
           <li><a href="photos/library/index.html">Library</a></li>
+          <li><a href="photos/library/harbor.html">Harbor, a picture</a></li>
           <li><a href="photos/albums/index.html">Albums</a></li>
           <li><a href="photos/albums/coast.html">Coast, an album</a></li>
           <li><a href="photos/favorites/index.html">Favorites</a></li>
@@ -60,7 +62,7 @@
         <h2>Markup</h2>
         <p>
           The Library page: the tab bar, a toolbar beneath it, then a grid of pictures for each
-          month. Every page of the app carries the same tab bar, with its own section marked.
+          month. Every section and album carries the same tab bar, with its own section marked.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -101,35 +103,50 @@
     &lt;h2&gt;November&lt;/h2&gt;
     &lt;ul class="photos"&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/dunes.svg" alt="Dunes under a low sun" width="400" height="400" /&gt;
-      &lt;/li&gt;
-      &lt;li&gt;&lt;img src="../pictures/shore.svg" alt="A quiet shore" width="400" height="400" /&gt;&lt;/li&gt;
-      &lt;li&gt;
-        &lt;img
-          src="../pictures/harbor.svg"
-          alt="A sailboat in the harbor at dusk"
-          width="400"
-          height="400"
-        /&gt;
+        &lt;a href="dunes.html"
+          &gt;&lt;img
+            src="../pictures/dunes.svg"
+            alt="Dunes under a low sun"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/tide.svg" alt="The tide coming in" width="400" height="400" /&gt;
+        &lt;a href="shore.html"
+          &gt;&lt;img src="../pictures/shore.svg" alt="A quiet shore" width="400" height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img
-          src="../pictures/rooftops.svg"
-          alt="Rooftops at nightfall"
-          width="400"
-          height="400"
-        /&gt;
+        &lt;a href="harbor.html"
+          &gt;&lt;img
+            src="../pictures/harbor.svg"
+            alt="A sailboat in the harbor at dusk"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img
-          src="../pictures/night.svg"
-          alt="A crescent moon over the hills"
-          width="400"
-          height="400"
-        /&gt;
+        &lt;a href="tide.html"
+          &gt;&lt;img src="../pictures/tide.svg" alt="The tide coming in" width="400" height="400"
+        /&gt;&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href="rooftops.html"
+          &gt;&lt;img
+            src="../pictures/rooftops.svg"
+            alt="Rooftops at nightfall"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;a href="night.html"
+          &gt;&lt;img
+            src="../pictures/night.svg"
+            alt="A crescent moon over the hills"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
     &lt;/ul&gt;
   &lt;/section&gt;
@@ -137,32 +154,46 @@
     &lt;h2&gt;October&lt;/h2&gt;
     &lt;ul class="photos"&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/ridge.svg" alt="A snow-capped ridge" width="400" height="400" /&gt;
+        &lt;a href="ridge.html"
+          &gt;&lt;img src="../pictures/ridge.svg" alt="A snow-capped ridge" width="400" height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/summit.svg" alt="A summit at sunrise" width="400" height="400" /&gt;
+        &lt;a href="summit.html"
+          &gt;&lt;img src="../pictures/summit.svg" alt="A summit at sunrise" width="400" height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img
-          src="../pictures/pines.svg"
-          alt="Pines against a pale sky"
-          width="400"
-          height="400"
-        /&gt;
+        &lt;a href="pines.html"
+          &gt;&lt;img
+            src="../pictures/pines.svg"
+            alt="Pines against a pale sky"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img
-          src="../pictures/lake.svg"
-          alt="Mountains mirrored in a lake"
-          width="400"
-          height="400"
-        /&gt;
+        &lt;a href="lake.html"
+          &gt;&lt;img
+            src="../pictures/lake.svg"
+            alt="Mountains mirrored in a lake"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/orchard.svg" alt="An orchard in fruit" width="400" height="400" /&gt;
+        &lt;a href="orchard.html"
+          &gt;&lt;img
+            src="../pictures/orchard.svg"
+            alt="An orchard in fruit"
+            width="400"
+            height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;img src="../pictures/market.svg" alt="A market stall" width="400" height="400" /&gt;
+        &lt;a href="market.html"
+          &gt;&lt;img src="../pictures/market.svg" alt="A market stall" width="400" height="400"
+        /&gt;&lt;/a&gt;
       &lt;/li&gt;
     &lt;/ul&gt;
   &lt;/section&gt;
@@ -171,7 +202,10 @@
 
       <section class="stack" id="styles">
         <h2>Styles</h2>
-        <p>The grid of pictures and the albums are the example's own. The library does the rest.</p>
+        <p>
+          The grid of pictures, the albums and the page for one picture are the example's own. The
+          library does the rest.
+        </p>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
@@ -224,6 +258,48 @@
 .albums img {
   margin-block-end: var(--space-1);
   border-radius: var(--radius);
+}
+
+/* A picture in the grid opens the page that shows it whole. */
+.photos a {
+  display: block;
+}
+
+/* A picture on a page of its own, which it has to itself. It reaches every edge
+   of the window it can, on black where the window is another shape, and the
+   toolbar floats over it. Its name and its day follow beneath. */
+body:has(.picture) &gt; .toolbar {
+  position: fixed;
+  inset-inline: 0;
+}
+
+main:has(&gt; .picture) {
+  max-inline-size: none;
+  padding: 0;
+}
+
+.picture {
+  margin: 0;
+}
+
+.picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 100dvh;
+  background: #000;
+  object-fit: contain;
+}
+
+.picture figcaption {
+  box-sizing: border-box;
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-8);
+  padding-inline: max(var(--margin), env(safe-area-inset-left))
+    max(var(--margin), env(safe-area-inset-right));
+  color: var(--label);
+  font-size: var(--text-body-size);
 }</code></pre>
         <p class="list-footer">The pictures are drawn for this example.</p>
       </section>
