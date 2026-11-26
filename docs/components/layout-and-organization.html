@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="The grouped list that holds the rows of a view." />
+    <meta name="description" content="Boxes and lists: how a view groups what belongs together." />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
     <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
@@ -28,7 +28,61 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Layout and Organization</h1>
-        <p class="secondary">The grouped list that holds the rows of a view.</p>
+        <p class="secondary">Boxes and lists: how a view groups what belongs together.</p>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#boxes">Boxes</a></li>
+          <li><a href="#lists">Lists and tables</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="boxes">
+        <h2>Boxes</h2>
+        <p>
+          A box sets a few related things apart on a surface of their own. A fieldset is a box, and
+          so is anything with the class. Its title is a legend or a heading at its top.
+        </p>
+        <fieldset>
+          <legend>Notify me</legend>
+          <label><input type="checkbox" checked /> When a reminder is due</label>
+          <label><input type="checkbox" /> When a list is shared</label>
+        </fieldset>
+        <div class="box">
+          <h3>Plan</h3>
+          <p>200 GB, shared with up to five people.</p>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Notify me&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" /&gt; When a reminder is due&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" /&gt; When a list is shared&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;div class="box"&gt;
+  &lt;h3&gt;Plan&lt;/h3&gt;
+  &lt;p&gt;200 GB, shared with up to five people.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>Keep a box small beside the view it sits in, or it sets nothing apart.</li>
+          <li>
+            Group within a box by spacing and alignment before reaching for a box inside it. One
+            that is nested takes the next surface.
+          </li>
+          <li>
+            Give it a title where the relation needs saying: a brief phrase in sentence-style
+            capitalization, with no ending punctuation.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/boxes">boxes</a>.
+        </p>
       </section>
 
       <section class="stack" id="lists">
