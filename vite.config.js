@@ -14,6 +14,11 @@ export default defineConfig({
   staged: {
     '*': 'vp check --fix',
   },
+  run: {
+    tasks: {
+      tests: 'vp test',
+    },
+  },
   test: {
     // A page test loads what it tests in a browser and imports none of it, so
     // watching follows those files by name.
