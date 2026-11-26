@@ -130,8 +130,11 @@ app, and the top of a wide one.
 
 The toolbar is built: its title waits for the page's own title to scroll away, its
 back button returns to the page before, and content passes beneath it under a hard
-scroll edge, or a soft one where a toolbar asks for it. Still to come for it: a
-More menu for items that do not fit.
+scroll edge, or a soft one where a toolbar asks for it. A More menu for items that
+do not fit comes with menus.
+
+The local bar is built: the name of one part of a site and its pages, pinned
+beneath a site header that scrolls away.
 
 The site header is built: the site's name and its sections at the top of a page
 that is read more than it is operated, scrolling away with the page or pinned
@@ -145,18 +148,14 @@ sidebar's row carries a badge.
 The sidebar is built: a panel of glass at the leading side of a wide window, and a
 popover that a button brings in from the leading edge of a narrow one. In a wide
 window a button puts it away and brings it back, and on a page with a tab bar the
-two take each other's place. Still to come for it: a swipe from the edge to bring
-it in.
+two take each other's place. A swipe from the edge is left to the browser, which
+goes back by it.
 
 ### Installed web apps
 
 The page head for an installed app is documented: the manifest, its icons, and the
 theme color in each appearance. Each example can be installed, and wears an icon of
-its own. Still to come:
-
-- **The title bar.** On a desktop the toolbar is the window's draggable title bar.
-- **Offline start.** No service worker is required or shipped; the docs give a
-  recipe for one.
+its own. No service worker is required or shipped.
 
 ### View transitions
 
@@ -164,13 +163,8 @@ Transitions between pages are built: a move from an index page to a page beneath
 pushes, the way back pops, and a move between neighbors dissolves. A toolbar's back
 button pops wherever it leads. The page's tab bar and sidebar hold their place while the page
 changes beneath them. A toolbar travels with its page, since its title and its
-items are the page's own. Still to come:
-
-- **Sheets across pages.** A page presented as a sheet rises from the bottom edge.
-- **Within a page.** List changes, disclosure and appearance switches animate where
-  it helps continuity.
-- **Declared direction.** A way for a link to name its direction where the folder
-  structure does not say it.
+items are the page's own. A link says which way it travels where the folders do
+not, and a page it presents rises from the bottom edge and goes back down.
 
 ### Script
 
@@ -201,7 +195,7 @@ items are the page's own. Still to come:
 
 | Area         | Components                                                                                                                                                                                                       |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Navigation   | The patterns above                                                                                                                                                                                               |
+| Navigation   | A More menu for a toolbar's items that do not fit, with menus                                                                                                                                                    |
 | Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                                                         |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
 | Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
@@ -216,7 +210,9 @@ Candidates for later, added to the plan when we take them up: tab views, tooltip
 and tips, combo boxes, token fields, steppers, context menus, path
 controls, outline and column views, rating indicators, charts, sortable
 tables, wide-gamut system colors, print styles, type declarations, registry
-publication.
+publication, a toolbar that is the draggable title bar of an app installed on a
+desktop, a recipe for starting an installed app offline, and transitions within a
+page for a list that changes or an appearance that switches.
 
 ## Sequence
 
@@ -224,9 +220,8 @@ Each stage is one pull request and carries a short device checklist (iPhone, iPa
 and Mac, including VoiceOver). Its look is reviewed on real devices as it is
 built, and the review repeats until the direction is agreed.
 
-1. **Add navigation, installed-app presentation, and view transitions.**
-2. **Add presentations**: what remains beside the sheet.
-3. **Complete the examples and prepare the first release.** Every public name is
+1. **Add presentations**: what remains beside the sheet.
+2. **Complete the examples and prepare the first release.** Every public name is
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 
