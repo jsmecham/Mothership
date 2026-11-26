@@ -38,6 +38,14 @@ describe('a pop-up button', () => {
     expect(await style(page, '#sort', 'background-color')).toBe('rgba(0, 0, 0, 0)');
   });
 
+  it('stands its focus ring off from the choice in a list row', async () => {
+    const { page } = await pages.open('pop-up-button');
+    await page.locator('#sort').focus();
+    expect(parseFloat(await style(page, '#sort', 'outline-offset'))).toBeGreaterThanOrEqual(3);
+    await page.locator('#repeat').focus();
+    expect(parseFloat(await style(page, '#repeat', 'outline-offset'))).toBeLessThan(0);
+  });
+
   it('leaves a select that shows its choices as a list without chevrons', async () => {
     const { page } = await pages.open('pop-up-button');
     expect(await style(page, '#listbox', 'background-image')).toBe('none');
