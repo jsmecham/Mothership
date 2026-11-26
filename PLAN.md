@@ -162,8 +162,9 @@ Still to come:
 
 Transitions between pages are built: a move from an index page to a page beneath it
 pushes, the way back pops, and a move between neighbors dissolves. A toolbar's back
-button pops wherever it leads. A toolbar travels with its page: a browser cannot
-hold a blurred surface still while the page beneath it moves. Still to come:
+button pops wherever it leads. The page's tab bar and sidebar hold their place while the page
+changes beneath them. A toolbar travels with its page, since its title and its
+items are the page's own. Still to come:
 
 - **Sheets across pages.** A page presented as a sheet rises from the bottom edge.
 - **Within a page.** List changes, disclosure and appearance switches animate where
