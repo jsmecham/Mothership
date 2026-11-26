@@ -45,15 +45,19 @@
         <h2>Pages</h2>
         <p>
           Each section is the first page of a folder of its own, so moving between sections
-          dissolves. An album is a page beneath Albums and a picture is a page beneath Library, so
-          opening one pushes and its back button pops. A picture has its page to itself: it reaches
-          the edges of the window, with the toolbar floating over it and no tab bar.
+          dissolves. An album is a folder beneath Albums, so opening it pushes and its back button
+          pops. A picture opens the pictures of the library or of its album one at a time, on a page
+          they have to themselves, at the picture that was chosen. A swipe to either side moves to
+          the next or the one before.
         </p>
         <ul class="list">
           <li><a href="photos/library/index.html">Library</a></li>
-          <li><a href="photos/library/harbor.html">Harbor, a picture</a></li>
+          <li>
+            <a href="photos/library/pictures.html#harbor">The pictures of the library, at Harbor</a>
+          </li>
           <li><a href="photos/albums/index.html">Albums</a></li>
-          <li><a href="photos/albums/coast.html">Coast, an album</a></li>
+          <li><a href="photos/albums/coast/index.html">Coast, an album</a></li>
+          <li><a href="photos/albums/coast/pictures.html">The pictures of Coast</a></li>
           <li><a href="photos/favorites/index.html">Favorites</a></li>
         </ul>
       </section>
@@ -103,7 +107,7 @@
     &lt;h2&gt;November&lt;/h2&gt;
     &lt;ul class="photos"&gt;
       &lt;li&gt;
-        &lt;a href="dunes.html"
+        &lt;a href="pictures.html#dunes"
           &gt;&lt;img
             src="../pictures/dunes.svg"
             alt="Dunes under a low sun"
@@ -112,12 +116,12 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="shore.html"
+        &lt;a href="pictures.html#shore"
           &gt;&lt;img src="../pictures/shore.svg" alt="A quiet shore" width="400" height="400"
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="harbor.html"
+        &lt;a href="pictures.html#harbor"
           &gt;&lt;img
             src="../pictures/harbor.svg"
             alt="A sailboat in the harbor at dusk"
@@ -126,12 +130,12 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="tide.html"
+        &lt;a href="pictures.html#tide"
           &gt;&lt;img src="../pictures/tide.svg" alt="The tide coming in" width="400" height="400"
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="rooftops.html"
+        &lt;a href="pictures.html#rooftops"
           &gt;&lt;img
             src="../pictures/rooftops.svg"
             alt="Rooftops at nightfall"
@@ -140,7 +144,7 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="night.html"
+        &lt;a href="pictures.html#night"
           &gt;&lt;img
             src="../pictures/night.svg"
             alt="A crescent moon over the hills"
@@ -154,17 +158,17 @@
     &lt;h2&gt;October&lt;/h2&gt;
     &lt;ul class="photos"&gt;
       &lt;li&gt;
-        &lt;a href="ridge.html"
+        &lt;a href="pictures.html#ridge"
           &gt;&lt;img src="../pictures/ridge.svg" alt="A snow-capped ridge" width="400" height="400"
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="summit.html"
+        &lt;a href="pictures.html#summit"
           &gt;&lt;img src="../pictures/summit.svg" alt="A summit at sunrise" width="400" height="400"
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="pines.html"
+        &lt;a href="pictures.html#pines"
           &gt;&lt;img
             src="../pictures/pines.svg"
             alt="Pines against a pale sky"
@@ -173,7 +177,7 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="lake.html"
+        &lt;a href="pictures.html#lake"
           &gt;&lt;img
             src="../pictures/lake.svg"
             alt="Mountains mirrored in a lake"
@@ -182,7 +186,7 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="orchard.html"
+        &lt;a href="pictures.html#orchard"
           &gt;&lt;img
             src="../pictures/orchard.svg"
             alt="An orchard in fruit"
@@ -191,7 +195,7 @@
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="market.html"
+        &lt;a href="pictures.html#market"
           &gt;&lt;img src="../pictures/market.svg" alt="A market stall" width="400" height="400"
         /&gt;&lt;/a&gt;
       &lt;/li&gt;
@@ -200,11 +204,71 @@
 &lt;/main&gt;</code></pre>
       </section>
 
+      <section class="stack" id="pictures">
+        <h2>Pictures, one at a time</h2>
+        <p>
+          The page for an album: a toolbar, then its pictures as pages, each with its name and its
+          day. The pages snap, so a swipe moves one picture and settles on it.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="photos-pictures">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="index.html"&gt;Coast&lt;/a&gt;
+  &lt;span class="title"&gt;Coast&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1 class="visually-hidden"&gt;Coast&lt;/h1&gt;
+  &lt;div class="pages" tabindex="0" role="group" aria-label="Pictures"&gt;
+    &lt;figure class="picture" id="dunes"&gt;
+      &lt;img
+        src="../../pictures/dunes.svg"
+        alt="Dunes under a low sun"
+        width="400"
+        height="400"
+      /&gt;
+      &lt;figcaption&gt;
+        &lt;h2&gt;Dunes&lt;/h2&gt;
+        &lt;p class="secondary"&gt;November 22&lt;/p&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure class="picture" id="shore"&gt;
+      &lt;img src="../../pictures/shore.svg" alt="A quiet shore" width="400" height="400" /&gt;
+      &lt;figcaption&gt;
+        &lt;h2&gt;Shore&lt;/h2&gt;
+        &lt;p class="secondary"&gt;November 21&lt;/p&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure class="picture" id="harbor"&gt;
+      &lt;img
+        src="../../pictures/harbor.svg"
+        alt="A sailboat in the harbor at dusk"
+        width="400"
+        height="400"
+      /&gt;
+      &lt;figcaption&gt;
+        &lt;h2&gt;Harbor&lt;/h2&gt;
+        &lt;p class="secondary"&gt;November 20&lt;/p&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;figure class="picture" id="tide"&gt;
+      &lt;img src="../../pictures/tide.svg" alt="The tide coming in" width="400" height="400" /&gt;
+      &lt;figcaption&gt;
+        &lt;h2&gt;Tide&lt;/h2&gt;
+        &lt;p class="secondary"&gt;November 14&lt;/p&gt;
+      &lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+
       <section class="stack" id="styles">
         <h2>Styles</h2>
         <p>
-          The grid of pictures, the albums and the page for one picture are the example's own. The
-          library does the rest.
+          The grid of pictures, the albums and the pictures shown one at a time are the example's
+          own. The library does the rest.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -265,28 +329,34 @@
   display: block;
 }
 
-/* A picture on a page of its own, which it has to itself. It reaches every edge
-   of the window it can, on black where the window is another shape, and the
-   toolbar floats over it. Its name and its day follow beneath. */
+/* Pictures one at a time, on a page they have to themselves. Each reaches the
+   sides of the window, on black where the window is another shape, with its
+   name and its day beneath it, and the toolbar floats over them. */
 body:has(.picture) &gt; .toolbar {
   position: fixed;
   inset-inline: 0;
 }
 
-main:has(&gt; .picture) {
-  max-inline-size: none;
-  padding: 0;
+/* Over a picture the toolbar is glass from the start, where on a page it waits
+   for content to scroll beneath it, so its title reads against whatever the
+   picture holds. */
+body:has(.picture) &gt; .toolbar::before {
+  opacity: 1;
+  animation: none;
 }
 
-.picture {
-  margin: 0;
+main:has(.picture) {
+  --stack-gap: 0;
+  max-inline-size: none;
+  padding: 0;
 }
 
 .picture img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 100dvh;
+  /* Room is left beneath for the name and the day. */
+  max-block-size: calc(100dvh - 8rem);
   background: #000;
   object-fit: contain;
 }
@@ -295,7 +365,7 @@ main:has(&gt; .picture) {
   box-sizing: border-box;
   max-inline-size: 44rem;
   margin-inline: auto;
-  padding-block: var(--space-4) var(--space-8);
+  padding-block: var(--space-4) var(--space-6);
   padding-inline: max(var(--margin), env(safe-area-inset-left))
     max(var(--margin), env(safe-area-inset-right));
   color: var(--label);

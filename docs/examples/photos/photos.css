@@ -53,28 +53,34 @@
   display: block;
 }
 
-/* A picture on a page of its own, which it has to itself. It reaches every edge
-   of the window it can, on black where the window is another shape, and the
-   toolbar floats over it. Its name and its day follow beneath. */
+/* Pictures one at a time, on a page they have to themselves. Each reaches the
+   sides of the window, on black where the window is another shape, with its
+   name and its day beneath it, and the toolbar floats over them. */
 body:has(.picture) > .toolbar {
   position: fixed;
   inset-inline: 0;
 }
 
-main:has(> .picture) {
-  max-inline-size: none;
-  padding: 0;
+/* Over a picture the toolbar is glass from the start, where on a page it waits
+   for content to scroll beneath it, so its title reads against whatever the
+   picture holds. */
+body:has(.picture) > .toolbar::before {
+  opacity: 1;
+  animation: none;
 }
 
-.picture {
-  margin: 0;
+main:has(.picture) {
+  --stack-gap: 0;
+  max-inline-size: none;
+  padding: 0;
 }
 
 .picture img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  max-block-size: 100dvh;
+  /* Room is left beneath for the name and the day. */
+  max-block-size: calc(100dvh - 8rem);
   background: #000;
   object-fit: contain;
 }
@@ -83,7 +89,7 @@ main:has(> .picture) {
   box-sizing: border-box;
   max-inline-size: 44rem;
   margin-inline: auto;
-  padding-block: var(--space-4) var(--space-8);
+  padding-block: var(--space-4) var(--space-6);
   padding-inline: max(var(--margin), env(safe-area-inset-left))
     max(var(--margin), env(safe-area-inset-right));
   color: var(--label);

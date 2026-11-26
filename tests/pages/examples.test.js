@@ -321,9 +321,15 @@ describe('the Photos example', () => {
     };
     const [, body = ''] =
       read(library).match(/(<nav class="tab-bar"[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+    const [, pictures = ''] =
+      read('docs/examples/photos/albums/coast/pictures.html').match(
+        /(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/,
+      ) ?? [];
 
     expect(body).not.toBe('');
+    expect(pictures).not.toBe('');
     expect(shape(shown('photos-markup'))).toBe(shape(body));
+    expect(shape(shown('photos-pictures'))).toBe(shape(pictures));
     expect(shown('photos-styles').trim()).toBe(read('docs/examples/photos/photos.css').trim());
   });
 
@@ -352,41 +358,83 @@ describe('the Photos example', () => {
   it('opens an album beneath Albums, which stays marked, and returns by the back button', async () => {
     const { page } = await pages.open(albums);
     await page.getByRole('link', { name: 'Coast' }).click();
-    await page.waitForURL('**/albums/coast.html');
+    await page.waitForURL('**/albums/coast/index.html');
     expect((await page.locator('.tab-bar [aria-current]').textContent())?.trim()).toBe('Albums');
     expect(await page.locator('.photos a img').count()).toBe(4);
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/albums/index.html');
   });
 
-  it('opens a picture edge to edge on a page of its own, and returns to the grid', async () => {
+  /** The name of the picture that fills the view. */
+  const inView = (/** @type {import('playwright').Page} */ page) =>
+    page.locator('.pages').evaluate((pages) => {
+      const view = pages.getBoundingClientRect();
+      return [...pages.children].find(
+        (child) => Math.abs(child.getBoundingClientRect().left - view.left) < 1,
+      )?.id;
+    });
+  it('opens a picture edge to edge among those of the library, at the one chosen', async () => {
     const { page, problems } = await pages.open(library);
     await page.getByRole('link', { name: 'A sailboat in the harbor at dusk' }).click();
-    await page.waitForURL('**/library/harbor.html');
+    await page.waitForURL('**/library/pictures.html#harbor');
     expect(await page.locator('.tab-bar').count()).toBe(0);
-    expect(await page.locator('h1').textContent()).toBe('Harbor');
+    await expect.poll(() => inView(page)).toBe('harbor');
+    expect(await page.locator('.pages > .picture').count()).toBe(12);
+    // The pictures are swiped through, with no dots to count them by.
+    expect(await page.locator('.page-control').count()).toBe(0);
+
     // The picture reaches the top and both sides of the window, whole, and the
     // toolbar floats over it.
-    const picture = await page.locator('.picture img').boundingBox();
+    const picture = await page.locator('#harbor img').boundingBox();
     const window = page.viewportSize();
     expect(picture).toMatchObject({ x: 0, y: 0, width: window?.width });
     expect(picture?.height).toBeLessThanOrEqual(window?.height ?? 0);
     const back = await page.locator('.toolbar .back').boundingBox();
     expect((back?.y ?? 0) + (back?.height ?? 0)).toBeLessThan(picture?.height ?? 0);
+    // Over a picture the toolbar is glass from the start, and its title is plain.
+    const glass = await page.evaluate(() => {
+      const bar = getComputedStyle(
+        /** @type {Element} */ (document.querySelector('.toolbar')),
+        '::before',
+      );
+      return { opacity: bar.opacity, blur: bar.backdropFilter };
+    });
+    expect(glass.opacity).toBe('1');
+    expect(glass.blur).toContain('blur');
+    expect(await style(page, '.toolbar .title', 'background-color')).toBe('rgba(0, 0, 0, 0)');
 
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/library/index.html');
     expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
   });
 
-  it('opens a picture from an album, and returns to that album', async () => {
-    const { page } = await pages.open('docs/examples/photos/albums/coast.html');
+  it('moves to the next picture and back as the pictures are scrolled to either side', async () => {
+    const { page } = await pages.open('docs/examples/photos/library/pictures.html');
+    await expect.poll(() => inView(page)).toBe('dunes');
+    const width = page.viewportSize()?.width ?? 0;
+    const scroll = (/** @type {number} */ left) =>
+      page.locator('.pages').evaluate((pages, left) => pages.scrollTo({ left }), left);
+    // Most of the way to the next picture settles on it; a little way back returns.
+    await scroll(width * 0.7);
+    await expect.poll(() => inView(page)).toBe('shore');
+    await scroll(width * 0.4);
+    await expect.poll(() => inView(page)).toBe('dunes');
+    // The arrow keys move a picture at a time.
+    await page.locator('.pages').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => inView(page)).toBe('shore');
+  });
+
+  it('opens a picture from an album among those of the album, and returns to it', async () => {
+    const { page } = await pages.open('docs/examples/photos/albums/coast/index.html');
     await page.getByRole('link', { name: 'The tide coming in' }).click();
-    await page.waitForURL('**/library/tide.html');
+    await page.waitForURL('**/albums/coast/pictures.html#tide');
+    await expect.poll(() => inView(page)).toBe('tide');
+    expect(await page.locator('.pages > .picture').count()).toBe(4);
     const back = page.locator('.toolbar .back');
     await expect.poll(() => back.textContent()).toBe('Coast');
     await back.click();
-    await page.waitForURL('**/albums/coast.html');
+    await page.waitForURL('**/albums/coast/index.html');
   });
 
   it('shows every picture, each square and described', async () => {
