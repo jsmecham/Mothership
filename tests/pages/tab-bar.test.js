@@ -100,6 +100,42 @@ describe('a tab bar', () => {
     expect(inner.top).toBeGreaterThanOrEqual(main.top);
   });
 
+  it('holds its place while the page changes beneath it, moving from page to page', async () => {
+    const { context, page } = await pages.open('docs/examples/photos/library/index.html');
+    expect(await style(page, '.tab-bar', 'view-transition-name')).toBe('tab-bar-held');
+    // What the browser animates as the next page is shown: each part by its name.
+    await context.addInitScript(() => {
+      addEventListener('pagereveal', (event) => {
+        const transition = event.viewTransition;
+        if (!transition) return Object.assign(window, { parts: null });
+        void transition.ready.then(() => {
+          const parts = document
+            .getAnimations()
+            .map((animation) => /** @type {KeyframeEffect} */ (animation.effect).pseudoElement);
+          Object.assign(window, { parts });
+        });
+      });
+    });
+    // A browser transitions only from a page it has already shown.
+    await page.reload();
+    await page.waitForFunction(() => 'parts' in window);
+    await page.evaluate(() => Reflect.deleteProperty(window, 'parts'));
+    await page.getByRole('link', { name: 'Albums' }).click();
+    await page.waitForURL('**/albums/index.html');
+    await page.waitForFunction(() => 'parts' in window);
+    const parts = await page.evaluate(() => /** @type {any} */ (window).parts);
+    // A browser may show a page without the transition it was offered.
+    if (parts === null) return;
+    expect(parts).toContain('::view-transition-group(tab-bar-held)');
+    // The bar is no part of the page that dissolves.
+    expect(parts).toContain('::view-transition-old(root)');
+  });
+
+  it("holds no place where it is not the page's own", async () => {
+    const { page } = await pages.open('tab-bar');
+    expect(await style(page, '#inner', 'view-transition-name')).toBe('none');
+  });
+
   it('shows where the keyboard is', async () => {
     const { page } = await pages.open('tab-bar', desktop);
     await page.keyboard.press('Tab');
