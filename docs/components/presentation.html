@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Sheets: content presented over the page, opened without JavaScript."
+      content="Sheets and page controls: content presented over the page, and an ordered few pages to swipe between."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -31,7 +31,10 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Presentation</h1>
-        <p class="secondary">Sheets: content presented over the page, opened without JavaScript.</p>
+        <p class="secondary">
+          Sheets and page controls: content presented over the page, and an ordered few pages to
+          swipe between.
+        </p>
       </section>
 
       <section class="stack" id="sheets">
@@ -81,6 +84,77 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="page-controls">
+        <h2>Page controls</h2>
+        <p>
+          A page control is a row of dots, one for each of an ordered few pages, with the page in
+          view marked. It goes with pages: a row a person swipes through a page at a time.
+        </p>
+        <div class="sample stack">
+          <div class="pages" tabindex="0" role="group" aria-label="Example places">
+            <section class="stack" id="forecast-cupertino">
+              <h3>Cupertino</h3>
+              <p>Sunny, 22 degrees.</p>
+            </section>
+            <section class="stack" id="forecast-london">
+              <h3>London</h3>
+              <p>Rain, 11 degrees.</p>
+            </section>
+            <section class="stack" id="forecast-tokyo">
+              <h3>Tokyo</h3>
+              <p>Clear, 17 degrees.</p>
+            </section>
+          </div>
+          <nav class="page-control" aria-label="Example places">
+            <a href="#forecast-cupertino" aria-label="Cupertino" aria-current="true"></a>
+            <a href="#forecast-london" aria-label="London"></a>
+            <a href="#forecast-tokyo" aria-label="Tokyo"></a>
+          </nav>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;div class="pages" tabindex="0" role="group" aria-label="Places"&gt;
+  &lt;section id="cupertino"&gt;…&lt;/section&gt;
+  &lt;section id="london"&gt;…&lt;/section&gt;
+  &lt;section id="tokyo"&gt;…&lt;/section&gt;
+&lt;/div&gt;
+
+&lt;nav class="page-control" aria-label="Places"&gt;
+  &lt;a href="#cupertino" aria-label="Cupertino" aria-current="true"&gt;&lt;/a&gt;
+  &lt;a href="#london" aria-label="London"&gt;&lt;/a&gt;
+  &lt;a href="#tokyo" aria-label="Tokyo"&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+        <ul>
+          <li>
+            The children of <code>pages</code> lie in a row, each as wide as the row. A swipe moves
+            one page and settles on it, and the row shows no scroll bar of its own.
+          </li>
+          <li>
+            Each dot is a link to its page, named for it. With JavaScript the dot of the page in
+            view is marked as a person swipes, and a dot brings its page into view. Without it a dot
+            jumps to its page.
+          </li>
+          <li>
+            Give the pages <code>tabindex="0"</code> and a name, so the arrow keys move through
+            them.
+          </li>
+          <li>Use a page control for pages in an order, not for places in a hierarchy.</li>
+          <li>
+            Center it beneath the pages. Keep to about ten pages: more dots than that are hard to
+            count, and more than fit are cut off at the ends.
+          </li>
+          <li>Leave the dots their own color, so the one for the page in view stands out.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/page-controls"
+            >page controls</a
+          >.
         </p>
       </section>
 

@@ -217,4 +217,55 @@
       }
     }
   }
+
+  /* Page control. A row of dots, one for each page of an ordered few, with the
+     page in view marked. Each dot is a link to its page. */
+
+  :where(.page-control) {
+    display: flex;
+    justify-content: center;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    /* More dots than fit are cut off at the ends, never wrapped. */
+    overflow: hidden;
+
+    & > :where(a) {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 1.125rem;
+      /* The dot is small; what a finger touches is as tall as any control. */
+      block-size: max(var(--target-size), 1.5rem);
+      border-radius: var(--radius-small);
+      -webkit-tap-highlight-color: transparent;
+
+      &::before {
+        content: '';
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background: var(--label-tertiary);
+
+        @media (forced-colors: active) {
+          border: 1px solid CanvasText;
+          background: Canvas;
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+      }
+    }
+
+    /* The page in view is a solid dot. */
+    & > :where(a[aria-current]:not([aria-current='false']))::before {
+      background: var(--label);
+
+      @media (forced-colors: active) {
+        background: CanvasText;
+      }
+    }
+  }
 }

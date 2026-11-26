@@ -176,6 +176,37 @@
     font-weight: 600;
   }
 
+  /* Pages. A scroll view that moves a page at a time: its children lie in a row,
+     each as wide as the view, and a swipe settles on the next one. A page control
+     says which page is in view, so the row shows no scroll bar of its own. */
+
+  :where(.pages) {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    & > :where(*) {
+      flex: none;
+      box-sizing: border-box;
+      inline-size: 100%;
+      margin: 0;
+      scroll-snap-align: center;
+      /* A swipe moves one page, however fast it is. */
+      scroll-snap-stop: always;
+    }
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+  }
+
   /* Box. A surface that sets a few related things apart from what is around
      them: a fieldset, or anything with the class. Its title is a legend or a
      heading at its top. A box inside a box takes the next surface, so the two
