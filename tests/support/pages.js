@@ -109,19 +109,22 @@ export async function overflowing(pages, fixture) {
   /** @type {string[]} */
   const found = [];
 
+  // One window, resized: the fixture loads once and is measured at each width.
+  const wide = await pages.open(fixture, { viewport: { width: 320, height: 800 } });
   for (const width of [320, 390, 768, 1280]) {
-    const { context, page } = await pages.open(fixture, { viewport: { width, height: 800 } });
-    if (await overflows(page)) found.push(`${width}px wide`);
-    await context.close();
+    await wide.page.setViewportSize({ width, height: 800 });
+    if (await overflows(wide.page)) found.push(`${width}px wide`);
   }
+  await wide.context.close();
+  // One phone, with its text made larger and larger.
+  const phone = await pages.open(fixture);
   for (const size of [34, 53]) {
-    const { context, page } = await pages.open(fixture);
-    await page.evaluate((size) => {
+    await phone.page.evaluate((size) => {
       document.documentElement.style.fontSize = `${size}px`;
     }, size);
-    if (await overflows(page)) found.push(`text at ${size}px`);
-    await context.close();
+    if (await overflows(phone.page)) found.push(`text at ${size}px`);
   }
+  await phone.context.close();
   return found;
 }
 
