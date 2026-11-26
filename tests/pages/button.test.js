@@ -69,6 +69,27 @@ describe('a button', () => {
     expect((await box(page, '#pressed')).width).toBe((await box(page, '#unpressed')).width);
   });
 
+  it('turns the state of a pressed button over when it is pressed again', async () => {
+    const { page, problems } = await pages.open('button');
+    const state = (/** @type {string} */ id) => page.locator(`#${id}`).getAttribute('aria-pressed');
+    await page.locator('#unpressed').click();
+    await expect.poll(() => state('unpressed')).toBe('true');
+    await page.locator('#unpressed').click();
+    await expect.poll(() => state('unpressed')).toBe('false');
+    // A page that handles the press itself keeps the state it has.
+    await page.evaluate(() => {
+      document
+        .getElementById('pressed')
+        ?.addEventListener('click', (event) => event.preventDefault());
+    });
+    await page.locator('#pressed').click();
+    expect(await state('pressed')).toBe('true');
+    // A button that holds no state gains none.
+    await page.locator('#regular').click();
+    expect(await state('regular')).toBeNull();
+    expect(problems).toEqual([]);
+  });
+
   it('shows an activity indicator before the label of a busy button, and takes no presses', async () => {
     const { page } = await pages.open('button');
     const indicator = (/** @type {string} */ id) =>

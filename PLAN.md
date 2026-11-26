@@ -20,7 +20,7 @@ styles/
 elements/
   pull-down-button.js  copy-button.js
 behaviors/
-  sheet.js  navigation.js  scrolling.js  slider.js
+  button.js  navigation.js  scrolling.js  sheet.js  slider.js
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
