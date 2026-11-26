@@ -46,6 +46,27 @@ describe('a toggle', () => {
     );
   });
 
+  it('keeps a checkbox that stands for others in step with them', async () => {
+    const { page, problems } = await pages.open('toggle');
+    const all = () =>
+      page.locator('#all').evaluate((box) => {
+        const input = /** @type {HTMLInputElement} */ (box);
+        return input.indeterminate ? 'mixed' : input.checked ? 'on' : 'off';
+      });
+    await expect.poll(all).toBe('mixed');
+    await page.locator('#two').check();
+    await page.locator('#three').check();
+    await expect.poll(all).toBe('on');
+    await page.locator('#all').uncheck();
+    expect(await page.locator('#group input:checked').count()).toBe(0);
+    await expect.poll(all).toBe('off');
+    await page.locator('#all').check();
+    expect(await page.locator('#group input:checked').count()).toBe(4);
+    await page.locator('#one').uncheck();
+    await expect.poll(all).toBe('mixed');
+    expect(problems).toEqual([]);
+  });
+
   it('sits inside the height of a list row', async () => {
     const { page } = await pages.open('toggle');
     const heights = await Promise.all(

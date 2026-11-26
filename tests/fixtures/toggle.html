@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <title>Toggle</title>
     <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
   </head>
   <body class="grouped">
     <main class="stack">
@@ -22,6 +23,15 @@
       <label><input type="checkbox" id="mixed" /> Select all</label>
       <label><input type="checkbox" id="on" checked /> Draft the announcement</label>
       <label><input type="checkbox" id="off" /> Record the walkthrough</label>
+
+      <fieldset id="group">
+        <label
+          ><input type="checkbox" id="all" aria-controls="one two three" /> All reminders</label
+        >
+        <label><input type="checkbox" id="one" checked /> One</label>
+        <label><input type="checkbox" id="two" /> Two</label>
+        <label><input type="checkbox" id="three" /> Three</label>
+      </fieldset>
 
       <ul class="list">
         <li id="switch-row">

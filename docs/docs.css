@@ -882,6 +882,21 @@ body > .site-header > a::before {
   padding-inline: var(--margin);
 }
 
+/* Checkboxes that belong together, in a column closer than a stack sets its
+   children. A column inside another is indented by a checkbox and its gap, so
+   it sits under the label of the checkbox that stands for it. */
+.choices {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  /* In line with the header above it, as a list's rows are. */
+  padding-inline: var(--margin);
+}
+
+.choices .choices {
+  padding-inline: calc(1.375rem + var(--space-2)) 0;
+}
+
 .site-footer {
   padding-block-start: var(--space-6);
 }
