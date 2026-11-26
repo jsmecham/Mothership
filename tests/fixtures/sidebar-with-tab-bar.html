@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sidebar with a tab bar</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <nav class="sidebar" id="sidebar" popover aria-label="Lists">
+      <button
+        class="sidebar-toggle"
+        id="put-away"
+        popovertarget="sidebar"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Hide Sidebar"
+      ></button>
+      <h2 id="name">Reminders</h2>
+      <ul>
+        <li>
+          <a id="today" href="#top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+            Today
+          </a>
+        </li>
+        <li>
+          <a id="scheduled" href="#top" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="4" />
+            </svg>
+            Scheduled
+          </a>
+        </li>
+      </ul>
+      <h3 id="group">My Lists</h3>
+      <ul>
+        <li><a id="groceries" href="#top">Groceries</a></li>
+        <li>
+          <a id="long" href="#top">Shared Lists and Reminder Preferences for the Whole Household</a>
+        </li>
+      </ul>
+      <details id="more" open>
+        <summary>Archived</summary>
+        <ul>
+          <li><a id="nested" href="#top">Last Year</a></li>
+        </ul>
+      </details>
+    </nav>
+    <nav class="tab-bar" id="tabs" aria-label="Sections">
+      <button
+        class="sidebar-toggle"
+        id="bring-in"
+        popovertarget="sidebar"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Show Sidebar"
+      ></button>
+      <a id="tab-today" href="#top"><span>Today</span></a>
+      <a id="tab-scheduled" href="#top" aria-current="page"><span>Scheduled</span></a>
+    </nav>
+    <header class="toolbar" id="toolbar">
+      <span class="title">Scheduled</span>
+      <button class="prominent" id="add">Add</button>
+    </header>
+    <main class="stack" id="main">
+      <h1>Scheduled</h1>
+      <p>One.</p>
+      <p>Two.</p>
+      <p>Three.</p>
+      <p>Four.</p>
+      <p>Five.</p>
+      <p>Six.</p>
+      <p>Seven.</p>
+      <p>Eight.</p>
+      <p>Nine.</p>
+      <p>Ten.</p>
+      <p>Eleven.</p>
+      <p>Twelve.</p>
+      <p>Thirteen.</p>
+      <p>Fourteen.</p>
+      <p>Fifteen.</p>
+      <p>Sixteen.</p>
+      <p>Seventeen.</p>
+      <p>Eighteen.</p>
+      <p>Nineteen.</p>
+      <p>Twenty.</p>
+    </main>
+  </body>
+</html>
