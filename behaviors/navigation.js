@@ -58,6 +58,11 @@ function pageLeft(target) {
 
 const TITLES = 'mothership-navigation-titles';
 const BACK = 'mothership-navigation-back';
+const DECLARED = 'mothership-navigation-declared';
+const ARRIVED = 'mothership-navigation-arrived';
+
+/** The way back from each way in: what a page that arrived one way leaves by. */
+const WAY_BACK = /** @type {const} */ ({ push: 'pop', present: 'dismiss' });
 
 /**
  * Read a stored value, or nothing where storage is unavailable.
@@ -137,7 +142,9 @@ function pointBack(target) {
 
 /**
  * Tell each transition between pages which way it travels, so going deeper and
- * coming back slide while a move between neighbors dissolves. Loaded with
+ * coming back slide while a move between neighbors dissolves. A link says so
+ * itself with `data-transition`, and going back from the page it led to
+ * retraces the way. Loaded with
  * `blocking="render"`, this runs before the arriving page is first shown.
  *
  * A bar's back button returns to the page before this one, as a stack does,
@@ -163,6 +170,16 @@ export function enhanceNavigation(target = window) {
     target.history.back();
   });
 
+  // A link may say which way it travels, where the folders do not: `push` or
+  // `pop`, `present` for a page that rises over this one, `dismiss` for the way
+  // back down, or `dissolve` to say that it does not travel at all.
+  document.addEventListener('click', (event) => {
+    const link = /** @type {Element} */ (event.target).closest?.('a[data-transition]');
+    if (!link || event.defaultPrevented) return;
+    const declared = { type: link.getAttribute('data-transition'), at: Date.now() };
+    note(target, DECLARED, JSON.stringify(declared));
+  });
+
   target.addEventListener('pagehide', () => {
     note(target, LEFT, target.location.href);
     /** @type {Record<string, string>} */
@@ -173,13 +190,36 @@ export function enhanceNavigation(target = window) {
 
   target.addEventListener('pagereveal', (event) => {
     pointBack(target);
-    // A back button's move began moments ago, and pops wherever it leads.
-    const wentBack = Date.now() - Number(recall(target, BACK) ?? 0) < 3000;
+    // A back button's move began moments ago, and goes back wherever it leads.
+    const wentBack =
+      Date.now() - Number(recall(target, BACK) ?? 0) < 3000 ||
+      target.navigation?.activation?.navigationType === 'traverse';
     note(target, BACK, '0');
     const from = pageLeft(target);
-    const direction = wentBack
-      ? 'pop'
-      : from && directionOf(new URL(from), new URL(target.location.href));
+    const here = new URL(target.location.href);
+
+    // What the link that led here said, if one did so moments ago.
+    const { type: said = null, at = 0 } = JSON.parse(recall(target, DECLARED) ?? '{}');
+    note(target, DECLARED, '{}');
+    const declared = Date.now() - at < 3000 ? said : null;
+
+    /** How each page was arrived at, so that going back from it retraces the way. */
+    /** @type {Record<string, string>} */
+    const arrived = JSON.parse(recall(target, ARRIVED) ?? '{}');
+    const left = from ? new URL(from).pathname : '';
+    const retraced = WAY_BACK[/** @type {keyof typeof WAY_BACK} */ (arrived[left])];
+
+    let direction;
+    if (declared) {
+      direction = declared === 'dissolve' ? null : declared;
+      if (declared in WAY_BACK) arrived[here.pathname] = declared;
+      else delete arrived[here.pathname];
+      note(target, ARRIVED, JSON.stringify(arrived));
+    } else if (wentBack) {
+      direction = retraced ?? 'pop';
+    } else {
+      direction = from && directionOf(new URL(from), here);
+    }
     if (direction) event.viewTransition?.types.add(direction);
   });
 }
