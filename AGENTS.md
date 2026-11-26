@@ -155,7 +155,8 @@ is not installed globally. It never touches what ships.
   `origin/main..HEAD`: every message, and that no fixup or merge remains.
 - **CI** runs `vp check` and `vp test` on every push to a pull request and to
   `main`, and the history check once a pull request is ready for review. A draft
-  may carry fixups. The browser is kept between runs.
+  may carry fixups. The browser is kept between runs, and a push that changes only
+  the documents at the repository's root skips the tests, since none reads them.
 - **Dependencies** install with lifecycle scripts disabled.
 
 ## Deployment

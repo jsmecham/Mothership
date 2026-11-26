@@ -37,24 +37,39 @@ jobs:
 
       - run: vp check
 
+      # No test reads the repository's own documents, so a push that changes
+      # nothing else has no test whose answer could change.
+      - name: Find whether anything the tests cover has changed
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if changed=$(git diff --name-only "$BASE" HEAD) && [ -n "$changed" ] &&
+            ! echo "$changed" | grep -qvE '^[^/]+\.md$'; then
+            echo "tests=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # The browser is a large download that changes only with the driver's
       # version, so it is kept between runs. The runner's image already has what
       # it needs of the system.
       - name: Find the browser driver's version
         id: playwright
+        if: steps.changes.outputs.tests != 'false'
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: browser
+        if: steps.changes.outputs.tests != 'false'
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
 
       - name: Install the browser the page tests drive
-        if: steps.browser.outputs.cache-hit != 'true'
+        if: steps.changes.outputs.tests != 'false' && steps.browser.outputs.cache-hit != 'true'
         run: npx playwright install chromium
 
       - run: vp test
+        if: steps.changes.outputs.tests != 'false'
 
       # A draft may carry fixups; history is judged once the branch is offered for review.
       - name: Check commit history
