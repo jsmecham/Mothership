@@ -247,6 +247,8 @@
   }
 
   :where(caption) {
+    /* In line with the cells beneath it. */
+    padding-inline: var(--space-3);
     padding-block-end: var(--space-2);
     color: var(--label-secondary);
     font-size: var(--text-footnote-size);
@@ -269,5 +271,39 @@
     color: var(--label-secondary);
     font-size: var(--text-footnote-size);
     line-height: var(--text-footnote-line);
+  }
+
+  /* The cell that names its row reads as the row's other cells do. */
+  :where(tbody th) {
+    font-weight: 400;
+  }
+
+  /* Numbers line up at the trailing edge, so their places can be compared, and
+     a number stays on one line with its unit. */
+  :where(th, td):where(.number) {
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  /* The last row closes the table without a line under it, and a footer is set
+     off from the rows above it: a total, or what the table comes to. */
+  :where(table > :last-child > tr:last-child) > :where(th, td) {
+    border-block-end: 0;
+  }
+
+  :where(tfoot) :where(th, td) {
+    border-block-start: var(--separator-width) solid var(--separator-opaque);
+    font-weight: 600;
+  }
+
+  /* A table too wide for its place scrolls inside the figure that holds it,
+     and the page keeps its width. There a word in a cell is kept whole, where
+     a table with nothing to scroll in breaks one to fit. */
+  :where(figure):has(> table) {
+    overflow-x: auto;
+  }
+
+  :where(figure) > :where(table) :where(th, td) {
+    overflow-wrap: break-word;
   }
 }
