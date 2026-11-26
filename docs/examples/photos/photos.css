@@ -1,0 +1,49 @@
+/* The Photos example's own styles. The library does the rest. */
+
+/* A grid of square pictures, as many across as fit, with a hairline between. */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(30%, 9rem), 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.photos li,
+.albums li {
+  margin: 0;
+}
+
+.photos img,
+.albums img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* An album: its cover, then its name and how many pictures it holds. */
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.albums a {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--label);
+  text-decoration: none;
+}
+
+.albums img {
+  margin-block-end: var(--space-1);
+  border-radius: var(--radius);
+}

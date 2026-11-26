@@ -1,0 +1,14 @@
+{
+  "name": "Photos",
+  "short_name": "Photos",
+  "start_url": "library/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#fff",
+  "icons": [
+    { "src": "../../../brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "../../../brand/app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../../../brand/app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

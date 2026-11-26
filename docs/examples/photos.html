@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A library of pictures behind a tab bar, built with Mothership, and how it is made."
+    />
+    <title>Photos · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html" aria-current="true">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Photos</h1>
+        <p class="secondary">
+          A library of pictures in three sections, with a tab bar to move between them. It can be
+          installed as an app, and on a phone its tab bar then takes the bottom edge. It has a few
+          styles of its own and no JavaScript.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="photos/library/index.html">Open Photos</a>
+        </div>
+      </section>
+
+      <section class="stack" id="pages">
+        <h2>Pages</h2>
+        <p>
+          Each section is the first page of a folder of its own, so moving between sections
+          dissolves. An album is a page beneath Albums, so opening it pushes and its back button
+          pops.
+        </p>
+        <ul class="list">
+          <li><a href="photos/library/index.html">Library</a></li>
+          <li><a href="photos/albums/index.html">Albums</a></li>
+          <li><a href="photos/albums/coast.html">Coast, an album</a></li>
+          <li><a href="photos/favorites/index.html">Favorites</a></li>
+        </ul>
+      </section>
+
+      <section class="stack" id="markup">
+        <h2>Markup</h2>
+        <p>
+          The Library page: the tab bar, a toolbar beneath it, then a grid of pictures for each
+          month. Every page of the app carries the same tab bar, with its own section marked.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="photos-markup">&lt;nav class="tab-bar" aria-label="Sections"&gt;
+  &lt;a href="../library/index.html" aria-current="page"&gt;
+    &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+      &lt;path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Library&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a href="../albums/index.html"&gt;
+    &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+      &lt;path
+        d="M7 3h10v2H7zM5 6h14v2H5zM4 9h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z"
+      /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Albums&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;a href="../favorites/index.html"&gt;
+    &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;
+      &lt;path
+        d="M12 21C6 16.5 3 13.2 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5c0 3.7-3 7-9 11.5z"
+      /&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Favorites&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/nav&gt;
+&lt;header class="toolbar"&gt;
+  &lt;a class="button" href="../../index.html"&gt;Examples&lt;/a&gt;
+  &lt;span class="title"&gt;Library&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1&gt;Library&lt;/h1&gt;
+  &lt;section class="stack"&gt;
+    &lt;h2&gt;November&lt;/h2&gt;
+    &lt;ul class="photos"&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/dunes.svg" alt="Dunes under a low sun" width="400" height="400" /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;&lt;img src="../pictures/shore.svg" alt="A quiet shore" width="400" height="400" /&gt;&lt;/li&gt;
+      &lt;li&gt;
+        &lt;img
+          src="../pictures/harbor.svg"
+          alt="A sailboat in the harbor at dusk"
+          width="400"
+          height="400"
+        /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/tide.svg" alt="The tide coming in" width="400" height="400" /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img
+          src="../pictures/rooftops.svg"
+          alt="Rooftops at nightfall"
+          width="400"
+          height="400"
+        /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img
+          src="../pictures/night.svg"
+          alt="A crescent moon over the hills"
+          width="400"
+          height="400"
+        /&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section class="stack"&gt;
+    &lt;h2&gt;October&lt;/h2&gt;
+    &lt;ul class="photos"&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/ridge.svg" alt="A snow-capped ridge" width="400" height="400" /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/summit.svg" alt="A summit at sunrise" width="400" height="400" /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img
+          src="../pictures/pines.svg"
+          alt="Pines against a pale sky"
+          width="400"
+          height="400"
+        /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img
+          src="../pictures/lake.svg"
+          alt="Mountains mirrored in a lake"
+          width="400"
+          height="400"
+        /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/orchard.svg" alt="An orchard in fruit" width="400" height="400" /&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;img src="../pictures/market.svg" alt="A market stall" width="400" height="400" /&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="styles">
+        <h2>Styles</h2>
+        <p>The grid of pictures and the albums are the example's own. The library does the rest.</p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="photos-styles">/* The Photos example's own styles. The library does the rest. */
+
+/* A grid of square pictures, as many across as fit, with a hairline between. */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(30%, 9rem), 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.photos li,
+.albums li {
+  margin: 0;
+}
+
+.photos img,
+.albums img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* An album: its cover, then its name and how many pictures it holds. */
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.albums a {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--label);
+  text-decoration: none;
+}
+
+.albums img {
+  margin-block-end: var(--space-1);
+  border-radius: var(--radius);
+}</code></pre>
+        <p class="list-footer">The pictures are drawn for this example.</p>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

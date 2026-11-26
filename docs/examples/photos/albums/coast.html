@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An example app built with Mothership: the Coast album of a library of pictures."
+    />
+    <title>Coast · Photos · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../../../brand/app-icon-180.png" />
+    <link rel="manifest" href="../photos.webmanifest" />
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="../../../../mothership.css" />
+    <link rel="stylesheet" href="../photos.css" />
+    <script type="module" src="../../../../mothership.js" blocking="render" async></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <nav class="tab-bar" aria-label="Sections">
+      <a href="../library/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+        </svg>
+        <span>Library</span>
+      </a>
+      <a href="../albums/index.html" aria-current="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7 3h10v2H7zM5 6h14v2H5zM4 9h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z"
+          />
+        </svg>
+        <span>Albums</span>
+      </a>
+      <a href="../favorites/index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 21C6 16.5 3 13.2 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5c0 3.7-3 7-9 11.5z"
+          />
+        </svg>
+        <span>Favorites</span>
+      </a>
+    </nav>
+    <header class="toolbar">
+      <a class="button back" href="index.html">Albums</a>
+      <span class="title">Coast</span>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Coast</h1>
+      <section class="stack">
+        <ul class="photos">
+          <li>
+            <img src="../pictures/dunes.svg" alt="Dunes under a low sun" width="400" height="400" />
+          </li>
+          <li><img src="../pictures/shore.svg" alt="A quiet shore" width="400" height="400" /></li>
+          <li>
+            <img
+              src="../pictures/harbor.svg"
+              alt="A sailboat in the harbor at dusk"
+              width="400"
+              height="400"
+            />
+          </li>
+          <li>
+            <img src="../pictures/tide.svg" alt="The tide coming in" width="400" height="400" />
+          </li>
+        </ul>
+        <p class="list-footer">4 pictures</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb7e6" />
+      <stop offset="1" stop-color="#e3effa" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#sky)" />
+  <polygon points="0,400 0,260 90,150 170,260 250,110 340,250 400,190 400,400" fill="#5b6f8f" />
+  <polygon points="250,110 222,160 250,150 276,166" fill="#f4f6fa" />
+  <polygon points="0,400 0,330.0 25,335.7 50,340.4 75,343.3 100,343.9 125,342.2 150,338.4 175,333.1 200,327.3 225,322.0 250,318.0 275,316.1 300,316.6 325,319.3 350,323.9 375,329.5 400,335.2 400,400" fill="#2f4a3c" />
+</svg>
