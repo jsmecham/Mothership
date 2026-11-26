@@ -10,43 +10,6 @@ beforeAll(async () => {
 
 afterAll(() => pages.stop());
 
-/**
- * The declarations, as text, that the library makes for a selector in an app installed on a
- * phone. No browser a test drives can be told it is installed, so these rules
- * are read from the stylesheet and not seen at work.
- *
- * @param {import('playwright').Page} page
- * @param {string} selector
- */
-function installed(page, selector) {
-  return page.evaluate((selector) => {
-    let found = '';
-    /**
-     * @param {CSSRuleList} rules
-     * @param {boolean} inside Whether the rules lie within the installed-app query.
-     * @param {string} parent The selector of the rule they are nested in.
-     */
-    const walk = (rules, inside, parent) => {
-      for (const rule of rules) {
-        const media = rule instanceof CSSMediaRule ? rule.conditionText : '';
-        const within = inside || (media.includes('standalone') && media.includes('max-width'));
-        const own = rule instanceof CSSStyleRule ? rule.selectorText : parent;
-        if (rule instanceof CSSImportRule && rule.styleSheet) {
-          walk(rule.styleSheet.cssRules, within, '');
-        }
-        // Declarations nested in a query belong to the rule the query is nested in.
-        const style = 'style' in rule ? /** @type {CSSStyleRule} */ (rule).style : undefined;
-        if (style && within && own === selector) {
-          found += style.cssText;
-        }
-        if ('cssRules' in rule) walk(/** @type {CSSGroupingRule} */ (rule).cssRules, within, own);
-      }
-    };
-    for (const sheet of document.styleSheets) walk(sheet.cssRules, false, '');
-    return found;
-  }, selector);
-}
-
 describe('a tab bar', () => {
   it('sets the section a person is in into its glass, in the accent', async () => {
     const { page, problems } = await pages.open('tab-bar');
@@ -103,9 +66,10 @@ describe('a tab bar', () => {
     expect(await style(page, '#long span', 'text-overflow')).toBe('ellipsis');
   });
 
-  it('stays at the top as the page scrolls, with a toolbar beneath it', async () => {
-    const { page } = await pages.open('tab-bar');
+  it('stays at the top of a wide window as the page scrolls, with a toolbar beneath it', async () => {
+    const { page } = await pages.open('tab-bar', desktop);
     const rest = await box(page, '#tabs');
+    expect(rest.top).toBeLessThan(20);
     await page.evaluate(() => scrollTo({ top: 600, behavior: 'instant' }));
     const bar = await box(page, '#tabs');
     expect(bar.top).toBe(rest.top);
@@ -114,19 +78,26 @@ describe('a tab bar', () => {
     expect(add.top).toBeLessThan(bar.bottom + 40);
   });
 
-  it('takes the bottom edge of an app installed on a phone, and the page ends clear of it', async () => {
-    const { page } = await pages.open('tab-bar');
-    const bar = await installed(page, ':where(.tab-bar)');
-    expect(bar).toContain('position: fixed');
-    // Free of the top edge, and above the home indicator at the bottom one.
-    expect(bar).toMatch(/inset-block: auto [^;]*safe-area-inset-bottom/);
-    expect(await installed(page, ':where(body:has(> .tab-bar))')).toMatch(
-      /padding-block-end: [^;]*safe-area-inset-bottom/,
-    );
+  it('takes the bottom edge of a narrow window, and the page ends clear of it', async () => {
+    const { page } = await pages.open('tab-bar', phone);
+    const rest = await box(page, '#tabs');
+    expect(rest.bottom).toBeGreaterThan(phone.viewport.height - 20);
+    expect(rest.bottom).toBeLessThanOrEqual(phone.viewport.height);
     // The toolbar has the top edge to itself.
-    expect(await installed(page, ':where(.tab-bar) ~ :where(.toolbar)')).toContain(
-      '--tab-bar-size: 0px',
-    );
+    expect((await box(page, '#toolbar')).top).toBe(0);
+
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+    const bar = await box(page, '#tabs');
+    expect(bar.top).toBe(rest.top);
+    expect((await box(page, 'main p:last-child')).bottom).toBeLessThanOrEqual(bar.top);
+  });
+
+  it("is part of the page where it is not the page's own", async () => {
+    const { page } = await pages.open('tab-bar', phone);
+    expect(await style(page, '#inner', 'position')).toBe('sticky');
+    const inner = await box(page, '#inner');
+    const main = await box(page, 'main');
+    expect(inner.top).toBeGreaterThanOrEqual(main.top);
   });
 
   it('shows where the keyboard is', async () => {
