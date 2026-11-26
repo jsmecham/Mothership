@@ -201,6 +201,21 @@
     margin-inline-start: auto;
   }
 
+  /* In a sidebar a badge keeps the trailing edge of its row, as in a list. On a
+     tab it follows the tab's name, and where the symbol stands above the name it
+     sits at the symbol's upper trailing corner. */
+  :where(.sidebar a) :where(.badge) {
+    margin-inline-start: auto;
+  }
+
+  @media (width <= 37.5em) {
+    :where(.tab-bar > a) :where(.badge) {
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-start: calc(50% + 0.3rem);
+    }
+  }
+
   /* Notice. Something a person should know, said in place, where it applies: a
      tinted surface with a few words on it, in the accent by default. The
      `destructive` role is for what has gone wrong. */

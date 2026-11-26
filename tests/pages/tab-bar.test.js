@@ -50,7 +50,7 @@ describe('a tab bar', () => {
     // every tab the width of the longest.
     for (const tab of ['#today', '#scheduled', '#lists']) {
       const cut = await page
-        .locator(`${tab} span`)
+        .locator(`${tab} span:not(.badge)`)
         .evaluate((name) => name.scrollWidth > name.clientWidth);
       expect(cut, tab).toBe(false);
     }
@@ -134,6 +134,23 @@ describe('a tab bar', () => {
   it("holds no place where it is not the page's own", async () => {
     const { page } = await pages.open('tab-bar');
     expect(await style(page, '#inner', 'view-transition-name')).toBe('none');
+  });
+
+  it('sets a badge at the upper trailing corner of a symbol, and after the name in a wide window', async () => {
+    const narrow = await pages.open('tab-bar', phone);
+    const symbol = await box(narrow.page, '#lists svg');
+    const badge = await box(narrow.page, '#badge');
+    const tab = await box(narrow.page, '#lists');
+    expect(badge.left).toBeGreaterThan(symbol.left + symbol.width / 2);
+    expect(badge.top).toBeLessThan(symbol.top + symbol.height / 2);
+    expect(badge.top).toBeGreaterThanOrEqual(tab.top);
+    expect(badge.right).toBeLessThanOrEqual(tab.right);
+    // The badge takes no room from the name beneath it.
+    expect((await box(narrow.page, '#lists span:not(.badge)')).width).toBeGreaterThan(20);
+
+    const wide = await pages.open('tab-bar', desktop);
+    const name = await box(wide.page, '#lists span:not(.badge)');
+    expect((await box(wide.page, '#badge')).left).toBeGreaterThanOrEqual(name.right);
   });
 
   it('shows where the keyboard is', async () => {

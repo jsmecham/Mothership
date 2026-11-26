@@ -53,6 +53,14 @@ describe('a sidebar in a wide window', () => {
     expect((await box(page, '#nested')).left).toBeGreaterThan((await box(page, '#groceries')).left);
   });
 
+  it('keeps a badge at the trailing edge of its row', async () => {
+    const { page } = await pages.open('sidebar', desktop);
+    const row = await box(page, '#groceries');
+    const badge = await box(page, '#badge');
+    expect(badge.right).toBeGreaterThan(row.right - 20);
+    expect(badge.right).toBeLessThanOrEqual(row.right);
+  });
+
   it('shows where the keyboard is', async () => {
     const { page } = await pages.open('sidebar', desktop);
     await page.keyboard.press('Tab');

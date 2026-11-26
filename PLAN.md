@@ -139,8 +139,8 @@ above it.
 
 The tab bar is built: a capsule of glass that floats at the bottom edge of a narrow
 window, and at the top of a wide one with a toolbar beneath it. Its
-look is drawn before the system's has been measured from a device. Still to come
-for it: a badge on a tab.
+look is drawn before the system's has been measured from a device. A tab or a
+sidebar's row carries a badge.
 
 The sidebar is built: a panel of glass at the leading side of a wide window, and a
 popover that a button brings in from the leading edge of a narrow one. In a wide
