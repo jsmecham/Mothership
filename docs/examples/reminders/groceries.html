@@ -49,7 +49,14 @@
             <label><input type="checkbox" /></label>
           </li>
         </template>
-        <p class="secondary" id="reminders-empty" hidden>Nothing left to do.</p>
+        <div class="empty" id="reminders-empty" hidden>
+          <h2>Nothing to Do</h2>
+          <p>Reminders that are not completed appear here.</p>
+        </div>
+        <div class="empty" id="reminders-none-found" hidden>
+          <h2>No Results</h2>
+          <p>No reminder in this list matches the search.</p>
+        </div>
         <ul class="list">
           <li>
             <label>

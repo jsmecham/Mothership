@@ -117,7 +117,14 @@
         &lt;label&gt;&lt;input type="checkbox" /&gt;&lt;/label&gt;
       &lt;/li&gt;
     &lt;/template&gt;
-    &lt;p class="secondary" id="reminders-empty" hidden&gt;Nothing left to do.&lt;/p&gt;
+    &lt;div class="empty" id="reminders-empty" hidden&gt;
+      &lt;h2&gt;Nothing to Do&lt;/h2&gt;
+      &lt;p&gt;Reminders that are not completed appear here.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="empty" id="reminders-none-found" hidden&gt;
+      &lt;h2&gt;No Results&lt;/h2&gt;
+      &lt;p&gt;No reminder in this list matches the search.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;ul class="list"&gt;
       &lt;li&gt;
         &lt;label&gt;
@@ -235,6 +242,7 @@
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
 const empty = document.getElementById('reminders-empty');
+const noneFound = document.getElementById('reminders-none-found');
 const clear = /** @type {HTMLButtonElement | null} */ (document.getElementById('clear-completed'));
 const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hide-completed'));
 const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
@@ -257,8 +265,10 @@ function refresh() {
     showing ||= !row.hidden;
   }
   reminders.hidden = !showing;
-  empty.hidden = showing;
-  empty.textContent = term ? 'No Results' : 'Nothing left to do.';
+  // One empty state for a list with nothing left in it, another for a search
+  // that found nothing.
+  empty.hidden = showing || Boolean(term &amp;&amp; noneFound);
+  if (noneFound) noneFound.hidden = showing || !term;
 }
 
 document.addEventListener('change', refresh);
