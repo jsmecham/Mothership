@@ -762,6 +762,25 @@
   border-radius: 22.37%;
 }
 
+/* The list of examples: each row leads with the example's icon, beside its
+   name and not across the row from it. */
+.examples a {
+  justify-content: flex-start;
+}
+
+.examples .app-icon {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+/* An example's own page opens with its icon above its name. */
+.app-icon:has(+ h1) {
+  display: block;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
 /* The mark's outline and its measurements, drawn in the page's own colors. */
 .construction {
   display: block;

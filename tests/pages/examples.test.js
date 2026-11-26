@@ -484,3 +484,52 @@ describe('the Photos example', () => {
     }
   });
 });
+
+describe.each([
+  ['Photos', 'docs/examples/photos/library/index.html', 'photos/library/index.html'],
+  ['Reminders', 'docs/examples/reminders/index.html', 'reminders/index.html'],
+  ['Settings', 'docs/examples/settings/index.html', 'settings/index.html'],
+  ['Storage', 'docs/examples/storage/index.html', 'storage/index.html'],
+])('the %s example, installed', (name, path, start) => {
+  it('opens standing alone at its first page, under its own name', async () => {
+    const { page } = await pages.open(path);
+    const url = await page
+      .locator('link[rel="manifest"]')
+      .evaluate((link) => /** @type {HTMLLinkElement} */ (link).href);
+    const manifest = await (await page.request.get(url)).json();
+    expect(manifest).toMatchObject({ name, short_name: name, display: 'standalone' });
+    expect(new URL(manifest.start_url, url).pathname.endsWith(`/examples/${start}`)).toBe(true);
+    expect(page.url().startsWith(new URL(manifest.scope, url).href)).toBe(true);
+  });
+
+  it('wears an icon of its own, as a vector and at the sizes a home screen takes', async () => {
+    const { page } = await pages.open(path);
+    const links = await page.evaluate(() => ({
+      manifest: /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="manifest"]'))
+        .href,
+      touch: /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="apple-touch-icon"]'))
+        .href,
+      tab: /** @type {HTMLLinkElement} */ (document.querySelector('link[rel="icon"]')).href,
+    }));
+    const manifest = await (await page.request.get(links.manifest)).json();
+    const icons = manifest.icons.map(
+      (/** @type {{ src: string }} */ icon) => new URL(icon.src, links.manifest).href,
+    );
+    // The page and the manifest name the same icon, and it is the example's own.
+    expect(icons).toContain(links.touch);
+    expect(icons).toContain(links.tab);
+    for (const icon of icons) {
+      expect(icon).toContain(`/examples/${name.toLowerCase()}/icon`);
+      expect((await page.request.get(icon)).status(), icon).toBe(200);
+    }
+    expect(manifest.icons.map((/** @type {{ sizes: string }} */ icon) => icon.sizes)).toEqual([
+      'any',
+      '180x180',
+      '512x512',
+    ]);
+    // Every example's icon carries the Mothership mark on its corner of ink.
+    const drawing = await (await page.request.get(links.tab)).text();
+    expect(drawing).toContain('fill="#1d1d1f"');
+    expect(drawing).toContain(`<title>${name}</title>`);
+  });
+});

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Photos</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9d6c"/>
+      <stop offset="1" stop-color="#ffe2b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="676" cy="356" r="118" fill="#fff6dc"/>
+  <path d="M0 640C170 540 330 520 512 600S860 700 1024 610V1024H0z" fill="#e89a5c"/>
+  <path d="M0 760C200 690 380 720 560 780S880 820 1024 750V1024H0z" fill="#cc7440"/>
+  <path d="M0 850C240 790 430 830 640 870S900 880 1024 840V1024H0z" fill="#93502c"/>
+  <circle cx="1024" cy="1024" r="400" fill="#1d1d1f"/>
+  <g fill="#f5f5f7" transform="translate(850 862) scale(3.3) translate(-32 -32)">
+    <path fill-rule="evenodd" d="M2 29.35a30 18.5 0 1 0 60 0a30 18.5 0 1 0 -60 0zm8.75 -3.25a21.25 11.25 0 1 0 42.5 0a21.25 11.25 0 1 0 -42.5 0z"/>
+    <path opacity=".7" d="M2 30.65a30 18.5 0 0 0 60 0v4a30 18.5 0 0 1 -60 0zM10.88 28.65A21.25 11.25 0 1 1 53.12 28.65A21.25 11.25 0 0 0 10.88 28.65z"/>
+  </g>
+</svg>

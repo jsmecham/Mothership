@@ -150,10 +150,9 @@ it in.
 ### Installed web apps
 
 The page head for an installed app is documented: the manifest, its icons, and the
-theme color in each appearance. The Reminders and Photos examples can be installed.
-Still to come:
+theme color in each appearance. Each example can be installed, and wears an icon of
+its own. Still to come:
 
-- **The other examples** can be installed.
 - **The title bar.** On a desktop the toolbar is the window's draggable title bar.
 - **Offline start.** No service worker is required or shipped; the docs give a
   recipe for one.
