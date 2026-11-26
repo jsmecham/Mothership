@@ -17,15 +17,24 @@ beforeAll(async () => {
 
 afterAll(() => pages.stop());
 
+/** Each address a page links to, and the answer it gave the first page that asked. */
+const answers = /** @type {Map<string, Promise<number>>} */ (new Map());
+
 // Each page is checked on its own, so the pages are checked side by side.
 describe.concurrent.each(docs)('%s', (path) => {
-  it('loads cleanly and fits a viewport from 320 to 1680 wide', async ({ onTestFinished }) => {
-    // One page, resized: it loads once and is measured at each width.
-    const { page, problems } = await pages.open(
-      path,
-      { viewport: { width: 320, height: 800 } },
-      onTestFinished,
-    );
+  /** The page, loaded once for every check that only reads it. */
+  /** @type {Awaited<ReturnType<typeof pages.open>>} */
+  let opened;
+
+  beforeAll(async () => {
+    // It outlasts any one test, so it is closed here and not by a test's hook.
+    opened = await pages.open(path, { viewport: { width: 320, height: 800 } }, () => {});
+  });
+
+  afterAll(() => opened.context.close());
+
+  it('loads cleanly and fits a viewport from 320 to 1680 wide', async () => {
+    const { page, problems } = opened;
     for (const width of [320, 390, 820, 1280, 1680]) {
       await page.setViewportSize({ width, height: 800 });
       const overflows = await page.evaluate(() => {
@@ -38,14 +47,14 @@ describe.concurrent.each(docs)('%s', (path) => {
 
   // An example is an app of its own, with a toolbar where the site has its header.
   if (!/\/examples\/[^/]+\//.test(path)) {
-    it('marks one place in the site navigation as current', async ({ onTestFinished }) => {
-      const { page } = await pages.open(path, phone, onTestFinished);
+    it('marks one place in the site navigation as current', async () => {
+      const { page } = opened;
       expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
     });
   }
 
-  it('links only to pages that exist', async ({ onTestFinished }) => {
-    const { page } = await pages.open(path, phone, onTestFinished);
+  it('links only to pages that exist', async () => {
+    const { page } = opened;
     const links = await page.evaluate(() =>
       [...document.querySelectorAll('a[href]')]
         .map((link) => /** @type {HTMLAnchorElement} */ (link))
@@ -53,8 +62,15 @@ describe.concurrent.each(docs)('%s', (path) => {
         .map((link) => link.href.replace(/#.*$/, '')),
     );
     for (const link of new Set(links)) {
-      const response = await page.request.get(link);
-      expect(response.status(), link).toBe(200);
+      // The pages share most of their links, so each address is asked for once.
+      const path = new URL(link).pathname;
+      if (!answers.has(path)) {
+        answers.set(
+          path,
+          page.request.get(link).then((response) => response.status()),
+        );
+      }
+      expect(await answers.get(path), link).toBe(200);
     }
   });
 
