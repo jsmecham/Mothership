@@ -253,4 +253,139 @@
       margin-block-start: var(--space-3);
     }
   }
+
+  /* Copy button. An element that wraps a button of the page's own and copies
+     what it is pointed at. For a moment after a copy it is in the state
+     `copied`: its button is marked with a check, and the words it holds for
+     that moment are read out, though not seen. Until the element is defined
+     its button would do nothing, so it is not shown. */
+
+  :where(copy-button, .copy-button) {
+    display: inline-flex;
+    align-items: center;
+
+    /* The check says it to the eye; the words are for a screen reader. */
+    & > :where([role='status']) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  :where(copy-button, .copy-button):where(:not(:defined)) {
+    display: none;
+  }
+
+  /* A button with no label of its own shows two sheets, one over the other:
+     the front one whole, and the top and leading edges of the one behind. */
+  :where(copy-button, .copy-button) > :where(button:empty) {
+    position: relative;
+    inline-size: 2rem;
+    block-size: 2rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: 0;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      inline-size: 0.62em;
+      block-size: 0.74em;
+      margin: auto;
+      border: 1.5px solid currentColor;
+      border-radius: 0.18em;
+    }
+
+    &::before {
+      translate: 0.11em 0.11em;
+    }
+
+    &::after {
+      border-block-end-color: transparent;
+      border-inline-end-color: transparent;
+      translate: -0.11em -0.11em;
+    }
+
+    &:dir(rtl)::before {
+      translate: -0.11em 0.11em;
+    }
+
+    &:dir(rtl)::after {
+      translate: 0.11em -0.11em;
+    }
+  }
+
+  /* Directly before a block of code it copies that code, and its button floats
+     on glass over the block's top trailing corner. It takes no room of its own,
+     so the block keeps its place. */
+  :where(copy-button, .copy-button):where(:has(+ pre)) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    block-size: 0;
+
+    & > :where(button) {
+      margin: var(--space-2);
+      background: var(--glass);
+      color: var(--label-secondary);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        inset 0 0 0 var(--separator-width) var(--glass-edge);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      backdrop-filter: var(--glass-backdrop);
+    }
+  }
+
+  /* In a stack the block closes the gap the element would leave above it. */
+  :where(copy-button, .copy-button) + :where(pre) {
+    margin-block-start: calc(-1 * var(--stack-gap, 0px));
+  }
+
+  /* The check is the checkbox's own, in the color of the button's label. */
+  :where(copy-button, .copy-button):state(copied) > :where(button)::before {
+    content: '';
+    flex: none;
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    border: 0;
+    border-radius: 0;
+    background: currentColor;
+    translate: none;
+    clip-path: polygon(
+      28.9% 49.1%,
+      26.4% 47.7%,
+      23.6% 47.7%,
+      21.1% 49.1%,
+      19.7% 51.6%,
+      19.7% 54.4%,
+      21.1% 56.9%,
+      38.1% 73.9%,
+      39.2% 74.8%,
+      40.6% 75.3%,
+      42% 75.5%,
+      43.4% 75.3%,
+      44.8% 74.8%,
+      45.9% 73.9%,
+      80.9% 38.9%,
+      82.3% 36.4%,
+      82.3% 33.6%,
+      80.9% 31.1%,
+      78.4% 29.7%,
+      75.6% 29.7%,
+      73.1% 31.1%,
+      42% 62.2%
+    );
+  }
+
+  :where(copy-button, .copy-button):state(copied) > :where(button:empty)::after {
+    content: none;
+  }
 }

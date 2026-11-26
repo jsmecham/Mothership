@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Copy Button</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <p id="link">https://example.com/lists/today</p>
+      <copy-button id="for" for="link">
+        <button>Copy Link</button>
+        <span role="status" id="said" hidden>Copied</span>
+      </copy-button>
+      <copy-button id="value" value="A value of its own"><button>Copy</button></copy-button>
+      <button id="plain">Copy</button>
+      <copy-button id="code">
+        <button aria-label="Copy"></button>
+        <span role="status" hidden>Copied</span>
+      </copy-button>
+      <pre id="block"><code>npm install mothership</code></pre>
+    </main>
+  </body>
+</html>

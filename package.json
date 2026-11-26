@@ -8,6 +8,7 @@
     "mothership.css",
     "mothership.js",
     "styles",
+    "elements",
     "behaviors"
   ],
   "type": "module",
@@ -24,6 +25,7 @@
     ".": "./mothership.js",
     "./mothership.css": "./mothership.css",
     "./styles/*": "./styles/*",
+    "./elements/*": "./elements/*",
     "./behaviors/*": "./behaviors/*"
   },
   "devDependencies": {
