@@ -5,6 +5,7 @@
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
 const empty = document.getElementById('reminders-empty');
+const noneFound = document.getElementById('reminders-none-found');
 const clear = /** @type {HTMLButtonElement | null} */ (document.getElementById('clear-completed'));
 const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hide-completed'));
 const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
@@ -27,8 +28,10 @@ function refresh() {
     showing ||= !row.hidden;
   }
   reminders.hidden = !showing;
-  empty.hidden = showing;
-  empty.textContent = term ? 'No Results' : 'Nothing left to do.';
+  // One empty state for a list with nothing left in it, another for a search
+  // that found nothing.
+  empty.hidden = showing || Boolean(term && noneFound);
+  if (noneFound) noneFound.hidden = showing || !term;
 }
 
 document.addEventListener('change', refresh);

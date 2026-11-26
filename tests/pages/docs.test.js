@@ -508,6 +508,16 @@ describe('the Reminders example', () => {
     await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('0 of 2 done');
   });
 
+  it('says so when a list has nothing left to show', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    const left = page.locator('#reminders input:not(:checked)');
+    while (await left.count()) await left.first().check();
+    await page.getByRole('switch', { name: 'Hide completed' }).check();
+    await expect.poll(() => page.locator('#reminders-empty').isVisible()).toBe(true);
+    expect(await page.locator('#reminders-none-found').isVisible()).toBe(false);
+    expect(await page.locator('#reminders-empty h2').textContent()).toBe('Nothing to Do');
+  });
+
   it('searches its reminders as a person types', async () => {
     const { page } = await pages.open('docs/examples/reminders/today.html');
     const showing = () => page.locator('#reminders li:not([hidden])').allTextContents();
@@ -515,7 +525,8 @@ describe('the Reminders example', () => {
     await expect.poll(async () => (await showing()).length).toBe(1);
     expect((await showing())[0]).toContain('Review the pricing page');
     await page.getByRole('searchbox', { name: 'Search' }).fill('nothing like this');
-    await expect.poll(() => page.locator('#reminders-empty').textContent()).toBe('No Results');
+    await expect.poll(() => page.locator('#reminders-none-found').isVisible()).toBe(true);
+    expect(await page.locator('#reminders-empty').isVisible()).toBe(false);
     await page.getByRole('searchbox', { name: 'Search' }).fill('');
     await expect.poll(async () => (await showing()).length).toBe(4);
   });
