@@ -119,6 +119,16 @@
             browser's back button.
           </li>
           <li>
+            A link says which way it travels where the folders do not, with
+            <code>data-transition</code>: <code>push</code> or <code>pop</code>,
+            <code>present</code> for a page that rises over this one from the bottom edge, or
+            <code>dissolve</code> for a move that does not travel. Going back from a page reached
+            that way retraces it, so a presented page goes back down.
+          </li>
+          <li>
+            The page's tab bar and sidebar hold their place while the page changes beneath them.
+          </li>
+          <li>
             Loading the JavaScript with <code>blocking="render"</code> lets it name the direction
             before the arriving page is shown. Without JavaScript every move dissolves.
           </li>

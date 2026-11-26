@@ -81,6 +81,55 @@ describe('moving between pages', () => {
   });
 });
 
+describe('a link that says which way it travels', () => {
+  /** Make a move, then wait for the page it leads to and forget what it showed. */
+  const arrive = async (
+    /** @type {import('playwright').Page} */ page,
+    /** @type {string} */ selector,
+    /** @type {string} */ ends,
+  ) => {
+    await page.click(selector);
+    await page.waitForFunction(
+      (ends) => 'revealed' in window && location.pathname.endsWith(ends),
+      ends,
+    );
+    await page.evaluate(() => Reflect.deleteProperty(window, 'revealed'));
+  };
+
+  it('presents a page, which rises where the folders say it would dissolve', async () => {
+    expect(await transition('detail.html', (page) => page.click('#present-other'))).toEqual([
+      'present',
+    ]);
+  });
+
+  it('dismisses a presented page when the browser or its back button goes back', async () => {
+    const browser = await transition('detail.html', async (page) => {
+      await arrive(page, '#present-other', 'other.html');
+      await page.goBack();
+    });
+    expect(browser).toEqual(['dismiss']);
+
+    const button = await transition('detail.html', async (page) => {
+      await arrive(page, '#present-other', 'other.html');
+      await page.click('.toolbar .back');
+    });
+    expect(button).toEqual(['dismiss']);
+  });
+
+  it('pushes between neighbors when told to, and pops on the way back', async () => {
+    expect(await transition('detail.html', (page) => page.click('#push-other'))).toEqual(['push']);
+    const back = await transition('detail.html', async (page) => {
+      await arrive(page, '#push-other', 'other.html');
+      await page.goBack();
+    });
+    expect(back).toEqual(['pop']);
+  });
+
+  it('does not travel when told to dissolve, where the folders say it would pop', async () => {
+    expect(await transition('detail.html', (page) => page.click('#plain-index'))).toEqual([]);
+  });
+});
+
 describe("a bar's back button", () => {
   it('leads to the page above when no page came before', async () => {
     const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);

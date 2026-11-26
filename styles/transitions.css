@@ -73,6 +73,41 @@
     }
   }
 
+  /* A page that is presented rises over the page it leaves, which stays where it
+     is, and goes back down the way it came. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:active-view-transition-type(present),
+    :root:active-view-transition-type(dismiss) {
+      &::view-transition-old(root),
+      &::view-transition-new(root) {
+        animation-duration: var(--duration-presentation);
+        animation-timing-function: var(--ease-presentation);
+        mix-blend-mode: normal;
+      }
+    }
+
+    :root:active-view-transition-type(present) {
+      &::view-transition-old(root) {
+        animation-name: none;
+      }
+
+      &::view-transition-new(root) {
+        animation-name: view-transition-rise;
+      }
+    }
+
+    :root:active-view-transition-type(dismiss) {
+      &::view-transition-old(root) {
+        z-index: 1;
+        animation-name: view-transition-fall;
+      }
+
+      &::view-transition-new(root) {
+        animation-name: none;
+      }
+    }
+  }
+
   /* The page beneath moves a third as far as the page above. */
   @keyframes view-transition-arrive {
     from {
@@ -89,6 +124,18 @@
   @keyframes view-transition-leave {
     to {
       translate: calc(var(--view-transition-direction) * 100%) 0;
+    }
+  }
+
+  @keyframes view-transition-rise {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes view-transition-fall {
+    to {
+      translate: 0 100%;
     }
   }
 
