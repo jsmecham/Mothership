@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readdirSync } from 'node:fs';
-import { startPages } from '#support/pages.js';
+import { phone, startPages } from '#support/pages.js';
 
 /** Every docs page, by its path from the repository root. */
 const docs = readdirSync('docs', { recursive: true, encoding: 'utf8' })
@@ -19,9 +19,13 @@ afterAll(() => pages.stop());
 
 // Each page is checked on its own, so the pages are checked side by side.
 describe.concurrent.each(docs)('%s', (path) => {
-  it('loads cleanly and fits a viewport from 320 to 1680 wide', async () => {
+  it('loads cleanly and fits a viewport from 320 to 1680 wide', async ({ onTestFinished }) => {
     // One page, resized: it loads once and is measured at each width.
-    const { page, problems } = await pages.open(path, { viewport: { width: 320, height: 800 } });
+    const { page, problems } = await pages.open(
+      path,
+      { viewport: { width: 320, height: 800 } },
+      onTestFinished,
+    );
     for (const width of [320, 390, 820, 1280, 1680]) {
       await page.setViewportSize({ width, height: 800 });
       const overflows = await page.evaluate(() => {
@@ -34,14 +38,14 @@ describe.concurrent.each(docs)('%s', (path) => {
 
   // An example is an app of its own, with a toolbar where the site has its header.
   if (!/\/examples\/[^/]+\//.test(path)) {
-    it('marks one place in the site navigation as current', async () => {
-      const { page } = await pages.open(path);
+    it('marks one place in the site navigation as current', async ({ onTestFinished }) => {
+      const { page } = await pages.open(path, phone, onTestFinished);
       expect(await page.locator('body > .site-header [aria-current]').count()).toBe(1);
     });
   }
 
-  it('links only to pages that exist', async () => {
-    const { page } = await pages.open(path);
+  it('links only to pages that exist', async ({ onTestFinished }) => {
+    const { page } = await pages.open(path, phone, onTestFinished);
     const links = await page.evaluate(() =>
       [...document.querySelectorAll('a[href]')]
         .map((link) => /** @type {HTMLAnchorElement} */ (link))
@@ -54,8 +58,8 @@ describe.concurrent.each(docs)('%s', (path) => {
     }
   });
 
-  it('fits a phone at the largest text size', async () => {
-    const { page } = await pages.open(path);
+  it('fits a phone at the largest text size', async ({ onTestFinished }) => {
+    const { page } = await pages.open(path, phone, onTestFinished);
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '53px';
     });

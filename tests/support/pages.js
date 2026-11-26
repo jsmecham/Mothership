@@ -1,5 +1,6 @@
 import { inflateSync } from 'node:zlib';
 import { chromium } from 'playwright';
+import { onTestFinished } from 'vite-plus/test';
 import { serve } from '#scripts/serve.js';
 
 /** A phone held upright, with a finger for a pointer. */
@@ -21,9 +22,16 @@ export async function startPages() {
     /**
      * @param {string} fixture
      * @param {import('playwright').BrowserContextOptions} [options]
+     * @param {(close: () => Promise<void>) => void} [finished] The hook of the
+     *   test opening the page, which a test running beside others passes itself.
      */
-    async open(fixture, options = phone) {
+    async open(fixture, options = phone, finished = onTestFinished) {
       const context = await browser.newContext(options);
+      // A page closes with its test, so a long file holds only the pages in use.
+      // One opened outside a test stays until the browser stops.
+      try {
+        finished(() => context.close());
+      } catch {}
       const page = await context.newPage();
       /** @type {string[]} */
       const problems = [];
