@@ -44,6 +44,7 @@
           <li><a href="#write-html">Write HTML</a></li>
           <li><a href="#make-it-yours">Make it yours</a></li>
           <li><a href="#layers">Layers</a></li>
+          <li><a href="#installed-app">Install it as an app</a></li>
           <li><a href="#limits">Limits</a></li>
         </ul>
       </nav>
@@ -127,6 +128,62 @@
             <span class="token">mothership.utilities</span
             ><span class="detail">Hidden, visually hidden, unstyled, text styles</span>
           </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="installed-app">
+        <h2>Install it as an app</h2>
+        <p>
+          A site a person adds to their Home Screen or Dock opens in a window of its own, without
+          the browser's toolbars. Three more lines in the head, and a manifest beside the page, say
+          how.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;link rel="manifest" href="reminders.webmanifest" /&gt;
+&lt;meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" /&gt;
+&lt;meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" /&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>{
+  "name": "Reminders",
+  "short_name": "Reminders",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}</code></pre>
+        <ul>
+          <li>
+            Link the manifest from every page of the app, and keep <code>viewport-fit=cover</code>
+            in the viewport line, so the page reaches the edges of the screen.
+          </li>
+          <li>
+            Give <code>theme-color</code> the page's own background in each appearance, so the
+            window's frame matches the page. A grouped page is <code>#f5f5f7</code> and
+            <code>#000</code>; a plain one is <code>#fff</code> and <code>#000</code>.
+          </li>
+          <li>
+            Set <code>scope</code> to the folder the app lives in. A link that leads outside it
+            opens in the browser.
+          </li>
+          <li>
+            Toolbars, tab bars and sidebars keep clear of the status bar and the home indicator. In
+            an app installed on a phone a
+            <a href="components/navigation-and-search.html#tab-bars">tab bar</a> takes the bottom
+            edge.
+          </li>
+          <li>The <a href="examples/reminders.html">Reminders</a> example can be installed.</li>
         </ul>
       </section>
 

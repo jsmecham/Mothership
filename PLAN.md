@@ -148,13 +148,14 @@ it in.
 
 ### Installed web apps
 
-- In standalone display the layout owns the screen: bars extend under the status
-  bar and home indicator, the tab bar takes the bottom edge, and on desktop the
-  toolbar is the draggable title bar.
-- The documented page head covers the manifest, icons, theme color per appearance
-  and the status bar style. The examples are installable.
-- No service worker is required or shipped; the docs give a recipe for offline
-  start.
+The page head for an installed app is documented: the manifest, its icons, and the
+theme color in each appearance. The Reminders example can be installed, and in an
+app installed on a phone the tab bar takes the bottom edge. Still to come:
+
+- **The other examples** can be installed.
+- **The title bar.** On a desktop the toolbar is the window's draggable title bar.
+- **Offline start.** No service worker is required or shipped; the docs give a
+  recipe for one.
 
 ### View transitions
 
@@ -202,7 +203,7 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 | Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                                   |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                           |
 | Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, take each new component as it is built, where it fits |
-| Docs         | The page head for an installed app; a section on its topic's page for each component as it is built; syntax highlighting for code samples                                  |
+| Docs         | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                      |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -240,6 +241,9 @@ checklist on iPhone, iPad and Mac.
   the blur. Compared with a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
   Guidelines list for visionOS. Decided with device values in hand.
+- Whether the page of an installed app reaches under the status bar on an iPhone
+  without the status bar style, and what color the clock then takes. Checked on a
+  device.
 - Whether a docs page titled with a Human Interface Guidelines category, longer
   than the 15 characters those guidelines ask of a title, keeps that name.
 - Whether Safari reveals a page without its transition while the page's module
