@@ -110,7 +110,10 @@ is not installed globally. It never touches what ships.
   runs one file of them. While a change is being made, and before it is committed,
   run the files it affects: the test named for each component, fixture or script it
   touches, and the docs tests where it touches the site. Run the whole suite on each
-  commit once, when the branch is made ready, and not after each edit. Vitest cannot
+  commit once, when the branch is made ready, and not after each edit. `vp run tests`
+  is the whole suite as a task that remembers a passing result: it runs again only
+  when a file the tests read, or a page they load reads, has changed, and says which
+  file that was. CI runs `vp test`, which remembers nothing. Vitest cannot
   find the affected files itself, since a page test loads its styles in a browser
   and does not import them. `vp test --watch tests/pages/<name>.test.js` runs a file
   again whenever a stylesheet, a behavior, an element, a fixture or a docs page
