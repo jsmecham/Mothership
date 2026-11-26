@@ -609,3 +609,47 @@ describe('the Settings example', () => {
     await expect.poll(() => page.locator('[name="sound"]').isDisabled()).toBe(true);
   });
 });
+
+describe('the Storage example', () => {
+  const app = 'docs/examples/storage/index.html';
+
+  it('has a page in the docs that shows the markup it is made of', () => {
+    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
+    /** Markup without the line breaks and indentation a formatter chooses. */
+    const shape = (/** @type {string} */ html) =>
+      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+    const [, shown = ''] =
+      read('docs/examples/storage.html').match(
+        /<code id="storage-markup"[^>]*>([\s\S]*?)<\/code>/,
+      ) ?? [];
+    const [, body = ''] =
+      read(app).match(/(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+
+    expect(body).not.toBe('');
+    expect(
+      shape(shown.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')),
+    ).toBe(shape(body));
+  });
+
+  it('opens from its page in the docs', async () => {
+    const { page } = await pages.open('docs/examples/storage.html');
+    await page.getByRole('link', { name: 'Open Storage' }).click();
+    await page.waitForURL('**/examples/storage/index.html');
+  });
+
+  it('leads back to the examples', async () => {
+    const { page } = await pages.open(app);
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/docs/examples/index.html');
+  });
+
+  it('reports with the status components, each in its place', async () => {
+    const { page, problems } = await pages.open(app);
+    await page.waitForFunction(() => customElements.get('copy-button'));
+    for (const part of ['.notice', 'meter', 'progress[value]', 'progress:not([value])', '.badge']) {
+      expect(await page.locator(part).first().isVisible(), part).toBe(true);
+    }
+    expect(await page.locator('.empty copy-button button').isVisible()).toBe(true);
+    expect(problems).toEqual([]);
+  });
+});
