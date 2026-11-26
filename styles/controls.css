@@ -256,6 +256,83 @@
     }
   }
 
+  /* Clear button. A button with the class `clear` in a field, set at the
+     trailing end of the field's input: a disc with a cross cut from it. It is
+     there only while the field holds something to clear, and only where
+     JavaScript runs to do the clearing and the browser can place it by the
+     input's own position. The input needs a placeholder, if only a space, for
+     the stylesheet to tell that it is empty. */
+
+  :where(.field) > :where(.clear) {
+    display: none;
+  }
+
+  @supports (anchor-scope: --text-field-input) {
+    @media (scripting: enabled) {
+      :where(.field):has(> .clear) {
+        anchor-scope: --text-field-input;
+        position: relative;
+
+        & > :where(input, textarea) {
+          anchor-name: --text-field-input;
+          padding-inline-end: calc(var(--space-2) + 1.75rem);
+        }
+      }
+
+      :where(.field):has(> :is(input, textarea):not(:placeholder-shown)) > :where(.clear) {
+        --clear-stroke: linear-gradient(
+          to top right,
+          transparent calc(50% - 0.05rem),
+          var(--background-elevated) calc(50% - 0.05rem + 0.5px) calc(50% + 0.05rem - 0.5px),
+          transparent calc(50% + 0.05rem)
+        );
+        --clear-stroke-across: linear-gradient(
+          to top left,
+          transparent calc(50% - 0.05rem),
+          var(--background-elevated) calc(50% - 0.05rem + 0.5px) calc(50% + 0.05rem - 0.5px),
+          transparent calc(50% + 0.05rem)
+        );
+        --clear-glyph:
+          var(--clear-stroke) center / 0.5rem 0.5rem no-repeat,
+          var(--clear-stroke-across) center / 0.5rem 0.5rem no-repeat,
+          radial-gradient(circle closest-side, var(--label-tertiary) 96%, transparent) center /
+            1.125rem 1.125rem no-repeat;
+
+        display: block;
+        position: absolute;
+        position-anchor: --text-field-input;
+        inset-block-start: anchor(top);
+        inset-inline-end: anchor(end);
+        block-size: anchor-size(height);
+        inline-size: calc(var(--space-2) + 1.75rem);
+        min-block-size: 0;
+        min-inline-size: 0;
+        padding: 0;
+        background: var(--clear-glyph);
+
+        @media (hover: hover) {
+          &:hover {
+            background: var(--clear-glyph);
+          }
+        }
+
+        &:active {
+          background: var(--clear-glyph);
+          opacity: 0.6;
+          scale: 1;
+        }
+
+        @media (forced-colors: active) {
+          --clear-glyph:
+            linear-gradient(to top right, transparent 44%, ButtonText 44% 56%, transparent 56%)
+              center / 0.6rem 0.6rem no-repeat,
+            linear-gradient(to top left, transparent 44%, ButtonText 44% 56%, transparent 56%)
+              center / 0.6rem 0.6rem no-repeat;
+        }
+      }
+    }
+  }
+
   /* Search field. A text field shaped as a capsule, with a magnifying glass
      drawn at its leading edge: a ring and a handle, each a gradient. The clear
      button is the browser's own. */

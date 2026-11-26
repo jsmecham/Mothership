@@ -69,6 +69,17 @@
           />
         </div>
         <div class="field">
+          <label for="reminder-title">Title</label>
+          <input
+            id="reminder-title"
+            type="text"
+            value="Draft the announcement"
+            placeholder=" "
+            autocomplete="off"
+          />
+          <button type="button" class="clear" aria-label="Clear"></button>
+        </div>
+        <div class="field">
           <label for="list-notes">Notes</label>
           <textarea id="list-notes" placeholder="Add notes"></textarea>
         </div>
@@ -90,6 +101,11 @@
           <li>
             An invalid field shows its edge once the person has finished with it, not while they
             type.
+          </li>
+          <li>
+            A button with the class <code>clear</code> after the input empties the field. It shows
+            while the field holds something, which the input's placeholder lets it tell, and the
+            library's JavaScript does the clearing.
           </li>
           <li>
             A <code>textarea</code> is a text view: three lines to begin with, growing with what is

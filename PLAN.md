@@ -20,7 +20,7 @@ styles/
 elements/
   pull-down-button.js  copy-button.js
 behaviors/
-  button.js  checkbox.js  navigation.js  scrolling.js  sheet.js  slider.js
+  button.js  checkbox.js  navigation.js  scrolling.js  sheet.js  slider.js  text-field.js
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
@@ -188,7 +188,6 @@ hold a blurred surface still while the page beneath it moves. Still to come:
 
 | Area         | Components                                                                                                                                                             |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Controls     | A clear button for text fields                                                                                                                                         |
 | Layout       | Page container, stack, row, grid; lists (grouped, plain), boxes, tables, disclosure controls                                                                           |
 | Navigation   | The patterns above                                                                                                                                                     |
 | Presentation | Sheets, alerts, action sheets, popovers (a sheet when compact), menus, pull-down buttons                                                                               |
