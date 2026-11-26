@@ -187,4 +187,39 @@
   :where(.list > *) :where(.badge) {
     margin-inline-start: auto;
   }
+
+  /* Notice. Something a person should know, said in place, where it applies: a
+     tinted surface with a few words on it, in the accent by default. The
+     `destructive` role is for what has gone wrong. */
+
+  :where(.notice) {
+    --notice-tint: var(--accent);
+
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-3) var(--margin);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--notice-tint) 12%, transparent);
+
+    /* What it is about, then what to know or do about it. */
+    & > :where(strong, h2, h3, h4) {
+      margin: 0;
+      font-size: var(--text-body-size);
+      font-weight: 600;
+      line-height: var(--text-body-line);
+    }
+
+    & > :where(p) {
+      margin: 0;
+    }
+
+    @media (prefers-contrast: more), (forced-colors: active) {
+      border: 1px solid var(--notice-tint);
+    }
+  }
+
+  :where(.notice.destructive) {
+    --notice-tint: var(--destructive);
+  }
 }
