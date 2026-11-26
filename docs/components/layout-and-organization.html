@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Boxes and lists: how a view groups what belongs together." />
+    <meta
+      name="description"
+      content="Boxes, disclosure controls and lists: how a view groups what belongs together, and keeps back what is not yet needed."
+    />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
     <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
@@ -28,13 +31,17 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Layout and Organization</h1>
-        <p class="secondary">Boxes and lists: how a view groups what belongs together.</p>
+        <p class="secondary">
+          Boxes, disclosure controls and lists: how a view groups what belongs together, and keeps
+          back what is not yet needed.
+        </p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#boxes">Boxes</a></li>
+          <li><a href="#disclosure-controls">Disclosure controls</a></li>
           <li><a href="#lists">Lists and tables</a></li>
         </ul>
       </nav>
@@ -82,6 +89,52 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/boxes">boxes</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="disclosure-controls">
+        <h2>Disclosure controls</h2>
+        <p>
+          A disclosure control is the native details element. Its summary is a label with a chevron
+          that points inward while what it discloses is hidden, and down while it is shown.
+        </p>
+        <details>
+          <summary>Advanced Options</summary>
+          <ul class="list">
+            <li>
+              <label>Include completed <input type="checkbox" switch role="switch" /></label>
+            </li>
+            <li>
+              <label>Keep attachments <input type="checkbox" switch role="switch" checked /></label>
+            </li>
+          </ul>
+        </details>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;details&gt;
+  &lt;summary&gt;Advanced Options&lt;/summary&gt;
+  &lt;ul class="list"&gt;
+    …
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre>
+        <ul>
+          <li>
+            Keep what most people use in view, and put behind a disclosure control what only some
+            need.
+          </li>
+          <li>Say in the label what is disclosed, such as "Advanced Options".</li>
+          <li>
+            Set the control beside what it shows and hides, and use no more than a few in a view.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a
+            href="https://developer.apple.com/design/human-interface-guidelines/disclosure-controls"
+            >disclosure controls</a
+          >.
         </p>
       </section>
 
