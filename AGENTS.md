@@ -106,8 +106,9 @@ is not installed globally. It never touches what ships.
 
 - **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks the
   JSDoc-typed scripts. `vp check --fix` applies the formatting and the safe fixes.
-- **`vp test`** runs the tests with Vitest. A script's tests sit beside it. Page
-  tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
+- **`vp test`** runs the tests with Vitest, and `vp test tests/pages/<name>.test.js`
+  runs one file of them, which is the quick check while a component is being worked
+  on. A script's tests sit beside it. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
@@ -148,7 +149,7 @@ is not installed globally. It never touches what ships.
   `origin/main..HEAD`: every message, and that no fixup or merge remains.
 - **CI** runs `vp check` and `vp test` on every push to a pull request and to
   `main`, and the history check once a pull request is ready for review. A draft
-  may carry fixups.
+  may carry fixups. The browser is kept between runs.
 - **Dependencies** install with lifecycle scripts disabled.
 
 ## Deployment

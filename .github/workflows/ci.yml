@@ -37,8 +37,22 @@ jobs:
 
       - run: vp check
 
+      # The browser is a large download that changes only with the driver's
+      # version, so it is kept between runs. The runner's image already has what
+      # it needs of the system.
+      - name: Find the browser driver's version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+
       - name: Install the browser the page tests drive
-        run: npx playwright install --with-deps chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
 
       - run: vp test
 
