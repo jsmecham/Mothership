@@ -33,6 +33,25 @@ describe('a toolbar above a page with its own title', () => {
 });
 
 describe('a toolbar', () => {
+  it('draws its edge only once content has scrolled beneath it', async () => {
+    const edge = (/** @type {import('playwright').Page} */ page) =>
+      page.evaluate(() =>
+        Number(
+          getComputedStyle(/** @type {Element} */ (document.querySelector('.toolbar')), '::before')
+            .opacity,
+        ),
+      );
+    const { page } = await pages.open('toolbar');
+    expect(await edge(page)).toBe(0);
+    await page.evaluate(() => scrollTo({ top: 200, behavior: 'instant' }));
+    await page.waitForTimeout(100);
+    expect(await edge(page)).toBe(1);
+
+    // A page too short to scroll has nothing to pass beneath the toolbar.
+    const short = await pages.open('toolbar', { viewport: { width: 390, height: 4000 } });
+    expect(await edge(short.page)).toBe(0);
+  });
+
   it('leads a back button with a chevron', async () => {
     const { page } = await pages.open('toolbar');
     const chevron = await page.evaluate(() => {
