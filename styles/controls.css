@@ -670,6 +670,12 @@
     border-radius: var(--radius-small);
     background-color: transparent;
     color: var(--label-secondary);
+
+    /* It has no padding of its own here, so the focus ring stands off from the
+       choice and its chevrons. */
+    &:focus-visible {
+      outline-offset: var(--space-1);
+    }
   }
 
   /* Picker. The native date and time inputs, compact: a field as wide as the
