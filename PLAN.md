@@ -20,7 +20,8 @@ styles/
 elements/
   copy-button.js  pull-down-button.js
 behaviors/
-  button.js  checkbox.js  navigation.js  scrolling.js  sheet.js  slider.js  text-field.js
+  button.js  checkbox.js  navigation.js  page-control.js  scrolling.js  sheet.js
+  slider.js  text-field.js
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
@@ -212,7 +213,7 @@ the checkable guidance, and a place in an example.
 
 Candidates for later, added to the plan when we take them up: tab views, tooltips
 and tips, combo boxes, token fields, steppers, context menus, path
-and page controls, outline and column views, rating indicators, charts, sortable
+controls, outline and column views, rating indicators, charts, sortable
 tables, wide-gamut system colors, print styles, type declarations, registry
 publication.
 

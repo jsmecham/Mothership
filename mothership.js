@@ -1,6 +1,7 @@
 import { enhanceButtons } from './behaviors/button.js';
 import { enhanceCheckboxes } from './behaviors/checkbox.js';
 import { enhanceNavigation } from './behaviors/navigation.js';
+import { enhancePageControls } from './behaviors/page-control.js';
 import { enhanceScrolling } from './behaviors/scrolling.js';
 import { enhanceSheets } from './behaviors/sheet.js';
 import { enhanceSliders } from './behaviors/slider.js';
@@ -10,6 +11,7 @@ import { CopyButton } from './elements/copy-button.js';
 enhanceButtons();
 enhanceCheckboxes();
 enhanceNavigation();
+enhancePageControls();
 enhanceScrolling();
 enhanceSheets();
 enhanceSliders();
