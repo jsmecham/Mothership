@@ -6,9 +6,11 @@ import { enhanceCheckboxes } from '../behaviors/checkbox.js';
 import { enhanceScrolling } from '../behaviors/scrolling.js';
 import { enhanceSheets } from '../behaviors/sheet.js';
 import { enhanceSliders } from '../behaviors/slider.js';
+import { enhanceTextFields } from '../behaviors/text-field.js';
 
 enhanceButtons();
 enhanceCheckboxes();
 enhanceScrolling();
 enhanceSheets();
 enhanceSliders();
+enhanceTextFields();

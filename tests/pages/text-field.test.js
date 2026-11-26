@@ -43,6 +43,32 @@ describe('a text field', () => {
     );
   });
 
+  it('sets a clear button at the end of a field that holds something, and empties it', async () => {
+    const { page, problems } = await pages.open('text-field');
+    if (!(await page.evaluate(() => CSS.supports('anchor-scope: --text-field-input')))) return;
+    const field = await box(page, '#title');
+    const clear = await box(page, '#clear');
+    expect(clear.right).toBeCloseTo(field.right, 0);
+    expect(clear.top).toBeCloseTo(field.top, 0);
+    expect(clear.height).toBeCloseTo(field.height, 0);
+    expect(clear.width).toBeGreaterThanOrEqual(28);
+    // The field is no taller for it, and its hint keeps its place.
+    expect(field.height).toBe((await box(page, '#name')).height);
+
+    await page.getByRole('button', { name: 'Clear' }).click();
+    expect(await page.locator('#title').inputValue()).toBe('');
+    expect(await page.locator('#title').evaluate((input) => input.matches(':focus'))).toBe(true);
+    await expect.poll(() => style(page, '#clear', 'display')).toBe('none');
+    await page.locator('#title').fill('Brief the support team');
+    await expect.poll(() => style(page, '#clear', 'display')).toBe('block');
+    expect(problems).toEqual([]);
+  });
+
+  it('shows no clear button where JavaScript does not run to work it', async () => {
+    const { page } = await pages.open('text-field', { javaScriptEnabled: false });
+    expect(await style(page, '#clear', 'display')).toBe('none');
+  });
+
   it('opens a text view three lines tall, and grows it with what is typed', async () => {
     const { page } = await pages.open('text-field');
     const line = parseFloat(await style(page, '#view', 'line-height'));

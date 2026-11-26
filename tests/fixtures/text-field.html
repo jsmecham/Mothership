@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <title>Text field</title>
     <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
   </head>
   <body class="grouped">
     <main class="stack">
@@ -19,6 +20,13 @@
         <label for="notes">Notes</label>
         <textarea id="notes">Reminders and notifications for everyone sharing this list</textarea>
         <p class="error" id="field-error">Notes are too long to share.</p>
+      </div>
+
+      <div class="field" id="clearable">
+        <label for="title">Title</label>
+        <input id="title" type="text" value="Draft the announcement" placeholder=" " />
+        <button type="button" class="clear" id="clear" aria-label="Clear"></button>
+        <p class="hint">Shown in the list.</p>
       </div>
 
       <div class="field">
