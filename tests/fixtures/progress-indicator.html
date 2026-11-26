@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Progress Indicator</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <div class="field">
+        <label for="bar">Uploading 3 of 8 photos</label>
+        <progress id="bar" value="3" max="8"></progress>
+      </div>
+      <progress id="done" value="1" aria-label="Done"></progress>
+      <div class="row">
+        <progress id="activity" aria-label="Checking for new reminders"></progress>
+        <span id="beside">Checking for new reminders</span>
+      </div>
+      <div class="accent-green">
+        <progress id="tinted" value="0.5" aria-label="Sync"></progress>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+import { inflateSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import { serve } from '#scripts/serve.js';
 
@@ -153,3 +154,32 @@ export async function drag(page, from, by) {
   await page.waitForTimeout(120);
   return { release: () => touch('touchEnd') };
 }
+
+/**
+ * The color at a point of the page as the browser painted it: the one pixel of
+ * a screenshot, as its red, green and blue.
+ *
+ * @param {import('playwright').Page} page
+ * @param {number} x
+ * @param {number} y
+ */
+export async function colorAt(page, x, y) {
+  const shot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+  // A PNG holds its pixels deflated, in chunks named IDAT; each row opens with
+  // one byte that says how it is filtered, and a single pixel is never filtered
+  // against a neighbor.
+  const data = [];
+  for (let at = 8; at < shot.length;) {
+    const length = shot.readUInt32BE(at);
+    if (shot.toString('latin1', at + 4, at + 8) === 'IDAT') {
+      data.push(shot.subarray(at + 8, at + 8 + length));
+    }
+    at += 12 + length;
+  }
+  const [, red = 0, green = 0, blue = 0] = inflateSync(Buffer.concat(data));
+  return [red, green, blue];
+}
+
+/** How far apart two colors are, summed over red, green and blue. */
+export const apart = (/** @type {number[]} */ one, /** @type {number[]} */ other) =>
+  one.reduce((sum, part, index) => sum + Math.abs(part - (other[index] ?? 0)), 0);

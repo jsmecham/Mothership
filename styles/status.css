@@ -1,0 +1,81 @@
+@layer mothership.components {
+  /* Progress indicator. The native progress element. Given a value it is a bar:
+     a thin track filled with the accent as far as the work has got. Given none
+     it is an activity indicator: eight spokes that fade around a ring, turning
+     a spoke at a time, for work whose length is not known. */
+
+  :where(progress[value]) {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 0.375rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--fill);
+
+    &::-webkit-progress-bar {
+      background: none;
+    }
+
+    &::-webkit-progress-value {
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      transition: inline-size var(--duration) var(--ease);
+    }
+
+    &::-moz-progress-bar {
+      border-radius: var(--radius-full);
+      background: var(--accent);
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  :where(progress:not([value])) {
+    appearance: none;
+    flex: none;
+    display: inline-block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: conic-gradient(transparent 12%, currentColor);
+    color: var(--label-secondary);
+    vertical-align: middle;
+    -webkit-mask:
+      repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
+      radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
+      radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
+    mask-composite: intersect;
+    animation: progress-indicator-turn 0.8s steps(8) infinite;
+
+    /* What a browser draws inside an indeterminate bar is not shown. */
+    &::-webkit-progress-bar {
+      display: none;
+    }
+
+    &::-moz-progress-bar {
+      background: none;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+      inline-size: 5rem;
+      -webkit-mask: none;
+      mask: none;
+      animation: none;
+    }
+  }
+
+  @keyframes progress-indicator-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+}

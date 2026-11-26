@@ -1,0 +1,63 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { apart, box, colorAt, overflowing, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+describe('a progress indicator', () => {
+  it('is a thin bar as wide as its place when it has a value', async () => {
+    const { page, problems } = await pages.open('progress-indicator');
+    const bar = await box(page, '#bar');
+    expect(bar.width).toBe(390 - 2 * bar.left);
+    expect(bar.height).toBeLessThanOrEqual(8);
+    expect(parseFloat(await style(page, '#bar', 'border-radius'))).toBeGreaterThanOrEqual(
+      bar.height / 2,
+    );
+    expect(problems).toEqual([]);
+  });
+
+  it('fills its bar with the nearest accent, as far as the work has got', async () => {
+    const { page } = await pages.open('progress-indicator');
+    /** The color painted a part of the way along a bar. */
+    const at = async (/** @type {string} */ id, /** @type {number} */ part) => {
+      const bar = await box(page, `#${id}`);
+      return colorAt(page, bar.left + bar.width * part, bar.top + bar.height / 2);
+    };
+    const accent = [0, 113, 227];
+    // Three of eight: filled a quarter of the way along, and not at a half.
+    expect(apart(await at('bar', 0.25), accent)).toBeLessThan(9);
+    expect(apart(await at('bar', 0.5), accent)).toBeGreaterThan(100);
+    expect(apart(await at('done', 0.9), accent)).toBeLessThan(9);
+    // In a subtree with another accent, that accent fills it.
+    expect(apart(await at('tinted', 0.25), accent)).toBeGreaterThan(100);
+    expect(apart(await at('tinted', 0.25), await at('tinted', 0.75))).toBeGreaterThan(100);
+  });
+
+  it('is an activity indicator that keeps turning when it has no value', async () => {
+    const { page } = await pages.open('progress-indicator');
+    const indicator = await box(page, '#activity');
+    expect(indicator.width).toBe(indicator.height);
+    expect(indicator.width).toBeLessThan(30);
+    expect(await style(page, '#activity', 'animation-name')).toBe('progress-indicator-turn');
+    // It sits on the line of the words beside it.
+    const beside = await box(page, '#beside');
+    expect(
+      Math.abs(indicator.top + indicator.height / 2 - (beside.top + beside.height / 2)),
+    ).toBeLessThan(2);
+
+    const reduced = await pages.open('progress-indicator', { reducedMotion: 'reduce' });
+    expect(await style(reduced.page, '#activity', 'animation-name')).toBe(
+      'progress-indicator-turn',
+    );
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'progress-indicator')).toEqual([]);
+  });
+});

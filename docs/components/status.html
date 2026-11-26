@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Progress indicators: what an app is doing, and how far it has got."
+    />
+    <title>Status · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html" aria-current="true">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Status</h1>
+        <p class="secondary">Progress indicators: what an app is doing, and how far it has got.</p>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#progress-indicators">Progress indicators</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="progress-indicators">
+        <h2>Progress indicators</h2>
+        <p>
+          A progress indicator is the native progress element. With a value it is a bar that fills
+          as the work goes on. With none it is an activity indicator, for work whose length is not
+          known.
+        </p>
+        <div class="field">
+          <label for="upload">Uploading 3 of 8 photos</label>
+          <progress id="upload" value="3" max="8"></progress>
+        </div>
+        <div class="row">
+          <progress aria-label="Checking for new reminders"></progress>
+          <span class="secondary">Checking for new reminders</span>
+        </div>
+        <pre><code>&lt;label for="upload"&gt;Uploading 3 of 8 photos&lt;/label&gt;
+&lt;progress id="upload" value="3" max="8"&gt;&lt;/progress&gt;
+
+&lt;progress aria-label="Checking for new reminders"&gt;&lt;/progress&gt;</code></pre>
+        <ul>
+          <li>
+            Use a bar wherever the length of the work is known, so a person can judge the wait.
+          </li>
+          <li>Keep an indicator moving, and say so when the work has stalled.</li>
+          <li>
+            Say what is being done where it helps, in plain words: a count of photos, not "loading".
+          </li>
+          <li>Keep an indicator in one place, and do not turn a spinner into a bar.</li>
+          <li>Offer a way to stop the work where stopping does no harm.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a
+            href="https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+            >progress indicators</a
+          >.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="selection-and-input.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Selection and Input
+        </a>
+        <a class="next" href="../brand.html" rel="next">
+          <small class="secondary">Next</small>
+          Brand
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
