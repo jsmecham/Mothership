@@ -60,11 +60,17 @@
           <button disabled>Unavailable</button>
           <button class="tinted" aria-busy="true">Saving</button>
         </div>
+        <div class="row">
+          <button aria-pressed="true">Flagged</button>
+          <button aria-pressed="false">Shared</button>
+        </div>
         <pre><code>&lt;button class="prominent"&gt;Continue&lt;/button&gt;
 &lt;button&gt;Not Now&lt;/button&gt;
 &lt;button class="tinted"&gt;Share&lt;/button&gt;
 &lt;button class="plain"&gt;Learn More&lt;/button&gt;
 &lt;button class="destructive"&gt;Delete&lt;/button&gt;
+&lt;button aria-busy="true"&gt;Saving&lt;/button&gt;
+&lt;button aria-pressed="true"&gt;Flagged&lt;/button&gt;
 &lt;a class="button" href="/next"&gt;A link that looks like a button&lt;/a&gt;</code></pre>
         <ul>
           <li>
@@ -82,7 +88,7 @@
           </li>
           <li>
             A button that holds a state carries <code>aria-pressed</code>, and is filled with the
-            accent while it is pressed. The page's own JavaScript changes the attribute.
+            accent while it is pressed. The library's JavaScript turns the state over at each press.
           </li>
           <li>Every button is at least 44 points tall under a finger and 28 under a pointer.</li>
         </ul>
