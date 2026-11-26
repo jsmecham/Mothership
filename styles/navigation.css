@@ -43,9 +43,11 @@
     }
 
     /* The edge is for content beneath the toolbar: at the top of the page there is
-       none, and the toolbar sits on the page with nothing drawn. */
+       none, and the toolbar sits on the page with nothing drawn. It is hidden
+       until the page has scrolled, so a page too short to scroll never shows it. */
     @supports (animation-timeline: scroll()) {
       &::before {
+        opacity: 0;
         animation: toolbar-edge-appear linear both;
         animation-timeline: scroll(root block);
         animation-range: 0 1.5rem;
@@ -702,8 +704,8 @@
   }
 
   @keyframes toolbar-edge-appear {
-    from {
-      opacity: 0;
+    to {
+      opacity: 1;
     }
   }
 
