@@ -92,12 +92,15 @@
         <pre><code id="reminders-markup">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="index.html"&gt;Lists&lt;/a&gt;
   &lt;span class="title"&gt;Today&lt;/span&gt;
-  &lt;button
-    class="prominent"
-    commandfor="new-reminder"
-    command="show-modal"
-    aria-label="New Reminder"
-  &gt;&lt;/button&gt;
+  &lt;div&gt;
+    &lt;button class="more" popovertarget="list-actions" aria-label="More"&gt;&lt;/button&gt;
+    &lt;button
+      class="prominent"
+      commandfor="new-reminder"
+      command="show-modal"
+      aria-label="New Reminder"
+    &gt;&lt;/button&gt;
+  &lt;/div&gt;
 &lt;/header&gt;
 
 &lt;main class="stack" id="content"&gt;
@@ -142,9 +145,6 @@
         &lt;/label&gt;
       &lt;/li&gt;
     &lt;/ul&gt;
-    &lt;div class="row"&gt;
-      &lt;button class="tinted" id="clear-completed"&gt;Clear Completed&lt;/button&gt;
-    &lt;/div&gt;
   &lt;/section&gt;
 
   &lt;section class="stack"&gt;
@@ -156,9 +156,32 @@
   &lt;/section&gt;
 &lt;/main&gt;
 
+&lt;div class="menu" id="list-actions" popover role="menu" aria-label="More"&gt;
+  &lt;button
+    role="menuitem"
+    id="complete-all"
+    popovertarget="list-actions"
+    popovertargetaction="hide"
+  &gt;
+    Complete All
+  &lt;/button&gt;
+  &lt;hr /&gt;
+  &lt;button
+    class="destructive"
+    role="menuitem"
+    id="clear-completed"
+    commandfor="confirm-clear"
+    command="show-modal"
+  &gt;
+    Clear Completed…
+  &lt;/button&gt;
+&lt;/div&gt;
+
 &lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
   &lt;header class="toolbar"&gt;
-    &lt;button commandfor="new-reminder" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;button id="cancel-reminder" commandfor="new-reminder" command="request-close"&gt;
+      Cancel
+    &lt;/button&gt;
     &lt;h2 id="new-reminder-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
     &lt;button class="primary" form="new-reminder-form"&gt;Add&lt;/button&gt;
   &lt;/header&gt;
@@ -182,6 +205,32 @@
       &lt;label&gt;&lt;input type="radio" name="priority" value="3" /&gt; High&lt;/label&gt;
     &lt;/div&gt;
   &lt;/form&gt;
+  &lt;div
+    class="action-sheet"
+    id="discard-reminder"
+    popover
+    role="group"
+    aria-label="This reminder has not been added"
+  &gt;
+    &lt;button class="destructive" commandfor="new-reminder" command="close"&gt;
+      Discard Reminder
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;dialog
+  class="alert"
+  id="confirm-clear"
+  role="alertdialog"
+  aria-labelledby="confirm-clear-title"
+  aria-describedby="confirm-clear-text"
+&gt;
+  &lt;h2 id="confirm-clear-title" tabindex="-1" autofocus&gt;Clear completed reminders?&lt;/h2&gt;
+  &lt;p id="confirm-clear-text"&gt;They will be deleted from this list.&lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button value="cancel"&gt;Cancel&lt;/button&gt;
+    &lt;button class="destructive" value="clear"&gt;Clear&lt;/button&gt;
+  &lt;/form&gt;
 &lt;/dialog&gt;</code></pre>
       </section>
 
@@ -199,11 +248,11 @@
 
 /* The button that makes a new reminder: a circle, with a plus drawn as two
    strokes so it sits at the exact center. */
-.toolbar &gt; [aria-label='New Reminder'] {
+.toolbar [aria-label='New Reminder'] {
   padding: 0;
 }
 
-.toolbar &gt; [aria-label='New Reminder']::before {
+.toolbar [aria-label='New Reminder']::before {
   content: '';
   inline-size: 1.15rem;
   block-size: 1.15rem;
@@ -238,6 +287,16 @@
 
 #reminders [data-priority='3'] label::before {
   content: '!!!';
+}
+
+/* The action sheet that asks before a named reminder is thrown away opens
+   beside the sheet's Cancel button. */
+#cancel-reminder {
+  anchor-name: --cancel-reminder;
+}
+
+#discard-reminder {
+  position-anchor: --cancel-reminder;
 }</code></pre>
       </section>
 
@@ -245,16 +304,17 @@
         <h2>JavaScript</h2>
         <p>
           The pages, the back button and the sheet need none of the example's own. This counts the
-          reminders, searches them, adds the one a person names in the sheet, and hides or clears
-          the completed ones.
+          reminders, searches them, adds the one a person names in the sheet, completes them all,
+          hides or clears the completed ones, and asks before it throws anything away.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
         <pre><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, searches
-// them, adds the one named in the sheet where its priority puts it, and hides
-// or clears the completed ones. The library does the rest.
+// them, adds the one named in the sheet where its priority puts it, completes
+// them all, hides or clears the completed ones, and asks before it throws
+// anything away. The library does the rest.
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
@@ -265,6 +325,13 @@ const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hi
 const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
 const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById('reminder'));
 const form = /** @type {HTMLFormElement | null} */ (document.getElementById('new-reminder-form'));
+const sheet = document.getElementById('new-reminder');
+const title = /** @type {HTMLInputElement | null} */ (document.getElementById('reminder-name'));
+const discard = document.getElementById('discard-reminder');
+const completeAll = document.getElementById('complete-all');
+const confirmClear = /** @type {HTMLDialogElement | null} */ (
+  document.getElementById('confirm-clear')
+);
 
 /** Bring the count, the empty state and the rows in line with the reminders. */
 function refresh() {
@@ -291,10 +358,37 @@ function refresh() {
 document.addEventListener('change', refresh);
 search?.addEventListener('input', refresh);
 
-clear?.addEventListener('click', () =&gt; {
+/** Delete the completed reminders. */
+function clearCompleted() {
   for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();
   refresh();
+}
+
+// Where the page has an alert that asks first, the button opens it and the
+// answer decides. Elsewhere the button clears at once.
+if (confirmClear) {
+  confirmClear.addEventListener('close', () =&gt; {
+    if (confirmClear.returnValue === 'clear') clearCompleted();
+    confirmClear.returnValue = '';
+  });
+} else {
+  clear?.addEventListener('click', clearCompleted);
+}
+
+completeAll?.addEventListener('click', () =&gt; {
+  for (const box of reminders?.querySelectorAll('input') ?? []) box.checked = true;
+  refresh();
 });
+
+// A reminder that has been named is not thrown away by a stray tap: dismissing
+// the sheet asks first, in an action sheet beside Cancel.
+sheet?.addEventListener('cancel', (event) =&gt; {
+  if (!discard || !title?.value.trim()) return;
+  event.preventDefault();
+  discard.showPopover();
+});
+discard?.addEventListener('click', () =&gt; discard.hidePopover());
+sheet?.addEventListener('close', () =&gt; form?.reset());
 
 form?.addEventListener('submit', () =&gt; {
   const data = new FormData(form);

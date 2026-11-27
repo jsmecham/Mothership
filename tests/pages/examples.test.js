@@ -86,9 +86,62 @@ describe('the Reminders example', () => {
     await expect.poll(showing).toBe(2);
     await page.getByRole('switch', { name: 'Hide completed' }).uncheck();
     await expect.poll(showing).toBe(4);
-    await page.getByRole('button', { name: 'Clear Completed' }).click();
-    await expect.poll(() => page.locator('#reminders li').count()).toBe(2);
+  });
+
+  it('clears the completed reminders from its More menu, once an alert has been answered', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    const count = () => page.locator('#reminders li').count();
+    await page.getByRole('button', { name: 'More' }).click();
+    await page.getByRole('menuitem', { name: 'Clear Completed…' }).click();
+    // The alert takes the menu's place, and Cancel leaves the list as it was.
+    await expect.poll(() => page.locator('#list-actions').isVisible()).toBe(false);
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
+    expect(await count()).toBe(4);
+
+    await page.getByRole('button', { name: 'More' }).click();
+    await page.getByRole('menuitem', { name: 'Clear Completed…' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Clear' }).click();
+    await expect.poll(count).toBe(2);
     await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('0 of 2 done');
+    // With nothing completed there is nothing to clear.
+    await page.getByRole('button', { name: 'More' }).click();
+    expect(await page.getByRole('menuitem', { name: 'Clear Completed…' }).isDisabled()).toBe(true);
+  });
+
+  it('completes every reminder from its More menu', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    await page.getByRole('button', { name: 'More' }).click();
+    await page.getByRole('menuitem', { name: 'Complete All' }).click();
+    await expect.poll(() => page.locator('#reminders-status').textContent()).toBe('4 of 4 done');
+    await expect.poll(() => page.locator('#list-actions').isVisible()).toBe(false);
+  });
+
+  it('asks before it throws away a reminder that has been named', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    const sheet = page.locator('#new-reminder');
+    const open = () => sheet.evaluate((dialog) => /** @type {HTMLDialogElement} */ (dialog).open);
+    // An empty sheet has nothing to lose, and goes at once.
+    await page.getByRole('button', { name: 'New Reminder' }).click();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect.poll(open).toBe(false);
+
+    await page.getByRole('button', { name: 'New Reminder' }).click();
+    await page.locator('#reminder-name').fill('Call the printer');
+    await page.keyboard.press('Escape');
+    const discard = page.getByRole('button', { name: 'Discard Reminder' });
+    await expect.poll(() => discard.isVisible()).toBe(true);
+    expect(await open()).toBe(true);
+    // Putting the action sheet away keeps the sheet and what was typed.
+    await page.keyboard.press('Escape');
+    await expect.poll(() => discard.isVisible()).toBe(false);
+    expect(await open()).toBe(true);
+    expect(await page.locator('#reminder-name').inputValue()).toBe('Call the printer');
+
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await discard.click();
+    await expect.poll(open).toBe(false);
+    expect(await page.locator('#reminders li').count()).toBe(4);
+    expect(await page.locator('#reminder-name').inputValue()).toBe('');
   });
 
   it('says so when a list has nothing left to show', async () => {
