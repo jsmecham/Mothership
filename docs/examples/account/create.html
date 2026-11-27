@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The page that creates an account in the Account example, built with Mothership."
+    />
+    <title>Create an Account · Account</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="account.webmanifest" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="account.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="sign-in.html">Sign In</a>
+      <span class="title">Create an Account</span>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Create an Account</h1>
+        <p class="secondary">
+          An account keeps your reminders in step on every device you use. It asks for nothing more
+          than what is on this page.
+        </p>
+      </section>
+
+      <form class="stack" id="create" method="post" action="index.html">
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            enterkeyhint="next"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="name@example.com"
+            inputmode="email"
+            autocomplete="username"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+          />
+          <p class="hint">You sign in with this address.</p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            enterkeyhint="go"
+            minlength="8"
+            aria-describedby="password-hint"
+            required
+          />
+          <p class="hint" id="password-hint">At least eight characters.</p>
+        </div>
+        <button class="prominent">Create Account</button>
+      </form>
+    </main>
+  </body>
+</html>

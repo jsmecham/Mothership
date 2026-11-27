@@ -144,7 +144,7 @@ is not installed globally. It never touches what ships.
   docs is held to the markup, styles and JavaScript it shows. The Settings example
   is held to its page in the same way, and each of its settings is changed and seen
   to take effect. The Storage example is held to its page too, and is seen to show
-  each of the status components and to open its popover of options. The Photos example is held to its page as well: its
+  each of the status components and to open its popover of options. The Account example is held to its page as well: it is signed in to and out of, refused with an error beneath the password, and an account is created and deleted once an alert is answered. The Photos example is held to its page as well: its
   sections are moved between by its tab bar, which a wide window turns into its sidebar, an album is opened and left, a picture is opened among those of the library or its album, at the
   one chosen, and the next is scrolled to, each picture is seen to load, and its manifest is held to the app it installs. Each example is
   held to a manifest and an icon of its own, the same on its pages as in its manifest. A page test loads the
