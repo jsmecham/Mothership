@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages, style } from '#support/pages.js';
+import { box, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -63,6 +63,19 @@ describe('a toolbar', () => {
     });
     expect(chevron.content).toBe('""');
     expect(chevron.width).toBeGreaterThan(5);
+  });
+
+  it('keeps the items one side holds together on its line, each on glass', async () => {
+    const { page } = await pages.open('toolbar');
+    const more = await box(page, '#more');
+    const done = await box(page, '#done');
+    expect(more.right).toBeLessThanOrEqual(done.left);
+    expect(done.left - more.right).toBeLessThan(16);
+    expect(Math.abs(more.top + more.height / 2 - (done.top + done.height / 2))).toBeLessThan(1);
+    expect(more.height).toBeGreaterThanOrEqual(44);
+    expect(await style(page, '#more', 'backdrop-filter')).not.toBe('none');
+    const side = await box(page, '#trailing');
+    expect(side.right).toBeGreaterThan(phone.viewport.width - 24);
   });
 
   it('cuts a long title short of the items beside it', async () => {

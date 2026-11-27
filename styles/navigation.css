@@ -97,7 +97,7 @@
 
     /* A bar item rests on glass and is monochrome; color is kept for the key
        action. */
-    & > :where(button, .button) {
+    & :where(& > button, & > .button, & > div > button, & > div > .button) {
       min-block-size: 44px;
       min-inline-size: 44px;
       padding-inline: var(--space-4);
@@ -168,7 +168,12 @@
       --glyph: var(--label);
     }
 
-    & > :where(button, .button):where(.prominent, .primary, [aria-pressed='true']) {
+    &
+      :where(& > button, & > .button, & > div > button, & > div > .button):where(
+        .prominent,
+        .primary,
+        [aria-pressed='true']
+      ) {
       background: var(--accent);
       color: var(--accent-label);
 
@@ -203,6 +208,14 @@
         translate: -0.1em 0;
         rotate: 135deg;
       }
+    }
+
+    /* A side that holds more than one item wraps them in a div, which keeps
+       them together in the order they are written. */
+    & > :where(div) {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
     }
 
     & > :where(:first-child:not(h1, h2, h3, .title)) {
