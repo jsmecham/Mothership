@@ -80,6 +80,8 @@ describe('a popover', () => {
     expect(await page.locator('#completed').isChecked()).toBe(false);
     await page.keyboard.press('Escape');
     expect(await open(page)).toBe(false);
+    // Put away, it takes no room on the page, whatever lays it out while open.
+    await expect.poll(() => page.locator('#details').isVisible()).toBe(false);
 
     await page.locator('#open').click();
     await page.mouse.click(40, 600);

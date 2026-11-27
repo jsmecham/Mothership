@@ -523,6 +523,12 @@
     }
   }
 
+  /* A panel that is put away takes no room on the page, whatever layout its
+     own classes give it while it is open. */
+  :where(.action-sheet, .menu, .popover):where([popover]:not(:popover-open)) {
+    display: none;
+  }
+
   /* Alert. A small dialog for something a person must answer before going on:
      a title, a line of explanation where it adds something, and up to three
      buttons. It is a modal dialog, so Escape cancels it and a tap outside does
