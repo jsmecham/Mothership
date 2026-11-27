@@ -43,6 +43,16 @@ describe('a text field', () => {
     );
   });
 
+  it('marks the edge of a field the page says is invalid', async () => {
+    const { page } = await pages.open('text-field');
+    expect(await style(page, '#notes', 'border-top-color')).toBe(
+      await style(page, '#field-error', 'color'),
+    );
+    expect(await style(page, '#name', 'border-top-color')).not.toBe(
+      await style(page, '#field-error', 'color'),
+    );
+  });
+
   it('sets a clear button at the end of a field that holds something, and empties it', async () => {
     const { page, problems } = await pages.open('text-field');
     if (!(await page.evaluate(() => CSS.supports('anchor-scope: --text-field-input')))) return;
