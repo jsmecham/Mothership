@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Sheets, alerts and page controls: content presented over the page, and an ordered few pages to swipe between."
+      content="Sheets, action sheets, alerts and page controls: content presented over the page, and an ordered few pages to swipe between."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Presentation</h1>
         <p class="secondary">
-          Sheets, alerts and page controls: content presented over the page, and an ordered few
-          pages to swipe between.
+          Sheets, action sheets, alerts and page controls: content presented over the page, and an
+          ordered few pages to swipe between.
         </p>
       </section>
 
@@ -84,6 +84,66 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="action-sheets">
+        <h2>Action sheets</h2>
+        <p>
+          An action sheet offers the few choices an action a person has just taken leaves open: what
+          to do with a draft they are closing, or which of two ways to delete. It is a small panel
+          that opens beside the button that asked for it, without JavaScript.
+        </p>
+        <div class="row">
+          <button popovertarget="close-draft">Close Draft…</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button popovertarget="close-draft"&gt;Close Draft…&lt;/button&gt;
+
+&lt;div
+  class="action-sheet"
+  id="close-draft"
+  popover
+  role="group"
+  aria-label="This reminder has not been saved"
+&gt;
+  &lt;button class="destructive" popovertarget="close-draft" popovertargetaction="hide"&gt;
+    Delete Draft
+  &lt;/button&gt;
+  &lt;button popovertarget="close-draft" popovertargetaction="hide"&gt;Save Draft&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Use an action sheet for choices that follow from something a person meant to do, and an
+            <a href="#alerts">alert</a> for something they did not expect.
+          </li>
+          <li>
+            It is a popover, so it opens beneath its button and in line with it, or above or to the
+            other side where there is no room. Escape, or a tap outside it, takes no choice, so it
+            needs no Cancel.
+          </li>
+          <li>
+            Give each choice <code>popovertargetaction="hide"</code>, so making it puts the panel
+            away. What the choice does is the page's own.
+          </li>
+          <li>
+            Write a choice that destroys first, marked <code>destructive</code>. The others are in
+            the color of text.
+          </li>
+          <li>
+            The button that opens it usually says enough. Where it does not, open the panel with a
+            short title, and a line of text only where it is needed.
+          </li>
+          <li>Keep to three choices, so the panel never scrolls.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+            >action sheets</a
+          >.
         </p>
       </section>
 
@@ -344,5 +404,17 @@
         <button class="destructive" value="delete">Delete</button>
       </form>
     </dialog>
+    <div
+      class="action-sheet"
+      id="close-draft"
+      popover
+      role="group"
+      aria-label="This reminder has not been saved"
+    >
+      <button class="destructive" popovertarget="close-draft" popovertargetaction="hide">
+        Delete Draft
+      </button>
+      <button popovertarget="close-draft" popovertargetaction="hide">Save Draft</button>
+    </div>
   </body>
 </html>
