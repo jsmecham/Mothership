@@ -50,8 +50,11 @@ describe('an alert', () => {
     expect(cancel.right).toBeLessThanOrEqual(confirm.left);
     expect(Math.abs(cancel.width - confirm.width)).toBeLessThan(1);
     expect(cancel.height).toBeGreaterThanOrEqual(44);
-    // The button that destroys is marked, and is not the one Return would choose.
+    // A button's words are in the color of text, and the one that destroys is marked.
+    expect(await style(page, '#cancel', 'color')).toBe(await style(page, '#delete-title', 'color'));
     expect(await style(page, '#confirm', 'color')).not.toBe(await style(page, '#cancel', 'color'));
+    // The buttons reach nearer the edge of the alert than its words do.
+    expect(cancel.left).toBeLessThan((await box(page, '#delete-title')).left + 8);
   });
 
   it('stacks buttons that do not fit a row, the likeliest at the top and Cancel at the bottom', async () => {

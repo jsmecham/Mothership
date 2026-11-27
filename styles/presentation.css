@@ -333,9 +333,10 @@
 
   :where(dialog.alert) {
     box-sizing: border-box;
-    inline-size: min(100% - 2 * var(--margin), 20rem);
+    inline-size: min(100% - 2 * var(--margin), 18.75rem);
     max-block-size: calc(100dvh - 2 * var(--space-6));
-    padding: var(--space-5);
+    /* The buttons reach nearer the edge than the words above them do. */
+    padding: var(--space-5) calc(var(--space-3) + 2px) calc(var(--space-3) + 2px);
     overflow: auto;
     overscroll-behavior: contain;
     border: 0;
@@ -396,16 +397,18 @@
        needs to decide. Neither grows past the sizes an alert can hold. */
     & > :where(h1, h2, h3) {
       margin: 0;
+      padding-inline: var(--space-2);
       font-size: min(var(--text-headline-size), 1.375 * 17px);
       line-height: var(--text-headline-line);
       font-weight: 600;
     }
 
     & > :where(p) {
-      margin-block: var(--space-1) 0;
+      margin-block: var(--space-2) 0;
+      padding-inline: var(--space-2);
       color: var(--label-secondary);
-      font-size: min(var(--text-subheadline-size), 1.375 * 15px);
-      line-height: var(--text-subheadline-line);
+      font-size: min(var(--text-body-size), 1.375 * 17px);
+      line-height: var(--text-body-line);
     }
 
     /* A title takes focus when the alert opens, and shows no ring of its own. */
@@ -420,14 +423,22 @@
       display: flex;
       flex-wrap: wrap-reverse;
       gap: var(--space-2);
-      margin-block-start: var(--space-5);
+      margin-block-start: var(--space-4);
     }
 
     & :where(form) > :where(button, .button) {
       flex: 1 1 calc(50% - var(--space-2));
-      min-block-size: 44px;
+      min-block-size: 48px;
+      font-size: min(var(--text-body-size), 1.375 * 17px);
+      font-weight: 500;
       /* A title of two words stays on one line, so a long one takes a row. */
       white-space: nowrap;
+    }
+
+    /* A button's words are in the color of text. Color is kept for the button
+       that is filled, and red for the one that destroys. */
+    & :where(form) > :where(button, .button):where(:not(.prominent, .destructive)) {
+      color: var(--label);
     }
 
     /* A field an alert needs an answer in sits between the text and the buttons. */
