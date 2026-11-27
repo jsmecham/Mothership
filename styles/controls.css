@@ -213,7 +213,9 @@
       outline-offset: -2px;
     }
 
-    &:user-invalid {
+    /* Invalid by the browser's own checks once a person has finished with it,
+       or because the page says so after asking a server. */
+    &:where(:user-invalid, [aria-invalid='true']) {
       border-color: var(--destructive);
     }
 
