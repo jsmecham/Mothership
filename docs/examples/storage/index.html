@@ -22,6 +22,7 @@
     <header class="toolbar">
       <a class="button back" href="../index.html">Examples</a>
       <span class="title">Storage</span>
+      <button popovertarget="backup-options">Options</button>
     </header>
 
     <main class="stack" id="content">
@@ -132,5 +133,18 @@
         </div>
       </section>
     </main>
+
+    <div class="popover stack" id="backup-options" popover aria-labelledby="backup-options-title">
+      <h2 id="backup-options-title">Backup Options</h2>
+      <ul class="list">
+        <li>
+          <label>Back Up Photos <input type="checkbox" switch role="switch" checked /></label>
+        </li>
+        <li>
+          <label>Use Cellular Data <input type="checkbox" switch role="switch" /></label>
+        </li>
+      </ul>
+      <p class="list-footer">Backups wait for Wi-Fi while cellular data is off.</p>
+    </div>
   </body>
 </html>

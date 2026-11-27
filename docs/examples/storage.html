@@ -44,7 +44,10 @@
 
       <section class="stack" id="markup">
         <h2>Markup</h2>
-        <p>The page, whole: a toolbar, then sections that each say one thing about the account.</p>
+        <p>
+          The page, whole: a toolbar, sections that each say one thing about the account, and a
+          popover of options that the toolbar opens.
+        </p>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
@@ -52,6 +55,7 @@
         <pre><code id="storage-markup">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
   &lt;span class="title"&gt;Storage&lt;/span&gt;
+  &lt;button popovertarget="backup-options"&gt;Options&lt;/button&gt;
 &lt;/header&gt;
 
 &lt;main class="stack" id="content"&gt;
@@ -161,7 +165,20 @@
       &lt;/copy-button&gt;
     &lt;/div&gt;
   &lt;/section&gt;
-&lt;/main&gt;</code></pre>
+&lt;/main&gt;
+
+&lt;div class="popover stack" id="backup-options" popover aria-labelledby="backup-options-title"&gt;
+  &lt;h2 id="backup-options-title"&gt;Backup Options&lt;/h2&gt;
+  &lt;ul class="list"&gt;
+    &lt;li&gt;
+      &lt;label&gt;Back Up Photos &lt;input type="checkbox" switch role="switch" checked /&gt;&lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;Use Cellular Data &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class="list-footer"&gt;Backups wait for Wi-Fi while cellular data is off.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
       </section>
 
       <footer class="stack site-footer">
