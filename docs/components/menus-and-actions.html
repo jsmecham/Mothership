@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Buttons, copy buttons, pop-up buttons and toolbars: what a person can do, and where those actions live."
+      content="Buttons, copy buttons, menus, pop-up buttons and toolbars: what a person can do, and where those actions live."
     />
     <title>Menus and Actions · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Menus and Actions</h1>
         <p class="secondary">
-          Buttons, copy buttons, pop-up buttons and toolbars: what a person can do, and where those
-          actions live.
+          Buttons, copy buttons, menus, pop-up buttons and toolbars: what a person can do, and where
+          those actions live.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#buttons">Buttons</a></li>
           <li><a href="#copy-buttons">Copy buttons</a></li>
+          <li><a href="#menus">Menus</a></li>
           <li><a href="#pop-up-buttons">Pop-up buttons</a></li>
           <li><a href="#toolbars">Toolbars</a></li>
         </ul>
@@ -157,6 +158,115 @@
         <p class="list-footer">The copy button is Mothership's own.</p>
       </section>
 
+      <section class="stack" id="menus">
+        <h2>Menus</h2>
+        <p>
+          A menu holds the commands that do not earn a place of their own on the page. A button
+          brings it out beside itself, which makes that button a pull-down button, and it opens
+          without JavaScript.
+        </p>
+        <div class="row">
+          <button popovertarget="list-actions">List Actions</button>
+          <button class="more" popovertarget="list-actions" aria-label="More"></button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button class="more" popovertarget="list-actions" aria-label="More"&gt;&lt;/button&gt;
+
+&lt;div class="menu" id="list-actions" popover role="menu" aria-label="More"&gt;
+  &lt;button role="menuitem" popovertarget="list-actions" popovertargetaction="hide"&gt;
+    Find in List
+  &lt;/button&gt;
+  &lt;button role="menuitem" popovertarget="list-actions" popovertargetaction="hide"&gt;
+    Move List
+  &lt;/button&gt;
+  &lt;hr /&gt;
+  &lt;p&gt;Sort By&lt;/p&gt;
+  &lt;button
+    role="menuitemradio"
+    aria-checked="true"
+    popovertarget="list-actions"
+    popovertargetaction="hide"
+  &gt;
+    Manual
+  &lt;/button&gt;
+  &lt;button
+    role="menuitemradio"
+    aria-checked="false"
+    popovertarget="list-actions"
+    popovertargetaction="hide"
+  &gt;
+    Due Date
+  &lt;/button&gt;
+  &lt;hr /&gt;
+  &lt;button
+    class="destructive"
+    role="menuitem"
+    popovertarget="list-actions"
+    popovertargetaction="hide"
+  &gt;
+    Delete List
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Each command is a button, or a link where it leads somewhere. Name it with a verb, in
+            title case, and end the name with an ellipsis where the command asks for more before it
+            acts.
+          </li>
+          <li>
+            Put the commands people use most first, and set one group apart from the next with a
+            rule. A short paragraph or heading titles a group.
+          </li>
+          <li>
+            A command that destroys is marked <code>destructive</code> and goes last. Confirm it
+            with an <a href="presentation.html#action-sheets">action sheet</a> where it cannot be
+            undone.
+          </li>
+          <li>
+            Give a command an SVG symbol before its name and the menu sets it in line. Give every
+            command in a group a symbol, or none.
+          </li>
+          <li>
+            A command that turns something on, or picks one of a few, carries
+            <code>aria-checked</code>, and a checkmark follows the one in effect. Changing it is the
+            page's own.
+          </li>
+          <li>
+            Turn a command off with <code>disabled</code> where it cannot apply at the moment, and
+            leave it in its place.
+          </li>
+          <li>
+            A button with the class <code>more</code> and no content draws three dots. Give it a
+            label, and put it at the trailing end of a <a href="#toolbars">toolbar</a> to hold the
+            items that do not fit.
+          </li>
+          <li>
+            The menu opens beneath its button and in line with it, or above or to the other side
+            where there is no room. Escape, or a tap outside it, puts it away.
+          </li>
+          <li>
+            With JavaScript, the menu opens with its first command in focus, the arrow keys, Home
+            and End move between commands, and typing a letter goes to the next command that begins
+            with it. Without it, Tab does.
+          </li>
+          <li>
+            To choose one value for a setting, use a
+            <a href="#pop-up-buttons">pop-up button</a>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/menus">menus</a>
+          and
+          <a href="https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+            >pull-down buttons</a
+          >.
+        </p>
+      </section>
+
       <section class="stack" id="pop-up-buttons">
         <h2>Pop-up buttons</h2>
         <p>
@@ -248,6 +358,10 @@
           </li>
           <li>Taps between the items reach the content beneath.</li>
           <li>
+            Where a toolbar has more items than fit, keep the ones people use most and move the rest
+            into a <a href="#menus">menu</a> behind a More button at its trailing end.
+          </li>
+          <li>
             Add <code>soft</code> to a toolbar that holds glass controls and no title, and content
             fades away beneath it with no edge.
           </li>
@@ -293,5 +407,40 @@
         </p>
       </footer>
     </main>
+    <div class="menu" id="list-actions" popover role="menu" aria-label="More">
+      <button role="menuitem" popovertarget="list-actions" popovertargetaction="hide">
+        Find in List
+      </button>
+      <button role="menuitem" popovertarget="list-actions" popovertargetaction="hide">
+        Move List
+      </button>
+      <hr />
+      <p>Sort By</p>
+      <button
+        aria-checked="true"
+        role="menuitemradio"
+        popovertarget="list-actions"
+        popovertargetaction="hide"
+      >
+        Manual
+      </button>
+      <button
+        aria-checked="false"
+        role="menuitemradio"
+        popovertarget="list-actions"
+        popovertargetaction="hide"
+      >
+        Due Date
+      </button>
+      <hr />
+      <button
+        class="destructive"
+        role="menuitem"
+        popovertarget="list-actions"
+        popovertargetaction="hide"
+      >
+        Delete List
+      </button>
+    </div>
   </body>
 </html>

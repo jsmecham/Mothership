@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Menu</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="title">Groceries</span>
+      <button class="more" id="open" popovertarget="actions" aria-label="More"></button>
+    </header>
+    <main class="stack">
+      <h1>Groceries</h1>
+      <p>Paragraph 1.</p>
+      <p>Paragraph 2.</p>
+      <p>Paragraph 3.</p>
+      <p>Paragraph 4.</p>
+      <p>Paragraph 5.</p>
+      <p>Paragraph 6.</p>
+      <p>Paragraph 7.</p>
+      <p>Paragraph 8.</p>
+      <p>Paragraph 9.</p>
+      <p>Paragraph 10.</p>
+      <p>Paragraph 11.</p>
+      <p>Paragraph 12.</p>
+    </main>
+
+    <div class="menu" id="actions" popover role="menu" aria-label="More">
+      <button id="find" role="menuitem" popovertarget="actions" popovertargetaction="hide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>
+        Find in List
+      </button>
+      <button id="move" role="menuitem" popovertarget="actions" popovertargetaction="hide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>
+        Move List
+      </button>
+      <hr id="rule" />
+      <p id="heading">Sort By</p>
+      <button
+        id="manual"
+        role="menuitemradio"
+        aria-checked="true"
+        popovertarget="actions"
+        popovertargetaction="hide"
+      >
+        Manual
+      </button>
+      <button
+        id="due"
+        role="menuitemradio"
+        aria-checked="false"
+        popovertarget="actions"
+        popovertargetaction="hide"
+      >
+        Due Date
+      </button>
+      <button id="off" role="menuitem" disabled>Print</button>
+      <hr />
+      <button
+        id="delete"
+        class="destructive"
+        role="menuitem"
+        popovertarget="actions"
+        popovertargetaction="hide"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>
+        Delete List
+      </button>
+    </div>
+  </body>
+</html>
