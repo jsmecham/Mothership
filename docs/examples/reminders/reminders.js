@@ -1,6 +1,7 @@
 // The Reminders example's own JavaScript: it counts the reminders, searches
-// them, adds the one named in the sheet where its priority puts it, and hides
-// or clears the completed ones. The library does the rest.
+// them, adds the one named in the sheet where its priority puts it, completes
+// them all, hides or clears the completed ones, and asks before it throws
+// anything away. The library does the rest.
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
@@ -11,6 +12,13 @@ const hide = /** @type {HTMLInputElement | null} */ (document.getElementById('hi
 const search = /** @type {HTMLInputElement | null} */ (document.getElementById('reminders-search'));
 const template = /** @type {HTMLTemplateElement | null} */ (document.getElementById('reminder'));
 const form = /** @type {HTMLFormElement | null} */ (document.getElementById('new-reminder-form'));
+const sheet = document.getElementById('new-reminder');
+const title = /** @type {HTMLInputElement | null} */ (document.getElementById('reminder-name'));
+const discard = document.getElementById('discard-reminder');
+const completeAll = document.getElementById('complete-all');
+const confirmClear = /** @type {HTMLDialogElement | null} */ (
+  document.getElementById('confirm-clear')
+);
 
 /** Bring the count, the empty state and the rows in line with the reminders. */
 function refresh() {
@@ -37,10 +45,37 @@ function refresh() {
 document.addEventListener('change', refresh);
 search?.addEventListener('input', refresh);
 
-clear?.addEventListener('click', () => {
+/** Delete the completed reminders. */
+function clearCompleted() {
   for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();
   refresh();
+}
+
+// Where the page has an alert that asks first, the button opens it and the
+// answer decides. Elsewhere the button clears at once.
+if (confirmClear) {
+  confirmClear.addEventListener('close', () => {
+    if (confirmClear.returnValue === 'clear') clearCompleted();
+    confirmClear.returnValue = '';
+  });
+} else {
+  clear?.addEventListener('click', clearCompleted);
+}
+
+completeAll?.addEventListener('click', () => {
+  for (const box of reminders?.querySelectorAll('input') ?? []) box.checked = true;
+  refresh();
 });
+
+// A reminder that has been named is not thrown away by a stray tap: dismissing
+// the sheet asks first, in an action sheet beside Cancel.
+sheet?.addEventListener('cancel', (event) => {
+  if (!discard || !title?.value.trim()) return;
+  event.preventDefault();
+  discard.showPopover();
+});
+discard?.addEventListener('click', () => discard.hidePopover());
+sheet?.addEventListener('close', () => form?.reset());
 
 form?.addEventListener('submit', () => {
   const data = new FormData(form);

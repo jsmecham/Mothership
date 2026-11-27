@@ -2,11 +2,11 @@
 
 /* The button that makes a new reminder: a circle, with a plus drawn as two
    strokes so it sits at the exact center. */
-.toolbar > [aria-label='New Reminder'] {
+.toolbar [aria-label='New Reminder'] {
   padding: 0;
 }
 
-.toolbar > [aria-label='New Reminder']::before {
+.toolbar [aria-label='New Reminder']::before {
   content: '';
   inline-size: 1.15rem;
   block-size: 1.15rem;
@@ -41,4 +41,14 @@
 
 #reminders [data-priority='3'] label::before {
   content: '!!!';
+}
+
+/* The action sheet that asks before a named reminder is thrown away opens
+   beside the sheet's Cancel button. */
+#cancel-reminder {
+  anchor-name: --cancel-reminder;
+}
+
+#discard-reminder {
+  position-anchor: --cancel-reminder;
 }

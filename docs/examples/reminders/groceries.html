@@ -21,12 +21,15 @@
     <header class="toolbar">
       <a class="button back" href="index.html">Lists</a>
       <span class="title">Groceries</span>
-      <button
-        class="prominent"
-        commandfor="new-reminder"
-        command="show-modal"
-        aria-label="New Reminder"
-      ></button>
+      <div>
+        <button class="more" popovertarget="list-actions" aria-label="More"></button>
+        <button
+          class="prominent"
+          commandfor="new-reminder"
+          command="show-modal"
+          aria-label="New Reminder"
+        ></button>
+      </div>
     </header>
 
     <main class="stack" id="content">
@@ -68,9 +71,6 @@
             </label>
           </li>
         </ul>
-        <div class="row">
-          <button class="tinted" id="clear-completed">Clear Completed</button>
-        </div>
       </section>
 
       <section class="stack">
@@ -82,9 +82,32 @@
       </section>
     </main>
 
+    <div class="menu" id="list-actions" popover role="menu" aria-label="More">
+      <button
+        role="menuitem"
+        id="complete-all"
+        popovertarget="list-actions"
+        popovertargetaction="hide"
+      >
+        Complete All
+      </button>
+      <hr />
+      <button
+        class="destructive"
+        role="menuitem"
+        id="clear-completed"
+        commandfor="confirm-clear"
+        command="show-modal"
+      >
+        Clear Completed…
+      </button>
+    </div>
+
     <dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title">
       <header class="toolbar">
-        <button commandfor="new-reminder" command="request-close">Cancel</button>
+        <button id="cancel-reminder" commandfor="new-reminder" command="request-close">
+          Cancel
+        </button>
         <h2 id="new-reminder-title" tabindex="-1" autofocus>New Reminder</h2>
         <button class="primary" form="new-reminder-form">Add</button>
       </header>
@@ -107,6 +130,32 @@
           <label><input type="radio" name="priority" value="2" /> Medium</label>
           <label><input type="radio" name="priority" value="3" /> High</label>
         </div>
+      </form>
+      <div
+        class="action-sheet"
+        id="discard-reminder"
+        popover
+        role="group"
+        aria-label="This reminder has not been added"
+      >
+        <button class="destructive" commandfor="new-reminder" command="close">
+          Discard Reminder
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      class="alert"
+      id="confirm-clear"
+      role="alertdialog"
+      aria-labelledby="confirm-clear-title"
+      aria-describedby="confirm-clear-text"
+    >
+      <h2 id="confirm-clear-title" tabindex="-1" autofocus>Clear completed reminders?</h2>
+      <p id="confirm-clear-text">They will be deleted from this list.</p>
+      <form method="dialog">
+        <button value="cancel">Cancel</button>
+        <button class="destructive" value="clear">Clear</button>
       </form>
     </dialog>
   </body>
