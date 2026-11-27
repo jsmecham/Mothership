@@ -316,7 +316,7 @@ describe('the Storage example', () => {
         /<code id="storage-markup"[^>]*>([\s\S]*?)<\/code>/,
       ) ?? [];
     const [, body = ''] =
-      read(app).match(/(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/) ?? [];
+      read(app).match(/(<header class="toolbar">[\s\S]*<\/div>)\s*<\/body>/) ?? [];
 
     expect(body).not.toBe('');
     expect(
@@ -334,6 +334,17 @@ describe('the Storage example', () => {
     const { page } = await pages.open(app);
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/docs/examples/index.html');
+  });
+
+  it('offers its backup options in a popover that its toolbar opens', async () => {
+    const { page } = await pages.open(app);
+    const options = page.locator('#backup-options');
+    await page.getByRole('button', { name: 'Options' }).click();
+    await expect.poll(() => options.isVisible()).toBe(true);
+    await page.getByRole('switch', { name: 'Use Cellular Data' }).check();
+    expect(await options.isVisible()).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => options.isVisible()).toBe(false);
   });
 
   it('reports with the status components, each in its place', async () => {
