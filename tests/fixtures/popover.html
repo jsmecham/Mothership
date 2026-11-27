@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Popover</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="title">Groceries</span>
+      <button id="open" popovertarget="details">Details</button>
+    </header>
+    <main class="stack">
+      <h1>Groceries</h1>
+      <p>Paragraph 1.</p>
+      <p>Paragraph 2.</p>
+      <p>Paragraph 3.</p>
+      <p>Paragraph 4.</p>
+      <p>Paragraph 5.</p>
+      <p>Paragraph 6.</p>
+      <p>Paragraph 7.</p>
+      <p>Paragraph 8.</p>
+      <p>Paragraph 9.</p>
+      <p>Paragraph 10.</p>
+      <p>Paragraph 11.</p>
+      <p>Paragraph 12.</p>
+    </main>
+
+    <div class="popover stack" id="details" popover aria-labelledby="details-title">
+      <h2 id="details-title">List Details</h2>
+      <ul class="list" id="settings">
+        <li>
+          <label>Show Completed <input type="checkbox" switch id="completed" checked /></label>
+        </li>
+        <li>
+          <label>Sort by Due Date <input type="checkbox" switch /></label>
+        </li>
+      </ul>
+      <p class="list-footer" id="note">Completed reminders stay at the end of the list.</p>
+    </div>
+  </body>
+</html>

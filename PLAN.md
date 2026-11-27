@@ -192,12 +192,11 @@ not, and a page it presents rises from the bottom edge and goes back down.
 
 ## What we build to start
 
-| Area         | Components                                                                                                                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Presentation | Popovers (a sheet when compact)                                                                                                                                                                                  |
-| Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
-| Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
-| Docs         | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                            |
+| Area     | Components                                                                                                                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Icons    | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
+| Examples | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
+| Docs     | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                            |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -218,8 +217,7 @@ Each stage is one pull request and carries a short device checklist (iPhone, iPa
 and Mac, including VoiceOver). Its look is reviewed on real devices as it is
 built, and the review repeats until the direction is agreed.
 
-1. **Add presentations**: what remains beside the sheet.
-2. **Complete the examples and prepare the first release.** Every public name is
+1. **Complete the examples and prepare the first release.** Every public name is
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 
