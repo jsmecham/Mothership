@@ -18,10 +18,10 @@ styles/
   tokens.css  base.css  layout.css  controls.css  navigation.css
   presentation.css  status.css  transitions.css  utilities.css
 elements/
-  copy-button.js  pull-down-button.js
+  copy-button.js
 behaviors/
-  button.js  checkbox.js  navigation.js  page-control.js  scrolling.js  sheet.js
-  sidebar.js  slider.js  text-field.js
+  button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
+  sheet.js  sidebar.js  slider.js  text-field.js
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
@@ -130,8 +130,7 @@ app, and the top of a wide one.
 
 The toolbar is built: its title waits for the page's own title to scroll away, its
 back button returns to the page before, and content passes beneath it under a hard
-scroll edge, or a soft one where a toolbar asks for it. A More menu for items that
-do not fit comes with menus.
+scroll edge, or a soft one where a toolbar asks for it.
 
 The local bar is built: the name of one part of a site and its pages, pinned
 beneath a site header that scrolls away.
@@ -168,7 +167,7 @@ not, and a page it presents rises from the bottom edge and goes back down.
 
 ### Script
 
-- **Elements** (`<pull-down-button>`, `<copy-button>`) are light-DOM classes with a
+- **Elements** (`<copy-button>`) are light-DOM classes with a
   static `define()`. Registration skips a name that is taken.
 - **Behaviors** (sheets, navigation transitions) are document-delegated functions
   that enhance native elements and survive DOM replacement.
@@ -195,8 +194,7 @@ not, and a page it presents rises from the bottom edge and goes back down.
 
 | Area         | Components                                                                                                                                                                                                       |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Navigation   | A More menu for a toolbar's items that do not fit, with menus                                                                                                                                                    |
-| Presentation | Popovers (a sheet when compact), menus, pull-down buttons                                                                                                                                                        |
+| Presentation | Popovers (a sheet when compact)                                                                                                                                                                                  |
 | Icons        | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
 | Examples     | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
 | Docs         | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                            |
