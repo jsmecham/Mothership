@@ -218,6 +218,118 @@
     }
   }
 
+  /* Alert. A small dialog for something a person must answer before going on:
+     a title, a line of explanation where it adds something, and up to three
+     buttons. It is a modal dialog, so Escape cancels it and a tap outside does
+     not. */
+
+  :where(dialog.alert) {
+    box-sizing: border-box;
+    inline-size: min(100% - 2 * var(--margin), 20rem);
+    max-block-size: calc(100dvh - 2 * var(--space-6));
+    padding: var(--space-5);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-sheet);
+    background: var(--glass-thick);
+    color: var(--label);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 0 0 var(--separator-width) var(--glass-edge),
+      var(--shadow-sheet);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    opacity: 0;
+    scale: 1.06;
+    transition:
+      opacity var(--duration) var(--ease),
+      scale var(--duration) var(--ease),
+      display var(--duration) allow-discrete,
+      overlay var(--duration) allow-discrete;
+
+    &:where([open]) {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 1.06;
+      }
+    }
+
+    &::backdrop {
+      background: transparent;
+      transition:
+        background-color var(--duration) var(--ease),
+        display var(--duration) allow-discrete,
+        overlay var(--duration) allow-discrete;
+    }
+
+    &:where([open])::backdrop {
+      background: var(--backdrop);
+
+      @starting-style {
+        background: transparent;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: 1;
+
+      &:where([open]) {
+        @starting-style {
+          scale: 1;
+        }
+      }
+    }
+
+    /* The title says what has happened, and the text beneath adds what a person
+       needs to decide. Neither grows past the sizes an alert can hold. */
+    & > :where(h1, h2, h3) {
+      margin: 0;
+      font-size: min(var(--text-headline-size), 1.375 * 17px);
+      line-height: var(--text-headline-line);
+      font-weight: 600;
+    }
+
+    & > :where(p) {
+      margin-block: var(--space-1) 0;
+      color: var(--label-secondary);
+      font-size: min(var(--text-subheadline-size), 1.375 * 15px);
+      line-height: var(--text-subheadline-line);
+    }
+
+    /* A title takes focus when the alert opens, and shows no ring of its own. */
+    & :where([tabindex='-1']):focus-visible {
+      outline: none;
+    }
+
+    /* The buttons share a row, the one most likely to be chosen at its trailing
+       end. Where they do not fit they stack, that one at the top and Cancel at
+       the bottom, which is the same order read from the end. */
+    & :where(form) {
+      display: flex;
+      flex-wrap: wrap-reverse;
+      gap: var(--space-2);
+      margin-block-start: var(--space-5);
+    }
+
+    & :where(form) > :where(button, .button) {
+      flex: 1 1 calc(50% - var(--space-2));
+      min-block-size: 44px;
+      /* A title of two words stays on one line, so a long one takes a row. */
+      white-space: nowrap;
+    }
+
+    /* A field an alert needs an answer in sits between the text and the buttons. */
+    & :where(form) > :where(input, .field) {
+      flex: 1 1 100%;
+      order: 1;
+      margin-block-end: var(--space-3);
+    }
+  }
+
   /* Page control. A row of dots, one for each page of an ordered few, with the
      page in view marked. Each dot is a link to its page. */
 

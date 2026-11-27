@@ -1,0 +1,114 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
+import { box, overflowing, phone, startPages, style } from '#support/pages.js';
+
+/** @type {Awaited<ReturnType<typeof startPages>>} */
+let pages;
+
+beforeAll(async () => {
+  pages = await startPages();
+});
+
+afterAll(() => pages.stop());
+
+/** A phone where motion is reduced, so an alert is in place at once. */
+const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
+
+/** Whether an alert is open, and what it closed with. */
+const state = (/** @type {import('playwright').Page} */ page, /** @type {string} */ id) =>
+  page.locator(id).evaluate((alert) => {
+    const dialog = /** @type {HTMLDialogElement} */ (alert);
+    return { open: dialog.open, modal: dialog.matches(':modal'), value: dialog.returnValue };
+  });
+
+describe('an alert', () => {
+  it('opens from a button, in the middle of the window, over a page that holds still', async () => {
+    const { page, problems } = await pages.open('alert', still);
+    await page.locator('#open').click();
+    expect(await state(page, '#delete')).toMatchObject({ open: true, modal: true });
+    const alert = await box(page, '#delete');
+    const { width, height } = phone.viewport;
+    expect(Math.abs(alert.left + alert.width / 2 - width / 2)).toBeLessThan(1);
+    expect(Math.abs(alert.top + alert.height / 2 - height / 2)).toBeLessThan(1);
+    expect(alert.width).toBeLessThanOrEqual(340);
+    expect(await style(page, 'html', 'overflow')).toContain('hidden');
+    expect(problems).toEqual([]);
+  });
+
+  it('puts focus on its title, so no button is chosen by a stray Return', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open').click();
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('delete-title');
+    expect(await style(page, '#delete-title', 'outline-style')).toBe('none');
+  });
+
+  it('sets two buttons in a row, Cancel leading and the other trailing', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open').click();
+    const cancel = await box(page, '#cancel');
+    const confirm = await box(page, '#confirm');
+    expect(cancel.top).toBe(confirm.top);
+    expect(cancel.right).toBeLessThanOrEqual(confirm.left);
+    expect(Math.abs(cancel.width - confirm.width)).toBeLessThan(1);
+    expect(cancel.height).toBeGreaterThanOrEqual(44);
+    // The button that destroys is marked, and is not the one Return would choose.
+    expect(await style(page, '#confirm', 'color')).not.toBe(await style(page, '#cancel', 'color'));
+  });
+
+  it('stacks buttons that do not fit a row, the likeliest at the top and Cancel at the bottom', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open-three').click();
+    const save = await box(page, '#three-save');
+    const cancel = await box(page, '#three-cancel');
+    const alert = await box(page, '#unsaved');
+    expect(save.bottom).toBeLessThanOrEqual(cancel.top);
+    expect(save.width).toBeGreaterThan(alert.width * 0.8);
+    for (const id of ['#three-save', '#three-cancel', '#three-discard']) {
+      const button = await box(page, id);
+      expect(button.left, id).toBeGreaterThanOrEqual(alert.left);
+      expect(button.right, id).toBeLessThanOrEqual(alert.right);
+    }
+  });
+
+  it("closes by a button with that button's answer, without JavaScript", async () => {
+    const { page } = await pages.open('alert', { ...still, javaScriptEnabled: false });
+    await page.locator('#open').click();
+    await page.locator('#confirm').click();
+    await expect.poll(() => state(page, '#delete')).toMatchObject({ open: false, value: 'delete' });
+  });
+
+  it('is cancelled by Escape, and not by a tap outside it', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open').click();
+    await page.mouse.click(20, 20);
+    expect((await state(page, '#delete')).open).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect.poll(async () => (await state(page, '#delete')).open).toBe(false);
+  });
+
+  it('holds a field between its text and its buttons, where it needs an answer', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open-name').click();
+    const field = await box(page, '#name');
+    const title = await box(page, '#rename-title');
+    const save = await box(page, '#name-save');
+    expect(field.top).toBeGreaterThanOrEqual(title.bottom);
+    expect(field.bottom).toBeLessThanOrEqual(save.top);
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('name');
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, 'alert')).toEqual([]);
+  });
+
+  it('scrolls inside itself at the largest text size, and stays within the window', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '53px';
+    });
+    await page.locator('#open-three').click();
+    const alert = await box(page, '#unsaved');
+    expect(alert.top).toBeGreaterThanOrEqual(0);
+    expect(alert.bottom).toBeLessThanOrEqual(phone.viewport.height);
+    expect(alert.right).toBeLessThanOrEqual(phone.viewport.width);
+  });
+});
