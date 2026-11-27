@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readFileSync } from 'node:fs';
-import { startPages, style } from '#support/pages.js';
+import { overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -303,6 +303,123 @@ describe('the Settings example', () => {
   });
 });
 
+describe('the Account example', () => {
+  const signIn = 'docs/examples/account/sign-in.html';
+
+  it('has a page in the docs that shows the markup and JavaScript it runs', () => {
+    const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
+    /** Markup without the line breaks and indentation a formatter chooses. */
+    const shape = (/** @type {string} */ html) =>
+      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+    /** The text a code sample shows, from its place in the page's source. */
+    const shown = (/** @type {string} */ id) => {
+      const [, code = ''] =
+        read('docs/examples/account.html').match(
+          new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`),
+        ) ?? [];
+      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    };
+    /** A page's own markup, from its toolbar to the last thing in its body. */
+    const body = (/** @type {string} */ path) =>
+      (
+        read(path).match(/(<header class="toolbar">[\s\S]*<\/(?:main|dialog)>)\s*<\/body>/) ?? []
+      )[1] ?? '';
+
+    expect(body(signIn)).not.toBe('');
+    expect(shape(shown('account-sign-in'))).toBe(shape(body(signIn)));
+    expect(shape(shown('account-markup'))).toBe(shape(body('docs/examples/account/index.html')));
+    expect(shown('account-javascript').trim()).toBe(
+      read('docs/examples/account/account.js').trim(),
+    );
+  });
+
+  it('opens at its page to sign in from its page in the docs', async () => {
+    const { page } = await pages.open('docs/examples/account.html');
+    await page.getByRole('link', { name: 'Open Account' }).click();
+    await page.waitForURL('**/examples/account/sign-in.html');
+  });
+
+  it('names what each field holds, so a password manager can fill and keep it', async () => {
+    const { page, problems } = await pages.open(signIn);
+    const completes = (/** @type {string} */ id) => page.locator(id).getAttribute('autocomplete');
+    expect(await completes('#email')).toBe('username');
+    expect(await completes('#password')).toBe('current-password');
+    await page.getByRole('link', { name: 'Create an Account' }).click();
+    await page.waitForURL('**/account/create.html');
+    expect(await completes('#name')).toBe('name');
+    expect(await completes('#password')).toBe('new-password');
+    expect(problems).toEqual([]);
+  });
+
+  it('holds back a form the browser finds wanting', async () => {
+    const { page } = await pages.open(signIn);
+    await page.locator('#email').fill('not an address');
+    await page.locator('#password').fill('long enough');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    expect(await page.locator('#email').evaluate((field) => field.matches(':user-invalid'))).toBe(
+      true,
+    );
+    expect(await page.getByRole('button', { name: 'Sign In' }).getAttribute('aria-busy')).toBe(
+      null,
+    );
+  });
+
+  it('is busy while it waits, and says so beneath the password when it is refused', async () => {
+    const { page } = await pages.open(signIn);
+    const button = page.getByRole('button', { name: 'Sign In' });
+    const error = page.locator('#password-error');
+    expect(await error.isVisible()).toBe(false);
+    await page.locator('#email').fill('sam@example.com');
+    await page.locator('#password').fill('short');
+    await button.click();
+    expect(await button.getAttribute('aria-busy')).toBe('true');
+    await expect.poll(() => error.isVisible()).toBe(true);
+    expect(await button.getAttribute('aria-busy')).toBe(null);
+    expect(await page.locator('#password').getAttribute('aria-invalid')).toBe('true');
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('password');
+    // The error goes as soon as the password is changed.
+    await page.locator('#password').pressSequentially('er');
+    expect(await error.isVisible()).toBe(false);
+    expect(await page.locator('#password').getAttribute('aria-invalid')).toBe(null);
+  });
+
+  it('signs in to the account, and signs out of it', async () => {
+    const { page } = await pages.open(signIn);
+    await page.locator('#email').fill('sam@example.com');
+    await page.locator('#password').fill('long enough');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/account/index.html');
+    expect(await page.locator('#account-email').textContent()).toBe('sam@example.com');
+    await page.getByRole('link', { name: 'Sign Out' }).click();
+    await page.waitForURL('**/account/sign-in.html');
+    await page.goto(page.url().replace('sign-in.html', 'index.html'));
+    expect(await page.locator('#account-email').textContent()).toBe('taylor@example.com');
+  });
+
+  it('creates an account under the name given, and deletes it once an alert is answered', async () => {
+    const { page } = await pages.open('docs/examples/account/create.html');
+    await page.locator('#name').fill('Sam Okafor');
+    await page.locator('#email').fill('sam@example.com');
+    await page.locator('#password').fill('long enough');
+    await page.getByRole('button', { name: 'Create Account' }).click();
+    await page.waitForURL('**/account/index.html');
+    expect(await page.locator('#account-name').textContent()).toBe('Sam Okafor');
+
+    await page.getByRole('button', { name: 'Delete Account…' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
+    expect(page.url()).toMatch(/account\/index\.html$/);
+    await page.getByRole('button', { name: 'Delete Account…' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+    await page.waitForURL('**/account/sign-in.html');
+  });
+
+  it('fits narrow and wide viewports, and the largest text sizes', async () => {
+    expect(await overflowing(pages, signIn)).toEqual([]);
+    expect(await overflowing(pages, 'docs/examples/account/create.html')).toEqual([]);
+    expect(await overflowing(pages, 'docs/examples/account/index.html')).toEqual([]);
+  });
+});
+
 describe('the Storage example', () => {
   const app = 'docs/examples/storage/index.html';
 
@@ -566,6 +683,7 @@ describe('the Photos example', () => {
 });
 
 describe.each([
+  ['Account', 'docs/examples/account/index.html', 'account/sign-in.html'],
   ['Photos', 'docs/examples/photos/library/index.html', 'photos/library/index.html'],
   ['Reminders', 'docs/examples/reminders/index.html', 'reminders/index.html'],
   ['Settings', 'docs/examples/settings/index.html', 'settings/index.html'],

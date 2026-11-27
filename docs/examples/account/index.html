@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="The signed-in page of the Account example, built with Mothership."
+    />
+    <title>Account</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="account.webmanifest" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="../../../mothership.css" />
+    <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="account.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="toolbar">
+      <a class="button back" href="../index.html">Examples</a>
+      <span class="title">Account</span>
+    </header>
+
+    <main class="stack" id="content">
+      <h1>Account</h1>
+
+      <section class="stack">
+        <ul class="list">
+          <li>Name <span class="detail" id="account-name">Taylor Reyes</span></li>
+          <li>Email <span class="detail" id="account-email">taylor@example.com</span></li>
+        </ul>
+        <p class="list-footer">You sign in with this email address.</p>
+      </section>
+
+      <section class="stack">
+        <div class="row">
+          <a class="button" href="sign-in.html" id="sign-out">Sign Out</a>
+        </div>
+      </section>
+
+      <section class="stack">
+        <div class="row">
+          <button class="destructive" commandfor="delete-account" command="show-modal">
+            Delete Account…
+          </button>
+        </div>
+        <p class="list-footer">
+          Deleting your account removes your reminders from every device right away.
+        </p>
+      </section>
+    </main>
+
+    <dialog
+      class="alert"
+      id="delete-account"
+      role="alertdialog"
+      aria-labelledby="delete-account-title"
+      aria-describedby="delete-account-text"
+    >
+      <h2 id="delete-account-title" tabindex="-1" autofocus>Delete your account?</h2>
+      <p id="delete-account-text">
+        Your reminders are removed from every device right away. This cannot be undone.
+      </p>
+      <form method="dialog">
+        <button value="cancel">Cancel</button>
+        <button class="destructive" value="delete">Delete</button>
+      </form>
+    </dialog>
+  </body>
+</html>

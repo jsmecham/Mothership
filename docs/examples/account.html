@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Signing in, creating an account and deleting it, built with Mothership, and how it is made."
+    />
+    <title>Account · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header pinned">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html" aria-current="true">Examples</a>
+        <a href="../foundations/index.html">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <img class="app-icon" src="account/icon.svg" alt="" width="72" height="72" />
+        <h1>Account</h1>
+        <p class="secondary">
+          Three pages around one account: a page to sign in, a page to create an account, and the
+          account itself, which a person can sign out of or delete. Its forms are text fields with
+          hints and an error, a button that is busy while it waits, and an alert before the account
+          is deleted. It has no styles of its own.
+        </p>
+        <div class="row">
+          <a class="button prominent" href="account/sign-in.html">Open Account</a>
+        </div>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#signing-in">Signing in</a></li>
+          <li><a href="#the-account">The account</a></li>
+          <li><a href="#javascript">JavaScript</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="pages">
+        <h2>Pages</h2>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>account/
+  sign-in.html  the way in
+  create.html   a new account
+  index.html    the account</code></pre>
+        <ul>
+          <li>
+            The page to sign in says what an account is for, and leads to the page that creates one.
+            It asks for nothing a person has not been told the reason for.
+          </li>
+          <li>
+            Each field names what it holds with <code>autocomplete</code>, so a password manager
+            fills the form and offers to keep a new password.
+          </li>
+          <li>
+            An account that can be created can be deleted, from the account's own page, with an
+            alert that says what goes and when.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="signing-in">
+        <h2>Signing in</h2>
+        <p>
+          The page to sign in, whole. The browser checks that both fields are filled and that the
+          address is one; the error beneath the password is the server's answer.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="account-sign-in">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
+  &lt;span class="title"&gt;Sign In&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;section class="stack"&gt;
+    &lt;h1&gt;Sign In&lt;/h1&gt;
+    &lt;p class="secondary"&gt;Sign in to keep your reminders in step on every device you use.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;form class="stack" id="sign-in" method="post" action="index.html"&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="email"&gt;Email&lt;/label&gt;
+      &lt;input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="name@example.com"
+        inputmode="email"
+        autocomplete="username"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="next"
+        required
+      /&gt;
+    &lt;/div&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="password"&gt;Password&lt;/label&gt;
+      &lt;input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        enterkeyhint="go"
+        aria-describedby="password-error"
+        required
+      /&gt;
+      &lt;p class="error" id="password-error" role="alert" hidden&gt;
+        That email address and password do not match an account.
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class="prominent"&gt;Sign In&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;p class="list-header"&gt;New here?&lt;/p&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;&lt;a href="create.html"&gt;Create an Account&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="list-footer"&gt;An account is free, and you can delete it at any time.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="the-account">
+        <h2>The account</h2>
+        <p>The account's page, whole. Signing out is a link back to the page to sign in.</p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="account-markup">&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
+  &lt;span class="title"&gt;Account&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;main class="stack" id="content"&gt;
+  &lt;h1&gt;Account&lt;/h1&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;ul class="list"&gt;
+      &lt;li&gt;Name &lt;span class="detail" id="account-name"&gt;Taylor Reyes&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;Email &lt;span class="detail" id="account-email"&gt;taylor@example.com&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="list-footer"&gt;You sign in with this email address.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;div class="row"&gt;
+      &lt;a class="button" href="sign-in.html" id="sign-out"&gt;Sign Out&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="stack"&gt;
+    &lt;div class="row"&gt;
+      &lt;button class="destructive" commandfor="delete-account" command="show-modal"&gt;
+        Delete Account…
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="list-footer"&gt;
+      Deleting your account removes your reminders from every device right away.
+    &lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;dialog
+  class="alert"
+  id="delete-account"
+  role="alertdialog"
+  aria-labelledby="delete-account-title"
+  aria-describedby="delete-account-text"
+&gt;
+  &lt;h2 id="delete-account-title" tabindex="-1" autofocus&gt;Delete your account?&lt;/h2&gt;
+  &lt;p id="delete-account-text"&gt;
+    Your reminders are removed from every device right away. This cannot be undone.
+  &lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button value="cancel"&gt;Cancel&lt;/button&gt;
+    &lt;button class="destructive" value="delete"&gt;Delete&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="javascript">
+        <h2>JavaScript</h2>
+        <p>
+          An account needs a server, and this example has none. Its JavaScript stands in for one: it
+          answers the forms after a moment, keeps the account that signed in while the tab is open,
+          and forgets it when a person signs out or deletes it.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code id="account-javascript">// The Account example's own JavaScript. It stands in for the server an account
+// needs: it takes what the forms send, keeps the account that is signed in for
+// as long as the tab is open, and forgets it on the way out. The library does
+// the rest.
+
+const KEY = 'mothership-account';
+/** How long the stand-in server takes to answer, in milliseconds. */
+const DELAY = 600;
+
+/** The account that is signed in, if there is one. */
+function account() {
+  try {
+    return JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+/** Keep the account that signed in, or forget it. */
+function remember(/** @type {{ name: string, email: string } | null} */ value) {
+  try {
+    if (value) sessionStorage.setItem(KEY, JSON.stringify(value));
+    else sessionStorage.removeItem(KEY);
+  } catch {
+    // Storage is turned off, and the account page shows its sample instead.
+  }
+}
+
+/** What a form holds under a name, as text. */
+function field(/** @type {HTMLFormElement} */ form, /** @type {string} */ name) {
+  const value = new FormData(form).get(name);
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+/**
+ * Send a form to the stand-in server: its button is busy until the answer
+ * comes, and the page moves on to the account unless the answer is an error.
+ */
+function send(/** @type {HTMLFormElement} */ form, /** @type {() =&gt; boolean} */ accept) {
+  form.addEventListener('submit', (event) =&gt; {
+    event.preventDefault();
+    const button = form.querySelector('button:not([type="button"])');
+    button?.setAttribute('aria-busy', 'true');
+    setTimeout(() =&gt; {
+      button?.removeAttribute('aria-busy');
+      if (!accept()) return;
+      const email = field(form, 'email');
+      remember({ name: field(form, 'name') || email.split('@')[0] || email, email });
+      location.assign(form.action);
+    }, DELAY);
+  });
+}
+
+const signIn = /** @type {HTMLFormElement | null} */ (document.getElementById('sign-in'));
+const create = /** @type {HTMLFormElement | null} */ (document.getElementById('create'));
+const password = /** @type {HTMLInputElement | null} */ (document.getElementById('password'));
+const error = document.getElementById('password-error');
+
+if (signIn &amp;&amp; password &amp;&amp; error) {
+  // The stand-in server knows every address, and no password under eight
+  // characters. The error stays until the password is changed.
+  send(signIn, () =&gt; {
+    const wrong = password.value.length &lt; 8;
+    error.hidden = !wrong;
+    if (wrong) password.setAttribute('aria-invalid', 'true');
+    else password.removeAttribute('aria-invalid');
+    if (wrong) password.focus();
+    return !wrong;
+  });
+  password.addEventListener('input', () =&gt; {
+    error.hidden = true;
+    password.removeAttribute('aria-invalid');
+  });
+}
+
+if (create) send(create, () =&gt; true);
+
+// The account page shows who signed in, and forgets them when they sign out
+// or delete the account.
+const signedIn = account();
+const name = document.getElementById('account-name');
+const email = document.getElementById('account-email');
+if (signedIn &amp;&amp; name &amp;&amp; email) {
+  name.textContent = signedIn.name;
+  email.textContent = signedIn.email;
+}
+
+document.getElementById('sign-out')?.addEventListener('click', () =&gt; remember(null));
+
+const remove = /** @type {HTMLDialogElement | null} */ (document.getElementById('delete-account'));
+remove?.addEventListener('close', () =&gt; {
+  if (remove.returnValue !== 'delete') return;
+  remember(null);
+  location.assign('sign-in.html');
+});</code></pre>
+      </section>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

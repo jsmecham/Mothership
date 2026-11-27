@@ -192,11 +192,11 @@ not, and a page it presents rises from the bottom edge and goes back down.
 
 ## What we build to start
 
-| Area     | Components                                                                                                                                                                                                       |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Icons    | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                 |
-| Examples | Generic apps that exercise everything: sign-in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
-| Docs     | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                            |
+| Area     | Components                                                                                                                                                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Icons    | A sizing and alignment contract for any SVG set; the few glyphs components need are drawn in CSS                                                                                                                             |
+| Examples | Generic apps that exercise everything: Account, the way in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
+| Docs     | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                                        |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
@@ -221,7 +221,7 @@ built, and the review repeats until the direction is agreed.
    reviewed as a set before the first version is tagged, because names are what a
    later change would break.
 
-The first release is ready when the four examples pass every check and the device
+The first release is ready when the five examples pass every check and the device
 checklist on iPhone, iPad and Mac.
 
 ## Open questions
