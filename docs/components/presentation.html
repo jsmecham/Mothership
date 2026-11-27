@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Sheets and page controls: content presented over the page, and an ordered few pages to swipe between."
+      content="Sheets, alerts and page controls: content presented over the page, and an ordered few pages to swipe between."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Presentation</h1>
         <p class="secondary">
-          Sheets and page controls: content presented over the page, and an ordered few pages to
-          swipe between.
+          Sheets, alerts and page controls: content presented over the page, and an ordered few
+          pages to swipe between.
         </p>
       </section>
 
@@ -84,6 +84,72 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="alerts">
+        <h2>Alerts</h2>
+        <p>
+          An alert is a small dialog for something a person must answer before going on. It has a
+          title, a line of explanation where that adds something, and up to three buttons. It opens
+          from a button without JavaScript.
+        </p>
+        <div class="row">
+          <button commandfor="delete-list" command="show-modal">Delete List…</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button commandfor="delete-list" command="show-modal"&gt;Delete List…&lt;/button&gt;
+
+&lt;dialog
+  class="alert"
+  id="delete-list"
+  role="alertdialog"
+  aria-labelledby="delete-list-title"
+  aria-describedby="delete-list-text"
+&gt;
+  &lt;h2 id="delete-list-title" tabindex="-1" autofocus&gt;Delete “Groceries”?&lt;/h2&gt;
+  &lt;p id="delete-list-text"&gt;This list and its three reminders will be deleted.&lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button value="cancel"&gt;Cancel&lt;/button&gt;
+    &lt;button class="destructive" value="delete"&gt;Delete&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        <ul>
+          <li>
+            Use an alert sparingly: it stops a person in the middle of what they are doing. Say a
+            thing that needs no answer in place, with a
+            <a href="status.html#notices">notice</a>.
+          </li>
+          <li>
+            Write a title that says what has happened or what is asked, and add text only where it
+            helps a person decide.
+          </li>
+          <li>
+            Name each button for what it does, in a word or two. Call the one that backs out Cancel,
+            and give a destructive action a Cancel beside it.
+          </li>
+          <li>
+            Write Cancel first and the button most likely to be chosen last. In a row that button is
+            at the trailing end; where the buttons do not fit a row they stack, with it at the top
+            and Cancel at the bottom.
+          </li>
+          <li>
+            Give the title <code>tabindex="-1"</code> and <code>autofocus</code>, so no button is
+            chosen by a stray Return. Mark with <code>primary</code> a button Return should choose,
+            and never the destructive one.
+          </li>
+          <li>
+            Each button closes the alert with its <code>value</code>, which the dialog's
+            <code>close</code> event reports. Escape cancels; a tap outside does not.
+          </li>
+          <li>Put a field in the form where the alert needs an answer typed.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/alerts">alerts</a>.
         </p>
       </section>
 
@@ -263,6 +329,20 @@
           The sheet opens at half height. Drag its handle, or tap the grabber, for all of them.
         </p>
       </div>
+    </dialog>
+    <dialog
+      class="alert"
+      id="delete-list"
+      role="alertdialog"
+      aria-labelledby="delete-list-title"
+      aria-describedby="delete-list-text"
+    >
+      <h2 id="delete-list-title" tabindex="-1" autofocus>Delete “Groceries”?</h2>
+      <p id="delete-list-text">This list and its three reminders will be deleted.</p>
+      <form method="dialog">
+        <button value="cancel">Cancel</button>
+        <button class="destructive" value="delete">Delete</button>
+      </form>
     </dialog>
   </body>
 </html>
