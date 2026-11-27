@@ -218,6 +218,114 @@
     }
   }
 
+  /* Action sheet. The few choices an action a person has just taken leaves open:
+     what to do with a draft, whether to delete for everyone. It is a popover: a
+     small panel of glass that opens beside the button that asked for it, with a
+     choice on each of its buttons. A tap outside it, or Escape, takes none of
+     them, so it has no Cancel of its own. */
+
+  :where(.action-sheet[popover]) {
+    box-sizing: border-box;
+    inset: auto;
+    inline-size: max-content;
+    min-inline-size: min(15.5rem, 100% - 2 * var(--margin));
+    max-inline-size: calc(100% - 2 * var(--margin));
+    margin: var(--space-2) 0;
+    padding: var(--space-3);
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-sheet);
+    background: var(--glass);
+    color: var(--label);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 0 0 var(--separator-width) var(--glass-edge),
+      var(--shadow-popover);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    /* It opens beneath its button and in line with it, and above or to the other
+       side where there is no room. */
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    opacity: 0;
+    scale: 0.9;
+    transform-origin: top left;
+    transition:
+      opacity var(--duration-popover) var(--ease),
+      scale var(--duration-popover) var(--ease),
+      display var(--duration-popover) allow-discrete,
+      overlay var(--duration-popover) allow-discrete;
+
+    &:dir(rtl) {
+      transform-origin: top right;
+    }
+
+    &:popover-open {
+      display: grid;
+      gap: var(--space-2);
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.9;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: 1;
+
+      &:popover-open {
+        @starting-style {
+          scale: 1;
+        }
+      }
+    }
+
+    /* Where a browser cannot place it beside its button it rests at the bottom
+       edge, in the middle. */
+    @supports not (position-area: block-end) {
+      inset-block-end: max(var(--space-2), env(safe-area-inset-bottom));
+      inset-inline: 0;
+      margin-inline: auto;
+    }
+
+    /* A title and a line of text, where the choices need them, stay small. */
+    & > :where(h1, h2, h3, p) {
+      margin: 0;
+      padding-inline: var(--space-2);
+      color: var(--label-secondary);
+      font-size: min(var(--text-footnote-size), 1.375 * 13px);
+      line-height: var(--text-footnote-line);
+      text-align: center;
+    }
+
+    & > :where(h1, h2, h3) {
+      font-weight: 600;
+    }
+
+    & > :where(p) {
+      font-weight: 400;
+    }
+
+    /* Each choice is a capsule as wide as the panel, its words in the color of
+       text and not the accent: red is kept for the choice that destroys. */
+    & > :where(button, .button) {
+      min-block-size: 44px;
+      color: var(--label);
+      font-size: min(var(--text-body-size), 1.375 * 17px);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    & > :where(button, .button):where(.destructive) {
+      color: var(--destructive);
+    }
+  }
+
   /* Alert. A small dialog for something a person must answer before going on:
      a title, a line of explanation where it adds something, and up to three
      buttons. It is a modal dialog, so Escape cancels it and a tap outside does
