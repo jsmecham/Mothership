@@ -10,6 +10,11 @@ beforeAll(async () => {
 
 afterAll(() => pages.stop());
 
+/** How long, in milliseconds, a move is repeated before a transition is given up on. */
+const PATIENCE = 20_000;
+/** Time for a test that makes two such moves, each repeated for as long as that. */
+const busy = { timeout: 60_000 };
+
 /**
  * Open a page and make one move from it, then report the types the arriving
  * page's transition carried once every listener had its say, or null if the
@@ -43,21 +48,23 @@ async function reveal(start, move) {
 }
 
 /**
- * A browser may reveal a page without the transition it was offered, so a move
- * is repeated until one runs.
+ * A browser may reveal a page without the transition it was offered, and on a
+ * busy machine does so most of the time, so a move is repeated until one runs
+ * or the time for it is spent.
  *
  * @param {string} start
  * @param {(page: import('playwright').Page) => Promise<unknown>} move
  */
 async function transition(start, move) {
-  for (let attempt = 0; attempt < 8; attempt++) {
+  const deadline = Date.now() + PATIENCE;
+  do {
     const types = await reveal(start, move);
     if (types) return types;
-  }
+  } while (Date.now() < deadline);
   return null;
 }
 
-describe('moving between pages', () => {
+describe('moving between pages', busy, () => {
   it('pushes when going from an index to a page beneath it', async () => {
     expect(await transition('index.html', (page) => page.click('#to-detail'))).toEqual(['push']);
   });
@@ -81,7 +88,7 @@ describe('moving between pages', () => {
   });
 });
 
-describe('a link that says which way it travels', () => {
+describe('a link that says which way it travels', busy, () => {
   /** Make a move, then wait for the page it leads to and forget what it showed. */
   const arrive = async (
     /** @type {import('playwright').Page} */ page,
@@ -130,7 +137,7 @@ describe('a link that says which way it travels', () => {
   });
 });
 
-describe("a bar's back button", () => {
+describe("a bar's back button", busy, () => {
   it('leads to the page above when no page came before', async () => {
     const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
     const back = page.locator('.toolbar .back');
