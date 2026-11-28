@@ -140,7 +140,7 @@ is not installed globally. It never touches what ships.
   sizes. Where a component draws something a person's own colors would lose, its test
   holds it under forced colors. Every docs page found on disk is checked: it loads cleanly,
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
-  that exist, marks one place in the site's navigation as current, and passes axe, the accessibility checker, in the light and the dark appearance. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
+  that exist, marks one place in the site's navigation as current, and passes axe, the accessibility checker, in the light and the dark appearance, each with and without increased contrast. Every fixture passes it the same four ways, as a piece of a page: without the rules about a whole one, its landmarks, first heading and skip link. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
   window a page's contents sit beside its column and the overview's playground beside
   its options. The overview's three points each open with an inert scene, and each
   scene follows the page's scrolling and holds still under reduced motion. The
