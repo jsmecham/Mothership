@@ -136,7 +136,7 @@
       min-inline-size: 0;
     }
 
-    & :where(input[type='search'], select, .segmented) {
+    & :where(input[type='search'], select, .segmented-control) {
       min-block-size: 44px;
       background-color: var(--glass);
       box-shadow:
@@ -155,10 +155,10 @@
     /* A segmented control on glass has smaller labels and more room around its
        chosen segment, which is set into the track, darker than it, where among
        content it is raised and lighter. */
-    & :where(.segmented) {
-      --segmented-inset: 4px;
-      --segmented-surface: light-dark(var(--fill), rgb(0 0 0 / 0.4));
-      --segmented-shadow: none;
+    & :where(.segmented-control) {
+      --segmented-control-inset: 4px;
+      --segmented-control-surface: light-dark(var(--fill), rgb(0 0 0 / 0.4));
+      --segmented-control-shadow: none;
 
       font-size: min(var(--text-subheadline-size), 1.375 * 15px);
     }
