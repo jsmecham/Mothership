@@ -9,25 +9,25 @@ const leaving = new WeakSet();
 const openedAt = new WeakMap();
 
 /**
- * Enhance every `dialog.sheet` under `root`: leave with the motion it arrived
+ * Enhance every `dialog.sheet` under `target`: leave with the motion it arrived
  * with, dismiss by swipe when presented from the bottom edge, resize between
  * its detents when it carries a grabber, close on a tap outside where
  * `closedby` is not built in, and stay above the on-screen keyboard. Listeners are delegated, so sheets added or replaced later behave
  * the same.
  *
- * @param {Document} [root]
+ * @param {Document} [target]
  */
-export function enhanceSheets(root = document) {
-  root.addEventListener('touchstart', (event) => beginDrag(event), { passive: true });
-  root.addEventListener('click', (event) => closeFromBackdrop(event));
-  root.addEventListener('click', (event) => cycleDetent(event));
-  root.defaultView?.visualViewport?.addEventListener('resize', () => avoidKeyboard(root));
+export function enhanceSheets(target = document) {
+  target.addEventListener('touchstart', (event) => beginDrag(event), { passive: true });
+  target.addEventListener('click', (event) => closeFromBackdrop(event));
+  target.addEventListener('click', (event) => cycleDetent(event));
+  target.defaultView?.visualViewport?.addEventListener('resize', () => avoidKeyboard(target));
 
   // Every way a sheet closes passes through its exit. Neither event bubbles, so
   // both are caught on the way down.
-  root.addEventListener('command', (event) => leaveOnCommand(event), true);
-  root.addEventListener('cancel', (event) => leaveOnCancel(event), true);
-  root.addEventListener('submit', (event) => leaveOnSubmit(event));
+  target.addEventListener('command', (event) => leaveOnCommand(event), true);
+  target.addEventListener('cancel', (event) => leaveOnCancel(event), true);
+  target.addEventListener('submit', (event) => leaveOnSubmit(event));
 }
 
 /**
