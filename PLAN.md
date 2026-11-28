@@ -195,7 +195,7 @@ not, and a page it presents rises from the bottom edge and goes back down.
 | Area     | Components                                                                                                                                                                                                                   |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Examples | Generic apps that exercise everything: Account, the way in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
-| Docs     | A section on its topic's page for each component as it is built; syntax highlighting for code samples                                                                                                                        |
+| Docs     | A section on its topic's page for each component as it is built                                                                                                                                                              |
 
 A component is complete when it has every applicable state (rest, hover, pressed,
 focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
