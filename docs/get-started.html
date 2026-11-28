@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Three steps to a first page, then the layers the library lives in and what the web does not let it do."
+      content="How to get the library, three steps to a first page, then the layers the library lives in and what the web does not let it do."
     />
     <title>Get Started · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../brand/icon.svg" />
@@ -32,14 +32,15 @@
       <section class="stack">
         <h1>Get Started</h1>
         <p class="secondary">
-          Three steps to a first page, then the layers the library lives in and what the web does
-          not let it do.
+          How to get the library, three steps to a first page, then the layers the library lives in
+          and what the web does not let it do.
         </p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
+          <li><a href="#get-the-library">Get the library</a></li>
           <li><a href="#page-head">Link the two files</a></li>
           <li><a href="#write-html">Write HTML</a></li>
           <li><a href="#make-it-yours">Make it yours</a></li>
@@ -48,6 +49,53 @@
           <li><a href="#limits">Limits</a></li>
         </ul>
       </nav>
+
+      <section class="stack" id="get-the-library">
+        <h2>Get the library</h2>
+        <p>
+          The library is two entry files and three folders of what they load: stylesheets, elements
+          and behaviors. It has no build, so the files a release holds are the files a page links.
+          Take them as a package, or as a copy.
+        </p>
+        <p>
+          The package is <code>@jsmecham/mothership</code>, on GitHub Packages. That registry asks
+          for a GitHub token of every person who installs from it, so a project names the registry
+          and the token in its <code>.npmrc</code> before it installs. The token is a personal
+          access token allowed to read packages; keep it in the environment, not in the file.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>@jsmecham:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>npm install @jsmecham/mothership</code></pre>
+        <p>
+          A copy needs no token and no npm. Each
+          <a href="https://github.com/jsmecham/Mothership/releases">release</a> lists what it
+          breaks, adds and fixes, and carries the SHA-256 digest of every file it ships. Copy the
+          two entry files and the three folders from the release's source, then check the copy
+          against the digests, a file named for its version, from the folder that holds the copy.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>sha256sum --check mothership-v0.1.0.sha256</code></pre>
+        <ul>
+          <li>
+            Versions follow semantic versioning. Before 1.0.0 a release that breaks something raises
+            the middle number, and its notes say what to change.
+          </li>
+          <li>
+            Pin the version a site is built against, and read a release's notes before moving to it.
+          </li>
+        </ul>
+      </section>
 
       <section class="stack" id="page-head">
         <h2>1. Link the two files</h2>
