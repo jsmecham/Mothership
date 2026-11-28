@@ -64,15 +64,18 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;p&gt;A &lt;a href="/next"&gt;link&lt;/a&gt;, &lt;strong&gt;strong text&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt; and &lt;mark&gt;marked text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
+        <pre
+          tabindex="0"
+        ><code>&lt;p&gt;A &lt;a href="/next"&gt;link&lt;/a&gt;, &lt;strong&gt;strong text&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt; and &lt;mark&gt;marked text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
         <ul>
           <li>
             Reach for an element for what it means, not how it looks: <code>strong</code> for
             importance, <code>em</code> for stress.
           </li>
           <li>
-            A link takes the accent and is underlined under a pointer. Under increased contrast
-            every link is underlined.
+            A link takes the accent. Among words it is underlined, so it is told from them by more
+            than its color; one that stands alone, as a row or a tab does, is underlined under a
+            pointer and under increased contrast.
           </li>
         </ul>
       </section>
@@ -92,7 +95,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;h1&gt;Today&lt;/h1&gt;
+        <pre tabindex="0"><code>&lt;h1&gt;Today&lt;/h1&gt;
 &lt;h2&gt;Reminders&lt;/h2&gt;
 &lt;p class="title-2"&gt;Text that looks like a heading without being one&lt;/p&gt;</code></pre>
         <ul>
@@ -119,7 +122,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;hr /&gt;</code></pre>
+        <pre tabindex="0"><code>&lt;hr /&gt;</code></pre>
         <ul>
           <li>
             Space separates groups first. A divider is for a break that space alone does not make
@@ -154,7 +157,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;dl&gt;
+        <pre tabindex="0"><code>&lt;dl&gt;
   &lt;dt&gt;Term&lt;/dt&gt;
   &lt;dd&gt;The description of the term.&lt;/dd&gt;
 &lt;/dl&gt;</code></pre>
@@ -173,7 +176,7 @@
           <blockquote>
             <p>Simplicity is the ultimate sophistication.</p>
           </blockquote>
-          <figure>
+          <figure tabindex="0">
             <table>
               <thead>
                 <tr>
@@ -199,7 +202,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;figure&gt;
+        <pre tabindex="0"><code>&lt;figure tabindex="0"&gt;
   &lt;table&gt;…&lt;/table&gt;
   &lt;figcaption&gt;A table inside a figure, with its caption.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
@@ -226,7 +229,7 @@
             <button aria-label="Copy"></button>
             <span role="status" hidden>Copied</span>
           </copy-button>
-          <pre><code>:root {
+          <pre tabindex="0"><code>:root {
   --accent: #0a7d4f;
 }</code></pre>
         </div>
@@ -234,12 +237,16 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>Press &lt;kbd&gt;Return&lt;/kbd&gt; to confirm.
-&lt;pre&gt;&lt;code&gt;:root { --accent: #0a7d4f; }&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        <pre tabindex="0"><code>Press &lt;kbd&gt;Return&lt;/kbd&gt; to confirm.
+&lt;pre tabindex="0"&gt;&lt;code&gt;:root { --accent: #0a7d4f; }&lt;/code&gt;&lt;/pre&gt;</code></pre>
         <ul>
           <li>
             Mark a key with <code>kbd</code>, code with <code>code</code> and output with
             <code>samp</code>; each is set apart in its own way.
+          </li>
+          <li>
+            A code block scrolls where a line is longer than the page is wide. Give it
+            <code>tabindex="0"</code>, so a person at a keyboard can reach it and scroll it.
           </li>
         </ul>
         <p class="list-footer">

@@ -184,7 +184,8 @@
     /* Little enough that one digit, in any font, leaves the badge a circle. */
     padding-inline: 0.28rem;
     border-radius: var(--radius-full);
-    background: var(--red);
+    /* A red that white text meets the contrast gate on, in either appearance. */
+    background: rgb(233 21 45);
     color: #fff;
     font-size: var(--text-footnote-size);
     font-weight: 600;

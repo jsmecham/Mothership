@@ -66,7 +66,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;fieldset&gt;
+        <pre tabindex="0"><code>&lt;fieldset&gt;
   &lt;legend&gt;Notify me&lt;/legend&gt;
   &lt;label&gt;&lt;input type="checkbox" /&gt; When a reminder is due&lt;/label&gt;
   &lt;label&gt;&lt;input type="checkbox" /&gt; When a list is shared&lt;/label&gt;
@@ -114,7 +114,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;details&gt;
+        <pre tabindex="0"><code>&lt;details&gt;
   &lt;summary&gt;Advanced Options&lt;/summary&gt;
   &lt;ul class="list"&gt;
     …
@@ -160,7 +160,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;p class="list-header"&gt;Reminder&lt;/p&gt;
+        <pre tabindex="0"><code>&lt;p class="list-header"&gt;Reminder&lt;/p&gt;
 &lt;ul class="list"&gt;
   &lt;li&gt;Due &lt;span class="detail"&gt;Friday&lt;/span&gt;&lt;/li&gt;
   &lt;li&gt;
@@ -193,7 +193,7 @@
           A table is the native table: values in columns under quiet headings, with a line under
           each row. In a figure it scrolls sideways where it is too wide for its place.
         </p>
-        <figure>
+        <figure tabindex="0">
           <table>
             <caption>
               Largest files
@@ -230,7 +230,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>&lt;figure&gt;
+        <pre tabindex="0"><code>&lt;figure tabindex="0"&gt;
   &lt;table&gt;
     &lt;caption&gt;Largest files&lt;/caption&gt;
     &lt;thead&gt;
@@ -267,7 +267,11 @@
             edge and stay on one line with their units.
           </li>
           <li>Put a total in the table's footer, which is set off from the rows above it.</li>
-          <li>Hold the table in a figure, so a wide one scrolls without widening the page.</li>
+          <li>
+            Hold the table in a figure, so a wide one scrolls without widening the page, and give
+            the figure <code>tabindex="0"</code>, so a person at a keyboard can reach it and scroll
+            it.
+          </li>
         </ul>
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
