@@ -154,6 +154,8 @@ is not installed globally. It never touches what ships.
   deployed site answers it.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
   derive; a test holds `styles/tokens.css` to them.
+- **`node scripts/print-release-notes.js`** prints the notes of the release at
+  `HEAD`, or at a revision given to it.
 - **`node scripts/print-digests.js`** prints the SHA-256 digest of every file the
   package ships, as `sha256sum` writes them; a test holds the list to what the
   package holds.
@@ -285,6 +287,13 @@ workflow, which publishes the package and the release and does nothing else.
 - **The release** on GitHub carries the digests `scripts/print-digests.js` prints,
   as a file `sha256sum --check` reads, so a copy of the shipped files can be
   checked without npm.
+- **The notes** of a release are read from its commits, as its version is, and
+  are not written by hand: `node scripts/print-release-notes.js` prints what the
+  commits since the release before break, add and fix, each on a line under the
+  part of the library it changes. A breaking change is followed by the text of
+  its `BREAKING CHANGE:` footer, so the footer is written for the person who
+  must change their page. Commits a consumer does not see are left out. The first version lists every commit since the first, and has no breaking changes, since nothing came before it to break. There
+  is no changelog file; the releases are that record.
 - **The workflow** refuses a tag that is not a version or is not on `main`. It
   uses the token the run is given and no secret of the repository's.
 
