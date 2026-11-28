@@ -62,7 +62,6 @@ browser loads and everything the package publishes.
 
 ### Docs
 
-- How to get the package, on the Get Started page, once a version is published.
 - The three ways of loading the library: the two entry files as they are, files
   linked one by one with their own content hashes and integrity, and the files
   joined in a stated order into one to hash, inline or serve.
