@@ -211,6 +211,27 @@ is not a dependency.
   the Human Interface Guidelines as its guide and credits no value to Apple's
   websites or frameworks. A value's source is recorded in the commit that
   introduces it.
+- **A docs page is shaped as its neighbors are.** A page with three or more
+  sections lists them under "On this page", in the order they appear. A component
+  page sets its sections in the order of the alphabet. A page's description says
+  what its opening paragraph says, and names every subject the page covers. A
+  component's section ends by naming the Human Interface Guidelines page that
+  guided it, where there is one. Every example page's title ends with the site's
+  name.
+- **One thing is written one way.** Markup that appears in more than one place is
+  the same in each: a sample in the docs, the example that uses it and the fixture
+  that tests it. A switch, for one, carries both the `switch` attribute and
+  `role="switch"` wherever it is written.
+- **What a change adds, the pages that describe it gain.** A commit that adds a
+  component adds it to the readme's account of what the library holds and to the
+  list of what the tests cover, here. A commit that gives an example a component
+  says so in the opening paragraph of that example's page in the docs. A commit
+  that adds or removes a file the project structure names changes the structure in
+  `PLAN.md`.
+- **Read across before a branch is ready.** Before a pull request is marked ready,
+  read the pages the branch touched beside their neighbors, and the readme and the
+  plan against what the branch changed, for anything that has drifted from these
+  rules.
 - **This file is the only agent entry point.** There is no `CLAUDE.md`. It
   describes only checks and structure that exist.
 
@@ -253,5 +274,6 @@ breaking.
   resulting behavior in the present tense, then `## Validation` and
   `## Compatibility`. No footer.
 - **History.** Push work as it is made. Before a pull request is marked ready,
-  rewrite its branch into the logical commits it should leave on `main`.
+  rewrite its branch into the logical commits it should leave on `main`. Read
+  across the docs for drift, as Documentation asks, at the same time.
 - **Merging** is by rebase, so `main` keeps those commits.
