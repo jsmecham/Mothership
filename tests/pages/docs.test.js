@@ -75,12 +75,18 @@ describe.concurrent.each(docs)('%s', (path) => {
   });
 
   for (const scheme of /** @type {const} */ (['light', 'dark'])) {
-    it(`passes the accessibility checker in the ${scheme} appearance`, async ({
-      onTestFinished,
-    }) => {
-      const { page } = await pages.open(path, { ...phone, colorScheme: scheme }, onTestFinished);
-      expect(await violations(page)).toEqual([]);
-    });
+    for (const contrast of /** @type {const} */ (['no-preference', 'more'])) {
+      const which =
+        contrast === 'more' ? `${scheme} appearance with more contrast` : `${scheme} appearance`;
+      it(`passes the accessibility checker in the ${which}`, async ({ onTestFinished }) => {
+        const { page } = await pages.open(
+          path,
+          { ...phone, colorScheme: scheme, contrast },
+          onTestFinished,
+        );
+        expect(await violations(page)).toEqual([]);
+      });
+    }
   }
 
   it('fits a phone at the largest text size', async ({ onTestFinished }) => {

@@ -76,9 +76,10 @@ browser loads and everything the package publishes.
   to drag.
 - **Component tests** in Vitest's browser mode, for elements, behaviors and
   stylesheet rules, where a whole page is not needed.
-- **Accessibility:** axe on every fixture, and under increased contrast and
-  forced colors; text contrast across every role pair and theme, beyond the
-  accents; non-text 3:1 under increased contrast.
+- **Accessibility:** text contrast across every role pair and theme, beyond the
+  accents; non-text 3:1 under increased contrast. Under forced colors axe reads
+  the colors a page asked for and not the ones a person chose, so it cannot
+  judge that mode; each component's own test holds it there.
 - **Stylesheet rules** not yet checked: flat specificity, logical properties only,
   and no declaration that every engine drops.
 - **Coexistence:** a fixture with a layered reset and foreign tokens, and the three

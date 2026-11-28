@@ -204,23 +204,48 @@ export const apart = (/** @type {number[]} */ one, /** @type {number[]} */ other
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
 /**
+ * The checker's rules about a whole page: its landmarks, its first heading and
+ * its skip link. A fixture is a piece of a page, and is not held to them.
+ */
+const OF_A_PAGE = [
+  'landmark-banner-is-top-level',
+  'landmark-complementary-is-top-level',
+  'landmark-contentinfo-is-top-level',
+  'landmark-main-is-top-level',
+  'landmark-no-duplicate-banner',
+  'landmark-no-duplicate-contentinfo',
+  'landmark-no-duplicate-main',
+  'landmark-one-main',
+  'landmark-unique',
+  'page-has-heading-one',
+  'region',
+  'skip-link',
+];
+
+/**
  * Run the accessibility checker over a page and name what it finds: each rule
  * broken, with the first element that breaks it and why. A page it passes
  * returns none. The checker is handed to the page by the driver, which the
- * page's security policy does not govern.
+ * page's security policy does not govern. A fixture is checked as `part` of a
+ * page, without the rules that are about a whole one.
  *
  * @param {import('playwright').Page} page
+ * @param {{ part?: boolean }} [options]
  * @returns {Promise<string[]>}
  */
-export async function violations(page) {
+export async function violations(page, { part = false } = {}) {
   await page.evaluate(axe);
-  return page.evaluate(async () => {
-    const { violations } = await /** @type {any} */ (window).axe.run(document, {
-      resultTypes: ['violations'],
-    });
-    return violations.map(
-      (/** @type {any} */ found) =>
-        `${found.id}: ${found.nodes[0].target.join(' ')} (${found.nodes[0].any[0]?.message ?? found.help})`,
-    );
-  });
+  return page.evaluate(
+    async (skipped) => {
+      const { violations } = await /** @type {any} */ (window).axe.run(document, {
+        resultTypes: ['violations'],
+        rules: Object.fromEntries(skipped.map((rule) => [rule, { enabled: false }])),
+      });
+      return violations.map(
+        (/** @type {any} */ found) =>
+          `${found.id}: ${found.nodes[0].target.join(' ')} (${found.nodes[0].any[0]?.message ?? found.help})`,
+      );
+    },
+    part ? OF_A_PAGE : [],
+  );
 }
