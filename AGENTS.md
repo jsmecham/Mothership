@@ -154,6 +154,9 @@ is not installed globally. It never touches what ships.
   deployed site answers it.
 - **`node scripts/print-springs.js`** prints the spring tokens the SwiftUI presets
   derive; a test holds `styles/tokens.css` to them.
+- **`node scripts/print-digests.js`** prints the SHA-256 digest of every file the
+  package ships, as `sha256sum` writes them; a test holds the list to what the
+  package holds.
 - **`vp hooks enable`** turns on the commit hooks, once per clone. The pre-commit
   hook runs `vp check --fix` on the staged files, and the commit-msg hook checks
   the message against the commit conventions.
@@ -266,6 +269,24 @@ breaking.
 
 `node scripts/next-version.js` prints the version the commits since the last
 `v<version>` tag call for. Before any release it prints 0.1.0.
+
+## Releases
+
+A release is a tag. Pushing `v<version>` on a commit of `main` runs the Release
+workflow, which publishes the package and the release and does nothing else.
+
+- **The tag carries the version.** `package.json` stays at `0.0.0`; the workflow
+  writes the tag's version into the package as it publishes, so no commit is made
+  for a release. `node scripts/next-version.js` names the version to tag.
+- **The package** is `@jsmecham/mothership` on GitHub Packages, the registry
+  `package.json` names. It holds the two entry files and `styles/`, `elements/`
+  and `behaviors/`. Installing it takes a GitHub token, as that registry asks of
+  every package.
+- **The release** on GitHub carries the digests `scripts/print-digests.js` prints,
+  as a file `sha256sum --check` reads, so a copy of the shipped files can be
+  checked without npm.
+- **The workflow** refuses a tag that is not a version or is not on `main`. It
+  uses the token the run is given and no secret of the repository's.
 
 ## Pull requests
 
