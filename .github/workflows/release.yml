@@ -50,11 +50,13 @@ jobs:
           echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> "$RUNNER_TEMP/npmrc"
           npm publish --userconfig "$RUNNER_TEMP/npmrc"
 
-      # The digest of every shipped file, so a copy can be checked without npm.
+      # What the release breaks, adds and fixes, read from its commits, and the
+      # digest of every shipped file, so a copy can be checked without npm.
       - name: Publish the release with its digests
         env:
           TAG: ${{ github.ref_name }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node scripts/print-digests.js > "mothership-$TAG.sha256"
-          gh release create "$TAG" "mothership-$TAG.sha256" --title "$TAG" --generate-notes --verify-tag
+          node scripts/print-release-notes.js > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "mothership-$TAG.sha256" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
