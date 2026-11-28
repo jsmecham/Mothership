@@ -73,10 +73,10 @@ describe('a site header', () => {
     expect((await box(page, '.site-header')).bottom).toBeLessThanOrEqual(0);
   });
 
-  it('stays at the top of the window when pinned', async () => {
+  it('stays at the top of the window when sticky', async () => {
     const { page } = await pages.open('site-header', { viewport: { width: 390, height: 120 } });
     await page.evaluate(() => scrollTo({ top: 400, behavior: 'instant' }));
-    expect((await box(page, '#pinned')).top).toBe(0);
+    expect((await box(page, '#sticky')).top).toBe(0);
   });
 
   it('keeps its text from growing with the largest text sizes', async () => {

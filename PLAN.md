@@ -136,7 +136,7 @@ The local bar is built: the name of one part of a site and its pages, pinned
 beneath a site header that scrolls away.
 
 The site header is built: the site's name and its sections at the top of a page
-that is read more than it is operated, scrolling away with the page or pinned
+that is read more than it is operated, scrolling away with the page or staying
 above it.
 
 The tab bar is built: a capsule of glass that floats at the bottom edge of a narrow
