@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { inflateSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import { onTestFinished } from 'vite-plus/test';
@@ -194,3 +196,28 @@ export async function colorAt(page, x, y) {
 /** How far apart two colors are, summed over red, green and blue. */
 export const apart = (/** @type {number[]} */ one, /** @type {number[]} */ other) =>
   one.reduce((sum, part, index) => sum + Math.abs(part - (other[index] ?? 0)), 0);
+
+/** The accessibility checker's own source, read once. */
+const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+
+/**
+ * Run the accessibility checker over a page and name what it finds: each rule
+ * broken, with the first element that breaks it and why. A page it passes
+ * returns none. The checker is handed to the page by the driver, which the
+ * page's security policy does not govern.
+ *
+ * @param {import('playwright').Page} page
+ * @returns {Promise<string[]>}
+ */
+export async function violations(page) {
+  await page.evaluate(axe);
+  return page.evaluate(async () => {
+    const { violations } = await /** @type {any} */ (window).axe.run(document, {
+      resultTypes: ['violations'],
+    });
+    return violations.map(
+      (/** @type {any} */ found) =>
+        `${found.id}: ${found.nodes[0].target.join(' ')} (${found.nodes[0].any[0]?.message ?? found.help})`,
+    );
+  });
+}

@@ -139,7 +139,7 @@ is not installed globally. It never touches what ships.
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Every docs page found on disk is checked: it loads cleanly,
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
-  that exist, and marks one place in the site's navigation as current. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
+  that exist, marks one place in the site's navigation as current, and passes axe, the accessibility checker, in the light and the dark appearance. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
   window a page's contents sit beside its column and the overview's playground beside
   its options. The overview's three points each open with an inert scene, and each
   scene follows the page's scrolling and holds still under reduced motion. The
@@ -176,7 +176,8 @@ is not installed globally. It never touches what ships.
   `main`, and the history check once a pull request is ready for review. A draft
   may carry fixups. The browser is kept between runs, and a push that changes only
   the documents at the repository's root skips the tests, since none reads them.
-- **Dependencies** install with lifecycle scripts disabled.
+- **Dependencies** install with lifecycle scripts disabled. They are the toolchain,
+  the browser driver and axe-core, and none of them ships.
 
 ## Deployment
 

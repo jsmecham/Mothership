@@ -36,6 +36,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright": "1.63.0",
     "vite-plus": "1.7.0"
   },

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readdirSync } from 'node:fs';
-import { phone, startPages } from '#support/pages.js';
+import { phone, startPages, violations } from '#support/pages.js';
 
 /** Every docs page, by its path from the repository root. */
 const docs = readdirSync('docs', { recursive: true, encoding: 'utf8' })
@@ -74,6 +74,15 @@ describe.concurrent.each(docs)('%s', (path) => {
     }
   });
 
+  for (const scheme of /** @type {const} */ (['light', 'dark'])) {
+    it(`passes the accessibility checker in the ${scheme} appearance`, async ({
+      onTestFinished,
+    }) => {
+      const { page } = await pages.open(path, { ...phone, colorScheme: scheme }, onTestFinished);
+      expect(await violations(page)).toEqual([]);
+    });
+  }
+
   it('fits a phone at the largest text size', async ({ onTestFinished }) => {
     const { page } = await pages.open(path, phone, onTestFinished);
     await page.evaluate(() => {
@@ -131,6 +140,17 @@ describe('the page for an address that leads nowhere', () => {
       expect(response.status(), link).toBe(200);
     }
   });
+
+  it.each(['light', 'dark'])(
+    'passes the accessibility checker in the %s appearance',
+    async (scheme) => {
+      const { page } = await pages.open(missing, {
+        ...phone,
+        colorScheme: /** @type {'light' | 'dark'} */ (scheme),
+      });
+      expect(await violations(page)).toEqual([]);
+    },
+  );
 
   it('fits a phone at the largest text size', async () => {
     const { page } = await pages.open(missing);
