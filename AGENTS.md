@@ -286,12 +286,15 @@ breaking.
 
 ## Releases
 
-A release is a tag. Pushing `v<version>` on a commit of `main` runs the Release
-workflow, which publishes the package and the release and does nothing else.
+A release is made by running the Release workflow by hand, on `main`, with the
+version to release. It publishes the package, makes the tag and the release, and
+does nothing else. Nobody pushes a tag: the workflow makes it, on the commit it
+checked and published.
 
-- **The tag carries the version.** `package.json` stays at `0.0.0`; the workflow
-  writes the tag's version into the package as it publishes, so no commit is made
-  for a release. `node scripts/next-version.js` names the version to tag.
+- **The version is given to the run, and checked.** It must be the one
+  `node scripts/next-version.js` prints, the version the commits since the last
+  release call for. `package.json` stays at `0.0.0`; the workflow writes the
+  version into the package as it publishes, so no commit is made for a release.
 - **The package** is `@jsmecham/mothership` on GitHub Packages, the registry
   `package.json` names. It holds the two entry files and `styles/`, `elements/`
   and `behaviors/`. Installing it takes a GitHub token, as that registry asks of
@@ -306,8 +309,11 @@ workflow, which publishes the package and the release and does nothing else.
   its `BREAKING CHANGE:` footer, so the footer is written for the person who
   must change their page. Commits a consumer does not see are left out. The first version lists every commit since the first, and has no breaking changes, since nothing came before it to break. There
   is no changelog file; the releases are that record.
-- **The workflow** refuses a tag that is not a version or is not on `main`. It
-  uses the token the run is given and no secret of the repository's.
+- **The workflow** refuses, before it makes anything, a run that is not on `main`,
+  a version that is not one, one already tagged, and one other than the commits
+  call for. A run that failed after publishing the package can be run again: a
+  version already in the registry is left there. It uses the token the run is
+  given and no secret of the repository's.
 
 ## Pull requests
 

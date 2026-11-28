@@ -1,21 +1,27 @@
 name: Release
 
+# A release is made by running this workflow by hand, on main, with the version
+# to release. It makes the tag itself, so nobody pushes one.
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, as node scripts/next-version.js prints it (0.1.0)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      # To attach the digests to the release, and to publish the package.
+      # To make the tag and the release, and to publish the package.
       contents: write
       packages: write
     steps:
@@ -24,39 +30,56 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # The tag is the version: v<major>.<minor>.<patch>, on a commit of main,
-      # which CI has checked.
-      - name: Read the version from the tag
-        id: version
+      # Refused before anything is made: a run off main, a version that is not
+      # one, a version already tagged, and a version other than the one the
+      # commits since the last release call for.
+      - name: Check the version
         env:
-          TAG: ${{ github.ref_name }}
+          VERSION: ${{ inputs.version }}
+          REF: ${{ github.ref }}
         run: |
-          if ! echo "$TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::$TAG is not a version tag" && exit 1
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::a release is made from main, not $REF" && exit 1
           fi
-          if ! git merge-base --is-ancestor HEAD origin/main; then
-            echo "::error::$TAG is not on main" && exit 1
+          if ! echo "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::$VERSION is not a version" && exit 1
           fi
-          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$VERSION" > /dev/null; then
+            echo "::error::v$VERSION is already tagged" && exit 1
+          fi
+          expected=$(node scripts/next-version.js)
+          if [ "$VERSION" != "$expected" ]; then
+            echo "::error::the commits since the last release call for $expected, not $VERSION" && exit 1
+          fi
 
       # No commit carries the version: it is written into the package as it is
-      # published, and nowhere else.
+      # published, and nowhere else. A version already in the registry is left
+      # there, so a run that failed after publishing can be run again.
       - name: Publish the package
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ inputs.version }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
           echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> "$RUNNER_TEMP/npmrc"
-          npm publish --userconfig "$RUNNER_TEMP/npmrc"
+          name=$(node -p "require('./package.json').name")
+          if npm view "$name@$VERSION" version --userconfig "$RUNNER_TEMP/npmrc" \
+            --registry https://npm.pkg.github.com > /dev/null 2>&1; then
+            echo "$name@$VERSION is already published"
+          else
+            npm version "$VERSION" --no-git-tag-version --allow-same-version
+            npm publish --userconfig "$RUNNER_TEMP/npmrc"
+          fi
 
-      # What the release breaks, adds and fixes, read from its commits, and the
-      # digest of every shipped file, so a copy can be checked without npm.
-      - name: Publish the release with its digests
+      # The release makes the tag, on the commit that was checked and published.
+      # It carries what the release breaks, adds and fixes, read from its
+      # commits, and the digest of every shipped file, so a copy can be checked
+      # without npm.
+      - name: Tag and publish the release
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: v${{ inputs.version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          git checkout -- package.json package-lock.json
           node scripts/print-digests.js > "mothership-$TAG.sha256"
           node scripts/print-release-notes.js > "$RUNNER_TEMP/notes.md"
-          gh release create "$TAG" "mothership-$TAG.sha256" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+          gh release create "$TAG" "mothership-$TAG.sha256" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
