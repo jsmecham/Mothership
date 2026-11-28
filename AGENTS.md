@@ -266,7 +266,9 @@ is not a dependency.
 - **`!` marks a breaking change** (`feat(tokens)!:`), with a `BREAKING CHANGE:`
   footer naming what a consumer loses.
 - **Authorship:** the maintainer is author and committer. An AI contributor is
-  credited with a `Co-Authored-By:` trailer and never as author.
+  credited with a `Co-Authored-By:` trailer and never as author. That trailer is
+  the whole of the credit: a commit carries no link to the session it was written
+  in, and the commit check refuses one.
 
 ## Versions
 

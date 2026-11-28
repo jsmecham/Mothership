@@ -73,6 +73,10 @@ export function checkMessage(message) {
     problems.push('a "BREAKING CHANGE: " footer needs "!" in the subject');
   }
 
+  if (body.some((line) => /^[A-Za-z-]*Session: /i.test(line))) {
+    problems.push('a commit must not link to the session it was written in');
+  }
+
   return problems;
 }
 
