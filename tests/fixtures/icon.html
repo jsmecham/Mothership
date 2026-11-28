@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Icon</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <h1>Icon</h1>
+      <div class="row">
+        <button id="labelled">
+          <svg id="in-button" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.400 9.400l6-.8z" />
+          </svg>
+          Add to Favorites
+        </button>
+        <button class="prominent" id="alone" aria-label="Add to Favorites">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3l2.6 5.600 6 .8-4.400 4.200 1.100 6-5.300-3-5.300 3 1.100-6L3.400 9.400l6-.8z"
+            />
+          </svg>
+        </button>
+      </div>
+      <h2 id="heading">
+        <svg class="icon" id="in-heading" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        Favorites
+      </h2>
+      <p id="prose">
+        Tap
+        <svg class="icon" id="in-prose" viewBox="0 0 24 24" role="img" aria-label="the star">
+          <path
+            d="M12 3l2.600 5.600 6 .8-4.400 4.200 1.100 6-5.300-3-5.300 3 1.100-6L3.400 9.400l6-.8z"
+          />
+        </svg>
+        to keep a list at the top.
+      </p>
+      <p>
+        <svg
+          class="icon"
+          id="stroked"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        An icon drawn in strokes.
+      </p>
+      <ul class="list" id="rows">
+        <li id="plain-row">
+          <svg id="in-row" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          <span id="row-text">Wi-Fi</span>
+          <span class="detail" id="row-detail">Home</span>
+        </li>
+        <li>
+          <a href="#top" id="link-row">
+            <svg id="in-link" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+            <span id="link-text">Bluetooth</span>
+          </a>
+        </li>
+        <li>
+          <label id="label-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+            <span id="label-text">Airplane Mode</span>
+            <input type="checkbox" switch id="switch" />
+          </label>
+        </li>
+        <li id="bare-row">General</li>
+      </ul>
+      <div id="sized">
+        <button>
+          <svg id="in-sized" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Sized
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

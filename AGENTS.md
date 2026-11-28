@@ -122,7 +122,7 @@ is not installed globally. It never touches what ships.
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
-  the document base, the utilities, the skip link, layout, the list, the box, the
+  the document base, the utilities, the skip link, the icon, layout, the list, the box, the
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the notice, the empty state,

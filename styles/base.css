@@ -233,6 +233,38 @@
     vertical-align: middle;
   }
 
+  /* Icon. An SVG beside the text of a button, a row, a tab or a command, or one
+     anywhere with the class `icon`, from any set. It is as large as the text
+     it sits with and grows with it, keeps its shape in a row that runs short
+     of room, and sits on the text's line where it is set among words. An icon
+     drawn without a fill of its own takes the color of the text; one that
+     states its fill, as a set drawn in strokes does, is left as it is drawn. */
+  :where(
+    .icon,
+    :where(
+        button,
+        .button,
+        summary,
+        .list > *,
+        .list > * > a,
+        .list > * > label,
+        .tab-bar > a,
+        .sidebar a,
+        .menu > button,
+        .menu > a
+      )
+      > svg
+  ) {
+    flex: none;
+    inline-size: var(--icon-size, 1.25em);
+    block-size: var(--icon-size, 1.25em);
+    vertical-align: -0.225em;
+
+    &:where(svg:not([fill])) {
+      fill: currentColor;
+    }
+  }
+
   :where(figcaption) {
     margin-block-start: var(--space-2);
     color: var(--label-secondary);

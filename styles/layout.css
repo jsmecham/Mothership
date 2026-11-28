@@ -157,6 +157,28 @@
       }
     }
 
+    /* A row that opens with an icon: the icon is in the accent, its text
+       follows it, and whatever closes the row keeps the trailing edge. The
+       separator above the row starts at its text. */
+    & > :where(*):has(> svg:first-child),
+    & > :where(*) > :where(a, label):only-child:has(> svg:first-child) {
+      justify-content: flex-start;
+
+      & > :where(svg:first-child) {
+        --icon-size: 1.4em;
+
+        color: var(--accent);
+      }
+
+      & > :where(input, select, button, progress, meter, .badge):where(:last-child) {
+        margin-inline-start: auto;
+      }
+    }
+
+    & > :where(*):has(> svg:first-child, > :is(a, label):only-child > svg:first-child)::before {
+      inset-inline-start: calc(var(--margin) + 1.4em + var(--space-3));
+    }
+
     & :where(.detail) {
       margin-inline-start: auto;
       color: var(--label-secondary);

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An SVG from any set, sized to the text it sits with and colored as that text is."
+    />
+    <title>Icons · Mothership</title>
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
+    <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
+    <link rel="stylesheet" href="../../mothership.css" />
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../site.js"></script>
+  </head>
+  <body class="grouped">
+    <a class="skip-link" href="#content">Skip to Content</a>
+    <header class="site-header sticky">
+      <a href="../index.html">Mothership</a>
+      <nav aria-label="Site">
+        <a href="../get-started.html">Get Started</a>
+        <a href="../examples/index.html">Examples</a>
+        <a href="../foundations/index.html" aria-current="true">Foundations</a>
+        <a href="../components/index.html">Components</a>
+        <a href="../brand.html">Brand</a>
+      </nav>
+    </header>
+
+    <main class="stack" id="content">
+      <section class="stack">
+        <h1>Icons</h1>
+        <p class="secondary">
+          An SVG from any set, sized to the text it sits with and colored as that text is.
+        </p>
+      </section>
+
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#beside-text">Beside text</a></li>
+          <li><a href="#in-rows">In rows</a></li>
+          <li><a href="#size">Size</a></li>
+        </ul>
+      </nav>
+
+      <section class="stack" id="beside-text">
+        <h2>Beside text</h2>
+        <p>
+          Put an SVG before the label of a button and it is an icon: as tall as the label's text, in
+          its color, and a small gap from it. Set among words it takes the class
+          <code>icon</code>, and sits on their line.
+        </p>
+        <div class="row">
+          <button>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.2 6-.8z" />
+            </svg>
+            Add to Favorites
+          </button>
+          <button class="prominent">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.2 6-.8z" />
+            </svg>
+            Add to Favorites
+          </button>
+        </div>
+        <p>
+          Tap
+          <svg class="icon" viewBox="0 0 24 24" role="img" aria-label="the star">
+            <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.2 6-.8z" />
+          </svg>
+          to keep a list at the top.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button&gt;
+  &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+  Add to Favorites
+&lt;/button&gt;
+
+&lt;p&gt;
+  Tap
+  &lt;svg class="icon" viewBox="0 0 24 24" role="img" aria-label="the star"&gt;…&lt;/svg&gt;
+  to keep a list at the top.
+&lt;/p&gt;</code></pre>
+        <ul>
+          <li>
+            Any set of SVG icons works, drawn on a square. An icon with no fill of its own takes the
+            color of the text. One that states its fill, as a set drawn in strokes does with
+            <code>fill="none"</code>, is left as it is drawn; give it
+            <code>stroke="currentColor"</code> and it follows the text too.
+          </li>
+          <li>
+            An icon beside a label says nothing the label does not, so hide it with
+            <code>aria-hidden="true"</code>. One that stands for a word needs
+            <code>role="img"</code> and a label of its own.
+          </li>
+          <li>
+            A button that holds only an icon needs an <code>aria-label</code>, since it has no words
+            to be known by.
+          </li>
+          <li>
+            Icons are sized here in a button, a disclosure's summary, a row of a list, a tab, a
+            sidebar's link and a menu's command. Anywhere else, add <code>icon</code>.
+          </li>
+          <li>
+            Use one set throughout, at one weight, so every icon on a page looks drawn by the same
+            hand.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="in-rows">
+        <h2>In rows</h2>
+        <p>
+          An SVG that opens a row of a list is in the accent. The row's text follows it, whatever
+          closes the row keeps the trailing edge, and the separator above the row starts at its
+          text.
+        </p>
+        <ul class="list">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>
+            Wi-Fi
+            <span class="detail">Home</span>
+          </li>
+          <li>
+            <label>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.4-4.2 6-.8z" />
+              </svg>
+              Favorites First
+              <input type="checkbox" switch role="switch" checked />
+            </label>
+          </li>
+          <li>
+            <a href="#in-rows">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg>
+              General
+            </a>
+          </li>
+        </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;ul class="list"&gt;
+  &lt;li&gt;
+    &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+    Wi-Fi
+    &lt;span class="detail"&gt;Home&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;label&gt;
+      &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+      Favorites First
+      &lt;input type="checkbox" switch role="switch" checked /&gt;
+    &lt;/label&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        <ul>
+          <li>Give every row of a list an icon, or none, so their text lines up.</li>
+        </ul>
+      </section>
+
+      <section class="stack" id="size">
+        <h2>Size</h2>
+        <p>
+          An icon is one and a quarter times the size of its text, so it grows with a heading, a
+          control size and the text size a person has chosen.
+        </p>
+        <ul class="list">
+          <li>
+            <span class="token">--icon-size</span
+            ><span class="detail">The size of every icon within the element that sets it</span>
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/icons">icons</a>.
+        </p>
+      </section>
+
+      <nav class="pager" aria-label="Previous and next">
+        <a class="previous" href="environment.html" rel="prev">
+          <small class="secondary">Previous</small>
+          Environment
+        </a>
+        <a class="next" href="layout.html" rel="next">
+          <small class="secondary">Next</small>
+          Layout
+        </a>
+      </nav>
+
+      <footer class="stack site-footer">
+        <hr />
+        <a class="mark" href="../index.html"><span class="visually-hidden">Mothership</span></a>
+        <p class="footnote secondary">
+          Mothership is an independent open-source project, and it ships no third-party fonts,
+          symbols, artwork or code.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

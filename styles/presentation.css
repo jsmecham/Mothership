@@ -394,7 +394,6 @@
       flex: none;
       inline-size: min(1.375rem, 30px);
       block-size: min(1.375rem, 30px);
-      fill: currentColor;
     }
 
     & > :where(button, a):where(.destructive) {
