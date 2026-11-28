@@ -29,13 +29,13 @@ brand/
   app-icon-<size>.png     the app icon rendered once, where a platform takes no SVG
 
 docs/  index.html  get-started.html  brand.html
-  docs.css  docs.js  site.js   the site's own styles and JavaScript
+  docs.css  docs.js  highlight.js  site.js
+                          the site's own styles and JavaScript
   foundations/<topic>.html  components/<category>.html
   examples/index.html     the examples, and a page for each
   examples/<name>.html    an example run or opened, and how it is made
   examples/<name>/        an example that is an app of its own
 tests/
-  <name>.test.js          component tests, run in the browser
   pages/<name>.test.js    page tests, run against the plain static server
   fixtures/<name>.html
   support/
