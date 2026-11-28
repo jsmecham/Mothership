@@ -509,7 +509,6 @@
       flex: none;
       inline-size: min(1.5rem, 33px);
       block-size: min(1.5rem, 33px);
-      fill: currentColor;
     }
 
     /* The section a person is in is set into the glass, in the accent. */
@@ -625,7 +624,6 @@
       inline-size: min(1.25rem, 28px);
       block-size: min(1.25rem, 28px);
       color: var(--accent);
-      fill: currentColor;
     }
 
     /* The place a person is in stays marked, so they know where they are. */
