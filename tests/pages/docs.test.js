@@ -143,3 +143,112 @@ describe('the page for an address that leads nowhere', () => {
     expect(overflows).toBe(false);
   });
 });
+
+describe('a code sample in the docs', () => {
+  const page = 'docs/examples/reminders.html';
+
+  /** The text of each colored token in a sample, by its kind. */
+  const tokens = (/** @type {import('playwright').Page} */ view, /** @type {string} */ id) =>
+    view.evaluate((id) => {
+      /** @type {Record<string, string[]>} */
+      const found = {};
+      for (const [name, highlight] of CSS.highlights) {
+        for (const range of highlight) {
+          if (!(range instanceof Range) || range.startContainer.parentElement?.id !== id) continue;
+          (found[name.replace('code-', '')] ??= []).push(range.toString());
+        }
+      }
+      return found;
+    }, id);
+
+  it('colors the tags, names and values of markup, and leaves its words alone', async () => {
+    const { page: view, problems } = await pages.open(page);
+    const found = await tokens(view, 'reminders-markup');
+    expect(found.tag).toContain('<header');
+    expect(found.tag).toContain('</header');
+    expect(found.attribute).toContain('class');
+    expect(found.string).toContain('"toolbar"');
+    // What a tag holds is the page's own text, whatever is written in it.
+    expect(Object.values(found).flat()).not.toContain('Lists');
+    expect(found.keyword).toBeUndefined();
+    expect(problems).toEqual([]);
+  });
+
+  it('colors the comments, properties and values of styles', async () => {
+    const { page: view } = await pages.open(page);
+    const found = await tokens(view, 'reminders-styles');
+    expect(found.comment?.[0]).toMatch(/^\/\* The Reminders example's own styles/);
+    expect(found.attribute).toContain('padding');
+    expect(found.attribute).toContain('anchor-name');
+    expect(found.number).toContain('1.15rem');
+    // A pseudo-class follows a colon as a value does, and is no property.
+    expect(found.attribute).not.toContain('label');
+  });
+
+  it('colors the comments, words and strings of JavaScript', async () => {
+    const { page: view } = await pages.open(page);
+    const found = await tokens(view, 'reminders-javascript');
+    expect(found.comment?.[0]).toMatch(/^\/\/ The Reminders example's own JavaScript/);
+    expect(found.keyword).toContain('const');
+    expect(found.keyword).toContain('function');
+    expect(found.string).toContain("'reminders'");
+    // A word inside a comment or a string is part of it.
+    expect(found.keyword).not.toContain('the');
+  });
+
+  it('leaves a sample as it is written, and one in no language uncolored', async () => {
+    const { page: view } = await pages.open(page);
+    expect(await view.locator('#reminders-markup').evaluate((code) => code.children.length)).toBe(
+      0,
+    );
+    const listing = await view.evaluate(() => {
+      const code = [...document.querySelectorAll('pre > code')].find((sample) =>
+        sample.textContent?.startsWith('reminders/'),
+      );
+      return [...CSS.highlights.values()].some((highlight) =>
+        [...highlight].some(
+          (range) => range instanceof Range && code?.contains(range.startContainer),
+        ),
+      );
+    });
+    expect(listing).toBe(false);
+  });
+
+  it.each(['light', 'dark'])('keeps every color legible on the sample in %s', async (scheme) => {
+    const { page: view } = await pages.open(page, {
+      ...phone,
+      colorScheme: /** @type {'light' | 'dark'} */ (scheme),
+    });
+    const ratios = await view.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const context = /** @type {CanvasRenderingContext2D} */ (
+        canvas.getContext('2d', { willReadFrequently: true })
+      );
+      /** Lay colors over one another and read the result as linear light. */
+      const luminance = (/** @type {string[]} */ ...colors) => {
+        context.clearRect(0, 0, 1, 1);
+        for (const color of colors) {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+        }
+        const [r = 0, g = 0, b = 0] = [...context.getImageData(0, 0, 1, 1).data].map((value) => {
+          const part = value / 255;
+          return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const code = /** @type {Element} */ (document.querySelector('#reminders-markup'));
+      const surface = luminance(
+        getComputedStyle(document.body).backgroundColor,
+        getComputedStyle(/** @type {Element} */ (code.parentElement)).backgroundColor,
+      );
+      return ['comment', 'tag', 'attribute', 'string', 'number'].map((kind) => {
+        const ink = luminance(getComputedStyle(code, `::highlight(code-${kind})`).color);
+        const [light, dark] = ink > surface ? [ink, surface] : [surface, ink];
+        return [kind, (light + 0.05) / (dark + 0.05)];
+      });
+    });
+    for (const [kind, ratio] of ratios) expect(ratio, String(kind)).toBeGreaterThanOrEqual(4.5);
+  });
+});

@@ -82,7 +82,7 @@ artwork or code.
   hold one page per topic, grouped and named as the Human Interface Guidelines group
   them. It is a site to read, not an app: each page opens with the site header, and
   it links the stylesheet and, through `docs/site.js`, only the behaviors it uses, so
-  its pages dissolve into one another. `docs/docs.css` and `docs/docs.js` are the
+  its pages dissolve into one another. `docs/docs.css`, `docs/docs.js` and `docs/highlight.js`, which colors the code samples, are the
   site's own and sit outside the library's layers. The site shows one list of
   reminders throughout: the same reminders, in the same states, with the same words,
   in the overview's first scene and in the Reminders example, whose own styles and
@@ -131,7 +131,7 @@ is not installed globally. It never touches what ships.
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Every docs page found on disk is checked: it loads cleanly,
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
-  that exist, and marks one place in the site's navigation as current. In a wide
+  that exist, and marks one place in the site's navigation as current. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
   window a page's contents sit beside its column and the overview's playground beside
   its options. The overview's three points each open with an inert scene, and each
   scene follows the page's scrolling and holds still under reduced motion. The

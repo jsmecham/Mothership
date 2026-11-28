@@ -1217,3 +1217,28 @@ section[id] {
     grid-column: 1;
   }
 }
+
+/* Code samples. `highlight.js` marks the tokens of a sample as custom
+   highlights, and these color them: comments recede, and the names, values and
+   words of the language each take a color that holds its contrast on the
+   sample's surface in both appearances. */
+::highlight(code-comment) {
+  color: light-dark(#5f5f66, #a1a1a8);
+}
+
+::highlight(code-tag),
+::highlight(code-keyword) {
+  color: light-dark(#9b2393, #ff7ab2);
+}
+
+::highlight(code-attribute) {
+  color: light-dark(#2a6a72, #78c2b3);
+}
+
+::highlight(code-string) {
+  color: light-dark(#b8260f, #ff8170);
+}
+
+::highlight(code-number) {
+  color: light-dark(#1c35c2, #d0bf69);
+}
