@@ -478,7 +478,7 @@ describe('the Storage example', () => {
     ]) {
       expect(await page.locator(part).first().isVisible(), part).toBe(true);
     }
-    expect(await page.locator('.empty copy-button button').isVisible()).toBe(true);
+    expect(await page.locator('.empty-state copy-button button').isVisible()).toBe(true);
     expect(problems).toEqual([]);
   });
 });

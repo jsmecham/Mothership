@@ -255,7 +255,7 @@
      of explanation and, where there is one, the action that would fill it, in
      the middle of the room the content would take. */
 
-  :where(.empty) {
+  :where(.empty-state) {
     display: grid;
     justify-items: center;
     align-content: center;
