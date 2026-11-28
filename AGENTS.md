@@ -76,6 +76,14 @@ artwork or code.
   section of the same name.
 - **No catch-alls.** No `utils`, `helpers`, `shared` or `misc`, and no barrel files
   besides the script entry.
+- **Elements and behaviors.** An element is a light-DOM class with a static
+  `define()`, and registration skips a name that is taken. A behavior is a function
+  that listens on the document or the window, so it enhances native elements and
+  goes on working when the page's content is replaced. Neither uses Shadow DOM or
+  `innerHTML`, and neither needs markup injected for it. Children are found when an
+  event arrives, state is styled through ARIA, native pseudo-classes and custom
+  states, a custom event never takes a native event's name, and upgrading moves
+  nothing on the page.
 - **Shallow.** Folders of shipped files hold files only.
 - **The docs are a site built with the library.** `docs/index.html` is the overview,
   `docs/get-started.html` the way in, and `docs/foundations/` and `docs/components/`

@@ -1,9 +1,9 @@
 # Mothership implementation plan
 
-This plan is what we intend to build to start. It evolves with the work: a commit
-that builds, changes, adds or drops planned work updates the plan in the same
-commit, so it always describes what remains from that commit forward. Finished work
-leaves the plan and is described by the docs.
+This plan is what remains to build. It evolves with the work: a commit that
+builds, changes, adds or drops planned work updates the plan in the same commit,
+so it always describes what remains from that commit forward. Finished work leaves
+the plan and is described by the docs.
 
 [README.md](README.md) says what Mothership is and what it targets.
 [AGENTS.md](AGENTS.md) holds the principles, sources and conventions the plan
@@ -50,13 +50,9 @@ cloudflare.config.ts  .assetsignore  _headers  _redirects
 The two entry files and `styles/`, `elements/` and `behaviors/` are everything a
 browser loads and everything the package publishes.
 
-## Design
+## Still to build
 
-The foundations are built: layers, tokens, Dynamic Type, spacing, text layout, glass
-and materials, motion and the environment. The docs describe them. What follows is
-the design of what remains, and of what is built but has no page of its own yet.
-
-### Foundations still to come
+### Foundations
 
 - The standard text-scale opt-in, so engines other than Safari on iPhone and iPad
   follow the system text size.
@@ -66,161 +62,61 @@ the design of what remains, and of what is built but has no page of its own yet.
   and the switch already fall back to native rendering.
 - Continuous corners where an engine supports them.
 
-### Touch and sheets
+### Docs
 
-- **Targets.** 44px wherever any pointer is coarse and 28px otherwise, extended
-  invisibly where the visual is smaller, with the HIG's spacing between targets.
-- **Response.** Pressed feedback starts on pointer down, and hover styles apply
-  only where hover exists.
-- **Sheet exit.** A sheet leaves with the motion it arrived with, however it is
-  closed: its buttons, its form, Escape, a tap outside or a swipe. Engines that
-  can transition `overlay` do this in CSS alone; elsewhere the sheet behavior
-  holds the sheet open until its exit has played, and without script it closes
-  at once.
-- **Sheet detents.** A sheet presented from the bottom edge rests at large, its
-  full height, or at medium, about half the screen; `data-detent` names the one it
-  opens at. A sheet with a detent and a grabber is resizable: it moves between the
-  two when its handle (the grabber or the sheet's bar) is dragged, and returns to
-  its opening detent once closed. Its content scrolls in place at either height.
-  Native sheets also grow when their content is scrolled; Mothership keeps
-  scrolling and resizing apart, so a drag does the same thing a wheel does.
-- **Grabber.** The grabber is a labelled button and appears only on a sheet that
-  can resize. A tap, or its activation by keyboard or VoiceOver, moves the sheet
-  to its other detent, and it reports the sheet as expanded or not. It is hidden on
-  a sheet with one resting height, on one presented in the center, and without
-  script.
-- **Sheet gesture.** A sheet dismisses by swipe, tracking the finger and leaving
-  from where it is let go.
-- **Keeping a sheet open.** Every way of dismissing a sheet without confirming it
-  (Escape, a tap outside, a swipe, a Cancel button that requests the close) raises
-  the platform's `cancel` event first. A page that prevents it keeps the sheet
-  open, and a swiped sheet springs back; that is where a page asks before
-  discarding unsaved changes. A button that closes outright, and the sheet's own
-  form, are not asked.
-- **Sheet actions.** A sheet's bar holds Cancel on its leading edge and the
-  confirming action on its trailing edge. The confirming action has the primary
-  role: it is filled with the accent, submits the sheet's form, and answers
-  Return. The bar is set further in than a page bar, clear of the sheet's corners.
-- **Sheet focus.** A sheet's title carries `tabindex="-1"` and `autofocus`, so
-  opening the sheet focuses its title: no control shows a focus ring and no
-  keyboard rises until one is chosen, and Tab moves to the next control.
-- **On-screen keyboard.** A sheet keeps its focused field and its actions above the
-  keyboard.
-- **Scroll lock.** A modal presentation locks the page behind it, including when
-  the sheet is too short to scroll.
-- **Native controls** stay native, so the platform supplies its pickers, keyboards
-  and haptics. Fields leave room for what password managers and autofill inject.
-- **Viewport.** Layouts honor safe-area insets and use dynamic viewport units.
-  Pinch zoom is never disabled.
+- How to get the package, on the Get Started page, once a version is published.
+- The three ways of loading the library: the two entry files as they are, files
+  linked one by one with their own content hashes and integrity, and the files
+  joined in a stated order into one to hash, inline or serve.
+- An optional import-map snippet for the subpath exports.
 
-### Navigation
+### Checks
 
-Navigation is a set of patterns chosen by context.
+[AGENTS.md](AGENTS.md) describes the checks that exist. Still to come:
 
-| Pattern             | Use                                                                        | Source               |
-| ------------------- | -------------------------------------------------------------------------- | -------------------- |
-| Tab bar             | Up to five top-level sections; bottom edge when compact, top when regular  | HIG                  |
-| Sidebar             | Many destinations or two levels of hierarchy; hideable, shown when regular | HIG                  |
-| Tab bar and sidebar | One landmark that offers both, with a control to switch                    | HIG                  |
-| Toolbar             | A title, one prominent action on the trailing side, at most three groups   | HIG                  |
-| Local bar           | A pinned bar with underline tabs, beneath a site header                    | Apple's web practice |
-
-A tab bar takes the bottom edge of a narrow window, in a browser as in an installed
-app, and the top of a wide one.
-
-The toolbar is built: its title waits for the page's own title to scroll away, its
-back button returns to the page before, and content passes beneath it under a hard
-scroll edge, or a soft one where a toolbar asks for it.
-
-The local bar is built: the name of one part of a site and its pages, pinned
-beneath a site header that scrolls away.
-
-The site header is built: the site's name and its sections at the top of a page
-that is read more than it is operated, scrolling away with the page or staying
-above it.
-
-The tab bar is built: a capsule of glass that floats at the bottom edge of a narrow
-window, and at the top of a wide one with a toolbar beneath it. Its
-look is drawn before the system's has been measured from a device. A tab or a
-sidebar's row carries a badge.
-
-The sidebar is built: a panel of glass at the leading side of a wide window, and a
-popover that a button brings in from the leading edge of a narrow one. In a wide
-window a button puts it away and brings it back, and on a page with a tab bar the
-two take each other's place. A swipe from the edge is left to the browser, which
-goes back by it.
-
-### Installed web apps
-
-The page head for an installed app is documented: the manifest, its icons, and the
-theme color in each appearance. Each example can be installed, and wears an icon of
-its own. No service worker is required or shipped.
-
-### View transitions
-
-Transitions between pages are built: a move from an index page to a page beneath it
-pushes, the way back pops, and a move between neighbors dissolves. A toolbar's back
-button pops wherever it leads. The page's tab bar and sidebar hold their place while the page
-changes beneath them. A toolbar travels with its page, since its title and its
-items are the page's own. A link says which way it travels where the folders do
-not, and a page it presents rises from the bottom edge and goes back down.
-
-### Script
-
-- **Elements** (`<copy-button>`) are light-DOM classes with a
-  static `define()`. Registration skips a name that is taken.
-- **Behaviors** (sheets, navigation transitions) are document-delegated functions
-  that enhance native elements and survive DOM replacement.
-- Both follow the same rules: no Shadow DOM, no `innerHTML`, no required injected
-  DOM; children are queried at event time; state is styled through ARIA, native
-  pseudo-classes and custom states; custom events never reuse native names;
-  upgrading causes no layout shift.
+- **Firefox** for every browser test; real Safari is covered on devices. Swipes
+  are sent through Chromium's input pipeline, so another engine needs its own way
+  to drag.
+- **Component tests** in Vitest's browser mode, for elements, behaviors and
+  stylesheet rules, where a whole page is not needed.
+- **Accessibility:** axe on every docs page and example, with axe-core as a dev
+  dependency; text contrast across every role pair and theme, beyond the accents;
+  non-text 3:1 under increased contrast.
+- **Stylesheet rules** not yet checked: flat specificity, logical properties only,
+  and no declaration that every engine drops.
+- **Coexistence:** a fixture with a layered reset and foreign tokens, and the three
+  ways of loading the library styling a page identically.
+- **Structure and docs:** the structure rules hold, and the names the docs
+  reference match the stylesheets, modules and package manifest.
+- **Visual review:** screenshots of the examples across appearances, widths,
+  contrast, forced colors, right-to-left and text size with each pull request.
+  They render without Apple's fonts, so device checks are the authority on the
+  real look.
 
 ### Distribution
 
-- The library has no build: no bundler, transpiler or generated output. Because
-  every shipped file is self-contained, a consumer can link the two entry files as
-  they are, link files individually with their own content hashes and integrity,
-  or concatenate them in the documented order into one file to hash, inline or
-  serve.
-- ESM only. Subpath exports are the whole public surface; subpath imports serve the
-  repository's own scripts and tests. The docs include an optional import-map
-  snippet.
-- GitHub Packages to start, with a committed lockfile and no dependencies. The
-  public npm registry follows, which also puts the files on the public CDNs.
-
-## What we build to start
-
-| Area     | Components                                                                                                                                                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Examples | Generic apps that exercise everything: Account, the way in; Reminders, the list and detail, Settings and Storage, the dashboard, and Photos, the app behind a tab bar, take each new component as it is built, where it fits |
-| Docs     | A section on its topic's page for each component as it is built                                                                                                                                                              |
-
-A component is complete when it has every applicable state (rest, hover, pressed,
-focus, selected, disabled, invalid, busy), every adaptation the adaptive-by-default
-principle names, a working form without script, tests for
-the checkable guidance, and a place in an example.
-
-Candidates for later, added to the plan when we take them up: tab views, tooltips
-and tips, combo boxes, token fields, steppers, context menus, path
-controls, outline and column views, rating indicators, charts, sortable
-tables, wide-gamut system colors, print styles, type declarations, registry
-publication, a toolbar that is the draggable title bar of an app installed on a
-desktop, a recipe for starting an installed app offline, and transitions within a
-page for a list that changes or an appearance that switches.
+- The public npm registry, after GitHub Packages, which also puts the files on the
+  public CDNs.
 
 ## Sequence
 
-Each stage is one pull request and carries a short device checklist (iPhone, iPad
-and Mac, including VoiceOver). Its look is reviewed on real devices as it is
-built, and the review repeats until the direction is agreed.
+1. **Tag the first version.** It is ready when the five examples pass every check
+   and have been looked at on an iPhone, an iPad and a Mac, with VoiceOver.
 
-1. **Prepare the first release.** The public names are settled, since names are
-   what a later change would break; what remains in the table above is built, and
-   the first version is tagged.
+What is still to build follows in the order it is taken up. A component is
+complete when it has every applicable state (rest, hover, pressed, focus,
+selected, disabled, invalid, busy), every adaptation the adaptive-by-default
+principle names, a working form without script, tests for the checkable guidance,
+and a place in an example.
 
-The first release is ready when the five examples pass every check and the device
-checklist on iPhone, iPad and Mac.
+Candidates for later, added to the plan when we take them up: tab views, tooltips
+and tips, combo boxes, token fields, steppers, context menus, submenus, path
+controls, outline and column views, rating indicators, charts, sortable tables,
+wide-gamut system colors, print styles, type declarations, a toolbar that moves
+the items that do not fit into its More menu by itself, a toolbar that is the
+draggable title bar of an app installed on a desktop, a recipe for starting an
+installed app offline, and transitions within a page for a list that changes or an
+appearance that switches.
 
 ## Open questions
 
@@ -230,6 +126,8 @@ checklist on iPhone, iPad and Mac.
   from a recording of a device.
 - Whether the hard scroll edge is a drawn hairline, as built, or the crisp end of
   the blur. Compared with a device.
+- Whether the tab bar's look matches the system's. It is drawn before the system's
+  has been measured from a device.
 - Whether control sizes take the 28, 32, 44, 52 and 64 points the Human Interface
   Guidelines list for visionOS. Decided with device values in hand.
 - Whether the page of an installed app reaches under the status bar on an iPhone
@@ -241,40 +139,13 @@ checklist on iPhone, iPad and Mac.
   script is still loading its imports, as Chromium sometimes does. Checked on a
   device.
 - Whether the root text style follows the system Dynamic Type setting in Safari as
-  intended. Confirmed on a device at the direction review.
+  intended. Confirmed on a device.
+- Whether the spacing rhythm reads correctly with Apple's fonts. Settled on a
+  device.
 - Whether Firefox paints the check, which is a pseudo-element of the checkbox
   itself; Safari does. Confirmed by the first tests in Firefox.
 - Which engines honor the text-scale opt-in, and from which version. Checked when
   it is added.
-- Whether the spacing rhythm reads correctly with Apple's fonts. Settled at the
-  direction review.
-- Whether the Vite dev server leaves the newest CSS syntax intact. Verified with
-  the first browser tests.
-
-## Checks
-
-[AGENTS.md](AGENTS.md) describes the checks that exist. Still to come:
-
-- **Firefox and WebKit** for every browser test; real Safari is covered by the
-  device checklist. Swipes are sent through Chromium's input pipeline, so the
-  other engines need their own way to drag.
-- **Component tests** in Vitest's browser mode, for elements, behaviors and
-  stylesheet rules, where a whole page is not needed.
-- **Accessibility:** axe on every docs page and example, with axe-core as a dev
-  dependency; text contrast across every role pair and theme, beyond the accents;
-  non-text 3:1 under increased contrast.
-- **Stylesheet rules** not yet checked: flat specificity, logical properties only,
-  and no declaration that every engine drops.
-- **Coexistence:** a fixture with a layered reset and foreign tokens, and the three
-  ways of loading the library styling a page identically.
-- **Structure and docs:** the structure rules hold, what ships is exactly the entry
-  files and the shipped folders, and the names the docs reference match the
-  stylesheets, modules and package manifest.
-- **Navigation patterns**, as page tests, as each is built.
-- **Visual review:** screenshots of the examples across appearances, widths,
-  contrast, forced colors, right-to-left and text size with each pull request.
-  They render without Apple's fonts, so device checks are the authority on the
-  real look.
 
 ## Known limits
 
