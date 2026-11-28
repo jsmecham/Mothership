@@ -395,7 +395,7 @@
      text wrapping beside the control and never beneath it. A segment of a
      segmented control lays itself out. */
   :where(label):has(> input:is([type='checkbox']:not([switch]), [type='radio'])):where(
-      :not(.list > * > *, .segmented > *)
+      :not(.list > * > *, .segmented-control > *)
     ) {
     display: inline-flex;
     align-items: start;
@@ -570,19 +570,19 @@
      filled track and the chosen segment a raised surface on it. Segments share
      the width equally. */
 
-  :where(.segmented) {
+  :where(.segmented-control) {
     /* The surface of the chosen segment, which a toolbar draws its own way. */
-    --segmented-surface: light-dark(var(--background-elevated), var(--gray-2));
-    --segmented-shadow: 0 1px 4px var(--shadow-color);
+    --segmented-control-surface: light-dark(var(--background-elevated), var(--gray-2));
+    --segmented-control-shadow: 0 1px 4px var(--shadow-color);
     /* The room between the track's edge and the chosen segment. */
-    --segmented-inset: 2px;
+    --segmented-control-inset: 2px;
 
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     min-inline-size: 0;
     margin: 0;
-    padding: var(--segmented-inset);
+    padding: var(--segmented-control-inset);
     border: 0;
     border-radius: var(--control-radius);
     /* An edge that shows only where a boundary must be seen. */
@@ -605,7 +605,7 @@
       justify-content: center;
       position: relative;
       min-block-size: calc(
-        max(var(--control-height), var(--target-size)) - 2 * var(--segmented-inset)
+        max(var(--control-height), var(--target-size)) - 2 * var(--segmented-control-inset)
       );
       padding: var(--space-1) var(--space-2);
       border-radius: var(--control-radius);
@@ -625,8 +625,8 @@
     }
 
     & > :where(label):has(:checked) {
-      background: var(--segmented-surface);
-      box-shadow: var(--segmented-shadow);
+      background: var(--segmented-control-surface);
+      box-shadow: var(--segmented-control-shadow);
 
       @media (forced-colors: active) {
         background: SelectedItem;
@@ -638,19 +638,19 @@
     /* Where an element can be placed by another's position, the raised surface
        is one shape that follows the chosen segment, so it slides from the last
        choice to the next. Elsewhere each segment raises itself, as above. */
-    @supports (anchor-scope: --segmented-choice) {
+    @supports (anchor-scope: --segmented-control-choice) {
       @media not (forced-colors: active) {
-        anchor-scope: --segmented-choice;
+        anchor-scope: --segmented-control-choice;
         position: relative;
 
         &::before {
           content: '';
           position: absolute;
-          position-anchor: --segmented-choice;
+          position-anchor: --segmented-control-choice;
           inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
           border-radius: var(--control-radius);
-          background: var(--segmented-surface);
-          box-shadow: var(--segmented-shadow);
+          background: var(--segmented-control-surface);
+          box-shadow: var(--segmented-control-shadow);
           transition: inset var(--duration) var(--ease);
         }
 
@@ -659,7 +659,7 @@
         }
 
         & > :where(label):has(:checked) {
-          anchor-name: --segmented-choice;
+          anchor-name: --segmented-control-choice;
           background: none;
           box-shadow: none;
         }

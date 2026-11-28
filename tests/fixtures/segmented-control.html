@@ -10,28 +10,28 @@
   <body class="grouped">
     <header class="toolbar">
       <button aria-label="Close">Close</button>
-      <div class="segmented" id="in-toolbar" role="radiogroup" aria-label="Kind">
+      <div class="segmented-control" id="in-toolbar" role="radiogroup" aria-label="Kind">
         <label><input type="radio" name="kind" checked /> Event</label>
         <label><input type="radio" name="kind" /> Reminder</label>
       </div>
       <button class="primary">Add</button>
     </header>
     <main class="stack">
-      <div class="segmented" id="priority" role="radiogroup" aria-label="Priority">
+      <div class="segmented-control" id="priority" role="radiogroup" aria-label="Priority">
         <label id="none"><input type="radio" name="priority" value="0" checked /> None</label>
         <label id="low"><input type="radio" name="priority" value="1" /> Low</label>
         <label id="medium"><input type="radio" name="priority" value="2" /> Medium</label>
         <label id="high"><input type="radio" name="priority" value="3" /> High</label>
       </div>
 
-      <fieldset class="segmented small" id="range">
+      <fieldset class="segmented-control small" id="range">
         <legend class="visually-hidden">Range</legend>
         <label><input type="radio" name="range" checked /> Day</label>
         <label><input type="radio" name="range" /> Week</label>
         <label><input type="radio" name="range" disabled /> Month</label>
       </fieldset>
 
-      <div class="segmented extra-large" role="radiogroup" aria-label="Sort">
+      <div class="segmented-control extra-large" role="radiogroup" aria-label="Sort">
         <label id="tall"><input type="radio" name="sort" checked /> Date</label>
         <label><input type="radio" name="sort" /> Title</label>
       </div>
