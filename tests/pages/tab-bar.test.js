@@ -11,15 +11,21 @@ beforeAll(async () => {
 afterAll(() => pages.stop());
 
 describe('a tab bar', () => {
-  it('sets the section a person is in into its glass, in the accent', async () => {
+  it('sets the section a person is in into its glass, in the accent as text', async () => {
     const { page, problems } = await pages.open('tab-bar');
-    const accent = await style(page, '#add', 'background-color');
-    expect(await style(page, '#scheduled', 'color')).toBe(accent);
+    // The color a link takes, which is the accent made to be read.
+    const link = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('a'));
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    });
+    expect(await style(page, '#scheduled', 'color')).toBe(link);
     expect(await style(page, '#scheduled', 'background-color')).not.toBe('rgba(0, 0, 0, 0)');
-    expect(await style(page, '#today', 'color')).not.toBe(accent);
+    expect(await style(page, '#today', 'color')).not.toBe(link);
     expect(await style(page, '#today', 'background-color')).toBe('rgba(0, 0, 0, 0)');
     // A symbol takes the color of its tab.
-    expect(await style(page, '#scheduled svg', 'fill')).toBe(accent);
+    expect(await style(page, '#scheduled svg', 'fill')).toBe(link);
     expect(problems).toEqual([]);
   });
 

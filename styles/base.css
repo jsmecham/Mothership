@@ -200,10 +200,21 @@
     font-size: 0.9em;
   }
 
+  /* A link among words is underlined, so it is told from them by more than its
+     color. A link that stands alone, as a row or a tab does, is not. */
+  :where(p, li, dd, dt, figcaption, blockquote, td) > :where(a) {
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+  }
+
   :where(code, kbd, samp) {
     padding: 0.1em 0.35em;
     border-radius: var(--radius-small);
     background: var(--fill-secondary);
+    /* On its own surface it is read in the color of text, whatever the color of
+       the words around it. */
+    color: var(--label);
   }
 
   :where(kbd) {

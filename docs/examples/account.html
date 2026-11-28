@@ -59,7 +59,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code>account/
+        <pre tabindex="0"><code>account/
   sign-in.html  the way in
   create.html   a new account
   index.html    the account</code></pre>
@@ -89,7 +89,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code id="account-sign-in">&lt;header class="toolbar"&gt;
+        <pre tabindex="0"><code id="account-sign-in">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
   &lt;span class="title"&gt;Sign In&lt;/span&gt;
 &lt;/header&gt;
@@ -151,7 +151,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code id="account-markup">&lt;header class="toolbar"&gt;
+        <pre tabindex="0"><code id="account-markup">&lt;header class="toolbar"&gt;
   &lt;a class="button back" href="../index.html"&gt;Examples&lt;/a&gt;
   &lt;span class="title"&gt;Account&lt;/span&gt;
 &lt;/header&gt;
@@ -214,7 +214,9 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre><code id="account-javascript">// The Account example's own JavaScript. It stands in for the server an account
+        <pre
+          tabindex="0"
+        ><code id="account-javascript">// The Account example's own JavaScript. It stands in for the server an account
 // needs: it takes what the forms send, keeps the account that is signed in for
 // as long as the tab is open, and forgets it on the way out. The library does
 // the rest.

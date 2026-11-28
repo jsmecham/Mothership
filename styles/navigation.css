@@ -511,10 +511,11 @@
       block-size: min(1.5rem, 33px);
     }
 
-    /* The section a person is in is set into the glass, in the accent. */
+    /* The section a person is in is set into the glass, in the accent as text:
+       the link color, lightened in the dark appearance to stand on the fill. */
     & > :where(a[aria-current]:not([aria-current='false'])) {
       background: var(--fill);
-      color: var(--accent);
+      color: light-dark(var(--link), color-mix(in srgb, var(--link) 40%, white));
 
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
