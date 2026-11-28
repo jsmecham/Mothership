@@ -217,9 +217,9 @@ Each stage is one pull request and carries a short device checklist (iPhone, iPa
 and Mac, including VoiceOver). Its look is reviewed on real devices as it is
 built, and the review repeats until the direction is agreed.
 
-1. **Complete the examples and prepare the first release.** Every public name is
-   reviewed as a set before the first version is tagged, because names are what a
-   later change would break.
+1. **Prepare the first release.** The public names are settled, since names are
+   what a later change would break; what remains in the table above is built, and
+   the first version is tagged.
 
 The first release is ready when the five examples pass every check and the device
 checklist on iPhone, iPad and Mac.
