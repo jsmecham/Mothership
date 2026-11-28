@@ -34,6 +34,10 @@ describe('checkMessage', () => {
       `feat(tokens): rename the accent token${body}\n\nBREAKING CHANGE: --tint is gone.`,
       'needs "!" in the subject',
     ],
+    [
+      `feat(sheet): add the sheet${body}\n\nClaude-Session: https://example.com/session_1`,
+      'must not link to the session',
+    ],
   ])('rejects %j', (message, problem) => {
     expect(checkMessage(message).join('\n')).toContain(problem);
   });
