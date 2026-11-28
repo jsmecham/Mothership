@@ -90,6 +90,46 @@ describe('the environment', () => {
     }
   });
 
+  it.each(['light', 'dark'])(
+    'strengthens every system color under increased contrast in the %s appearance',
+    async (scheme) => {
+      const colorScheme = /** @type {'light' | 'dark'} */ (scheme);
+      const usual = await pages.open('tokens', { ...desktop, colorScheme });
+      const more = await pages.open('tokens', { ...desktop, colorScheme, contrast: 'more' });
+      expect(await more.page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)).toBe(
+        true,
+      );
+      const ground = await resolve(more.page, '#default', 'var(--background)');
+      for (const name of [
+        'red',
+        'orange',
+        'yellow',
+        'green',
+        'mint',
+        'teal',
+        'cyan',
+        'blue',
+        'indigo',
+        'purple',
+        'pink',
+        'brown',
+        'gray',
+      ]) {
+        const before = await resolve(usual.page, '#default', `var(--${name})`);
+        const after = await resolve(more.page, '#default', `var(--${name})`);
+        // Stronger than it was, and enough for a shape to be seen on the page.
+        expect(contrast(after, ground), name).toBeGreaterThan(contrast(before, ground));
+        expect(contrast(after, ground), name).toBeGreaterThanOrEqual(3);
+      }
+      // The lighter grays are surfaces, and move toward the text with the rest.
+      for (const name of ['gray-2', 'gray-3', 'gray-4', 'gray-5', 'gray-6']) {
+        const before = await resolve(usual.page, '#default', `var(--${name})`);
+        const after = await resolve(more.page, '#default', `var(--${name})`);
+        expect(contrast(after, ground), name).toBeGreaterThan(contrast(before, ground));
+      }
+    },
+  );
+
   it('holds a subtree in one appearance, and the nearest appearance wins', async () => {
     const { page } = await pages.open('tokens', { ...desktop, colorScheme: 'light' });
     expect(await resolve(page, '#dark', 'var(--label)')).toBe('rgb(245, 245, 247)');

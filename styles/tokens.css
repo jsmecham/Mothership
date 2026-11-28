@@ -303,7 +303,25 @@
       --material-thick: var(--background-elevated);
       --material-backdrop: none;
       --link: light-dark(#004a94, #6cb4ff);
+      /* System colors under increased contrast: the HIG's specifications. */
+      --red: light-dark(rgb(233 21 45), rgb(255 97 101));
+      --orange: light-dark(rgb(197 83 0), rgb(255 160 86));
+      --yellow: light-dark(rgb(161 106 0), rgb(254 223 67));
       --green: light-dark(rgb(0 137 50), rgb(74 217 104));
+      --mint: light-dark(rgb(0 133 117), rgb(84 223 203));
+      --teal: light-dark(rgb(0 129 152), rgb(59 221 236));
+      --cyan: light-dark(rgb(0 126 174), rgb(109 217 255));
+      --blue: light-dark(rgb(30 110 244), rgb(92 184 255));
+      --indigo: light-dark(rgb(86 74 222), rgb(167 170 255));
+      --purple: light-dark(rgb(176 47 194), rgb(234 141 255));
+      --pink: light-dark(rgb(231 18 77), rgb(255 138 196));
+      --brown: light-dark(rgb(149 109 81), rgb(219 166 121));
+      --gray: light-dark(rgb(108 108 112), rgb(174 174 178));
+      --gray-2: light-dark(rgb(142 142 147), rgb(124 124 128));
+      --gray-3: light-dark(rgb(174 174 178), rgb(84 84 86));
+      --gray-4: light-dark(rgb(188 188 192), rgb(68 68 70));
+      --gray-5: light-dark(rgb(216 216 220), rgb(54 54 56));
+      --gray-6: light-dark(rgb(235 235 240), rgb(36 36 38));
     }
 
     @media (prefers-reduced-transparency: reduce) {
