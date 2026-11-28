@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Sheets, popovers, action sheets, alerts and page controls: content presented over the page, and an ordered few pages to swipe between."
+      content="Action sheets, alerts, page controls, popovers and sheets: content presented over the page, and an ordered few pages to swipe between."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,118 +32,21 @@
       <section class="stack">
         <h1>Presentation</h1>
         <p class="secondary">
-          Sheets, popovers, action sheets, alerts and page controls: content presented over the
+          Action sheets, alerts, page controls, popovers and sheets: content presented over the
           page, and an ordered few pages to swipe between.
         </p>
       </section>
 
-      <section class="stack" id="sheets">
-        <h2>Sheets</h2>
-        <p>
-          A sheet is a dialog. It opens from a button without JavaScript, rises from the bottom edge
-          on a phone, and sits in the center on a larger screen.
-        </p>
-        <div class="row">
-          <button commandfor="new-reminder" command="show-modal">New Reminder…</button>
-          <button commandfor="lists" command="show-modal">Move to a List…</button>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre><code>&lt;button commandfor="new-reminder" command="show-modal"&gt;New Reminder…&lt;/button&gt;
-
-&lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
-  &lt;header class="toolbar"&gt;
-    &lt;button commandfor="new-reminder" command="request-close"&gt;Cancel&lt;/button&gt;
-    &lt;h2 id="new-reminder-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
-    &lt;button class="primary" form="new-reminder-form"&gt;Add&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;form method="dialog" id="new-reminder-form"&gt;…&lt;/form&gt;
-&lt;/dialog&gt;</code></pre>
-        <ul>
-          <li>
-            Cancel sits on the leading side and the confirming action on the trailing side; the
-            confirming action submits the sheet's form and answers Return.
-          </li>
-          <li>
-            A sheet leaves by swipe, by Escape, or by a tap outside. A page that prevents the
-            dialog's <code>cancel</code> event keeps it open, which is where to ask before
-            discarding changes.
-          </li>
-          <li>
-            Add <code>data-detent="medium"</code> and a grabber button for a sheet that opens at
-            half height and resizes. The grabber appears only on a sheet that can resize.
-          </li>
-          <li>A sheet's content scrolls in place; only its handle resizes it.</li>
-          <li>
-            Opening a sheet focuses its title, so no control is ringed and no keyboard rises until
-            one is chosen.
-          </li>
+      <nav class="stack contents" aria-label="On this page">
+        <p class="list-header">On this page</p>
+        <ul class="list">
+          <li><a href="#action-sheets">Action sheets</a></li>
+          <li><a href="#alerts">Alerts</a></li>
+          <li><a href="#page-controls">Page controls</a></li>
+          <li><a href="#popovers">Popovers</a></li>
+          <li><a href="#sheets">Sheets</a></li>
         </ul>
-        <p class="list-footer">
-          Guided by the Human Interface Guidelines on
-          <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
-        </p>
-      </section>
-
-      <section class="stack" id="popovers">
-        <h2>Popovers</h2>
-        <p>
-          A popover holds something a control lets a person look at or change without leaving the
-          page: a few settings, or the detail of one thing. It opens beside its button in a wide
-          window and is a sheet at the bottom edge of a narrow one, without JavaScript.
-        </p>
-        <div class="row">
-          <button popovertarget="list-details">List Details</button>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre><code>&lt;button popovertarget="list-details"&gt;List Details&lt;/button&gt;
-
-&lt;div class="popover stack" id="list-details" popover aria-labelledby="list-details-title"&gt;
-  &lt;h2 id="list-details-title"&gt;List Details&lt;/h2&gt;
-  &lt;ul class="list"&gt;
-    &lt;li&gt;
-      &lt;label&gt;Show Completed &lt;input type="checkbox" switch checked /&gt;&lt;/label&gt;
-    &lt;/li&gt;
-    &lt;li&gt;
-      &lt;label&gt;Sort by Due Date &lt;input type="checkbox" switch /&gt;&lt;/label&gt;
-    &lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
-        <ul>
-          <li>
-            Use a popover for a small amount of content that a person glances at or sets and then
-            leaves. For a task with steps, or one that must be finished or cancelled, use a
-            <a href="#sheets">sheet</a>.
-          </li>
-          <li>
-            The page beside it stays in reach in a wide window, and Escape, or a tap outside the
-            popover, puts it away. It needs no Close button, and what a person changes in it takes
-            effect at once.
-          </li>
-          <li>
-            Anything goes inside it. A <code>stack</code> spaces its content, and a list within it
-            rests on a surface of its own.
-          </li>
-          <li>
-            Keep it short enough to need no scrolling, and never open one popover from another.
-          </li>
-          <li>
-            For a list of commands, use a
-            <a href="menus-and-actions.html#menus">menu</a>.
-          </li>
-        </ul>
-        <p class="list-footer">
-          Guided by the Human Interface Guidelines on
-          <a href="https://developer.apple.com/design/human-interface-guidelines/popovers"
-            >popovers</a
-          >.
-        </p>
-      </section>
+      </nav>
 
       <section class="stack" id="action-sheets">
         <h2>Action sheets</h2>
@@ -342,6 +245,114 @@
         </p>
       </section>
 
+      <section class="stack" id="popovers">
+        <h2>Popovers</h2>
+        <p>
+          A popover holds something a control lets a person look at or change without leaving the
+          page: a few settings, or the detail of one thing. It opens beside its button in a wide
+          window and is a sheet at the bottom edge of a narrow one, without JavaScript.
+        </p>
+        <div class="row">
+          <button popovertarget="list-details">List Details</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button popovertarget="list-details"&gt;List Details&lt;/button&gt;
+
+&lt;div class="popover stack" id="list-details" popover aria-labelledby="list-details-title"&gt;
+  &lt;h2 id="list-details-title"&gt;List Details&lt;/h2&gt;
+  &lt;ul class="list"&gt;
+    &lt;li&gt;
+      &lt;label&gt;Show Completed &lt;input type="checkbox" switch role="switch" checked /&gt;&lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;Sort by Due Date &lt;input type="checkbox" switch role="switch" /&gt;&lt;/label&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Use a popover for a small amount of content that a person glances at or sets and then
+            leaves. For a task with steps, or one that must be finished or cancelled, use a
+            <a href="#sheets">sheet</a>.
+          </li>
+          <li>
+            The page beside it stays in reach in a wide window, and Escape, or a tap outside the
+            popover, puts it away. It needs no Close button, and what a person changes in it takes
+            effect at once.
+          </li>
+          <li>
+            Anything goes inside it. A <code>stack</code> spaces its content, and a list within it
+            rests on a surface of its own.
+          </li>
+          <li>
+            Keep it short enough to need no scrolling, and never open one popover from another.
+          </li>
+          <li>
+            For a list of commands, use a
+            <a href="menus-and-actions.html#menus">menu</a>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/popovers"
+            >popovers</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="sheets">
+        <h2>Sheets</h2>
+        <p>
+          A sheet is a dialog. It opens from a button without JavaScript, rises from the bottom edge
+          on a phone, and sits in the center on a larger screen.
+        </p>
+        <div class="row">
+          <button commandfor="new-reminder" command="show-modal">New Reminder…</button>
+          <button commandfor="lists" command="show-modal">Move to a List…</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre><code>&lt;button commandfor="new-reminder" command="show-modal"&gt;New Reminder…&lt;/button&gt;
+
+&lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
+  &lt;header class="toolbar"&gt;
+    &lt;button commandfor="new-reminder" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;h2 id="new-reminder-title" tabindex="-1" autofocus&gt;New Reminder&lt;/h2&gt;
+    &lt;button class="primary" form="new-reminder-form"&gt;Add&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;form method="dialog" id="new-reminder-form"&gt;…&lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        <ul>
+          <li>
+            Cancel sits on the leading side and the confirming action on the trailing side; the
+            confirming action submits the sheet's form and answers Return.
+          </li>
+          <li>
+            A sheet leaves by swipe, by Escape, or by a tap outside. A page that prevents the
+            dialog's <code>cancel</code> event keeps it open, which is where to ask before
+            discarding changes.
+          </li>
+          <li>
+            Add <code>data-detent="medium"</code> and a grabber button for a sheet that opens at
+            half height and resizes. The grabber appears only on a sheet that can resize.
+          </li>
+          <li>A sheet's content scrolls in place; only its handle resizes it.</li>
+          <li>
+            Opening a sheet focuses its title, so no control is ringed and no keyboard rises until
+            one is chosen.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/sheets">sheets</a>.
+        </p>
+      </section>
+
       <nav class="pager" aria-label="Previous and next">
         <a class="previous" href="navigation-and-search.html" rel="prev">
           <small class="secondary">Previous</small>
@@ -478,10 +489,10 @@
       <h2 id="list-details-title">List Details</h2>
       <ul class="list">
         <li>
-          <label>Show Completed <input type="checkbox" switch checked /></label>
+          <label>Show Completed <input type="checkbox" switch role="switch" checked /></label>
         </li>
         <li>
-          <label>Sort by Due Date <input type="checkbox" switch /></label>
+          <label>Sort by Due Date <input type="checkbox" switch role="switch" /></label>
         </li>
       </ul>
     </div>
