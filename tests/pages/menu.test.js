@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, forced, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -142,6 +142,18 @@ describe('a menu', () => {
     expect(dots.content).toBe('""');
     expect(dots.shadows).toBeGreaterThanOrEqual(2);
     expect((await box(page, '#open')).width).toBeGreaterThanOrEqual(44);
+  });
+
+  it('is set off by an edge under forced colors, its commands unboxed and its dots drawn', async () => {
+    const { page } = await pages.open('menu', { ...forced, reducedMotion: 'reduce' });
+    const dots = await page
+      .locator('#open')
+      .evaluate((button) => getComputedStyle(button, '::before').forcedColorAdjust);
+    expect(dots).toBe('none');
+    expect(await style(page, '#open', 'border-top-style')).toBe('solid');
+    await page.locator('#open').click();
+    expect(await style(page, '#actions', 'border-top-style')).toBe('solid');
+    expect(await style(page, '#find', 'border-top-style')).toBe('none');
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

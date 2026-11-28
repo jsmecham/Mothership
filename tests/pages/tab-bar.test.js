@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, desktop, forced, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -163,6 +163,13 @@ describe('a tab bar', () => {
     const { page } = await pages.open('tab-bar', desktop);
     await page.keyboard.press('Tab');
     expect(await style(page, '#today', 'outline-style')).toBe('solid');
+  });
+
+  it('is set off from the page by an edge under forced colors, where glass is not drawn', async () => {
+    const { page } = await pages.open('tab-bar', forced);
+    expect(await style(page, '#tabs', 'outline-style')).toBe('solid');
+    expect(await style(page, '#scheduled', 'outline-style')).toBe('solid');
+    expect(await style(page, '#today', 'outline-style')).toBe('none');
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

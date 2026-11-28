@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, desktop, forced, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -127,6 +127,24 @@ describe('a button', () => {
     expect(await style(page, '#unstyled', 'border-top-left-radius')).not.toBe(
       await style(page, '#regular', 'border-top-left-radius'),
     );
+  });
+
+  it('keeps an edge under forced colors, where a fill is not drawn, and fills the key action', async () => {
+    const { page, problems } = await pages.open('button', forced);
+    expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(true);
+    expect(await style(page, '#link', 'border-top-style')).toBe('solid');
+    expect(await style(page, '#link', 'border-top-width')).toBe('1px');
+    // The key action says its colors are its own, and they are a person's chosen pair.
+    expect(await style(page, '#default', 'forced-color-adjust')).toBe('none');
+    expect(await style(page, '#default', 'background-color')).not.toBe(
+      await style(page, '#link', 'background-color'),
+    );
+    // The spokes of a busy button are a gradient, drawn only on those terms.
+    const spokes = await page
+      .locator('#busy')
+      .evaluate((button) => getComputedStyle(button, '::before').forcedColorAdjust);
+    expect(spokes).toBe('none');
+    expect(problems).toEqual([]);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

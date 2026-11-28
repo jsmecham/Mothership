@@ -56,8 +56,8 @@ browser loads and everything the package publishes.
 
 - The standard text-scale opt-in, so engines other than Safari on iPhone and iPad
   follow the system text size.
-- Forced colors mapped to system color keywords throughout; checkboxes, radios
-  and the switch already fall back to native rendering.
+- Forced colors on the docs site's own pieces, such as the overview's scenes and
+  the color swatches; the library's components are done.
 - Continuous corners where an engine supports them.
 
 ### Docs

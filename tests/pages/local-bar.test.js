@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, desktop, forced, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -56,6 +56,20 @@ describe('a local bar', () => {
     await page.locator('#overview').focus();
     await page.keyboard.press('Tab');
     expect(await style(page, '#here', 'outline-style')).toBe('solid');
+  });
+
+  it('draws only the line beneath the page a person is on under forced colors', async () => {
+    const { page } = await pages.open('local-bar', forced);
+    const canvas = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.setProperty('color', 'Canvas');
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    });
+    expect(await style(page, '#overview', 'border-bottom-color')).toBe(canvas);
+    expect(await style(page, '#here', 'border-bottom-color')).not.toBe(canvas);
+    expect(await style(page, '#here', 'border-top-color')).toBe(canvas);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

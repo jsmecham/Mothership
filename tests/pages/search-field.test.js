@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages, style } from '#support/pages.js';
+import { box, forced, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -61,6 +61,15 @@ describe('a search field', () => {
   it('never sets its text below 16px', async () => {
     const { page } = await pages.open('search-field');
     expect(parseFloat(await style(page, '#search', 'font-size'))).toBeGreaterThanOrEqual(16);
+  });
+
+  it('keeps its magnifying glass under forced colors, in the colors of a field', async () => {
+    const { page } = await pages.open('search-field', forced);
+    expect(await style(page, '#search', 'forced-color-adjust')).toBe('none');
+    expect(await style(page, '#search', 'background-image')).not.toBe('none');
+    // A field that draws nothing of its own is left to the browser.
+    expect(await style(page, '#text', 'forced-color-adjust')).toBe('auto');
+    expect(await style(page, '#search', 'color')).toBe(await style(page, '#text', 'color'));
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
