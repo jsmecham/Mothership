@@ -168,6 +168,12 @@
         --icon-size: 1.4em;
 
         color: var(--accent);
+
+        /* An icon keeps the color it is given under forced colors, so it is
+           given the color of the row's text. */
+        @media (forced-colors: active) {
+          color: inherit;
+        }
       }
 
       & > :where(input, select, button, progress, meter, .badge):where(:last-child) {

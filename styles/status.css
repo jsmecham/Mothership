@@ -29,8 +29,18 @@
       background: var(--accent);
     }
 
+    /* Under forced colors the track is an outline, and the work done is filled
+       with the color a person has chosen for what is selected. */
     @media (forced-colors: active) {
-      appearance: auto;
+      border: 1px solid CanvasText;
+
+      &::-webkit-progress-value {
+        background: Highlight;
+      }
+
+      &::-moz-progress-bar {
+        background: Highlight;
+      }
     }
   }
 
@@ -71,12 +81,11 @@
       background: none;
     }
 
+    /* A gradient is not drawn under forced colors unless its element says its
+       colors are its own. */
     @media (forced-colors: active) {
-      appearance: auto;
-      inline-size: 5rem;
-      -webkit-mask: none;
-      mask: none;
-      animation: none;
+      color: CanvasText;
+      forced-color-adjust: none;
     }
   }
 

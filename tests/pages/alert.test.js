@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, forced, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -97,6 +97,15 @@ describe('an alert', () => {
     expect(field.top).toBeGreaterThanOrEqual(title.bottom);
     expect(field.bottom).toBeLessThanOrEqual(save.top);
     expect(await page.evaluate(() => document.activeElement?.id)).toBe('name');
+  });
+
+  it('is set off from the page by an edge under forced colors, where it has no shadow', async () => {
+    const { page } = await pages.open('alert', forced);
+    await page.locator('#open').click();
+    await expect.poll(() => style(page, '#delete', 'display')).not.toBe('none');
+    expect(await style(page, '#delete', 'border-top-style')).toBe('solid');
+    expect(await style(page, '#delete', 'border-top-width')).toBe('1px');
+    expect(await style(page, '#cancel', 'border-top-style')).toBe('solid');
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

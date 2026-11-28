@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { apart, box, colorAt, overflowing, startPages, style } from '#support/pages.js';
+import { apart, box, colorAt, forced, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -67,6 +67,15 @@ describe('a progress indicator', () => {
     expect(await style(reduced.page, '#activity', 'animation-name')).toBe(
       'progress-indicator-turn',
     );
+  });
+
+  it('draws its track as an edge and its spokes in the color of text under forced colors', async () => {
+    const { page } = await pages.open('progress-indicator', forced);
+    expect(await style(page, '#bar', 'border-top-style')).toBe('solid');
+    expect(await style(page, '#bar', 'border-top-width')).toBe('1px');
+    expect(await style(page, '#activity', 'forced-color-adjust')).toBe('none');
+    expect(await style(page, '#activity', 'color')).toBe(await style(page, 'body', 'color'));
+    expect(await style(page, '#activity', 'animation-name')).not.toBe('none');
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

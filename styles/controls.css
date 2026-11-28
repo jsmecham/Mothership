@@ -44,12 +44,33 @@
       opacity: 0.42;
       pointer-events: none;
     }
+
+    /* Under forced colors a fill is not drawn, so a button is told from the
+       words around it by its edge. */
+    @media (forced-colors: active) {
+      border: 1px solid ButtonBorder;
+
+      &:where(:disabled, [aria-disabled='true']) {
+        border-color: GrayText;
+        color: GrayText;
+        opacity: 1;
+      }
+    }
   }
 
   :where(button, .button):where(.prominent) {
     background: var(--accent);
     color: var(--accent-label);
     font-weight: 600;
+
+    /* The key action keeps a fill, in the colors a person has chosen for what
+       is selected. */
+    @media (forced-colors: active) {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
 
     @media (hover: hover) {
       &:hover {
@@ -103,6 +124,11 @@
   :where(button, .button):where(.prominent.destructive) {
     background: var(--destructive);
     color: #fff;
+
+    @media (forced-colors: active) {
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 
   /* A button that holds a state says so with `aria-pressed`. Pressed, it is
@@ -152,6 +178,13 @@
         radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
       mask-composite: intersect;
       animation: activity-indicator-turn 0.8s steps(8) infinite;
+
+      /* A gradient is not drawn under forced colors unless its element says
+         its colors are its own. */
+      @media (forced-colors: active) {
+        background: conic-gradient(transparent 12%, ButtonText);
+        forced-color-adjust: none;
+      }
     }
   }
 
@@ -330,6 +363,10 @@
               center / 0.6rem 0.6rem no-repeat,
             linear-gradient(to top left, transparent 44%, ButtonText 44% 56%, transparent 56%)
               center / 0.6rem 0.6rem no-repeat;
+
+          border: 0;
+          /* A gradient is drawn only where an element says its colors are its own. */
+          forced-color-adjust: none;
         }
       }
     }
@@ -386,8 +423,19 @@
         right calc(var(--glyph-inset) + 0.6em) top calc(50% + 0.42em);
     }
 
+    /* The glass is a gradient, which is drawn under forced colors only where an
+       element says its colors are its own, so the field names each of them. */
     @media (forced-colors: active) {
       --glyph: FieldText;
+
+      border-color: FieldText;
+      background-color: Field;
+      color: FieldText;
+      forced-color-adjust: none;
+
+      &::placeholder {
+        color: GrayText;
+      }
     }
   }
 

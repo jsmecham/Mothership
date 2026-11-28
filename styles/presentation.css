@@ -357,6 +357,7 @@
       min-block-size: 44px;
       padding-block: var(--space-2);
       padding-inline: var(--space-5);
+      border: 0;
       border-radius: 0;
       background: none;
       box-shadow: none;
@@ -444,6 +445,16 @@
       box-shadow:
         -0.5em 0 0 currentColor,
         0.5em 0 0 currentColor;
+
+      /* A shadow is not drawn under forced colors unless its element says its
+         colors are its own. */
+      @media (forced-colors: active) {
+        background: ButtonText;
+        box-shadow:
+          -0.5em 0 0 ButtonText,
+          0.5em 0 0 ButtonText;
+        forced-color-adjust: none;
+      }
     }
   }
 
@@ -699,6 +710,15 @@
       @media (forced-colors: active) {
         background: CanvasText;
       }
+    }
+  }
+
+  /* Under forced colors a panel has no shadow and no surface of its own, so an
+     edge sets it off from the page beneath. It is the last rule here, after
+     each panel's own. */
+  @media (forced-colors: active) {
+    :where(dialog.sheet, dialog.alert, .action-sheet, .menu, .popover) {
+      border: 1px solid CanvasText;
     }
   }
 }

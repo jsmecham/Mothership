@@ -137,7 +137,8 @@ is not installed globally. It never touches what ships.
   the copy button, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
-  sizes. Every docs page found on disk is checked: it loads cleanly,
+  sizes. Where a component draws something a person's own colors would lose, its test
+  holds it under forced colors. Every docs page found on disk is checked: it loads cleanly,
   fits from 320 to 1680 points wide and at the largest text size, links only to pages
   that exist, marks one place in the site's navigation as current, and passes axe, the accessibility checker, in the light and the dark appearance. A code sample is seen to be colored by its language, left as written, and legible in both appearances. In a wide
   window a page's contents sit beside its column and the overview's playground beside

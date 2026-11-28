@@ -177,6 +177,15 @@
       background: var(--accent);
       color: var(--accent-label);
 
+      /* The key action keeps a fill under forced colors, in the colors a person
+         has chosen for what is selected. */
+      @media (forced-colors: active) {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+
       @media (hover: hover) {
         &:hover {
           background: color-mix(in srgb, var(--accent), white 8%);
@@ -427,6 +436,18 @@
       border-block-end-color: currentColor;
       color: var(--label);
     }
+
+    /* Under forced colors a transparent edge is drawn, so every edge but the
+       line beneath the page a person is on takes the color of the page. */
+    @media (forced-colors: active) {
+      & > :where(nav) :where(a) {
+        border-block-color: Canvas;
+      }
+
+      & > :where(nav) :where(a[aria-current]:not([aria-current='false'])) {
+        border-block-end-color: LinkText;
+      }
+    }
   }
 
   /* Tab bar. The way between an app's top-level sections: a row of links on one
@@ -459,6 +480,13 @@
       var(--shadow-glass);
     -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
+
+    /* Under forced colors glass has no surface or shadow, so an edge sets the
+       capsule off from the page. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
 
     /* A tab: a symbol beside its name. Its text stops growing well before the
        largest text sizes, and a name too long for its tab is cut short. */
@@ -579,6 +607,13 @@
   :where(.sidebar) {
     box-sizing: border-box;
     padding: var(--space-3);
+
+    /* Under forced colors glass has no surface or shadow, so an edge sets the
+       panel off from the page. */
+    @media (forced-colors: active) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
     /* Its text stops growing well before the largest text sizes. */
     font-size: min(var(--text-body-size), 1.375 * 17px);
     line-height: var(--text-body-line);
@@ -625,6 +660,12 @@
       inline-size: min(1.25rem, 28px);
       block-size: min(1.25rem, 28px);
       color: var(--accent);
+
+      /* An icon keeps the color it is given under forced colors, so it is
+         given the color of its link. */
+      @media (forced-colors: active) {
+        color: inherit;
+      }
     }
 
     /* The place a person is in stays marked, so they know where they are. */

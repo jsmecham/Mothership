@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages, style } from '#support/pages.js';
+import { box, forced, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -56,6 +56,11 @@ describe('an icon', () => {
     await page.locator('#sized').evaluate((part) => part.style.setProperty('--icon-size', '2rem'));
     const root = parseFloat(await style(page, 'html', 'font-size'));
     expect((await box(page, '#in-sized')).width).toBeCloseTo(2 * root, 0);
+  });
+
+  it('takes the color of its row under forced colors, not the accent', async () => {
+    const { page } = await pages.open('icon', forced);
+    expect(await style(page, '#in-row', 'fill')).toBe(await style(page, '#row-text', 'color'));
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
