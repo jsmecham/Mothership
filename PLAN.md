@@ -56,8 +56,6 @@ browser loads and everything the package publishes.
 
 - The standard text-scale opt-in, so engines other than Safari on iPhone and iPad
   follow the system text size.
-- The HIG's increased-contrast variants for every system color; only green has
-  one.
 - Forced colors mapped to system color keywords throughout; checkboxes, radios
   and the switch already fall back to native rendering.
 - Continuous corners where an engine supports them.
