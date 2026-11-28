@@ -280,7 +280,7 @@
 
   /* Numbers line up at the trailing edge, so their places can be compared, and
      a number stays on one line with its unit. */
-  :where(th, td):where(.number) {
+  :where(th, td):where(.numeric) {
     text-align: end;
     white-space: nowrap;
   }
