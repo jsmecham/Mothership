@@ -1,9 +1,13 @@
 {
   "name": "@jsmecham/mothership",
   "version": "0.0.0",
-  "private": true,
   "description": "A standards-oriented web component and design-system library.",
+  "homepage": "https://mothership.style/",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsmecham/Mothership.git"
+  },
   "files": [
     "mothership.css",
     "mothership.js",
@@ -27,6 +31,9 @@
     "./styles/*": "./styles/*",
     "./elements/*": "./elements/*",
     "./behaviors/*": "./behaviors/*"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "devDependencies": {
     "playwright": "1.63.0",

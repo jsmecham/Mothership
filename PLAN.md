@@ -186,9 +186,8 @@ not, and a page it presents rises from the bottom edge and goes back down.
 - ESM only. Subpath exports are the whole public surface; subpath imports serve the
   repository's own scripts and tests. The docs include an optional import-map
   snippet.
-- npm, with a committed lockfile and no dependencies.
-- A release publishes the SHA-256 digest of every shipped file, so a pinned copy
-  can be vendored and verified without a Node toolchain.
+- GitHub Packages to start, with a committed lockfile and no dependencies. The
+  public npm registry follows, which also puts the files on the public CDNs.
 
 ## What we build to start
 
