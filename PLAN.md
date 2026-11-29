@@ -62,6 +62,12 @@ everything a browser loads and everything the package publishes.
   the color swatches; the library's components are done.
 - Continuous corners where an engine supports them.
 
+### Components
+
+- An app shell under one app element as well as under the body. The tab bar,
+  sidebar and toolbar are laid out from the body's direct children, so an app
+  whose root is a custom element renders them beside itself rather than inside.
+
 ### Docs
 
 - The three ways of loading the library: the two entry files as they are, files
