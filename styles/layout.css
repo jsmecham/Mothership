@@ -81,6 +81,9 @@
       min-block-size: 50px;
       /* One line of body text makes a row exactly 50px tall. */
       padding: calc(var(--space-3) + 2px) var(--margin);
+      /* A label keeps its words whole beside a value; only a word too long for
+         the row breaks. */
+      overflow-wrap: break-word;
     }
 
     /* The separator starts at the text, not at the edge of the row. */
@@ -185,10 +188,20 @@
       inset-inline-start: calc(var(--margin) + 1.4em + var(--space-3));
     }
 
+    /* A value takes the room its label leaves and sets its words at the trailing
+       end, so its box holds still while the value changes, and a long one wraps
+       in that room. It is never narrower than its longest word, so beside a long
+       label the label wraps instead. In a row that is a link a value that does
+       not fit beside its label moves below it, whole. */
     & :where(.detail) {
+      flex: 1 1 0;
       margin-inline-start: auto;
       color: var(--label-secondary);
       text-align: end;
+    }
+
+    & > :where(*) > :where(a):only-child > :where(.detail) {
+      flex-basis: auto;
     }
   }
 
