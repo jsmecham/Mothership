@@ -475,6 +475,7 @@ describe('the Storage example', () => {
       'progress[value]',
       'progress:not([value])',
       '.badge',
+      '.status-label',
     ]) {
       expect(await page.locator(part).first().isVisible(), part).toBe(true);
     }

@@ -34,8 +34,9 @@
         <h1>Storage</h1>
         <p class="secondary">
           One page that reports on an account's storage: a notice, a gauge, a box, a table, a
-          progress bar, an activity indicator, a badge, an empty state and a copy button, among
-          lists, and a popover of options. It has no styles and no JavaScript of its own.
+          progress bar, an activity indicator, a badge, status labels, an empty state and a copy
+          button, among lists, and a popover of options. It has no styles and no JavaScript of its
+          own.
         </p>
         <div class="row">
           <a class="button prominent" href="storage/index.html">Open Storage</a>
@@ -145,13 +146,16 @@
         &lt;a href="#content"&gt;iPhone &lt;span class="badge"&gt;2&lt;/span&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="#content"&gt;iPad&lt;/a&gt;
+        &lt;a href="#content"&gt;iPad &lt;span class="status-label positive"&gt;&lt;svg aria-hidden="true"&gt;&lt;use href="../../../glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;Backed Up&lt;/span&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="#content"&gt;Mac&lt;/a&gt;
+        &lt;a href="#content"&gt;Mac &lt;span class="status-label"&gt;Paused&lt;/span&gt;&lt;/a&gt;
       &lt;/li&gt;
     &lt;/ul&gt;
-    &lt;p class="list-footer"&gt;A badge counts the backups a device has missed.&lt;/p&gt;
+    &lt;p class="list-footer"&gt;
+      A badge counts the backups a device has missed, and a status label says where each device
+      stands.
+    &lt;/p&gt;
   &lt;/section&gt;
 
   &lt;section class="stack"&gt;

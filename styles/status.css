@@ -207,6 +207,75 @@
     }
   }
 
+  /* Status label. A word that says what state a thing is in: a small capsule,
+     tinted by its tone. Neutral is gray; a positive state is green, one that
+     needs watching orange and one that needs a person's attention red, and
+     each leads with its glyph, placed in the label's markup. The words carry
+     the state, so the tones never rest on color alone; they meet the text
+     contrast gate on their own tint on every surface. */
+
+  :where(.status-label) {
+    --status-label-tone: var(--gray);
+    --status-label-ink: var(--label-secondary);
+
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.35em;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 1.5rem;
+    padding: 0.15em 0.6em;
+    /* A capsule on one line; words too long for the room wrap inside it. */
+    border-radius: max(0.75rem, 0.5lh + 0.15em);
+    vertical-align: middle;
+    background-color: color-mix(in srgb, var(--status-label-tone) 12%, transparent);
+    color: var(--status-label-ink);
+    font-size: var(--text-footnote-size);
+    font-weight: 600;
+    line-height: var(--text-footnote-line);
+    text-wrap: balance;
+
+    /* A glyph sits a little closer to the capsule's edge than the words do. */
+    & > :where(svg) {
+      flex: none;
+      inline-size: 1.15em;
+      block-size: 1.15em;
+      margin-inline-start: -0.25em;
+      fill: currentColor;
+    }
+
+    @media (prefers-contrast: more) {
+      border: 1px solid currentColor;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  :where(.status-label.positive) {
+    --status-label-tone: var(--green);
+    --status-label-ink: light-dark(color-mix(in srgb, rgb(0 137 50) 85%, black), rgb(74 217 104));
+  }
+
+  :where(.status-label.caution) {
+    --status-label-tone: var(--orange);
+    --status-label-ink: light-dark(color-mix(in srgb, rgb(197 83 0) 85%, black), rgb(255 160 86));
+  }
+
+  :where(.status-label.destructive) {
+    --status-label-tone: var(--red);
+    --status-label-ink: var(--destructive);
+  }
+
+  /* At the end of a list row it keeps the trailing edge, and leaves the row's
+     own words most of the room. */
+  :where(.list > *) :where(.status-label) {
+    max-inline-size: 60%;
+    margin-inline-start: auto;
+  }
+
   :where(.list > *) :where(.badge) {
     margin-inline-start: auto;
   }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Status label</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <h1>Status label</h1>
+      <p>
+        <span class="status-label" id="neutral">Paused</span>
+        <span class="status-label positive" id="positive"
+          ><svg aria-hidden="true"><use href="../../glyphs/check-circle.svg#glyph" /></svg
+          >Running</span
+        >
+        <span class="status-label caution" id="caution"
+          ><svg aria-hidden="true"><use href="../../glyphs/exclamation-circle.svg#glyph" /></svg
+          >Behind</span
+        >
+        <span class="status-label destructive" id="destructive"
+          ><svg aria-hidden="true"><use href="../../glyphs/xmark-circle.svg#glyph" /></svg
+          >Stopped</span
+        >
+      </p>
+      <ul class="list" id="rows">
+        <li id="row">
+          Backup
+          <span class="status-label positive" id="in-row"
+            ><svg aria-hidden="true"><use href="../../glyphs/check-circle.svg#glyph" /></svg>Up to
+            Date</span
+          >
+        </li>
+        <li>
+          Server
+          <span class="status-label destructive"
+            ><svg aria-hidden="true"><use href="../../glyphs/xmark-circle.svg#glyph" /></svg>Not
+            Responding to Requests From Any Device</span
+          >
+        </li>
+      </ul>
+      <div class="box" id="box">
+        <p>
+          <span class="status-label" id="on-box">Paused</span>
+          <span class="status-label positive"
+            ><svg aria-hidden="true"><use href="../../glyphs/check-circle.svg#glyph" /></svg
+            >Running</span
+          >
+          <span class="status-label caution"
+            ><svg aria-hidden="true"><use href="../../glyphs/exclamation-circle.svg#glyph" /></svg
+            >Behind</span
+          >
+          <span class="status-label destructive"
+            ><svg aria-hidden="true"><use href="../../glyphs/xmark-circle.svg#glyph" /></svg
+            >Stopped</span
+          >
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
