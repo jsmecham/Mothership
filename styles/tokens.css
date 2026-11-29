@@ -355,66 +355,67 @@
   }
 
   /* Accent. Each takes the HIG's increased-contrast variant of the color, which is
-     the one that carries a white label at 4.5:1, and a darker text color for the
-     light appearance so it reads on a grouped background too. */
+     the one that carries a white label at 4.5:1. As text it is darker in the
+     light appearance and lighter in the dark, so it reads at 4.5:1 on every
+     grouped level and on a button resting on each. */
   :where(.accent-red) {
     --accent: rgb(233 21 45);
-    --link: light-dark(color-mix(in srgb, rgb(233 21 45) 85%, black), rgb(255 66 69));
+    --link: light-dark(color-mix(in srgb, rgb(233 21 45) 85%, black), rgb(255 146 148));
   }
 
   :where(.accent-orange) {
     --accent: rgb(197 83 0);
-    --link: light-dark(color-mix(in srgb, rgb(197 83 0) 85%, black), rgb(255 146 48));
+    --link: light-dark(color-mix(in srgb, rgb(197 83 0) 85%, black), rgb(255 160 86));
   }
 
   :where(.accent-yellow) {
     --accent: rgb(161 106 0);
-    --link: light-dark(color-mix(in srgb, rgb(161 106 0) 85%, black), rgb(255 214 0));
+    --link: light-dark(color-mix(in srgb, rgb(161 106 0) 85%, black), rgb(254 223 67));
   }
 
   :where(.accent-green) {
     --accent: rgb(0 137 50);
-    --link: light-dark(color-mix(in srgb, rgb(0 137 50) 85%, black), rgb(48 209 88));
+    --link: light-dark(color-mix(in srgb, rgb(0 137 50) 85%, black), rgb(74 217 104));
   }
 
   :where(.accent-mint) {
     --accent: rgb(0 133 117);
-    --link: light-dark(color-mix(in srgb, rgb(0 133 117) 85%, black), rgb(0 218 195));
+    --link: light-dark(color-mix(in srgb, rgb(0 133 117) 85%, black), rgb(84 223 203));
   }
 
   :where(.accent-teal) {
     --accent: rgb(0 129 152);
-    --link: light-dark(color-mix(in srgb, rgb(0 129 152) 85%, black), rgb(0 210 224));
+    --link: light-dark(color-mix(in srgb, rgb(0 129 152) 85%, black), rgb(59 221 236));
   }
 
   :where(.accent-cyan) {
     --accent: rgb(0 126 174);
-    --link: light-dark(color-mix(in srgb, rgb(0 126 174) 85%, black), rgb(60 211 254));
+    --link: light-dark(color-mix(in srgb, rgb(0 126 174) 85%, black), rgb(109 217 255));
   }
 
   :where(.accent-blue) {
     --accent: rgb(30 110 244);
-    --link: light-dark(color-mix(in srgb, rgb(30 110 244) 85%, black), rgb(0 145 255));
+    --link: light-dark(color-mix(in srgb, rgb(30 110 244) 85%, black), rgb(92 184 255));
   }
 
   :where(.accent-indigo) {
     --accent: rgb(86 74 222);
-    --link: light-dark(rgb(86 74 222), rgb(109 124 255));
+    --link: light-dark(rgb(86 74 222), rgb(167 170 255));
   }
 
   :where(.accent-purple) {
     --accent: rgb(176 47 194);
-    --link: light-dark(rgb(176 47 194), rgb(219 52 242));
+    --link: light-dark(color-mix(in srgb, rgb(176 47 194) 85%, black), rgb(234 141 255));
   }
 
   :where(.accent-pink) {
     --accent: rgb(231 18 77);
-    --link: light-dark(color-mix(in srgb, rgb(231 18 77) 85%, black), rgb(255 55 95));
+    --link: light-dark(color-mix(in srgb, rgb(231 18 77) 85%, black), rgb(255 138 196));
   }
 
   :where(.accent-brown) {
     --accent: rgb(149 109 81);
-    --link: light-dark(color-mix(in srgb, rgb(149 109 81) 85%, black), rgb(183 138 102));
+    --link: light-dark(color-mix(in srgb, rgb(149 109 81) 85%, black), rgb(219 166 121));
   }
 
   :where([class*='accent-']) {
