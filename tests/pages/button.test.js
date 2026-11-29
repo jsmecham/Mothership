@@ -1,5 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, forced, overflowing, phone, startPages, style } from '#support/pages.js';
+import {
+  box,
+  desktop,
+  forced,
+  legibility,
+  overflowing,
+  phone,
+  startPages,
+  style,
+} from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -56,6 +65,28 @@ describe('a button', () => {
       await style(page, '#regular', 'color'),
     );
   });
+
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    "keeps a filled button's words legible at rest, under the pointer and pressed, %s with %s contrast",
+    async (scheme, contrast) => {
+      const { page } = await pages.open('button', { ...desktop, colorScheme: scheme, contrast });
+      for (const id of ['#default', '#outer', '#inner', '#prominent-destructive', '#pressed']) {
+        expect.soft(await legibility(page, id), `${id} at rest`).toBeGreaterThanOrEqual(4.5);
+        await page.locator(id).hover();
+        expect
+          .soft(await legibility(page, id), `${id} under the pointer`)
+          .toBeGreaterThanOrEqual(4.5);
+        await page.mouse.down();
+        expect.soft(await legibility(page, id), `${id} pressed`).toBeGreaterThanOrEqual(4.5);
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+    },
+  );
 
   it('fills a button that is pressed, and leaves one that is not as any other', async () => {
     const { page } = await pages.open('button');
