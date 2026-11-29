@@ -186,9 +186,10 @@
         forced-color-adjust: none;
       }
 
+      /* Under the pointer the fill deepens, as a prominent button's does. */
       @media (hover: hover) {
         &:hover {
-          background: color-mix(in srgb, var(--accent), white 8%);
+          background: color-mix(in srgb, var(--accent), black 6%);
         }
       }
 
