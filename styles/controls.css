@@ -72,9 +72,11 @@
       forced-color-adjust: none;
     }
 
+    /* Under the pointer the fill deepens a little, never lightens, so its words
+       keep the contrast they have at rest: Mothership's own choice. */
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--accent), white 8%);
+        background: color-mix(in srgb, var(--accent), black 6%);
       }
     }
 
@@ -121,9 +123,17 @@
     color: var(--destructive);
   }
 
+  /* A prominent button that destroys is filled with a red deep enough for white
+     words in either appearance: the destructive role's own in the light, and
+     in the dark the Human Interface Guidelines' red for increased contrast in
+     the light appearance, as `.accent-red` is. It is the accent within the
+     button, so it deepens under the pointer and when pressed as any prominent
+     button does. */
   :where(button, .button):where(.prominent.destructive) {
-    background: var(--destructive);
-    color: #fff;
+    --accent: light-dark(#c80000, rgb(233 21 45));
+    --accent-label: #fff;
+
+    color: var(--accent-label);
 
     @media (forced-colors: active) {
       background: Highlight;
@@ -207,7 +217,7 @@
 
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--accent), white 8%);
+        background: color-mix(in srgb, var(--accent), black 6%);
       }
     }
 

@@ -324,3 +324,31 @@ export async function illegibleOverAnyPage(page, selector) {
     return failures;
   });
 }
+
+/**
+ * The contrast of a filled control's words with its own opaque fill, once any
+ * change of its fill has finished.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} selector
+ */
+export async function legibility(page, selector) {
+  const control = page.locator(selector);
+  await control.evaluate((element) =>
+    Promise.all(element.getAnimations().map(({ finished }) => finished)),
+  );
+  return control.evaluate((element) => {
+    // A mixed color reads back as `color(srgb …)`, its parts from 0 to 1.
+    const luminance = (/** @type {string} */ color) =>
+      (color.match(/[\d.]+/g) ?? [])
+        .slice(0, 3)
+        .map((value) => {
+          const part = color.startsWith('color(') ? Number(value) : Number(value) / 255;
+          return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0);
+    const { color, backgroundColor } = getComputedStyle(element);
+    const [light, dark] = [luminance(color), luminance(backgroundColor)].sort((a, b) => b - a);
+    return (light + 0.05) / (dark + 0.05);
+  });
+}
