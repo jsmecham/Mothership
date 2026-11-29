@@ -1,5 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+import {
+  box,
+  desktop,
+  illegibleOverAnyPage,
+  overflowing,
+  phone,
+  startPages,
+  style,
+} from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -52,6 +60,24 @@ describe('a popover', () => {
     expect(phone.viewport.height - panel.bottom).toBeGreaterThan(0);
     await expect.poll(() => backdrop(page)).not.toBe('rgba(0, 0, 0, 0)');
   });
+
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    'keeps its words legible over any page beneath it where it is a sheet, %s with %s contrast',
+    async (scheme, contrast) => {
+      const { page } = await pages.open('popover', {
+        ...phone,
+        ...still,
+        colorScheme: scheme,
+        contrast,
+      });
+      await page.locator('#open').click();
+      expect(await illegibleOverAnyPage(page, '#details')).toEqual([]);
+    },
+  );
 
   it('rises from beneath the window where it is a sheet, and holds still where motion is reduced', async () => {
     const { page } = await pages.open('popover', phone);

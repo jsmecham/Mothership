@@ -1,5 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, forced, overflowing, phone, startPages, style } from '#support/pages.js';
+import {
+  box,
+  forced,
+  illegibleOverAnyPage,
+  overflowing,
+  phone,
+  startPages,
+  style,
+} from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -143,6 +151,19 @@ describe('an alert', () => {
     expect(await style(page, '#delete', 'border-top-width')).toBe('1px');
     expect(await style(page, '#cancel', 'border-top-style')).toBe('solid');
   });
+
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    'keeps its words legible over any page beneath it, %s with %s contrast',
+    async (scheme, contrast) => {
+      const { page } = await pages.open('alert', { ...still, colorScheme: scheme, contrast });
+      await page.locator('#open-three').click();
+      expect(await illegibleOverAnyPage(page, '#unsaved')).toEqual([]);
+    },
+  );
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'alert')).toEqual([]);

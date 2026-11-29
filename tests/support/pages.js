@@ -249,3 +249,78 @@ export async function violations(page, { part = false } = {}) {
     part ? OF_A_PAGE : [],
   );
 }
+
+/**
+ * Measure every piece of text in a presentation against what it is painted on,
+ * over a white page and over a black one, the two ends of whatever a page can
+ * put beneath it. The page is dimmed by the presentation's backdrop, then
+ * covered by its surface and each translucent fill between it and the text.
+ * Text that falls short of 4.5:1 is named, with its ratio and the page beneath.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} selector The open presentation.
+ * @returns {Promise<string[]>}
+ */
+export async function illegibleOverAnyPage(page, selector) {
+  // Wait for the presentation's own arrival, and nothing that never ends.
+  await page.locator(selector).evaluate((presentation) =>
+    Promise.all(
+      presentation
+        .getAnimations({ subtree: true })
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map(({ finished }) => finished),
+    ),
+  );
+  return page.locator(selector).evaluate((presentation) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = /** @type {CanvasRenderingContext2D} */ (
+      canvas.getContext('2d', { willReadFrequently: true })
+    );
+    /** Lay colors over one another and read the pixel they make. */
+    const paint = (/** @type {string[]} */ ...colors) => {
+      context.clearRect(0, 0, 1, 1);
+      for (const color of colors) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+      }
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const luminance = (/** @type {number[]} */ rgb) =>
+      rgb
+        .map((value) => {
+          const part = value / 255;
+          return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+        })
+        .reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0);
+    const ratio = (/** @type {number[]} */ one, /** @type {number[]} */ other) => {
+      const [light, dark] = [luminance(one), luminance(other)].sort((a, b) => b - a);
+      return (light + 0.05) / (dark + 0.05);
+    };
+    const backdrop = getComputedStyle(presentation, '::backdrop').backgroundColor;
+    const failures = [];
+    for (const element of [presentation, ...presentation.querySelectorAll('*')]) {
+      const text = [...element.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent?.trim())
+        .join(' ')
+        .trim();
+      if (!text || !element.checkVisibility({ visibilityProperty: true })) continue;
+      /** The fills from the presentation's surface in to the text. */
+      const fills = [];
+      for (let at = /** @type {Element | null} */ (element); at; at = at.parentElement) {
+        fills.unshift(getComputedStyle(at).backgroundColor);
+        if (at === presentation) break;
+      }
+      for (const beneath of ['#fff', '#000']) {
+        const ground = paint(beneath, backdrop, ...fills);
+        const ink = paint(beneath, backdrop, ...fills, getComputedStyle(element).color);
+        const measured = ratio(ink, ground);
+        if (measured < 4.5) {
+          failures.push(`${text} over ${beneath}: ${measured.toFixed(2)}`);
+        }
+      }
+    }
+    return failures;
+  });
+}
