@@ -23,7 +23,7 @@
     --scroll-edge: var(--background);
 
     margin: 0;
-    background: var(--scroll-edge);
+    background-color: var(--scroll-edge);
     color: var(--label);
     font-family: var(--font);
     font-size: var(--text-body-size);
@@ -114,7 +114,7 @@
   }
 
   :where(::selection) {
-    background: var(--selection);
+    background-color: var(--selection);
   }
 
   :where(button, input, select, textarea) {
@@ -177,7 +177,7 @@
 
   :where(mark) {
     border-radius: var(--radius-small);
-    background: color-mix(in srgb, var(--yellow) 40%, transparent);
+    background-color: color-mix(in srgb, var(--yellow) 40%, transparent);
     color: inherit;
   }
 
@@ -211,7 +211,7 @@
   :where(code, kbd, samp) {
     padding: 0.1em 0.35em;
     border-radius: var(--radius-small);
-    background: var(--fill-secondary);
+    background-color: var(--fill-secondary);
     /* On its own surface it is read in the color of text, whatever the color of
        the words around it. */
     color: var(--label);
@@ -219,14 +219,14 @@
 
   :where(kbd) {
     border: var(--separator-width) solid var(--separator);
-    background: var(--background-elevated);
+    background-color: var(--background-elevated);
   }
 
   :where(pre) {
     padding: var(--space-3) var(--space-4);
     overflow: auto;
     border-radius: var(--radius);
-    background: var(--fill-secondary);
+    background-color: var(--fill-secondary);
     line-height: var(--line-prose);
     overflow-wrap: normal;
     tab-size: 2;

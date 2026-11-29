@@ -21,7 +21,7 @@
     overscroll-behavior: contain;
     border: 0;
     border-radius: var(--radius-sheet);
-    background: var(--glass-thick);
+    background-color: var(--glass-thick);
     color: var(--label);
     box-shadow:
       inset 0 1px 0 var(--glass-edge),
@@ -58,7 +58,7 @@
     }
 
     &:where([open])::backdrop {
-      background: var(--backdrop);
+      background-color: var(--backdrop);
 
       @starting-style {
         background: transparent;
@@ -136,7 +136,7 @@
         block-size: 5px;
         margin-inline: auto;
         border-radius: var(--radius-full);
-        background: var(--label-tertiary);
+        background-color: var(--label-tertiary);
       }
 
       /* The hit region reaches down over the bar's title, which takes no input. */
@@ -235,7 +235,7 @@
     margin: var(--space-2) 0;
     border: 0;
     border-radius: var(--radius-sheet);
-    background: var(--glass);
+    background-color: var(--glass);
     color: var(--label);
     box-shadow:
       inset 0 1px 0 var(--glass-edge),
@@ -370,19 +370,19 @@
 
       @media (hover: hover) {
         &:hover {
-          background: var(--fill-tertiary);
+          background-color: var(--fill-tertiary);
         }
       }
 
       &:active {
-        background: var(--fill-secondary);
+        background-color: var(--fill-secondary);
         scale: 1;
       }
 
       &:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: calc(-1 * var(--focus-ring-width) - 2px);
-        background: var(--fill-tertiary);
+        background-color: var(--fill-tertiary);
       }
 
       &:where(:disabled, [aria-disabled='true']) {
@@ -486,7 +486,7 @@
       max-inline-size: none;
       max-block-size: calc(100dvh - var(--space-7) - env(safe-area-inset-top));
       margin: 0;
-      background: var(--glass-thick);
+      background-color: var(--glass-thick);
       box-shadow:
         inset 0 1px 0 var(--glass-edge),
         inset 0 0 0 var(--separator-width) var(--glass-edge),
@@ -520,7 +520,7 @@
       }
 
       &:popover-open::backdrop {
-        background: var(--backdrop);
+        background-color: var(--backdrop);
 
         @starting-style {
           background: transparent;
@@ -554,7 +554,7 @@
     overscroll-behavior: contain;
     border: 0;
     border-radius: var(--radius-sheet);
-    background: var(--glass-thick);
+    background-color: var(--glass-thick);
     color: var(--label);
     box-shadow:
       inset 0 1px 0 var(--glass-edge),
@@ -589,7 +589,7 @@
     }
 
     &:where([open])::backdrop {
-      background: var(--backdrop);
+      background-color: var(--backdrop);
 
       @starting-style {
         background: transparent;
@@ -691,7 +691,7 @@
         inline-size: 0.5rem;
         block-size: 0.5rem;
         border-radius: 50%;
-        background: var(--label-tertiary);
+        background-color: var(--label-tertiary);
 
         @media (forced-colors: active) {
           border: 1px solid CanvasText;
@@ -707,7 +707,7 @@
 
     /* The page in view is a solid dot. */
     & > :where(a[aria-current]:not([aria-current='false']))::before {
-      background: var(--label);
+      background-color: var(--label);
 
       @media (forced-colors: active) {
         background: CanvasText;
