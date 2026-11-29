@@ -59,9 +59,13 @@
     --gray-6: light-dark(rgb(242 242 247), rgb(28 28 30));
 
     /* Glass is the surface of the layer that floats above content: frosted, with a
-       lit edge, and without refraction. Its blur is the one Apple's web bars use. */
+       lit edge, and without refraction. Its blur is the one Apple's web bars use.
+       Thick glass carries the words and controls of sheets, alerts, a popover
+       presented as a sheet and a sidebar brought in as a panel, so it lets
+       through only as much of the page as keeps them legible over any page: in
+       the light appearance none, since a dark page would gray it. */
     --glass: light-dark(rgb(255 255 255 / 0.72), rgb(58 58 60 / 0.6));
-    --glass-thick: light-dark(rgb(245 245 247 / 0.86), rgb(29 29 31 / 0.84));
+    --glass-thick: light-dark(rgb(245 245 247), rgb(29 29 31 / 0.9));
     --glass-edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.16));
     --glass-backdrop: saturate(180%) blur(20px);
     /* Standard materials belong to the content layer: a surface that lets what is

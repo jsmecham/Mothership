@@ -1,5 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { desktop, drag, overflowing, phone, startPages } from '#support/pages.js';
+import {
+  desktop,
+  drag,
+  illegibleOverAnyPage,
+  overflowing,
+  phone,
+  startPages,
+} from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -273,6 +280,19 @@ describe('a sheet', () => {
     await page.getByRole('button', { name: 'Cancel' }).click();
     await expect.poll(open).toBe(false);
   });
+
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    'keeps its words legible over any page beneath it, %s with %s contrast',
+    async (scheme, contrast) => {
+      const { page } = await pages.open('sheet', { ...still, colorScheme: scheme, contrast });
+      await present(page, 'fixed', 'Open Fixed');
+      expect(await illegibleOverAnyPage(page, '#fixed')).toEqual([]);
+    },
+  );
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'sheet')).toEqual([]);
