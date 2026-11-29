@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages, style } from '#support/pages.js';
+import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -37,6 +37,18 @@ describe('a pop-up button', () => {
     expect(row.height).toBe((await box(page, '#plain-row')).height);
     expect(await style(page, '#sort', 'background-color')).toBe('rgba(0, 0, 0, 0)');
   });
+
+  it.each([
+    ['a mouse', desktop, 28],
+    ['a finger', phone, 44],
+  ])(
+    'is as tall as a target in a list row, under %s, and leaves the row its height',
+    async (_, device, target) => {
+      const { page } = await pages.open('pop-up-button', device);
+      expect((await box(page, '#sort')).height).toBeGreaterThanOrEqual(target);
+      expect((await box(page, '#row')).height).toBe((await box(page, '#plain-row')).height);
+    },
+  );
 
   it('stands its focus ring off from the choice in a list row', async () => {
     const { page } = await pages.open('pop-up-button');

@@ -800,7 +800,8 @@
 
     inline-size: auto;
     max-inline-size: 60%;
-    min-block-size: 0;
+    /* As tall as a target, as any control at the end of a row is. */
+    min-block-size: var(--target-size);
     padding-block: 0;
     padding-inline-start: 0;
     border-radius: var(--radius-small);
@@ -1033,10 +1034,11 @@
     }
   }
 
-  /* A control at the end of a list row sits inside the row's height, so a row
-     with a switch is no taller than one without. */
+  /* A control at the end of a list row reaches into the row's padding, so a
+     row with a switch, or with a button or pop-up button as tall as a target,
+     is no taller than one without. */
   :where(.list > *)
     :where(input:is([type='checkbox'], [type='radio'], [type='color']), button, select) {
-    margin-block: calc(-1 * var(--space-2));
+    margin-block: calc(-1 * (var(--space-3) + 2px));
   }
 }
