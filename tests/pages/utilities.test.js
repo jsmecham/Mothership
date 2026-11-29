@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { desktop, overflowing, startPages, style } from '#support/pages.js';
+import { box, desktop, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -37,6 +37,12 @@ describe('the utilities', () => {
     expect(await size('large-title')).toBeGreaterThan(await size('body'));
     expect(await size('body')).toBeGreaterThan(await size('caption'));
     expect(await style(page, '#caption', 'color')).not.toBe(await style(page, '#body', 'color'));
+  });
+
+  it('give every digit one width, so a number holds its width as it changes', async () => {
+    const { page } = await pages.open('utilities');
+    expect(await style(page, '#digits', 'font-variant-numeric')).toBe('tabular-nums');
+    expect((await box(page, '#digits')).width).toBe((await box(page, '#other-digits')).width);
   });
 
   it('fit narrow and wide viewports, and the largest text sizes', async () => {
