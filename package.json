@@ -13,7 +13,8 @@
     "mothership.js",
     "styles",
     "elements",
-    "behaviors"
+    "behaviors",
+    "glyphs"
   ],
   "type": "module",
   "sideEffects": [
@@ -30,7 +31,8 @@
     "./mothership.css": "./mothership.css",
     "./styles/*": "./styles/*",
     "./elements/*": "./elements/*",
-    "./behaviors/*": "./behaviors/*"
+    "./behaviors/*": "./behaviors/*",
+    "./glyphs/*": "./glyphs/*"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

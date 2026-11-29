@@ -31,6 +31,7 @@ says what Mothership is; [PLAN.md](PLAN.md) says what remains to be built.
    tokens.
 8. **Light and CSP-safe.** No inline styles or scripts, no asset URLs in library
    CSS, no user-visible strings, and script writes styles only through CSSOM.
+   Glyphs are SVG files a page places in its own markup, never drawn in from CSS.
 9. **Honest imitation.** Native where the platform provides it (controls, pickers,
    haptics, scrolling), restrained elsewhere; never a look that promises behavior
    the web cannot deliver.
@@ -84,6 +85,13 @@ artwork or code.
   event arrives, state is styled through ARIA, native pseudo-classes and custom
   states, a custom event never takes a native event's name, and upgrading moves
   nothing on the page.
+- **Glyphs.** `glyphs/<name>.svg` holds one of Mothership's own glyphs, drawn for
+  it and never traced from another set, and named for its shape, such as
+  `check-circle`. Each draws on a 20-point square as a `<symbol id="glyph">` with
+  no fill, stroke or style of its own, so a page's
+  `<svg class="icon"><use href="…/glyphs/<name>.svg#glyph"/></svg>` takes the
+  color and size of the text beside it, and the file also draws the glyph where it
+  is opened as an image. A glyph is added when a component or an example needs it.
 - **Shallow.** Folders of shipped files hold files only.
 - **The docs are a site built with the library.** `docs/index.html` is the overview,
   `docs/get-started.html` the way in, and `docs/foundations/` and `docs/components/`
@@ -195,8 +203,8 @@ is not a dependency.
   with no file is answered by `404.html` with a 404 status. It exports a plain
   object and imports nothing, so it loads without the Cloudflare CLI installed.
 - **`.assetsignore`** leaves everything out, then names what is published: the two
-  entry files, `styles/`, `elements/`, `behaviors/`, `brand/`, `docs/` and
-  `404.html`. A new shipped folder is added there.
+  entry files, `styles/`, `elements/`, `behaviors/`, `glyphs/`, `brand/`,
+  `docs/` and `404.html`. A new shipped folder is added there.
 - **`_headers`** carries the content security policy of `scripts/serve.js` to every
   response, with two allowances for Cloudflare Web Analytics: its script, and the
   report it sends to the site's own address. Cloudflare adds that script to each
@@ -296,8 +304,8 @@ checked and published.
   release call for. `package.json` stays at `0.0.0`; the workflow writes the
   version into the package as it publishes, so no commit is made for a release.
 - **The package** is `@jsmecham/mothership` on GitHub Packages, the registry
-  `package.json` names. It holds the two entry files and `styles/`, `elements/`
-  and `behaviors/`. Installing it takes a GitHub token, as that registry asks of
+  `package.json` names. It holds the two entry files and `styles/`, `elements/`,
+  `behaviors/` and `glyphs/`. Installing it takes a GitHub token, as that registry asks of
   every package.
 - **The release** on GitHub carries the digests `scripts/print-digests.js` prints,
   as a file `sha256sum --check` reads, so a copy of the shipped files can be
