@@ -333,3 +333,11 @@ checked and published.
   rewrite its branch into the logical commits it should leave on `main`. Read
   across the docs for drift, as Documentation asks, at the same time.
 - **Merging** is by rebase, so `main` keeps those commits.
+
+## Delegated work
+
+- **Fit the model to the task.** An agent that starts another session or a
+  subagent chooses the model and effort the delegated task needs: the most capable
+  model at high effort for design decisions, accessibility and contrast work, and
+  changes across several files; a lighter model at lower effort for contained,
+  mechanical work, such as running checks, reading CI or a small docs edit.
