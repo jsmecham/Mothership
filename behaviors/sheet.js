@@ -12,8 +12,9 @@ const openedAt = new WeakMap();
  * Enhance every `dialog.sheet` under `target`: leave with the motion it arrived
  * with, dismiss by swipe when presented from the bottom edge, resize between
  * its detents when it carries a grabber, close on a tap outside where
- * `closedby` is not built in, and stay above the on-screen keyboard. Listeners are delegated, so sheets added or replaced later behave
- * the same.
+ * `closedby` is not built in, stay above the on-screen keyboard, and take Tab
+ * from the title it opened on to its first control. Listeners are delegated, so
+ * sheets added or replaced later behave the same.
  *
  * @param {Document} [target]
  */
@@ -21,6 +22,7 @@ export function enhanceSheets(target = document) {
   target.addEventListener('touchstart', (event) => beginDrag(event), { passive: true });
   target.addEventListener('click', (event) => closeFromBackdrop(event));
   target.addEventListener('click', (event) => cycleDetent(event));
+  target.addEventListener('keydown', (event) => tabFromTitle(event));
   target.defaultView?.visualViewport?.addEventListener('resize', () => avoidKeyboard(target));
 
   // Every way a sheet closes passes through its exit. Neither event bubbles, so
@@ -37,6 +39,38 @@ export function enhanceSheets(target = document) {
 function sheetFor(target) {
   const sheet = target instanceof Element ? target.closest('dialog.sheet') : null;
   return sheet instanceof HTMLDialogElement && sheet.matches(':modal') ? sheet : null;
+}
+
+/** What a sheet's controls can be, before each is checked for Tab's order. */
+const CONTROLS = 'a[href], button, input, select, textarea, summary, [contenteditable], [tabindex]';
+
+/**
+ * A sheet opens on its title, which is not in Tab's order, and Tab moves on
+ * from it to the next control after it. A sheet's toolbar puts Cancel before
+ * the title, so Tab from the title goes to the sheet's first control instead,
+ * and a sheet's way out is the first place Tab reaches. Shift+Tab is left to
+ * the browser.
+ *
+ * @param {Event} event
+ */
+function tabFromTitle(event) {
+  if (!(event instanceof KeyboardEvent) || event.key !== 'Tab' || event.shiftKey) return;
+  const title = event.target;
+  const sheet = sheetFor(title);
+  if (!sheet || !(title instanceof HTMLElement) || title.tabIndex >= 0) return;
+
+  const first = [...sheet.querySelectorAll(CONTROLS)].find(
+    (control) =>
+      control instanceof HTMLElement &&
+      control.tabIndex >= 0 &&
+      !control.matches(':disabled') &&
+      control.checkVisibility({ visibilityProperty: true }),
+  );
+  if (!(first instanceof HTMLElement)) return;
+  if (!(first.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+
+  event.preventDefault();
+  first.focus();
 }
 
 /**

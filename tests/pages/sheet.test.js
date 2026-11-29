@@ -74,6 +74,18 @@ describe('a sheet', () => {
     expect(problems).toEqual([]);
   });
 
+  it('takes the first Tab from its title to its first control, its way out', async () => {
+    const { page } = await pages.open('sheet', stillDesktop);
+    await present(page, 'fixed', 'Open Fixed');
+    const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim());
+    await page.keyboard.press('Tab');
+    expect(await focused()).toBe('Cancel');
+    await page.keyboard.press('Tab');
+    expect(await focused()).toBe('Join');
+    await page.keyboard.press('Shift+Tab');
+    expect(await focused()).toBe('Cancel');
+  });
+
   it('rises from the bottom edge on a phone and sits in the center on a desktop', async () => {
     const compact = await pages.open('sheet', still);
     await present(compact.page, 'fixed', 'Open Fixed');
