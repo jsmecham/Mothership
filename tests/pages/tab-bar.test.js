@@ -98,6 +98,24 @@ describe('a tab bar', () => {
     expect((await box(page, 'main p:last-child')).bottom).toBeLessThanOrEqual(bar.top);
   });
 
+  it('covers the page as it scrolls, but never a control a person moves to', async () => {
+    const { page } = await pages.open('tab-bar', { ...phone, hasTouch: false });
+    const bar = await box(page, '#tabs');
+    // The page scrolls until a link lies beneath the bar, then Tab moves to it
+    // from the control before it.
+    await page.evaluate((barTop) => {
+      const far = /** @type {HTMLElement} */ (document.getElementById('far'));
+      scrollBy({ top: far.getBoundingClientRect().top - barTop - 8, behavior: 'instant' });
+      const before = /** @type {HTMLElement} */ (document.querySelector('#inner a:last-child'));
+      before.focus({ preventScroll: true });
+    }, bar.top);
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('far');
+    const far = await box(page, '#far');
+    expect(far.bottom).toBeLessThanOrEqual(bar.top);
+    expect(far.top).toBeGreaterThanOrEqual(0);
+  });
+
   it("is part of the page where it is not the page's own", async () => {
     const { page } = await pages.open('tab-bar', phone);
     expect(await style(page, '#inner', 'position')).toBe('sticky');

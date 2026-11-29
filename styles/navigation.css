@@ -585,7 +585,9 @@
 
   /* In a narrow window the page's tab bar takes the bottom edge, where a thumb
      reaches it and a toolbar has the top edge to itself. It is out of the page's
-     flow there, so the page ends clear of it. */
+     flow there, so the page ends clear of it. Like the system's, it floats over
+     the page as it scrolls; a control a person moves to, or a place a link
+     leads to, is scrolled clear of it. */
   @media (width <= 37.5em) {
     :where(body) > :where(.tab-bar) {
       position: fixed;
@@ -594,8 +596,16 @@
       margin-block: 0;
     }
 
+    /* The room the bar takes at the bottom edge, which the page ends clear of
+       and which scrolling keeps a focused control clear of. */
+    :where(html:has(> body > .tab-bar)) {
+      --tab-bar-clearance: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-bottom));
+
+      scroll-padding-block-end: var(--tab-bar-clearance);
+    }
+
     :where(body:has(> .tab-bar)) {
-      padding-block-end: calc(3.25rem + 8px + 2 * var(--space-2) + env(safe-area-inset-bottom));
+      padding-block-end: var(--tab-bar-clearance);
     }
   }
 
