@@ -13,6 +13,7 @@ describe('the digests of a release', () => {
     expect(shipped).toContain('styles/tokens.css');
     expect(shipped).toContain('behaviors/sheet.js');
     expect(shipped).toContain('elements/copy-button.js');
+    expect(shipped).toContain('glyphs/check-circle.svg');
     expect(shipped.filter((path) => /^(docs|tests|scripts)\//.test(path))).toEqual([]);
     expect(shipped).toEqual([...shipped].sort());
   });

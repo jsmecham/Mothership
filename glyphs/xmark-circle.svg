@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <symbol id="glyph" viewBox="0 0 20 20">
+    <path fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20a10 10 0 1 1 0-20ZM11.48 10L13.36 11.87A1.05 1.05 0 0 1 11.87 13.36L10 11.48L8.13 13.36A1.05 1.05 0 0 1 6.64 11.87L8.52 10L6.64 8.13A1.05 1.05 0 0 1 8.13 6.64L10 8.52L11.87 6.64A1.05 1.05 0 0 1 13.36 8.13Z" />
+  </symbol>
+  <use href="#glyph" />
+</svg>

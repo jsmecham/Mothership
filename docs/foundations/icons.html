@@ -42,6 +42,7 @@
           <li><a href="#beside-text">Beside text</a></li>
           <li><a href="#in-rows">In rows</a></li>
           <li><a href="#size">Size</a></li>
+          <li><a href="#glyphs">Glyphs</a></li>
         </ul>
       </nav>
 
@@ -182,6 +183,56 @@
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/icons">icons</a>.
         </p>
+      </section>
+
+      <section class="stack" id="glyphs">
+        <h2>Glyphs</h2>
+        <p>
+          The library ships a few glyphs of its own, each an SVG file in <code>glyphs/</code>. A
+          page places one with <code>use</code>, so it takes the size and color of the text it sits
+          with, as any icon does.
+        </p>
+        <ul class="list">
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="../../glyphs/check-circle.svg#glyph" /></svg
+            ><span class="token">check-circle</span
+            ><span class="detail">Done, or as it should be</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="../../glyphs/exclamation-circle.svg#glyph" /></svg
+            ><span class="token">exclamation-circle</span
+            ><span class="detail">Needs attention</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="../../glyphs/xmark-circle.svg#glyph" /></svg
+            ><span class="token">xmark-circle</span
+            ><span class="detail">Stopped, or has failed</span>
+          </li>
+        </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;svg class="icon" aria-hidden="true"&gt;
+  &lt;use href="mothership/glyphs/check-circle.svg#glyph" /&gt;
+&lt;/svg&gt;</code></pre>
+        <ul>
+          <li>
+            Point <code>href</code> at the glyph's file where the page serves the library, followed
+            by <code>#glyph</code>. The file must come from the page's own origin.
+          </li>
+          <li>
+            Opened as an image, as with <code>img</code>, a glyph is drawn in black at the size it
+            is given, and does not follow the text.
+          </li>
+          <li>
+            The glyphs are Mothership's own drawings. They are added as the components and examples
+            need them.
+          </li>
+        </ul>
       </section>
 
       <nav class="pager" aria-label="Previous and next">

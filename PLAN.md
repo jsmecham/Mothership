@@ -22,6 +22,8 @@ elements/
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
   sheet.js  sidebar.js  slider.js  text-field.js
+glyphs/
+  check-circle.svg  exclamation-circle.svg  xmark-circle.svg
 
 brand/
   mark.svg  logotype.svg  and their variants, each with an -on-dark twin
@@ -47,8 +49,8 @@ cloudflare.config.ts  .assetsignore  _headers  _redirects
                         the docs site's deployment
 ```
 
-The two entry files and `styles/`, `elements/` and `behaviors/` are everything a
-browser loads and everything the package publishes.
+The two entry files and `styles/`, `elements/`, `behaviors/` and `glyphs/` are
+everything a browser loads and everything the package publishes.
 
 ## Still to build
 
