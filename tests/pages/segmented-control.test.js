@@ -128,6 +128,28 @@ describe('a segmented control', () => {
     expect(await page.getByRole('radio', { name: 'High' }).isChecked()).toBe(true);
   });
 
+  it('takes a tap to the edges of its track, which are as tall as a target', async () => {
+    const { page } = await pages.open('segmented-control');
+    const track = await box(page, '#priority');
+    const low = await box(page, '#low');
+    expect(track.height).toBeGreaterThanOrEqual(44);
+    // A segment is drawn inside the track, shorter than a target.
+    expect(low.height).toBeLessThan(track.height);
+    /** The value of the radio button found at a point, if one is there. */
+    const at = (/** @type {number} */ x, /** @type {number} */ y) =>
+      page.evaluate(
+        ([x, y]) => document.elementFromPoint(x, y)?.closest('input')?.value ?? null,
+        [x, y],
+      );
+    // The point is found exactly, as a browser that does not move a tap would.
+    // Its target is the track's full height, and the end segments reach its ends.
+    const middle = track.top + track.height / 2;
+    expect(await at(low.left + low.width / 2, track.top + 1)).toBe('1');
+    expect(await at(low.left + low.width / 2, track.bottom - 1)).toBe('1');
+    expect(await at(track.right - 1, middle)).toBe('3');
+    expect(await at(track.left + 1, middle)).toBe('0');
+  });
+
   it('moves the choice with the arrow keys, and shows where focus is', async () => {
     const { page } = await pages.open('segmented-control');
     // Tab reaches the control once, at its chosen segment.
