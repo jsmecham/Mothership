@@ -137,7 +137,9 @@ is not installed globally. It never touches what ships.
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
-  `mothership` layer, no `!important`, no id selectors, no asset URLs), the tokens,
+  `mothership` layer, no `!important`, no id selectors, no asset URLs, and no
+  `background` shorthand holding a custom property, which reads back from the
+  CSSOM as empty longhands and hides the token from a page's own checks), the tokens,
   the document base, the utilities, the skip link, the icon, layout, the list, the box, the
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the

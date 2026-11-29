@@ -12,7 +12,7 @@
     overflow: hidden;
     border: 0;
     border-radius: var(--radius-full);
-    background: var(--fill);
+    background-color: var(--fill);
 
     &::-webkit-progress-bar {
       background: none;
@@ -20,13 +20,13 @@
 
     &::-webkit-progress-value {
       border-radius: var(--radius-full);
-      background: var(--accent);
+      background-color: var(--accent);
       transition: inline-size var(--duration) var(--ease);
     }
 
     &::-moz-progress-bar {
       border-radius: var(--radius-full);
-      background: var(--accent);
+      background-color: var(--accent);
     }
 
     /* Under forced colors the track is an outline, and the work done is filled
@@ -109,12 +109,13 @@
     overflow: hidden;
     border: 0;
     border-radius: var(--radius-full);
-    background: var(--fill);
+    background-color: var(--fill);
 
     /* A browser builds a meter of an element, a bar inside it and the value
        inside that. Each is given the gauge's thickness outright, since a
        percentage of the meter's height does not reach them, and the value is
-       pinned to the bar's edges, where a browser would set it off center. */
+       pinned to the bar's edges, where a browser would set it off center. The
+       value drops the browser's own shading for one flat color. */
     &::-webkit-meter-inner-element {
       display: block;
       block-size: var(--gauge-thickness);
@@ -134,7 +135,8 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background: var(--green);
+      background-color: var(--green);
+      background-image: none;
     }
 
     &::-webkit-meter-suboptimum-value {
@@ -143,7 +145,8 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background: var(--yellow);
+      background-color: var(--yellow);
+      background-image: none;
     }
 
     &::-webkit-meter-even-less-good-value {
@@ -152,20 +155,22 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background: var(--red);
+      background-color: var(--red);
+      background-image: none;
     }
 
     &::-moz-meter-bar {
       border-radius: var(--radius-full);
-      background: var(--green);
+      background-color: var(--green);
+      background-image: none;
     }
 
     &:-moz-meter-sub-optimum::-moz-meter-bar {
-      background: var(--yellow);
+      background-color: var(--yellow);
     }
 
     &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-      background: var(--red);
+      background-color: var(--red);
     }
 
     @media (forced-colors: active) {
@@ -307,7 +312,7 @@
     margin: 0;
     padding: var(--space-3) var(--margin);
     border-radius: var(--radius-large);
-    background: color-mix(in srgb, var(--notice-tint) 12%, transparent);
+    background-color: color-mix(in srgb, var(--notice-tint) 12%, transparent);
 
     /* What it is about, then what to know or do about it. */
     & > :where(strong, h2, h3, h4) {
@@ -441,7 +446,7 @@
 
     & > :where(button) {
       margin: var(--space-2);
-      background: var(--glass);
+      background-color: var(--glass);
       color: var(--label-secondary);
       box-shadow:
         inset 0 1px 0 var(--glass-edge),

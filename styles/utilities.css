@@ -23,7 +23,7 @@
     z-index: 20;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
-    background: var(--accent);
+    background-color: var(--accent);
     color: var(--accent-label);
     font-weight: 600;
 

@@ -19,34 +19,53 @@ describe('the stylesheet', () => {
       let rules = 0;
 
       /**
+       * Check one block of declarations: a rule's own, or those written
+       * directly inside a block nested in a rule, such as an `@media`.
+       *
+       * @param {CSSStyleDeclaration} style
+       * @param {string} where
+       */
+      const check = (style, where) => {
+        // A shorthand that holds a custom property reads back from the CSSOM
+        // as empty longhands, which hides the token from a page's own checks.
+        if (style.getPropertyValue('background').includes('var(')) {
+          faults.push(`background shorthand holding a custom property: ${where}`);
+        }
+        for (const property of style) {
+          if (style.getPropertyPriority(property)) faults.push(`!important: ${where}`);
+          if (/url\(/i.test(style.getPropertyValue(property))) {
+            faults.push(`asset URL in ${property}: ${where}`);
+          }
+        }
+      };
+
+      /**
        * @param {CSSRuleList} list
        * @param {string | null} layer
+       * @param {string} within The selector of the rule the list is nested in.
        */
-      const walk = (list, layer) => {
+      const walk = (list, layer, within) => {
         for (const rule of list) {
           if (rule instanceof CSSImportRule) {
-            if (rule.styleSheet) walk(rule.styleSheet.cssRules, layer);
+            if (rule.styleSheet) walk(rule.styleSheet.cssRules, layer, within);
           } else if (rule instanceof CSSLayerBlockRule) {
-            walk(rule.cssRules, layer ? `${layer}.${rule.name}` : rule.name);
+            walk(rule.cssRules, layer ? `${layer}.${rule.name}` : rule.name, within);
           } else if (rule instanceof CSSStyleRule) {
             rules += 1;
             const where = `${rule.selectorText.slice(0, 60)}`;
             if (!layer?.startsWith('mothership.')) faults.push(`outside the layers: ${where}`);
             if (/#[a-z]/i.test(rule.selectorText)) faults.push(`id selector: ${where}`);
-            for (const property of rule.style) {
-              if (rule.style.getPropertyPriority(property)) faults.push(`!important: ${where}`);
-              if (/url\(/i.test(rule.style.getPropertyValue(property))) {
-                faults.push(`asset URL in ${property}: ${where}`);
-              }
-            }
-            walk(rule.cssRules, layer);
+            check(rule.style, where);
+            walk(rule.cssRules, layer, where);
+          } else if (rule instanceof CSSNestedDeclarations) {
+            check(rule.style, `${within} (nested)`);
           } else if ('cssRules' in rule) {
-            walk(/** @type {CSSGroupingRule} */ (rule).cssRules, layer);
+            walk(/** @type {CSSGroupingRule} */ (rule).cssRules, layer, within);
           }
         }
       };
 
-      for (const sheet of document.styleSheets) walk(sheet.cssRules, null);
+      for (const sheet of document.styleSheets) walk(sheet.cssRules, null, '');
       return { rules, faults };
     });
 

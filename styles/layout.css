@@ -67,7 +67,7 @@
     padding: 0;
     overflow: clip;
     border-radius: var(--radius-large);
-    background: var(--background-grouped-secondary);
+    background-color: var(--background-grouped-secondary);
     line-height: var(--text-body-line);
     list-style: none;
 
@@ -118,12 +118,12 @@
     & > :where(*) > :where(a):only-child {
       @media (hover: hover) {
         &:hover {
-          background: var(--fill-tertiary);
+          background-color: var(--fill-tertiary);
         }
       }
 
       &:active {
-        background: var(--fill);
+        background-color: var(--fill);
       }
 
       /* A value that does not fit beside its label moves below it, at the
@@ -263,7 +263,7 @@
     padding: var(--space-4) var(--margin);
     border: 0;
     border-radius: var(--radius-large);
-    background: var(--background-grouped-secondary);
+    background-color: var(--background-grouped-secondary);
 
     & > :where(legend, h2, h3, h4, h5, h6):first-child {
       /* A legend is set on its fieldset's edge unless it is floated into it. */
@@ -282,7 +282,7 @@
     }
 
     & :where(.box, fieldset) {
-      background: var(--background-grouped-tertiary);
+      background-color: var(--background-grouped-tertiary);
     }
 
     @media (prefers-contrast: more), (forced-colors: active) {

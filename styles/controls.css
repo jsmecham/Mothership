@@ -13,7 +13,7 @@
     padding: calc(var(--space-1) + 2px) var(--control-padding);
     border: 0;
     border-radius: var(--control-radius);
-    background: var(--fill);
+    background-color: var(--fill);
     color: var(--link);
     font-size: var(--control-font-size);
     line-height: var(--text-body-line);
@@ -30,13 +30,13 @@
 
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--fill), var(--label) 6%);
+        background-color: color-mix(in srgb, var(--fill), var(--label) 6%);
         text-decoration: none;
       }
     }
 
     &:active {
-      background: color-mix(in srgb, var(--fill), var(--label) 12%);
+      background-color: color-mix(in srgb, var(--fill), var(--label) 12%);
       scale: 0.97;
     }
 
@@ -59,7 +59,7 @@
   }
 
   :where(button, .button):where(.prominent) {
-    background: var(--accent);
+    background-color: var(--accent);
     color: var(--accent-label);
     font-weight: 600;
 
@@ -76,26 +76,26 @@
        keep the contrast they have at rest: Mothership's own choice. */
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--accent), black 6%);
+        background-color: color-mix(in srgb, var(--accent), black 6%);
       }
     }
 
     &:active {
-      background: color-mix(in srgb, var(--accent), black 12%);
+      background-color: color-mix(in srgb, var(--accent), black 12%);
     }
   }
 
   :where(button, .button):where(.tinted) {
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 15%, transparent);
 
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--accent) 22%, transparent);
+        background-color: color-mix(in srgb, var(--accent) 22%, transparent);
       }
     }
 
     &:active {
-      background: color-mix(in srgb, var(--accent) 28%, transparent);
+      background-color: color-mix(in srgb, var(--accent) 28%, transparent);
     }
   }
 
@@ -104,12 +104,12 @@
 
     @media (hover: hover) {
       &:hover {
-        background: var(--fill-secondary);
+        background-color: var(--fill-secondary);
       }
     }
 
     &:active {
-      background: var(--fill);
+      background-color: var(--fill);
     }
   }
 
@@ -212,17 +212,17 @@
      filled with the accent, as a prominent button is. */
 
   :where(button, .button):where([aria-pressed='true']) {
-    background: var(--accent);
+    background-color: var(--accent);
     color: var(--accent-label);
 
     @media (hover: hover) {
       &:hover {
-        background: color-mix(in srgb, var(--accent), black 6%);
+        background-color: color-mix(in srgb, var(--accent), black 6%);
       }
     }
 
     &:active {
-      background: color-mix(in srgb, var(--accent), black 12%);
+      background-color: color-mix(in srgb, var(--accent), black 12%);
     }
 
     @media (forced-colors: active) {
@@ -302,7 +302,7 @@
        be seen: under increased contrast, and when invalid. */
     border: 1px solid transparent;
     border-radius: var(--radius-control);
-    background: var(--fill);
+    background-color: var(--fill);
     /* Text below 16px makes iOS zoom the page when the field takes focus. */
     font-size: max(16px, var(--text-body-size));
     line-height: var(--text-body-line);
@@ -404,12 +404,6 @@
           var(--background-elevated) calc(50% - 0.05rem + 0.5px) calc(50% + 0.05rem - 0.5px),
           transparent calc(50% + 0.05rem)
         );
-        --clear-glyph:
-          var(--clear-stroke) center / 0.5rem 0.5rem no-repeat,
-          var(--clear-stroke-across) center / 0.5rem 0.5rem no-repeat,
-          radial-gradient(circle closest-side, var(--label-tertiary) 96%, transparent) center /
-            1.125rem 1.125rem no-repeat;
-
         display: block;
         position: absolute;
         position-anchor: --text-field-input;
@@ -420,28 +414,35 @@
         min-block-size: 0;
         min-inline-size: 0;
         padding: 0;
-        background: var(--clear-glyph);
+        background-color: transparent;
+        background-image:
+          var(--clear-stroke), var(--clear-stroke-across),
+          radial-gradient(circle closest-side, var(--label-tertiary) 96%, transparent);
+        background-position: center;
+        background-size:
+          0.5rem 0.5rem,
+          0.5rem 0.5rem,
+          1.125rem 1.125rem;
+        background-repeat: no-repeat;
 
         @media (hover: hover) {
           &:hover {
-            background: var(--clear-glyph);
+            background-color: transparent;
           }
         }
 
         &:active {
-          background: var(--clear-glyph);
+          background-color: transparent;
           opacity: 0.6;
           scale: 1;
         }
 
         @media (forced-colors: active) {
-          --clear-glyph:
-            linear-gradient(to top right, transparent 44%, ButtonText 44% 56%, transparent 56%)
-              center / 0.6rem 0.6rem no-repeat,
-            linear-gradient(to top left, transparent 44%, ButtonText 44% 56%, transparent 56%)
-              center / 0.6rem 0.6rem no-repeat;
-
           border: 0;
+          background-image:
+            linear-gradient(to top right, transparent 44%, ButtonText 44% 56%, transparent 56%),
+            linear-gradient(to top left, transparent 44%, ButtonText 44% 56%, transparent 56%);
+          background-size: 0.6rem 0.6rem;
           /* A gradient is drawn only where an element says its colors are its own. */
           forced-color-adjust: none;
         }
@@ -575,7 +576,7 @@
 
     &::before {
       content: '';
-      background: var(--mark);
+      background-color: var(--mark);
       clip-path: polygon(
         28.9% 49.1%,
         26.4% 47.7%,
@@ -713,7 +714,7 @@
     /* An edge that shows only where a boundary must be seen. */
     outline: 1px solid transparent;
     outline-offset: -1px;
-    background: var(--fill);
+    background-color: var(--fill);
     font-size: var(--control-font-size);
     line-height: var(--text-body-line);
     /* One weight for every segment, so choosing one moves no label. */
@@ -745,12 +746,12 @@
 
     @media (hover: hover) {
       & > :where(label):hover:not(:has(:checked, :disabled)) {
-        background: var(--fill-secondary);
+        background-color: var(--fill-secondary);
       }
     }
 
     & > :where(label):has(:checked) {
-      background: var(--segmented-control-surface);
+      background-color: var(--segmented-control-surface);
       box-shadow: var(--segmented-control-shadow);
 
       @media (forced-colors: active) {
@@ -774,7 +775,7 @@
           position-anchor: --segmented-control-choice;
           inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
           border-radius: var(--control-radius);
-          background: var(--segmented-control-surface);
+          background-color: var(--segmented-control-surface);
           box-shadow: var(--segmented-control-shadow);
           transition: inset var(--duration) var(--ease);
         }
@@ -1074,7 +1075,7 @@
     &::-webkit-slider-runnable-track {
       block-size: var(--slider-track);
       border-radius: var(--radius-full);
-      background: linear-gradient(
+      background-image: linear-gradient(
         var(--slider-fill),
         var(--accent) var(--slider-along),
         var(--fill) 0
@@ -1089,7 +1090,7 @@
     &::-moz-range-track {
       block-size: var(--slider-track);
       border-radius: var(--radius-full);
-      background: linear-gradient(
+      background-image: linear-gradient(
         var(--slider-fill),
         var(--accent) var(--slider-along),
         var(--fill) 0
