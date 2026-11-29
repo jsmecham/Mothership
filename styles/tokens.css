@@ -4,7 +4,7 @@
 
     /* Labels, backgrounds, fills and separators: Apple's web CSS. */
     --label: light-dark(#1d1d1f, #f5f5f7);
-    --label-secondary: light-dark(#6e6e73, #8e8e93);
+    --label-secondary: light-dark(#636368, #b4b4b9);
     --label-tertiary: light-dark(#86868b, #6e6e73);
     --label-quaternary: light-dark(#d2d2d7, #424245);
     --placeholder: var(--label-tertiary);
@@ -17,21 +17,22 @@
     --background-grouped-tertiary: light-dark(#f5f5f7, #333336);
     --background-elevated: light-dark(#fff, #1d1d1f);
 
-    --fill: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
-    --fill-secondary: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
-    --fill-tertiary: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.06));
+    --fill: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
+    --fill-secondary: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06));
+    --fill-tertiary: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.035));
 
     --separator: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.2));
     --separator-opaque: light-dark(#d2d2d7, #424245);
     --separator-width: 1px;
 
-    /* The accent fills controls; the link color is the accent as text, chosen to
-       meet the text contrast gate in each appearance, on the page and on the
-       fill of a button. The destructive color meets it on both as well. */
+    /* The accent fills controls; the link color is the accent as text. It, the
+       destructive color and secondary text each meet the text contrast gate on
+       the page, on every grouped level, and on a button resting on each. A
+       button's fill is faint in the dark appearance so they can. */
     --accent: #0071e3;
     --accent-label: #fff;
-    --link: light-dark(#0060c0, #2997ff);
-    --destructive: light-dark(#c80000, #ff5257);
+    --link: light-dark(#0060c0, #6cb4ff);
+    --destructive: light-dark(#c80000, #ff9294);
     --selection: color-mix(in srgb, var(--accent) 30%, transparent);
     --focus-ring-color: light-dark(#0071e3, #2997ff);
     --focus-ring-width: 2px;
@@ -302,7 +303,7 @@
       --material: var(--background-elevated);
       --material-thick: var(--background-elevated);
       --material-backdrop: none;
-      --link: light-dark(#004a94, #6cb4ff);
+      --link: light-dark(#004a94, #8ec5ff);
       /* System colors under increased contrast: the HIG's specifications. */
       --red: light-dark(rgb(233 21 45), rgb(255 97 101));
       --orange: light-dark(rgb(197 83 0), rgb(255 160 86));

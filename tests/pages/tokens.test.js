@@ -130,6 +130,87 @@ describe('the environment', () => {
     },
   );
 
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    'keeps text legible on every surface it sits on, %s with %s contrast',
+    async (scheme, contrast) => {
+      const { page } = await pages.open('tokens', {
+        ...desktop,
+        colorScheme: /** @type {'light' | 'dark'} */ (scheme),
+        contrast: /** @type {'no-preference' | 'more'} */ (contrast),
+      });
+      // Each text color on each surface: the page, each grouped level, and a
+      // button at rest on each, its translucent fill laid over that level. A
+      // presentation lifts its grouped levels to values these already include.
+      const failures = await page.evaluate(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = /** @type {CanvasRenderingContext2D} */ (
+          canvas.getContext('2d', { willReadFrequently: true })
+        );
+        /** Lay colors over one another and read the pixel they make. */
+        const paint = (/** @type {string[]} */ ...colors) => {
+          context.clearRect(0, 0, 1, 1);
+          for (const color of colors) {
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+          }
+          return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+        };
+        const luminance = (/** @type {number[]} */ rgb) =>
+          rgb
+            .map((value) => {
+              const part = value / 255;
+              return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+            })
+            .reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0);
+        const ratio = (/** @type {number[]} */ one, /** @type {number[]} */ other) => {
+          const [light, dark] = [luminance(one), luminance(other)].sort((a, b) => b - a);
+          return (light + 0.05) / (dark + 0.05);
+        };
+        /** A token's value, as an element in a subtree with the given class reads it. */
+        const read = (/** @type {string} */ token, /** @type {string} */ within = '') => {
+          const holder = document.body.appendChild(document.createElement('div'));
+          holder.className = within;
+          const probe = holder.appendChild(document.createElement('i'));
+          probe.style.setProperty('color', `var(${token})`);
+          const color = getComputedStyle(probe).color;
+          holder.remove();
+          return color;
+        };
+        const fill = read('--fill');
+        /** @type {Record<string, number[]>} */
+        const surfaces = {};
+        for (const level of [
+          '--background',
+          '--background-grouped',
+          '--background-grouped-secondary',
+          '--background-grouped-tertiary',
+          '--background-elevated',
+        ]) {
+          surfaces[level] = paint(read(level));
+          surfaces[`a button on ${level}`] = paint(read(level), fill);
+        }
+        const inks = ['--label', '--label-secondary', '--link', '--destructive'].map((token) => ({
+          name: token,
+          color: read(token),
+        }));
+        const found = [];
+        for (const ink of inks) {
+          for (const [surface, ground] of Object.entries(surfaces)) {
+            const contrast = ratio(paint(ink.color), ground);
+            if (contrast < 4.5) found.push(`${ink.name} on ${surface}: ${contrast.toFixed(2)}`);
+          }
+        }
+        return found;
+      });
+      expect(failures).toEqual([]);
+    },
+  );
+
   it('holds a subtree in one appearance, and the nearest appearance wins', async () => {
     const { page } = await pages.open('tokens', { ...desktop, colorScheme: 'light' });
     expect(await resolve(page, '#dark', 'var(--label)')).toBe('rgb(245, 245, 247)');
