@@ -723,11 +723,12 @@
       opacity: 0.42;
     }
 
-    /* The radio button itself is not seen. It covers its segment, so the whole
-       segment is its target, and it keeps its place in the keyboard's order. */
+    /* The radio button itself is not seen. It covers its segment and reaches
+       out to the track's edges, so the target is as tall as the track, not the
+       segment drawn inside it, and it keeps its place in the keyboard's order. */
     & > :where(label) > :where(input) {
       position: absolute;
-      inset: 0;
+      inset: calc(-1 * var(--segmented-control-inset)) 0;
       inline-size: auto;
       block-size: auto;
       margin: 0;
@@ -736,6 +737,14 @@
       &:disabled {
         opacity: 0;
       }
+    }
+
+    & > :where(label:first-child) > :where(input) {
+      inset-inline-start: calc(-1 * var(--segmented-control-inset));
+    }
+
+    & > :where(label:last-child) > :where(input) {
+      inset-inline-end: calc(-1 * var(--segmented-control-inset));
     }
   }
 
