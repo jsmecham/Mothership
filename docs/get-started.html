@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="How to get the library, three steps to a first page, then the layers the library lives in, the security policy it runs under, how to install a page as an app and what the web does not let it do."
+      content="How to get the library, three steps to a first page, then the layers the library lives in, the security policy it runs under, how TypeScript reads it, how to install a page as an app and what the web does not let it do."
     />
     <title>Get Started · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../brand/icon.svg" />
@@ -46,6 +46,7 @@
           <li><a href="#make-it-yours">Make it yours</a></li>
           <li><a href="#layers">Layers</a></li>
           <li><a href="#security-policy">Security policy</a></li>
+          <li><a href="#typescript">TypeScript</a></li>
           <li><a href="#installed-app">Install it as an app</a></li>
           <li><a href="#limits">Limits</a></li>
         </ul>
@@ -205,6 +206,36 @@
           to a place on the page travels there. A page's own check for inline styles can exempt it
           knowingly.
         </p>
+      </section>
+
+      <section class="stack" id="typescript">
+        <h2>TypeScript</h2>
+        <p>
+          The package ships JavaScript with its types written in JSDoc, and no declaration files. A
+          TypeScript project reads those types once it is allowed to look into the package's
+          JavaScript, one level deep:
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>{
+  "compilerOptions": {
+    "allowJs": true,
+    "maxNodeModuleJsDepth": 1
+  }
+}</code></pre>
+        <p>
+          A project that keeps JavaScript out of its build declares the modules it imports instead,
+          and takes them untyped:
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>declare module '@jsmecham/mothership';
+declare module '@jsmecham/mothership/behaviors/*';
+declare module '@jsmecham/mothership/elements/*';</code></pre>
       </section>
 
       <section class="stack" id="installed-app">

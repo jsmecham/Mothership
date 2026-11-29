@@ -112,11 +112,11 @@ and a place in an example.
 Candidates for later, added to the plan when we take them up: tab views, tooltips
 and tips, combo boxes, token fields, steppers, context menus, submenus, path
 controls, outline and column views, rating indicators, charts, sortable tables,
-wide-gamut system colors, print styles, type declarations, a toolbar that moves
-the items that do not fit into its More menu by itself, a toolbar that is the
-draggable title bar of an app installed on a desktop, a recipe for starting an
-installed app offline, and transitions within a page for a list that changes or an
-appearance that switches.
+wide-gamut system colors, print styles, declaration files beside each module, a
+toolbar that moves the items that do not fit into its More menu by itself, a
+toolbar that is the draggable title bar of an app installed on a desktop, a recipe
+for starting an installed app offline, and transitions within a page for a list
+that changes or an appearance that switches.
 
 ## Open questions
 
