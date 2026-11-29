@@ -92,4 +92,10 @@
   :where(.secondary) {
     color: var(--label-secondary);
   }
+
+  /* Every digit one width, so a number that changes, such as a count or a
+     time, keeps its width and the words beside it hold still. */
+  :where(.monospaced-digits) {
+    font-variant-numeric: tabular-nums;
+  }
 }
