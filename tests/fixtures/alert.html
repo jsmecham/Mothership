@@ -13,6 +13,8 @@
       <button id="open" commandfor="delete" command="show-modal">Delete List…</button>
       <button id="open-three" commandfor="unsaved" command="show-modal">Close…</button>
       <button id="open-name" commandfor="rename" command="show-modal">Rename…</button>
+      <button id="open-long" commandfor="long" command="show-modal">Clear…</button>
+      <button id="open-pair" commandfor="pair" command="show-modal">Empty…</button>
       <p>Paragraph 1.</p>
       <p>Paragraph 2.</p>
       <p>Paragraph 3.</p>
@@ -60,6 +62,25 @@
         <button id="three-cancel" value="cancel">Cancel</button>
         <button id="three-discard" class="destructive" value="discard">Discard Changes</button>
         <button id="three-save" class="prominent" value="save">Save Changes</button>
+      </form>
+    </dialog>
+
+    <dialog class="alert" id="long" role="alertdialog" aria-labelledby="long-title">
+      <h2 id="long-title" tabindex="-1" autofocus>Clear “Groceries”?</h2>
+      <form method="dialog">
+        <button id="long-cancel" value="cancel">Cancel</button>
+        <button id="long-clear" class="destructive" value="clear">Clear Completed</button>
+        <button id="long-remove" class="destructive" value="remove">
+          Remove Every Reminder From This List and Each of Its Sublists
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="alert" id="pair" role="alertdialog" aria-labelledby="pair-title">
+      <h2 id="pair-title" tabindex="-1" autofocus>Empty “Groceries”?</h2>
+      <form method="dialog">
+        <button id="pair-cancel" value="cancel">Cancel</button>
+        <button id="pair-empty" class="destructive" value="empty">Delete Every Reminder</button>
       </form>
     </dialog>
 
