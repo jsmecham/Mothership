@@ -194,10 +194,19 @@ describe('the environment', () => {
           surfaces[level] = paint(read(level));
           surfaces[`a button on ${level}`] = paint(read(level), fill);
         }
-        const inks = ['--label', '--label-secondary', '--link', '--destructive'].map((token) => ({
-          name: token,
-          color: read(token),
-        }));
+        const accents = [...document.querySelectorAll('[data-accent]')].map(
+          (accent) => accent.className,
+        );
+        const inks = [
+          ...['--label', '--label-secondary', '--link', '--destructive'].map((token) => ({
+            name: token,
+            color: read(token),
+          })),
+          ...accents.map((accent) => ({
+            name: `--link in .${accent}`,
+            color: read('--link', accent),
+          })),
+        ];
         const found = [];
         for (const ink of inks) {
           for (const [surface, ground] of Object.entries(surfaces)) {
