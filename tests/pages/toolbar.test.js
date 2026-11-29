@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, desktop, legibility, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -116,4 +116,22 @@ describe('the key action in a toolbar', () => {
     );
     expect(key).not.toBe(back);
   });
+
+  it.each(
+    ['light', 'dark'].flatMap((scheme) =>
+      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    ),
+  )(
+    'keeps its words legible at rest, under the pointer and pressed, %s with %s contrast',
+    async (scheme, contrast) => {
+      const { page } = await pages.open('toolbar', { ...desktop, colorScheme: scheme, contrast });
+      expect.soft(await legibility(page, '#done'), 'at rest').toBeGreaterThanOrEqual(4.5);
+      await page.locator('#done').hover();
+      expect.soft(await legibility(page, '#done'), 'under the pointer').toBeGreaterThanOrEqual(4.5);
+      await page.mouse.down();
+      expect.soft(await legibility(page, '#done'), 'pressed').toBeGreaterThanOrEqual(4.5);
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    },
+  );
 });
