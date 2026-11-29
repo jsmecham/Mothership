@@ -28,7 +28,7 @@ The foundations: tokens, Dynamic Type, plain HTML, icons, utilities and layout. 
 components: controls, from buttons and toggles to text fields, sliders and pickers;
 lists, tables and disclosure controls; a toolbar, a tab bar, a sidebar, a site
 header and a local bar; sheets, popovers, menus, action sheets and alerts; progress
-indicators, gauges, badges and notices; and transitions between pages. Five
+indicators, gauges, badges, status labels and notices; and transitions between pages. Five
 examples put them to work as small apps.
 
 - [docs/index.html](docs/index.html), published at

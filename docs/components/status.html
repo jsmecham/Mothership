@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Badges, empty states, gauges, notices and progress indicators: what an app has to tell a person about its state."
+      content="Badges, empty states, gauges, notices, progress indicators and status labels: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Status</h1>
         <p class="secondary">
-          Badges, empty states, gauges, notices and progress indicators: what an app has to tell a
-          person about its state.
+          Badges, empty states, gauges, notices, progress indicators and status labels: what an app
+          has to tell a person about its state.
         </p>
       </section>
 
@@ -45,6 +45,7 @@
           <li><a href="#gauges">Gauges</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
+          <li><a href="#status-labels">Status labels</a></li>
         </ul>
       </nav>
 
@@ -234,6 +235,69 @@
             >progress indicators</a
           >.
         </p>
+      </section>
+
+      <section class="stack" id="status-labels">
+        <h2>Status labels</h2>
+        <p>
+          A status label is a word or two that says what state a thing is in, in a small capsule
+          tinted by its tone and led by the tone's glyph. The words carry the state, so a label
+          never rests on its color alone: write the state itself, such as Running or Stopped.
+        </p>
+        <ul class="list">
+          <li>
+            Calendar
+            <span class="status-label positive"
+              ><svg aria-hidden="true"><use href="../../glyphs/check-circle.svg#glyph" /></svg
+              >Running</span
+            >
+          </li>
+          <li>Notes <span class="status-label">Paused</span></li>
+          <li>
+            Mail
+            <span class="status-label destructive"
+              ><svg aria-hidden="true"><use href="../../glyphs/xmark-circle.svg#glyph" /></svg
+              >Stopped</span
+            >
+          </li>
+        </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;li&gt;
+  Calendar
+  &lt;span class="status-label positive"&gt;
+    &lt;svg aria-hidden="true"&gt;&lt;use href="mothership/glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;
+    Running
+  &lt;/span&gt;
+&lt;/li&gt;
+&lt;li&gt;Notes &lt;span class="status-label"&gt;Paused&lt;/span&gt;&lt;/li&gt;</code></pre>
+        <ul>
+          <li>
+            A status label is neutral. Add <code>positive</code> for a state that is as it should
+            be, <code>caution</code> for one that needs watching, such as a job that has fallen
+            behind, and <code>destructive</code> for one that needs a person's attention.
+          </li>
+          <li>
+            Lead a toned label with its <a href="../foundations/icons.html#glyphs">glyph</a>:
+            <code>check-circle</code> for positive, <code>exclamation-circle</code> for caution and
+            <code>xmark-circle</code> for destructive. A neutral label has none.
+          </li>
+          <li>Say the state in a word or two, in title case, as a short status is written.</li>
+          <li>
+            Its words are the state, so a screen reader reads them as written. The tone adds nothing
+            a person must know.
+          </li>
+          <li>
+            At the end of a list row it keeps the trailing edge, and words too long for the room
+            wrap inside it.
+          </li>
+          <li>
+            For a count that asks for attention, use a <a href="#badges">badge</a>; for news about
+            the whole page, a <a href="#notices">notice</a>.
+          </li>
+        </ul>
       </section>
 
       <nav class="pager" aria-label="Previous and next">
