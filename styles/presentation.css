@@ -641,11 +641,13 @@
 
     & :where(form) > :where(button, .button) {
       flex: 1 1 calc(50% - var(--space-2));
+      /* A button is never narrower than its words on one line, so words that do
+         not fit half a row take a row of their own; words longer than a row
+         wrap within it. */
+      min-inline-size: fit-content;
       min-block-size: 48px;
       font-size: min(var(--text-body-size), 1.375 * 17px);
       font-weight: 500;
-      /* A title of two words stays on one line, so a long one takes a row. */
-      white-space: nowrap;
     }
 
     /* A button's words are in the color of text. Color is kept for the button

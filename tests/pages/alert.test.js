@@ -72,6 +72,42 @@ describe('an alert', () => {
     }
   });
 
+  it('stacks two buttons whose words do not fit side by side, Cancel at the bottom', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open-pair').click();
+    const alert = await box(page, '#pair');
+    const cancel = await box(page, '#pair-cancel');
+    const empty = await box(page, '#pair-empty');
+    expect(empty.bottom).toBeLessThanOrEqual(cancel.top);
+    for (const button of [cancel, empty]) {
+      expect(button.left).toBeGreaterThanOrEqual(alert.left);
+      expect(button.right).toBeLessThanOrEqual(alert.right);
+    }
+    const words = await box(page, '#pair-empty', { text: true });
+    expect(words.right).toBeLessThanOrEqual(empty.right);
+  });
+
+  it('stacks buttons whose words do not fit half a row, and wraps words too long for a row', async () => {
+    const { page } = await pages.open('alert', still);
+    await page.locator('#open-long').click();
+    const alert = await box(page, '#long');
+    const cancel = await box(page, '#long-cancel');
+    const clear = await box(page, '#long-clear');
+    const remove = await box(page, '#long-remove');
+    // Clear Completed does not fit beside Cancel in half a row, so each takes a row.
+    expect(clear.bottom).toBeLessThanOrEqual(cancel.top);
+    expect(remove.bottom).toBeLessThanOrEqual(clear.top);
+    expect(remove.height).toBeGreaterThan(clear.height);
+    for (const id of ['#long-cancel', '#long-clear', '#long-remove']) {
+      const button = await box(page, id);
+      expect(button.left, id).toBeGreaterThanOrEqual(alert.left);
+      expect(button.right, id).toBeLessThanOrEqual(alert.right);
+      const words = await box(page, id, { text: true });
+      expect(words.left, id).toBeGreaterThanOrEqual(button.left);
+      expect(words.right, id).toBeLessThanOrEqual(button.right);
+    }
+  });
+
   it("closes by a button with that button's answer, without JavaScript", async () => {
     const { page } = await pages.open('alert', { ...still, javaScriptEnabled: false });
     await page.locator('#open').click();
