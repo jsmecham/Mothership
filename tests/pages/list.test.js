@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, startPages } from '#support/pages.js';
+import { box, desktop, overflowing, startPages } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -93,6 +93,77 @@ describe('a list', () => {
       count.textContent = '1,204';
     });
     expect(await box(page, '#count')).toEqual(count);
+  });
+
+  it('takes a row that is one button as an action, across the whole row, in the action color', async () => {
+    const { page } = await pages.open('list');
+    const row = await box(page, '#actions > li:first-child');
+    const action = await box(page, '#action');
+    expect(action).toEqual(row);
+    expect(row.height).toBe(50);
+    const words = await box(page, '#action', { text: true });
+    expect(words.left - row.left).toBeLessThan(24);
+    const color = (/** @type {string} */ selector) =>
+      page.locator(selector).evaluate((element) => getComputedStyle(element).color);
+    expect(await color('#action')).toBe(
+      await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement('i'));
+        probe.style.setProperty('color', 'var(--link)');
+        return getComputedStyle(probe).color;
+      }),
+    );
+    expect(await color('#remove')).not.toBe(await color('#action'));
+    expect(await drawn(page, '#action', '::after')).toBe('none');
+    expect(await page.locator('#action').evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+  });
+
+  it('keeps an action that opens an alert red, with no indicator, and inside its row when it wraps', async () => {
+    const { page } = await pages.open('list', { viewport: { width: 320, height: 800 } });
+    const color = (/** @type {string} */ selector) =>
+      page.locator(selector).evaluate((element) => getComputedStyle(element).color);
+    expect(await color('#confirm-remove')).toBe(await color('#remove'));
+    expect(await drawn(page, '#confirm-remove', '::after')).toBe('none');
+    const row = await box(page, '#confirm-remove');
+    const item = await page.locator('#confirm-remove').evaluate((button) => {
+      const { top, bottom } = /** @type {HTMLElement} */ (
+        button.parentElement
+      ).getBoundingClientRect();
+      return { top, bottom };
+    });
+    expect(row.top).toBeGreaterThanOrEqual(item.top);
+    expect(row.bottom).toBeLessThanOrEqual(item.bottom);
+  });
+
+  it('draws a disclosure indicator on a button row that shows its value, to open it', async () => {
+    const { page } = await pages.open('list');
+    const row = await box(page, '#opens-row');
+    expect(await box(page, '#opens')).toEqual(row);
+    expect(await drawn(page, '#opens', '::after')).not.toBe('none');
+    expect(await page.locator('#opens').evaluate((b) => getComputedStyle(b).color)).toBe(
+      await page.locator('#plain-row').evaluate((r) => getComputedStyle(r).color),
+    );
+    const detail = await box(page, '#opens-detail');
+    expect(row.right - detail.right).toBeLessThan(48);
+  });
+
+  it('fills a button row under the pointer and when pressed, without shrinking it', async () => {
+    const { page } = await pages.open('list', desktop);
+    const rest = await box(page, '#action');
+    await page.locator('#action').hover();
+    const fill = () =>
+      page.locator('#action').evaluate(async (button) => {
+        await Promise.all(button.getAnimations().map(({ finished }) => finished));
+        return getComputedStyle(button).backgroundColor;
+      });
+    expect(await fill()).not.toBe('rgba(0, 0, 0, 0)');
+    await page.mouse.down();
+    expect(await page.locator('#action').evaluate((b) => getComputedStyle(b).scale)).toMatch(
+      /^(none|1)$/,
+    );
+    expect(await box(page, '#action')).toEqual(rest);
+    await page.mouse.up();
   });
 
   it('shows a disclosure indicator only on a link that leads to another page', async () => {

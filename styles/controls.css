@@ -131,6 +131,73 @@
     }
   }
 
+  /* A list row that is one button is that button, across the whole row. An
+     action, such as adding or signing out, is written in the action color, red
+     where it destroys, with no indicator, whether or not it asks first in an
+     alert. A button that shows the row's value opens that value to change it,
+     and drills in as a link row does: its words in the color of text, its value
+     at the trailing edge, and a disclosure indicator. The row is a part of the
+     list, so it neither shrinks when pressed nor reaches into the row's padding
+     as a control at the end of a row does. */
+  :where(.list > *) > :where(button):only-child {
+    flex: 1;
+    margin-block: 0;
+    justify-content: flex-start;
+    gap: 0 var(--space-3);
+    min-inline-size: 0;
+    min-block-size: inherit;
+    padding: calc(var(--space-3) + 2px) var(--margin);
+    border-radius: 0;
+    background-color: transparent;
+    font: inherit;
+    text-align: start;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--fill-tertiary);
+      }
+    }
+
+    &:active {
+      background-color: var(--fill);
+      scale: none;
+    }
+
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    @media (forced-colors: active) {
+      border: 0;
+    }
+  }
+
+  :where(.list > *) > :where(button:has(> .detail)):only-child {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-inline-end: calc(var(--margin) + 1.25em);
+    color: inherit;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: calc(var(--margin) + 0.15em);
+      inline-size: 0.45em;
+      block-size: 0.45em;
+      border: solid var(--label-tertiary);
+      border-width: 1.5px 1.5px 0 0;
+      border-start-end-radius: 1px;
+      translate: 0 -50%;
+      rotate: 45deg;
+    }
+
+    &:dir(rtl)::after {
+      rotate: -135deg;
+    }
+  }
+
   /* A button that holds a state says so with `aria-pressed`. Pressed, it is
      filled with the accent, as a prominent button is. */
 

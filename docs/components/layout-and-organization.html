@@ -143,7 +143,7 @@
         <h2>Lists</h2>
         <p>
           A grouped list holds related rows on one surface. A row can be plain text, a label with a
-          control, or a link that leads further in.
+          control, a link that leads further in, or a button.
         </p>
         <p class="list-header">Reminder</p>
         <ul class="list">
@@ -168,9 +168,27 @@
   &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p class="list-footer"&gt;A repeating reminder returns each time it is completed.&lt;/p&gt;</code></pre>
+        <ul class="list">
+          <li><button type="button">Add Subtask</button></li>
+          <li><button type="button" class="destructive">Delete Reminder</button></li>
+        </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;ul class="list"&gt;
+  &lt;li&gt;&lt;button type="button"&gt;Add Subtask&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button type="button" class="destructive"&gt;Delete Reminder&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
         <ul>
           <li>
             A row that is a link shows a disclosure indicator and responds across its whole width.
+          </li>
+          <li>
+            A row that is one button is an action, across the whole row, in the action color, or in
+            red with <code>destructive</code>, with no indicator, even where it asks first in an
+            alert. A button that shows the row's value in a <code>detail</code> opens it to change
+            it, and drills in as a link row does, with a disclosure indicator.
           </li>
           <li>
             One line of text makes a row 50 points tall; a control at the end does not make it

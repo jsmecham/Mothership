@@ -96,8 +96,9 @@
       border-block-start: var(--separator-width) solid var(--separator);
     }
 
-    /* A row that is one link or one label responds across its whole width. */
-    & > :where(*):has(> :is(a, label):only-child) {
+    /* A row that is one link, one label or one button responds across its whole
+       width. The button's own rules are with the button's. */
+    & > :where(*):has(> :is(a, label, button):only-child) {
       padding: 0;
     }
 
