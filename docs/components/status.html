@@ -248,7 +248,8 @@
           <li>
             Calendar
             <span class="status-label positive"
-              ><svg aria-hidden="true"><use href="../../glyphs/check-circle.svg#glyph" /></svg
+              ><svg class="icon" aria-hidden="true">
+                <use href="../../glyphs/check-circle.svg#glyph" /></svg
               >Running</span
             >
           </li>
@@ -256,7 +257,8 @@
           <li>
             Mail
             <span class="status-label destructive"
-              ><svg aria-hidden="true"><use href="../../glyphs/xmark-circle.svg#glyph" /></svg
+              ><svg class="icon" aria-hidden="true">
+                <use href="../../glyphs/xmark-circle.svg#glyph" /></svg
               >Stopped</span
             >
           </li>
@@ -268,7 +270,7 @@
         <pre tabindex="0"><code>&lt;li&gt;
   Calendar
   &lt;span class="status-label positive"&gt;
-    &lt;svg aria-hidden="true"&gt;&lt;use href="mothership/glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;
+    &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="mothership/glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;
     Running
   &lt;/span&gt;
 &lt;/li&gt;
@@ -298,6 +300,10 @@
             the whole page, a <a href="#notices">notice</a>.
           </li>
         </ul>
+        <p class="list-footer">
+          The Human Interface Guidelines have no status label, so it and its tones are Mothership's
+          own choices.
+        </p>
       </section>
 
       <nav class="pager" aria-label="Previous and next">
