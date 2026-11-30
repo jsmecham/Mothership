@@ -130,6 +130,11 @@ that changes or an appearance that switches.
   system's in the light and the dark appearance, and whether a sheet let go
   mid-swipe should carry on at the finger's speed as the system's does. Measured
   from a recording of a device.
+- Whether the thin glass of toolbar items, menus and action sheets keeps its words
+  legible over any page beneath it. Over a black page in the light appearance a
+  destructive menu item falls near 2.6:1, and over a white page in the dark near
+  1.5:1, with ordinary items near 3.2:1; opaque glass would lose what shows
+  through it.
 - Whether the hard scroll edge is a drawn hairline, as built, or the crisp end of
   the blur. Compared with a device.
 - Whether the tab bar's look matches the system's. It is drawn before the system's
