@@ -29,6 +29,21 @@
         <p class="list-footer" id="footer">Lists appear on every device.</p>
       </section>
 
+      <ul class="list" id="actions">
+        <li><button type="button" id="action">Add List</button></li>
+        <li><button type="button" class="destructive" id="remove">Remove Account</button></li>
+        <li>
+          <button type="button" class="destructive" aria-haspopup="dialog" id="confirm-remove">
+            Remove Every Reminder From Every List and Every Device Signed In to This Account…
+          </button>
+        </li>
+        <li id="opens-row">
+          <button type="button" aria-haspopup="dialog" id="opens">
+            Repeat <span class="detail" id="opens-detail">Never</span>
+          </button>
+        </li>
+      </ul>
+
       <ul class="list" id="filtered">
         <li hidden>Completed</li>
         <li id="after-hidden">Scheduled</li>
