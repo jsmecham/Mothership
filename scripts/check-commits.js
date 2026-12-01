@@ -29,7 +29,9 @@ export function checkMessage(message) {
     .map((line) => line.trimEnd());
   const subject = lines[0] ?? '';
 
-  if (FIXUP.test(subject)) return [];
+  if (FIXUP.test(subject)) {
+    return [];
+  }
 
   const match = SUBJECT.exec(subject);
   if (!match?.groups) {
@@ -89,8 +91,12 @@ export function checkMessage(message) {
  */
 export function checkCommit({ message, parents }) {
   const subject = message.split('\n')[0];
-  if (FIXUP.test(subject)) return ['fold this fixup into the commit it corrects'];
-  if (parents > 1) return ['history must be linear; rebase instead of merging'];
+  if (FIXUP.test(subject)) {
+    return ['fold this fixup into the commit it corrects'];
+  }
+  if (parents > 1) {
+    return ['history must be linear; rebase instead of merging'];
+  }
   return checkMessage(message);
 }
 
@@ -144,7 +150,9 @@ function main(args) {
   const failures = results.filter((result) => result.problems.length > 0);
   for (const { label, problems } of failures) {
     console.error(label);
-    for (const problem of problems) console.error(`  ${problem}`);
+    for (const problem of problems) {
+      console.error(`  ${problem}`);
+    }
   }
   return failures.length > 0 ? 1 : 0;
 }

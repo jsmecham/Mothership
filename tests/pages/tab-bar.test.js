@@ -132,7 +132,9 @@ describe('a tab bar', () => {
     await context.addInitScript(() => {
       addEventListener('pagereveal', (event) => {
         const transition = event.viewTransition;
-        if (!transition) return Object.assign(window, { parts: null });
+        if (!transition) {
+          return Object.assign(window, { parts: null });
+        }
         void transition.ready.then(() => {
           const parts = document
             .getAnimations()
@@ -150,7 +152,9 @@ describe('a tab bar', () => {
     await page.waitForFunction(() => 'parts' in window);
     const parts = await page.evaluate(() => /** @type {any} */ (window).parts);
     // A browser may show a page without the transition it was offered.
-    if (parts === null) return;
+    if (parts === null) {
+      return;
+    }
     expect(parts).toContain('::view-transition-group(tab-bar-held)');
     // The bar is no part of the page that dissolves.
     expect(parts).toContain('::view-transition-old(root)');

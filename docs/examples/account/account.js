@@ -19,8 +19,11 @@ function account() {
 /** Keep the account that signed in, or forget it. */
 function remember(/** @type {{ name: string, email: string } | null} */ value) {
   try {
-    if (value) sessionStorage.setItem(KEY, JSON.stringify(value));
-    else sessionStorage.removeItem(KEY);
+    if (value) {
+      sessionStorage.setItem(KEY, JSON.stringify(value));
+    } else {
+      sessionStorage.removeItem(KEY);
+    }
   } catch {
     // Storage is turned off, and the account page shows its sample instead.
   }
@@ -43,7 +46,9 @@ function send(/** @type {HTMLFormElement} */ form, /** @type {() => boolean} */ 
     button?.setAttribute('aria-busy', 'true');
     setTimeout(() => {
       button?.removeAttribute('aria-busy');
-      if (!accept()) return;
+      if (!accept()) {
+        return;
+      }
       const email = field(form, 'email');
       remember({ name: field(form, 'name') || email.split('@')[0] || email, email });
       location.assign(form.action);
@@ -62,9 +67,14 @@ if (signIn && password && error) {
   send(signIn, () => {
     const wrong = password.value.length < 8;
     error.hidden = !wrong;
-    if (wrong) password.setAttribute('aria-invalid', 'true');
-    else password.removeAttribute('aria-invalid');
-    if (wrong) password.focus();
+    if (wrong) {
+      password.setAttribute('aria-invalid', 'true');
+    } else {
+      password.removeAttribute('aria-invalid');
+    }
+    if (wrong) {
+      password.focus();
+    }
     return !wrong;
   });
   password.addEventListener('input', () => {
@@ -73,7 +83,9 @@ if (signIn && password && error) {
   });
 }
 
-if (create) send(create, () => true);
+if (create) {
+  send(create, () => true);
+}
 
 // The account page shows who signed in, and forgets them when they sign out
 // or delete the account.
@@ -89,7 +101,9 @@ document.getElementById('sign-out')?.addEventListener('click', () => remember(nu
 
 const remove = /** @type {HTMLDialogElement | null} */ (document.getElementById('delete-account'));
 remove?.addEventListener('close', () => {
-  if (remove.returnValue !== 'delete') return;
+  if (remove.returnValue !== 'delete') {
+    return;
+  }
   remember(null);
   location.assign('sign-in.html');
 });

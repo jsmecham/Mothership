@@ -147,7 +147,9 @@ describe('the Reminders example', () => {
   it('says so when a list has nothing left to show', async () => {
     const { page } = await pages.open('docs/examples/reminders/today.html');
     const left = page.locator('#reminders input:not(:checked)');
-    while (await left.count()) await left.first().check();
+    while (await left.count()) {
+      await left.first().check();
+    }
     await page.getByRole('switch', { name: 'Hide completed' }).check();
     await expect.poll(() => page.locator('#reminders-empty').isVisible()).toBe(true);
     expect(await page.locator('#reminders-none-found').isVisible()).toBe(false);

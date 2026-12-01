@@ -105,11 +105,21 @@ describe('a sheet', () => {
     const { page, problems } = await pages.open('sheet', how === 'cancel' ? phone : still);
     await present(page, 'fixed', 'Open Fixed');
 
-    if (how === 'cancel') await page.getByRole('button', { name: 'Cancel' }).click();
-    if (how === 'join') await page.getByRole('button', { name: 'Join' }).click();
-    if (how === 'return') await page.locator('#name').press('Enter');
-    if (how === 'escape') await page.keyboard.press('Escape');
-    if (how === 'outside') await page.mouse.click(195, 100);
+    if (how === 'cancel') {
+      await page.getByRole('button', { name: 'Cancel' }).click();
+    }
+    if (how === 'join') {
+      await page.getByRole('button', { name: 'Join' }).click();
+    }
+    if (how === 'return') {
+      await page.locator('#name').press('Enter');
+    }
+    if (how === 'escape') {
+      await page.keyboard.press('Escape');
+    }
+    if (how === 'outside') {
+      await page.mouse.click(195, 100);
+    }
 
     // The sheet is still open while it leaves, and closed once it has left.
     expect(await read(page, 'fixed')).toMatchObject({ open: true, leaving: true });
@@ -222,9 +232,15 @@ describe('a sheet', () => {
     });
     const rest = await read(page, 'fixed');
 
-    if (how === 'escape') await page.keyboard.press('Escape');
-    if (how === 'outside') await page.mouse.click(195, 100);
-    if (how === 'cancel') await page.getByRole('button', { name: 'Cancel' }).click();
+    if (how === 'escape') {
+      await page.keyboard.press('Escape');
+    }
+    if (how === 'outside') {
+      await page.mouse.click(195, 100);
+    }
+    if (how === 'cancel') {
+      await page.getByRole('button', { name: 'Cancel' }).click();
+    }
     if (how === 'swipe') {
       const swipe = await drag(page, { x: 195, y: rest.top + 28 }, 200);
       await swipe.release();

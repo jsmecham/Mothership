@@ -32,7 +32,9 @@ describe('the stylesheet', () => {
           faults.push(`background shorthand holding a custom property: ${where}`);
         }
         for (const property of style) {
-          if (style.getPropertyPriority(property)) faults.push(`!important: ${where}`);
+          if (style.getPropertyPriority(property)) {
+            faults.push(`!important: ${where}`);
+          }
           if (/url\(/i.test(style.getPropertyValue(property))) {
             faults.push(`asset URL in ${property}: ${where}`);
           }
@@ -47,14 +49,20 @@ describe('the stylesheet', () => {
       const walk = (list, layer, within) => {
         for (const rule of list) {
           if (rule instanceof CSSImportRule) {
-            if (rule.styleSheet) walk(rule.styleSheet.cssRules, layer, within);
+            if (rule.styleSheet) {
+              walk(rule.styleSheet.cssRules, layer, within);
+            }
           } else if (rule instanceof CSSLayerBlockRule) {
             walk(rule.cssRules, layer ? `${layer}.${rule.name}` : rule.name, within);
           } else if (rule instanceof CSSStyleRule) {
             rules += 1;
             const where = `${rule.selectorText.slice(0, 60)}`;
-            if (!layer?.startsWith('mothership.')) faults.push(`outside the layers: ${where}`);
-            if (/#[a-z]/i.test(rule.selectorText)) faults.push(`id selector: ${where}`);
+            if (!layer?.startsWith('mothership.')) {
+              faults.push(`outside the layers: ${where}`);
+            }
+            if (/#[a-z]/i.test(rule.selectorText)) {
+              faults.push(`id selector: ${where}`);
+            }
             check(rule.style, where);
             walk(rule.cssRules, layer, where);
           } else if (rule instanceof CSSNestedDeclarations) {
@@ -65,7 +73,9 @@ describe('the stylesheet', () => {
         }
       };
 
-      for (const sheet of document.styleSheets) walk(sheet.cssRules, null, '');
+      for (const sheet of document.styleSheets) {
+        walk(sheet.cssRules, null, '');
+      }
       return { rules, faults };
     });
 

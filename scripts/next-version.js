@@ -14,10 +14,18 @@ const SUBJECT = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<bang>!)?: /;
  */
 export function classify(message) {
   const match = SUBJECT.exec(message);
-  if (!match?.groups) return 'none';
-  if (match.groups.bang || /^BREAKING CHANGE: /m.test(message)) return 'breaking';
-  if (match.groups.type === 'feat') return 'feature';
-  if (match.groups.type === 'fix' || match.groups.type === 'perf') return 'patch';
+  if (!match?.groups) {
+    return 'none';
+  }
+  if (match.groups.bang || /^BREAKING CHANGE: /m.test(message)) {
+    return 'breaking';
+  }
+  if (match.groups.type === 'feat') {
+    return 'feature';
+  }
+  if (match.groups.type === 'fix' || match.groups.type === 'perf') {
+    return 'patch';
+  }
   return 'none';
 }
 

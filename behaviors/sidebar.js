@@ -48,7 +48,9 @@ export function enhanceSidebars(target = window) {
   // What was chosen on the page before holds on this one, from its first showing.
   const restore = () => {
     const chosen = recall(target);
-    if (chosen !== null) show(chosen === 'true');
+    if (chosen !== null) {
+      show(chosen === 'true');
+    }
   };
   restore();
   document.addEventListener('DOMContentLoaded', restore);
@@ -58,7 +60,9 @@ export function enhanceSidebars(target = window) {
     const button = /** @type {Element} */ (event.target).closest?.(
       '.sidebar-toggle[aria-expanded]',
     );
-    if (!button || !wide.matches || event.defaultPrevented) return;
+    if (!button || !wide.matches || event.defaultPrevented) {
+      return;
+    }
     // The button's own work, opening the popover, is for a narrow window.
     event.preventDefault();
     const shown = button.getAttribute('aria-expanded') !== 'true';

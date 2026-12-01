@@ -57,7 +57,9 @@ describe('a text field', () => {
 
   it('sets a clear button at the end of a field that holds something, and empties it', async () => {
     const { page, problems } = await pages.open('text-field');
-    if (!(await page.evaluate(() => CSS.supports('anchor-scope: --text-field-input')))) return;
+    if (!(await page.evaluate(() => CSS.supports('anchor-scope: --text-field-input')))) {
+      return;
+    }
     const field = await box(page, '#title');
     const clear = await box(page, '#clear');
     expect(clear.right).toBeCloseTo(field.right, 0);
@@ -88,7 +90,9 @@ describe('a text field', () => {
     const empty = await height();
     expect(empty).toBeGreaterThan(3 * line);
     expect(empty).toBeLessThan(4 * line + 20);
-    if (!(await page.evaluate(() => CSS.supports('field-sizing: content')))) return;
+    if (!(await page.evaluate(() => CSS.supports('field-sizing: content')))) {
+      return;
+    }
 
     await page.locator('#view').fill(Array.from({ length: 6 }, (_, at) => `Line ${at}`).join('\n'));
     const six = await height();

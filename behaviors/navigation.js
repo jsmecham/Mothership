@@ -22,7 +22,9 @@ function isIndex(url) {
  * @param {string} folder
  */
 function depthBeneath(url, folder) {
-  if (!url.pathname.startsWith(folder)) return -1;
+  if (!url.pathname.startsWith(folder)) {
+    return -1;
+  }
   const rest = url.pathname.slice(folder.length).split('/').filter(Boolean);
   return isIndex(url) && /^index\.html?$/.test(rest.at(-1) ?? '') ? rest.length - 1 : rest.length;
 }
@@ -37,9 +39,15 @@ function depthBeneath(url, folder) {
  * @returns {'push' | 'pop' | null}
  */
 export function directionOf(from, to) {
-  if (from.origin !== to.origin || from.pathname === to.pathname) return null;
-  if (isIndex(from) && depthBeneath(to, folderOf(from)) > 0) return 'push';
-  if (isIndex(to) && depthBeneath(from, folderOf(to)) > 0) return 'pop';
+  if (from.origin !== to.origin || from.pathname === to.pathname) {
+    return null;
+  }
+  if (isIndex(from) && depthBeneath(to, folderOf(from)) > 0) {
+    return 'push';
+  }
+  if (isIndex(to) && depthBeneath(from, folderOf(to)) > 0) {
+    return 'pop';
+  }
   return null;
 }
 
@@ -102,11 +110,17 @@ function note(target, key, value) {
 function pageBefore(target) {
   const history = target.navigation;
   const current = history?.currentEntry;
-  if (!history || !current || current.index < 1) return null;
+  if (!history || !current || current.index < 1) {
+    return null;
+  }
   const url = history.entries()[current.index - 1]?.url;
-  if (!url) return null;
+  if (!url) {
+    return null;
+  }
   const [before, here] = [new URL(url), new URL(target.location.href)];
-  if (before.pathname === here.pathname || directionOf(here, before) === 'push') return null;
+  if (before.pathname === here.pathname || directionOf(here, before) === 'push') {
+    return null;
+  }
   /** @type {Record<string, string>} */
   const titles = JSON.parse(recall(target, TITLES) ?? '{}');
   return { url, title: titles[before.pathname] ?? null };
@@ -132,11 +146,15 @@ function nameOf(document) {
  */
 function pointBack(target) {
   const before = pageBefore(target);
-  if (!before) return;
+  if (!before) {
+    return;
+  }
   for (const link of target.document.querySelectorAll('body > .toolbar > a.back')) {
     const back = /** @type {HTMLAnchorElement} */ (link);
     back.href = before.url;
-    if (before.title) back.textContent = before.title;
+    if (before.title) {
+      back.textContent = before.title;
+    }
   }
 }
 
@@ -161,7 +179,9 @@ export function enhanceNavigation(target = window) {
   // tab's history shrinks as a stack does instead of growing.
   document.addEventListener('click', (event) => {
     const link = /** @type {Element} */ (event.target).closest?.('body > .toolbar > a.back');
-    if (!link || !pageBefore(target) || event.defaultPrevented) return;
+    if (!link || !pageBefore(target) || event.defaultPrevented) {
+      return;
+    }
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
@@ -175,7 +195,9 @@ export function enhanceNavigation(target = window) {
   // back down, or `dissolve` to say that it does not travel at all.
   document.addEventListener('click', (event) => {
     const link = /** @type {Element} */ (event.target).closest?.('a[data-transition]');
-    if (!link || event.defaultPrevented) return;
+    if (!link || event.defaultPrevented) {
+      return;
+    }
     const declared = { type: link.getAttribute('data-transition'), at: Date.now() };
     note(target, DECLARED, JSON.stringify(declared));
   });
@@ -212,14 +234,19 @@ export function enhanceNavigation(target = window) {
     let direction;
     if (declared) {
       direction = declared === 'dissolve' ? null : declared;
-      if (declared in WAY_BACK) arrived[here.pathname] = declared;
-      else delete arrived[here.pathname];
+      if (declared in WAY_BACK) {
+        arrived[here.pathname] = declared;
+      } else {
+        delete arrived[here.pathname];
+      }
       note(target, ARRIVED, JSON.stringify(arrived));
     } else if (wentBack) {
       direction = retraced ?? 'pop';
     } else {
       direction = from && directionOf(new URL(from), here);
     }
-    if (direction) event.viewTransition?.types.add(direction);
+    if (direction) {
+      event.viewTransition?.types.add(direction);
+    }
   });
 }

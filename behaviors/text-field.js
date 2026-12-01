@@ -8,9 +8,13 @@
 export function enhanceTextFields(target = document) {
   target.addEventListener('click', (event) => {
     const clear = event.target instanceof Element && event.target.closest('.field > .clear');
-    if (!clear) return;
+    if (!clear) {
+      return;
+    }
     const input = clear.parentElement?.querySelector(':scope > input, :scope > textarea');
-    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) {
+      return;
+    }
     input.value = '';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();

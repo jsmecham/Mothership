@@ -16,7 +16,9 @@ export class CopyButton extends HTMLElement {
    * @param {string} [name]
    */
   static define(name = 'copy-button') {
-    if (!customElements.get(name)) customElements.define(name, this);
+    if (!customElements.get(name)) {
+      customElements.define(name, this);
+    }
   }
 
   #internals = this.attachInternals();
@@ -49,7 +51,9 @@ export class CopyButton extends HTMLElement {
 
   /** @param {Event} event */
   async handleEvent(event) {
-    if (!(event.target instanceof Element) || !event.target.closest('button')) return;
+    if (!(event.target instanceof Element) || !event.target.closest('button')) {
+      return;
+    }
     try {
       await navigator.clipboard.writeText(this.text);
     } catch {
@@ -64,8 +68,11 @@ export class CopyButton extends HTMLElement {
 
   /** @param {boolean} copied */
   #acknowledge(copied) {
-    if (copied) this.#internals.states.add('copied');
-    else this.#internals.states.delete('copied');
+    if (copied) {
+      this.#internals.states.add('copied');
+    } else {
+      this.#internals.states.delete('copied');
+    }
     // Children are found at the time, so a page may replace them.
     for (const status of this.querySelectorAll(':scope > [role="status"]')) {
       /** @type {HTMLElement} */ (status).hidden = !copied;

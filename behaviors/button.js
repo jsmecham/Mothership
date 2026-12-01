@@ -8,7 +8,9 @@
 export function enhanceButtons(target = document) {
   target.addEventListener('click', (event) => {
     const pressed = event.target instanceof Element && event.target.closest('button[aria-pressed]');
-    if (!pressed || event.defaultPrevented) return;
+    if (!pressed || event.defaultPrevented) {
+      return;
+    }
     pressed.setAttribute('aria-pressed', String(pressed.getAttribute('aria-pressed') !== 'true'));
   });
 }

@@ -46,7 +46,9 @@ export function releaseNotes(messages, { first = false } = {}) {
       ? classify(message.split('\n')[0]?.replace('!:', ':') ?? '')
       : classify(message);
     const subject = SUBJECT.exec(message.split('\n')[0] ?? '');
-    if (kind === 'none' || !subject?.groups) continue;
+    if (kind === 'none' || !subject?.groups) {
+      continue;
+    }
     const { scope, summary = '' } = subject.groups;
     const what = kind === 'breaking' && loss(message) ? `${summary}. ${loss(message)}` : summary;
     lines[kind]?.push(scope ? `- **${scope}:** ${what}` : `- ${what}`);

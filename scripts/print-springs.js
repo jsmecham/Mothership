@@ -38,7 +38,9 @@ export function springParameters(duration, bounce) {
 export function springPosition(duration, bounce, time) {
   const frequency = (2 * Math.PI) / duration;
   const ratio = 1 - bounce;
-  if (ratio >= 1) return 1 - Math.exp(-frequency * time) * (1 + frequency * time);
+  if (ratio >= 1) {
+    return 1 - Math.exp(-frequency * time) * (1 + frequency * time);
+  }
 
   const damped = frequency * Math.sqrt(1 - ratio ** 2);
   const decay = Math.exp(-ratio * frequency * time);
@@ -58,12 +60,16 @@ export function springPosition(duration, bounce, time) {
 export function springCurve(duration, bounce) {
   let settle = STEP;
   for (let time = STEP; time < 10; time += STEP) {
-    if (Math.abs(1 - springPosition(duration, bounce, time)) > SETTLED) settle = time + STEP;
+    if (Math.abs(1 - springPosition(duration, bounce, time)) > SETTLED) {
+      settle = time + STEP;
+    }
   }
 
   const count = Math.round(settle / STEP);
   const stops = Array.from({ length: count + 1 }, (_, index) => {
-    if (index === count) return 1;
+    if (index === count) {
+      return 1;
+    }
     return Math.round(springPosition(duration, bounce, index * STEP) * 1000) / 1000;
   });
   return { milliseconds: Math.round(settle * 1000), stops };

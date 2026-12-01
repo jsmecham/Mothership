@@ -11,7 +11,9 @@ function dotsFor(document, pages) {
   for (const link of document.querySelectorAll('.page-control > a[href^="#"]')) {
     const dot = /** @type {HTMLAnchorElement} */ (link);
     const page = document.getElementById(decodeURIComponent(dot.hash.slice(1)));
-    if (page?.parentElement === pages) dots.push({ link: dot, page });
+    if (page?.parentElement === pages) {
+      dots.push({ link: dot, page });
+    }
   }
   return dots;
 }
@@ -30,13 +32,18 @@ function mark(document, pages) {
     return Math.abs(box.left + box.width / 2 - middle);
   };
   const dots = dotsFor(document, pages);
-  if (dots.length === 0) return;
+  if (dots.length === 0) {
+    return;
+  }
   const nearest = dots.reduce((best, dot) =>
     distance(dot.page) < distance(best.page) ? dot : best,
   );
   for (const dot of dots) {
-    if (dot === nearest) dot.link.setAttribute('aria-current', 'true');
-    else dot.link.removeAttribute('aria-current');
+    if (dot === nearest) {
+      dot.link.setAttribute('aria-current', 'true');
+    } else {
+      dot.link.removeAttribute('aria-current');
+    }
   }
 }
 
@@ -58,8 +65,12 @@ export function enhancePageControls(target = window) {
     'scroll',
     (event) => {
       const pages = event.target;
-      if (!(pages instanceof target.Element) || !pages.matches('.pages')) return;
-      if (waiting.has(pages)) return;
+      if (!(pages instanceof target.Element) || !pages.matches('.pages')) {
+        return;
+      }
+      if (waiting.has(pages)) {
+        return;
+      }
       waiting.add(pages);
       target.requestAnimationFrame(() => {
         waiting.delete(pages);
@@ -71,10 +82,14 @@ export function enhancePageControls(target = window) {
 
   document.addEventListener('click', (event) => {
     const link = /** @type {Element} */ (event.target).closest?.('.page-control > a[href^="#"]');
-    if (!link || event.defaultPrevented) return;
+    if (!link || event.defaultPrevented) {
+      return;
+    }
     const dot = /** @type {HTMLAnchorElement} */ (link);
     const page = document.getElementById(decodeURIComponent(dot.hash.slice(1)));
-    if (!page?.parentElement?.matches('.pages')) return;
+    if (!page?.parentElement?.matches('.pages')) {
+      return;
+    }
     event.preventDefault();
     const still = target.matchMedia('(prefers-reduced-motion: reduce)').matches;
     page.scrollIntoView({
@@ -86,6 +101,8 @@ export function enhancePageControls(target = window) {
 
   // A page opened at one of its pages starts with that page's dot marked.
   target.addEventListener('pageshow', () => {
-    for (const pages of document.querySelectorAll('.pages')) mark(document, pages);
+    for (const pages of document.querySelectorAll('.pages')) {
+      mark(document, pages);
+    }
   });
 }
