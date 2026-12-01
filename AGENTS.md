@@ -120,10 +120,12 @@ artwork or code.
 Vite+ is the development toolchain and `vp` is its command, run as `npx vp` where it
 is not installed globally. It never touches what ships.
 
-- **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks every
-  JavaScript file against its JSDoc, strictly, as `jsconfig.json` asks. The files
-  stay JavaScript; the types are in their comments. `vp check --fix` applies the
-  formatting and the safe fixes.
+- **`vp check`** formats with Oxfmt, lints with Oxlint on the repository's own
+  rule set in `vite.config.js`, modelled on Cloudflare's shared Oxlint rules and
+  needing no package of rules, and type-checks every JavaScript file against its
+  JSDoc, strictly, as `jsconfig.json` asks. The files stay JavaScript; the types
+  are in their comments. `vp check --fix` applies the formatting and the safe
+  fixes.
 - **`vp test`** runs the tests with Vitest, and `vp test tests/pages/<name>.test.js`
   runs one file of them. While a change is being made, and before it is committed,
   run the files it affects: the test named for each component, fixture or script it
