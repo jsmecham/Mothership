@@ -71,7 +71,9 @@ describe('the overview', () => {
           behavior: 'instant',
         });
         // A scroll-driven animation takes its new value on the frame after.
-        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
       }, offset);
 
     await scrollBy(-600);
@@ -109,7 +111,9 @@ describe('the overview', () => {
             top: scene.getBoundingClientRect().top + scrollY + offset,
             behavior: 'instant',
           });
-          return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          return new Promise((done) => {
+            requestAnimationFrame(() => requestAnimationFrame(done));
+          });
         }, offset);
       await scrollBy(-600);
       const before = await read();
@@ -140,7 +144,9 @@ describe('the overview', () => {
       const waiting = await read();
       await page.evaluate(() => {
         scrollTo({ top: 600, behavior: 'instant' });
-        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
       });
       return [waiting, await read()];
     };
@@ -185,7 +191,9 @@ describe('the overview', () => {
       const waiting = await read();
       await page.evaluate(() => {
         scrollTo({ top: 600, behavior: 'instant' });
-        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        return new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
       });
       return [waiting, await read()];
     };

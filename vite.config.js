@@ -221,7 +221,6 @@ export default defineConfig({
           'unicorn/consistent-function-scoping': 'off',
           'no-console': 'off',
           'unicorn/prefer-dom-node-append': 'off',
-          'no-promise-executor-return': 'off',
         },
       },
     ],
