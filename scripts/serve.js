@@ -72,7 +72,10 @@ export function serve(root, port = 0) {
       const bound = typeof address === 'object' && address ? address.port : port;
       ready({
         url: `http://127.0.0.1:${bound}`,
-        close: () => new Promise((closed) => server.close(() => closed())),
+        close: () =>
+          new Promise((closed) => {
+            server.close(() => closed());
+          }),
       });
     });
   });
