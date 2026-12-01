@@ -29,8 +29,8 @@ describe('an empty state', () => {
 
   it('makes its title the largest thing in it, and its words quieter', async () => {
     const { page } = await pages.open('empty-state');
-    expect(parseFloat(await style(page, '#title', 'font-size'))).toBeGreaterThan(
-      parseFloat(await style(page, '#words', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#title', 'font-size'))).toBeGreaterThan(
+      Number.parseFloat(await style(page, '#words', 'font-size')),
     );
     expect(await style(page, '#words', 'color')).not.toBe(await style(page, '#title', 'color'));
     expect(await style(page, '#words', 'text-align')).toBe('center');

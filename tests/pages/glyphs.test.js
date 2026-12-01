@@ -86,7 +86,7 @@ describe('a glyph', () => {
 
   it('is as large as the text it sits with', async () => {
     const { page } = await pages.open('glyphs');
-    const size = parseFloat(
+    const size = Number.parseFloat(
       await page.locator('#placed').evaluate((p) => getComputedStyle(p).fontSize),
     );
     for (const name of names) {

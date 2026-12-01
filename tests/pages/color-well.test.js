@@ -15,7 +15,7 @@ describe('a color well', () => {
     const { page, problems } = await pages.open('color-well');
     const well = await box(page, '#well');
     expect(well.width).toBe(well.height);
-    expect(parseFloat(await style(page, '#well', 'border-radius'))).toBeGreaterThanOrEqual(
+    expect(Number.parseFloat(await style(page, '#well', 'border-radius'))).toBeGreaterThanOrEqual(
       well.width / 2,
     );
     expect(await style(page, '#well', 'appearance')).toBe('none');

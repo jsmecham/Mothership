@@ -20,8 +20,8 @@ describe('a text field', () => {
       const style = getComputedStyle(field);
       return (
         field.getBoundingClientRect().left +
-        parseFloat(style.borderLeftWidth) +
-        parseFloat(style.paddingLeft)
+        Number.parseFloat(style.borderLeftWidth) +
+        Number.parseFloat(style.paddingLeft)
       );
     });
     expect(label.left).toBe(inset);
@@ -32,7 +32,9 @@ describe('a text field', () => {
   it('never sets its text below 16px, whatever its control size', async () => {
     const { page } = await pages.open('text-field');
     for (const selector of ['#name', '#notes', '#repeat']) {
-      expect(parseFloat(await style(page, selector, 'font-size'))).toBeGreaterThanOrEqual(16);
+      expect(Number.parseFloat(await style(page, selector, 'font-size'))).toBeGreaterThanOrEqual(
+        16,
+      );
     }
   });
 
@@ -81,7 +83,7 @@ describe('a text field', () => {
 
   it('opens a text view three lines tall, and grows it with what is typed', async () => {
     const { page } = await pages.open('text-field');
-    const line = parseFloat(await style(page, '#view', 'line-height'));
+    const line = Number.parseFloat(await style(page, '#view', 'line-height'));
     const height = async () => (await box(page, '#view')).height;
     const empty = await height();
     expect(empty).toBeGreaterThan(3 * line);

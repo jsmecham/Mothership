@@ -21,7 +21,7 @@ describe('the document base', () => {
   it('sets a heading above the text it introduces', async () => {
     const { page } = await pages.open('base');
     const size = async (/** @type {string} */ selector) =>
-      parseFloat(await style(page, selector, 'font-size'));
+      Number.parseFloat(await style(page, selector, 'font-size'));
     expect(await size('h1')).toBeGreaterThan(await size('h2'));
     expect(await size('h2')).toBeGreaterThan(await size('p'));
   });

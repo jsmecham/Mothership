@@ -17,7 +17,7 @@ describe('a picker', () => {
       await style(page, '#text', 'background-color'),
     );
     expect((await box(page, '#due')).height).toBe((await box(page, '#text')).height);
-    expect(parseFloat(await style(page, '#due', 'font-size'))).toBeGreaterThanOrEqual(16);
+    expect(Number.parseFloat(await style(page, '#due', 'font-size'))).toBeGreaterThanOrEqual(16);
     expect(problems).toEqual([]);
   });
 
@@ -31,7 +31,7 @@ describe('a picker', () => {
     expect(picker.top - row.top).toBeGreaterThanOrEqual(7);
     expect(row.bottom - picker.bottom).toBeGreaterThanOrEqual(7);
     expect(row.height).toBe((await box(page, '#plain-row')).height);
-    expect(parseFloat(await style(page, '#time', 'border-radius'))).toBeGreaterThanOrEqual(
+    expect(Number.parseFloat(await style(page, '#time', 'border-radius'))).toBeGreaterThanOrEqual(
       picker.height / 2,
     );
   });

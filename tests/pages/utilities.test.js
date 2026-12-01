@@ -33,7 +33,7 @@ describe('the utilities', () => {
   it('set content in a text style', async () => {
     const { page } = await pages.open('utilities');
     const size = async (/** @type {string} */ id) =>
-      parseFloat(await style(page, `#${id}`, 'font-size'));
+      Number.parseFloat(await style(page, `#${id}`, 'font-size'));
     expect(await size('large-title')).toBeGreaterThan(await size('body'));
     expect(await size('body')).toBeGreaterThan(await size('caption'));
     expect(await style(page, '#caption', 'color')).not.toBe(await style(page, '#body', 'color'));

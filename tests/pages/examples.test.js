@@ -282,9 +282,9 @@ describe('the Settings example', () => {
   it('sets the size of the text as its slider moves', async () => {
     const { page } = await pages.open(app);
     const size = () => style(page, 'h1', 'font-size');
-    const before = parseFloat(await size());
+    const before = Number.parseFloat(await size());
     await page.getByRole('slider', { name: 'Text size' }).fill('22');
-    await expect.poll(async () => parseFloat(await size())).toBeGreaterThan(before);
+    await expect.poll(async () => Number.parseFloat(await size())).toBeGreaterThan(before);
   });
 
   it('keeps its advanced settings behind a disclosure control', async () => {

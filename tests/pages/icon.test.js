@@ -13,12 +13,12 @@ afterAll(() => pages.stop());
 describe('an icon', () => {
   it('is as large as the text it sits with, and square', async () => {
     const { page, problems } = await pages.open('icon');
-    const size = parseFloat(await style(page, '#labelled', 'font-size'));
+    const size = Number.parseFloat(await style(page, '#labelled', 'font-size'));
     const icon = await box(page, '#in-button');
     expect(icon.width).toBeCloseTo(size * 1.25, 0);
     expect(icon.height).toBe(icon.width);
     // Larger text takes a larger icon with it.
-    const heading = parseFloat(await style(page, '#heading', 'font-size'));
+    const heading = Number.parseFloat(await style(page, '#heading', 'font-size'));
     expect(heading).toBeGreaterThan(size);
     expect((await box(page, '#in-heading')).width).toBeCloseTo(heading * 1.25, 0);
     expect(problems).toEqual([]);
@@ -48,13 +48,15 @@ describe('an icon', () => {
     const line = await box(page, '#prose', { text: true });
     expect(icon.top).toBeGreaterThanOrEqual(line.top);
     expect(icon.bottom).toBeLessThanOrEqual(line.bottom);
-    expect(line.height).toBeLessThan(2 * parseFloat(await style(page, '#prose', 'font-size')));
+    expect(line.height).toBeLessThan(
+      2 * Number.parseFloat(await style(page, '#prose', 'font-size')),
+    );
   });
 
   it('follows the size a part of the page asks for', async () => {
     const { page } = await pages.open('icon');
     await page.locator('#sized').evaluate((part) => part.style.setProperty('--icon-size', '2rem'));
-    const root = parseFloat(await style(page, 'html', 'font-size'));
+    const root = Number.parseFloat(await style(page, 'html', 'font-size'));
     expect((await box(page, '#in-sized')).width).toBeCloseTo(2 * root, 0);
   });
 
@@ -97,7 +99,7 @@ describe('an icon that opens a row of a list', () => {
     const start = (/** @type {string} */ selector) =>
       page.locator(selector).evaluate((row) => {
         const side = getComputedStyle(row, '::before').insetInlineStart;
-        return parseFloat(side);
+        return Number.parseFloat(side);
       });
     const text = await box(page, '#link-text');
     const row = await box(page, '#plain-row');

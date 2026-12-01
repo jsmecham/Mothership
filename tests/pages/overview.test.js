@@ -98,7 +98,7 @@ describe('the overview', () => {
           const scene = /** @type {Element} */ (
             document.querySelector('.point.accessibility .scene')
           );
-          return parseFloat(getComputedStyle(scene).backgroundPositionX);
+          return Number.parseFloat(getComputedStyle(scene).backgroundPositionX);
         });
       const scrollBy = (/** @type {number} */ offset) =>
         page.evaluate((offset) => {

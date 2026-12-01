@@ -47,8 +47,8 @@ describe('a segmented control', () => {
         const control = /** @type {HTMLElement} */ (document.getElementById('priority'));
         const style = getComputedStyle(control, '::before');
         return {
-          left: control.getBoundingClientRect().left + parseFloat(style.left),
-          width: parseFloat(style.width),
+          left: control.getBoundingClientRect().left + Number.parseFloat(style.left),
+          width: Number.parseFloat(style.width),
           raised: style.boxShadow !== 'none',
         };
       });
@@ -76,7 +76,7 @@ describe('a segmented control', () => {
     const { page } = await pages.open('segmented-control', { reducedMotion: 'reduce' });
     const duration = await page.evaluate(() => {
       const control = /** @type {HTMLElement} */ (document.getElementById('priority'));
-      return parseFloat(getComputedStyle(control, '::before').transitionDuration);
+      return Number.parseFloat(getComputedStyle(control, '::before').transitionDuration);
     });
     expect(duration).toBeLessThan(0.01);
   });
@@ -112,11 +112,11 @@ describe('a segmented control', () => {
 
   it('gives its chosen segment more room, and its labels less size, on glass', async () => {
     const { page } = await pages.open('segmented-control');
-    expect(parseFloat(await style(page, '#in-toolbar', 'padding-top'))).toBeGreaterThan(
-      parseFloat(await style(page, '#priority', 'padding-top')),
+    expect(Number.parseFloat(await style(page, '#in-toolbar', 'padding-top'))).toBeGreaterThan(
+      Number.parseFloat(await style(page, '#priority', 'padding-top')),
     );
-    expect(parseFloat(await style(page, '#in-toolbar', 'font-size'))).toBeLessThan(
-      parseFloat(await style(page, '#priority', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#in-toolbar', 'font-size'))).toBeLessThan(
+      Number.parseFloat(await style(page, '#priority', 'font-size')),
     );
     expect((await box(page, '#in-toolbar')).height).toBe(44);
   });

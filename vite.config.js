@@ -218,7 +218,6 @@ export default defineConfig({
         rules: {
           curly: 'off',
           'typescript/no-unsafe-type-assertion': 'off',
-          'unicorn/prefer-number-properties': 'off',
           'unicorn/consistent-function-scoping': 'off',
           'unicorn/prefer-string-replace-all': 'off',
           'no-console': 'off',

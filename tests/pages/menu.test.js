@@ -72,8 +72,8 @@ describe('a menu', () => {
     const rule = await box(page, '#rule');
     expect(rule.top).toBeGreaterThan((await box(page, '#move')).bottom);
     expect(rule.bottom).toBeLessThan((await box(page, '#heading')).top + 1);
-    expect(parseFloat(await style(page, '#heading', 'font-size'))).toBeLessThan(
-      parseFloat(await style(page, '#manual', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#heading', 'font-size'))).toBeLessThan(
+      Number.parseFloat(await style(page, '#manual', 'font-size')),
     );
   });
 

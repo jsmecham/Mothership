@@ -33,8 +33,8 @@ describe('a local bar', () => {
 
   it('sets the name of the part as a title, before its pages', async () => {
     const { page } = await pages.open('local-bar', desktop);
-    expect(parseFloat(await style(page, '#name', 'font-size'))).toBeGreaterThan(
-      parseFloat(await style(page, '#overview', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#name', 'font-size'))).toBeGreaterThan(
+      Number.parseFloat(await style(page, '#overview', 'font-size')),
     );
     expect((await box(page, '#name')).right).toBeLessThanOrEqual((await box(page, '#pages')).left);
   });
