@@ -103,11 +103,11 @@ function readRange(range) {
     encoding: 'utf8',
   });
   return output
-    .split('\x1e')
+    .split('\u001e')
     .map((entry) => entry.trim())
     .filter(Boolean)
     .map((entry) => {
-      const [hash, parents, message] = entry.split('\x1f');
+      const [hash, parents, message] = entry.split('\u001f');
       return { hash, message, parents: parents.split(' ').filter(Boolean).length };
     });
 }

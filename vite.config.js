@@ -222,7 +222,6 @@ export default defineConfig({
           'no-console': 'off',
           'unicorn/prefer-dom-node-append': 'off',
           'no-promise-executor-return': 'off',
-          'unicorn/no-hex-escape': 'off',
           'typescript/no-unnecessary-type-assertion': 'off',
           'no-empty': 'off',
         },

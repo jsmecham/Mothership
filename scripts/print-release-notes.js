@@ -92,7 +92,7 @@ function main(args) {
     '--format=%B%x1e',
     before ? `${before}..${revision}` : revision,
   ])
-    .split('\x1e')
+    .split('\u001e')
     .map((message) => message.trim())
     .filter(Boolean);
   process.stdout.write(releaseNotes(messages, { first: before === null }));

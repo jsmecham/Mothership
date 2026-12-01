@@ -77,7 +77,7 @@ function main(args) {
   }
 
   const messages = git(['log', '--format=%B%x1e', `${tag}..HEAD`])
-    .split('\x1e')
+    .split('\u001e')
     .map((message) => message.trim())
     .filter(Boolean);
   const next = nextVersion(tag.slice(1), messages);
