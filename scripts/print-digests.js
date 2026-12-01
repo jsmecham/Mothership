@@ -17,12 +17,16 @@ export function shippedFiles(files, root = '.') {
   const found = [];
   const visit = (/** @type {string} */ path) => {
     if (statSync(`${root}/${path}`).isDirectory()) {
-      for (const name of readdirSync(`${root}/${path}`)) visit(`${path}/${name}`);
+      for (const name of readdirSync(`${root}/${path}`)) {
+        visit(`${path}/${name}`);
+      }
     } else {
       found.push(path);
     }
   };
-  for (const path of files) visit(path);
+  for (const path of files) {
+    visit(path);
+  }
   return found.sort();
 }
 

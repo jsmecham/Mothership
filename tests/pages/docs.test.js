@@ -180,7 +180,9 @@ describe('a code sample in the docs', () => {
       const found = {};
       for (const [name, highlight] of CSS.highlights) {
         for (const range of highlight) {
-          if (!(range instanceof Range) || range.startContainer.parentElement?.id !== id) continue;
+          if (!(range instanceof Range) || range.startContainer.parentElement?.id !== id) {
+            continue;
+          }
           (found[name.replace('code-', '')] ??= []).push(range.toString());
         }
       }
@@ -275,6 +277,8 @@ describe('a code sample in the docs', () => {
         return [kind, (light + 0.05) / (dark + 0.05)];
       });
     });
-    for (const [kind, ratio] of ratios) expect(ratio, String(kind)).toBeGreaterThanOrEqual(4.5);
+    for (const [kind, ratio] of ratios) {
+      expect(ratio, String(kind)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

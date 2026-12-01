@@ -78,7 +78,9 @@ describe('a toggle', () => {
   it("draws a switch the size of the system's where the browser has none of its own", async () => {
     const { page } = await pages.open('toggle');
     const drawn = await page.evaluate(() => !CSS.supports('selector(input::thumb)'));
-    if (!drawn) return;
+    if (!drawn) {
+      return;
+    }
     const control = await box(page, '#switch-row input');
     expect([control.width, control.height]).toEqual([64, 28]);
     // The thumb rests at the leading edge, and crosses to the trailing one.

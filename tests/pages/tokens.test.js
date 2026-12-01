@@ -215,7 +215,9 @@ describe('the environment', () => {
         for (const ink of inks) {
           for (const [surface, ground] of Object.entries(surfaces)) {
             const contrast = ratio(paint(ink.color), ground);
-            if (contrast < 4.5) found.push(`${ink.name} on ${surface}: ${contrast.toFixed(2)}`);
+            if (contrast < 4.5) {
+              found.push(`${ink.name} on ${surface}: ${contrast.toFixed(2)}`);
+            }
           }
         }
         return found;

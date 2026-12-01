@@ -30,14 +30,20 @@ export function enhanceCheckboxes(target = document) {
   // A checkbox may stand for some that stand for others in turn, so the
   // innermost are brought into step first.
   const reflectAll = () => {
-    for (const parent of parents().reverse()) reflect(parent);
+    for (const parent of parents().reverse()) {
+      reflect(parent);
+    }
   };
 
   target.addEventListener('change', (event) => {
     const box = event.target;
-    if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return;
+    if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') {
+      return;
+    }
     if (box.hasAttribute('aria-controls')) {
-      for (const other of controlled(box)) other.checked = box.checked;
+      for (const other of controlled(box)) {
+        other.checked = box.checked;
+      }
     }
     reflectAll();
   });

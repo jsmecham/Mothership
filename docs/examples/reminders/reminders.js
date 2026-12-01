@@ -22,7 +22,9 @@ const confirmClear = /** @type {HTMLDialogElement | null} */ (
 
 /** Bring the count, the empty state and the rows in line with the reminders. */
 function refresh() {
-  if (!reminders || !status || !empty || !clear || !hide) return;
+  if (!reminders || !status || !empty || !clear || !hide) {
+    return;
+  }
   const boxes = [...reminders.querySelectorAll('input')];
   const done = boxes.filter((box) => box.checked);
   status.textContent = boxes.length ? `${done.length} of ${boxes.length} done` : 'No reminders';
@@ -39,7 +41,9 @@ function refresh() {
   // One empty state for a list with nothing left in it, another for a search
   // that found nothing.
   empty.hidden = showing || Boolean(term && noneFound);
-  if (noneFound) noneFound.hidden = showing || !term;
+  if (noneFound) {
+    noneFound.hidden = showing || !term;
+  }
 }
 
 document.addEventListener('change', refresh);
@@ -47,7 +51,9 @@ search?.addEventListener('input', refresh);
 
 /** Delete the completed reminders. */
 function clearCompleted() {
-  for (const box of reminders?.querySelectorAll('input:checked') ?? []) box.closest('li')?.remove();
+  for (const box of reminders?.querySelectorAll('input:checked') ?? []) {
+    box.closest('li')?.remove();
+  }
   refresh();
 }
 
@@ -55,7 +61,9 @@ function clearCompleted() {
 // answer decides. Elsewhere the button clears at once.
 if (confirmClear) {
   confirmClear.addEventListener('close', () => {
-    if (confirmClear.returnValue === 'clear') clearCompleted();
+    if (confirmClear.returnValue === 'clear') {
+      clearCompleted();
+    }
     confirmClear.returnValue = '';
   });
 } else {
@@ -63,14 +71,18 @@ if (confirmClear) {
 }
 
 completeAll?.addEventListener('click', () => {
-  for (const box of reminders?.querySelectorAll('input') ?? []) box.checked = true;
+  for (const box of reminders?.querySelectorAll('input') ?? []) {
+    box.checked = true;
+  }
   refresh();
 });
 
 // A reminder that has been named is not thrown away by a stray tap: dismissing
 // the sheet asks first, in an action sheet beside Cancel.
 sheet?.addEventListener('cancel', (event) => {
-  if (!discard || !title?.value.trim()) return;
+  if (!discard || !title?.value.trim()) {
+    return;
+  }
   event.preventDefault();
   discard.showPopover();
 });
@@ -83,8 +95,12 @@ form?.addEventListener('submit', () => {
   const name = typeof value === 'string' ? value.trim() : '';
   const priority = Number(data.get('priority'));
   const row = template?.content.firstElementChild?.cloneNode(true);
-  if (!name || !reminders || !(row instanceof HTMLElement)) return;
-  if (priority) row.dataset.priority = String(priority);
+  if (!name || !reminders || !(row instanceof HTMLElement)) {
+    return;
+  }
+  if (priority) {
+    row.dataset.priority = String(priority);
+  }
   row.querySelector('label')?.prepend(`${name} `);
   // A reminder goes below those that matter as much or more, and above the rest.
   const below = [...reminders.children].find(

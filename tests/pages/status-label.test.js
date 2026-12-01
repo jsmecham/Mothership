@@ -123,7 +123,9 @@ describe('a status label', () => {
             '--background-grouped-tertiary',
           ]) {
             const contrast = ratio(paint(color), paint(read(level), backgroundColor));
-            if (contrast < 4.5) found.push(`${tone} on ${level}: ${contrast.toFixed(2)}`);
+            if (contrast < 4.5) {
+              found.push(`${tone} on ${level}: ${contrast.toFixed(2)}`);
+            }
           }
         }
         return found;

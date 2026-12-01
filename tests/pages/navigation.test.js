@@ -59,7 +59,9 @@ async function transition(start, move) {
   const deadline = Date.now() + PATIENCE;
   do {
     const types = await reveal(start, move);
-    if (types) return types;
+    if (types) {
+      return types;
+    }
   } while (Date.now() < deadline);
   return null;
 }

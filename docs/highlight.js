@@ -38,9 +38,15 @@ const LANGUAGES = {
 /** The language a sample is written in, told from how it opens. */
 function languageOf(/** @type {string} */ text) {
   const start = text.trimStart();
-  if (start.startsWith('<')) return 'markup';
-  if (/^(?:\/\/|import |export |const |function )/.test(start)) return 'javascript';
-  if (/^(?:\/\*|@|[.:#\w-][^{\n]*\{)/.test(start) && text.includes('}')) return 'styles';
+  if (start.startsWith('<')) {
+    return 'markup';
+  }
+  if (/^(?:\/\/|import |export |const |function )/.test(start)) {
+    return 'javascript';
+  }
+  if (/^(?:\/\*|@|[.:#\w-][^{\n]*\{)/.test(start) && text.includes('}')) {
+    return 'styles';
+  }
   return null;
 }
 
@@ -62,13 +68,19 @@ export function tokensOf(text, language) {
   while (at < text.length) {
     let end = at + 1;
     for (const [kind, pattern] of kinds) {
-      if (!inTag && (kind === 'string' || kind === 'attribute')) continue;
+      if (!inTag && (kind === 'string' || kind === 'attribute')) {
+        continue;
+      }
       pattern.lastIndex = at;
       const match = pattern.exec(text);
-      if (!match || !match[0]) continue;
+      if (!match || !match[0]) {
+        continue;
+      }
       end = at + match[0].length;
       tokens.push([kind, at, end]);
-      if (language === 'markup' && kind === 'tag') inTag = match[0].startsWith('<');
+      if (language === 'markup' && kind === 'tag') {
+        inTag = match[0].startsWith('<');
+      }
       break;
     }
     at = end;
@@ -83,13 +95,19 @@ export function tokensOf(text, language) {
  * @param {Document} [target]
  */
 export function highlightCode(target = document) {
-  if (!('highlights' in CSS)) return;
+  if (!('highlights' in CSS)) {
+    return;
+  }
   for (const code of target.querySelectorAll('pre > code')) {
     const node = code.firstChild;
     // A sample is one run of text; anything else is left as it is.
-    if (!(node instanceof Text) || code.childNodes.length !== 1) continue;
+    if (!(node instanceof Text) || code.childNodes.length !== 1) {
+      continue;
+    }
     const language = languageOf(node.data);
-    if (!language) continue;
+    if (!language) {
+      continue;
+    }
     for (const [kind, start, end] of tokensOf(node.data, language)) {
       const range = new Range();
       range.setStart(node, start);

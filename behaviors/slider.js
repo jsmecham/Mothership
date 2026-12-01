@@ -11,13 +11,17 @@ export function enhanceSliders(target = document) {
   // A form puts its sliders back after its reset event has been heard.
   target.addEventListener('reset', (event) => {
     const form = event.target;
-    if (form instanceof HTMLFormElement) setTimeout(() => updateAll(form));
+    if (form instanceof HTMLFormElement) {
+      setTimeout(() => updateAll(form));
+    }
   });
   // Sliders that arrive later are told as they arrive.
   new MutationObserver((records) => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (!(node instanceof Element)) continue;
+        if (!(node instanceof Element)) {
+          continue;
+        }
         update(node);
         updateAll(node);
       }
@@ -32,7 +36,9 @@ export function enhanceSliders(target = document) {
  * @param {unknown} slider
  */
 function update(slider) {
-  if (!(slider instanceof HTMLInputElement) || slider.type !== 'range') return;
+  if (!(slider instanceof HTMLInputElement) || slider.type !== 'range') {
+    return;
+  }
   const least = Number(slider.min || 0);
   const most = Number(slider.max || 100);
   const along = most > least ? (Number(slider.value) - least) / (most - least) : 0;

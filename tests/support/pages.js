@@ -43,7 +43,9 @@ export async function startPages() {
       /** @type {string[]} */
       const problems = [];
       page.on('console', (message) => {
-        if (message.type() === 'error') problems.push(message.text());
+        if (message.type() === 'error') {
+          problems.push(message.text());
+        }
       });
       page.on('pageerror', (error) => problems.push(error.message));
       // A fixture is named; any other page is given by its path.
@@ -128,7 +130,9 @@ export async function overflowing(pages, fixture) {
   const wide = await pages.open(fixture, { viewport: { width: 320, height: 800 } });
   for (const width of [320, 390, 768, 1280]) {
     await wide.page.setViewportSize({ width, height: 800 });
-    if (await overflows(wide.page)) found.push(`${width}px wide`);
+    if (await overflows(wide.page)) {
+      found.push(`${width}px wide`);
+    }
   }
   await wide.context.close();
   // One phone, with its text made larger and larger.
@@ -137,7 +141,9 @@ export async function overflowing(pages, fixture) {
     await phone.page.evaluate((size) => {
       document.documentElement.style.fontSize = `${size}px`;
     }, size);
-    if (await overflows(phone.page)) found.push(`text at ${size}px`);
+    if (await overflows(phone.page)) {
+      found.push(`text at ${size}px`);
+    }
   }
   await phone.context.close();
   return found;
@@ -307,12 +313,16 @@ export async function illegibleOverAnyPage(page, selector) {
         .map((node) => node.textContent?.trim())
         .join(' ')
         .trim();
-      if (!text || !element.checkVisibility({ visibilityProperty: true })) continue;
+      if (!text || !element.checkVisibility({ visibilityProperty: true })) {
+        continue;
+      }
       /** The fills from the presentation's surface in to the text. */
       const fills = [];
       for (let at = /** @type {Element | null} */ (element); at; at = at.parentElement) {
         fills.unshift(getComputedStyle(at).backgroundColor);
-        if (at === presentation) break;
+        if (at === presentation) {
+          break;
+        }
       }
       for (const beneath of ['#fff', '#000']) {
         const ground = paint(beneath, backdrop, ...fills);

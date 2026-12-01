@@ -24,23 +24,33 @@ export function enhanceMenus(target = window) {
 
   document.addEventListener('keydown', (event) => {
     const menu = /** @type {Element} */ (event.target).closest?.('.menu[popover]');
-    if (!menu || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!menu || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
+      return;
+    }
     const commands = commandsOf(menu);
-    if (commands.length === 0) return;
+    if (commands.length === 0) {
+      return;
+    }
     const at = commands.indexOf(/** @type {HTMLElement} */ (document.activeElement));
 
     /** @type {HTMLElement | undefined} */
     let next;
-    if (event.key === 'ArrowDown') next = commands[(at + 1) % commands.length];
-    else if (event.key === 'ArrowUp') next = commands[(at - 1 + commands.length) % commands.length];
-    else if (event.key === 'Home') next = commands[0];
-    else if (event.key === 'End') next = commands.at(-1);
-    else if (event.key.length === 1 && event.key !== ' ') {
+    if (event.key === 'ArrowDown') {
+      next = commands[(at + 1) % commands.length];
+    } else if (event.key === 'ArrowUp') {
+      next = commands[(at - 1 + commands.length) % commands.length];
+    } else if (event.key === 'Home') {
+      next = commands[0];
+    } else if (event.key === 'End') {
+      next = commands.at(-1);
+    } else if (event.key.length === 1 && event.key !== ' ') {
       const letter = event.key.toLowerCase();
       const after = [...commands.slice(at + 1), ...commands.slice(0, at + 1)];
       next = after.find((command) => command.textContent?.trim().toLowerCase().startsWith(letter));
     }
-    if (!next) return;
+    if (!next) {
+      return;
+    }
     event.preventDefault();
     next.focus();
   });
@@ -50,8 +60,12 @@ export function enhanceMenus(target = window) {
     'toggle',
     (event) => {
       const menu = event.target;
-      if (!(menu instanceof target.HTMLElement) || !menu.matches('.menu[popover]')) return;
-      if (event.newState !== 'open') return;
+      if (!(menu instanceof target.HTMLElement) || !menu.matches('.menu[popover]')) {
+        return;
+      }
+      if (event.newState !== 'open') {
+        return;
+      }
       commandsOf(menu)[0]?.focus();
     },
     true,

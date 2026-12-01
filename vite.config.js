@@ -221,13 +221,6 @@ export default defineConfig({
       // A function a test hands to the browser runs there alone, so the helpers
       // it calls live inside it rather than beside it.
       { files: ['tests/**'], rules: { 'unicorn/consistent-function-scoping': 'off' } },
-      // Off while each is decided in a commit of its own.
-      {
-        files: ['**'],
-        rules: {
-          curly: 'off',
-        },
-      },
     ],
   },
   staged: {

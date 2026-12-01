@@ -43,12 +43,16 @@ export function serve(root, port = 0) {
   const server = createServer((request, response) => {
     const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
     let file = resolve(base, `.${path}`);
-    if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file, 'index.html');
+    if (existsSync(file) && statSync(file).isDirectory()) {
+      file = resolve(file, 'index.html');
+    }
 
     const inside = file === base || file.startsWith(base + sep);
     const found = inside && existsSync(file) && statSync(file).isFile();
     // An address with no file is answered by the root's 404.html, where it has one.
-    if (!found) file = resolve(base, '404.html');
+    if (!found) {
+      file = resolve(base, '404.html');
+    }
     if (!existsSync(file)) {
       response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       response.end('Not found');

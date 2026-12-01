@@ -48,7 +48,9 @@ function sheetFor(target) {
  * @param {string} [returnValue]
  */
 async function leave(sheet, returnValue) {
-  if (leaving.has(sheet) || !sheet.open) return;
+  if (leaving.has(sheet) || !sheet.open) {
+    return;
+  }
   leaving.add(sheet);
 
   sheet.removeAttribute('data-dragging');
@@ -61,7 +63,9 @@ async function leave(sheet, returnValue) {
   sheet.removeAttribute('data-leaving');
   sheet.style.removeProperty('--sheet-offset');
   sheet.style.removeProperty('--sheet-size');
-  if (openedAt.has(sheet)) rest(sheet, openedAt.get(sheet));
+  if (openedAt.has(sheet)) {
+    rest(sheet, openedAt.get(sheet));
+  }
   leaving.delete(sheet);
 }
 
@@ -84,7 +88,9 @@ function grabberOf(sheet) {
  * @param {string} detent
  */
 function rest(sheet, detent) {
-  if (!openedAt.has(sheet)) openedAt.set(sheet, sheet.dataset.detent);
+  if (!openedAt.has(sheet)) {
+    openedAt.set(sheet, sheet.dataset.detent);
+  }
   sheet.dataset.detent = detent;
   grabberOf(sheet)?.setAttribute('aria-expanded', String(detent === 'large'));
 }
@@ -98,15 +104,21 @@ function rest(sheet, detent) {
 function cycleDetent(event) {
   const grabber = event.target instanceof Element ? event.target.closest('.grabber') : null;
   const sheet = sheetFor(grabber);
-  if (!sheet || grabberOf(sheet) !== grabber) return;
+  if (!sheet || grabberOf(sheet) !== grabber) {
+    return;
+  }
   rest(sheet, sheet.dataset.detent === 'large' ? 'medium' : 'large');
 }
 
 /** @param {Event} event */
 function leaveOnCommand(event) {
   const sheet = sheetFor(event.target);
-  if (!sheet || event.target !== sheet) return;
-  if (!('command' in event) || event.command !== 'close') return;
+  if (!sheet || event.target !== sheet) {
+    return;
+  }
+  if (!('command' in event) || event.command !== 'close') {
+    return;
+  }
   event.preventDefault();
   void leave(sheet);
 }
@@ -120,11 +132,15 @@ function leaveOnCommand(event) {
  */
 function leaveOnCancel(event) {
   const sheet = sheetFor(event.target);
-  if (!sheet || event.target !== sheet) return;
+  if (!sheet || event.target !== sheet) {
+    return;
+  }
   sheet.addEventListener(
     'cancel',
     (last) => {
-      if (last.defaultPrevented) return;
+      if (last.defaultPrevented) {
+        return;
+      }
       last.preventDefault();
       void leave(sheet);
     },
@@ -151,12 +167,18 @@ function dismiss(sheet) {
 /** @param {Event} event */
 function leaveOnSubmit(event) {
   const form = event.target;
-  if (!(form instanceof HTMLFormElement) || !(event instanceof SubmitEvent)) return;
-  if (event.defaultPrevented) return;
+  if (!(form instanceof HTMLFormElement) || !(event instanceof SubmitEvent)) {
+    return;
+  }
+  if (event.defaultPrevented) {
+    return;
+  }
 
   const method = event.submitter?.getAttribute('formmethod') ?? form.getAttribute('method');
   const sheet = sheetFor(form);
-  if (!sheet || method?.toLowerCase() !== 'dialog') return;
+  if (!sheet || method?.toLowerCase() !== 'dialog') {
+    return;
+  }
 
   event.preventDefault();
   void leave(sheet, event.submitter?.getAttribute('value') ?? undefined);
@@ -165,10 +187,14 @@ function leaveOnSubmit(event) {
 /** @param {TouchEvent} event */
 function beginDrag(event) {
   const sheet = sheetFor(event.target);
-  if (!sheet || event.touches.length !== 1) return;
+  if (!sheet || event.touches.length !== 1) {
+    return;
+  }
   // Only a sheet presented from the bottom edge moves with the finger; the
   // stylesheet says when that is.
-  if (getComputedStyle(sheet).getPropertyValue('--sheet-edge').trim() !== 'bottom') return;
+  if (getComputedStyle(sheet).getPropertyValue('--sheet-edge').trim() !== 'bottom') {
+    return;
+  }
 
   const resizable = grabberOf(sheet) !== null;
   // The grabber and the sheet's bar are its handle. A drag that starts there
@@ -199,11 +225,15 @@ function beginDrag(event) {
         const grows = resizable && handle && sheet.dataset.detent === 'medium' && offset < 0;
         const atTop = startScroll === 0 && sheet.scrollTop === 0;
         const lowers = offset > 0 && (handle || atTop);
-        if (!grows && !lowers) return;
+        if (!grows && !lowers) {
+          return;
+        }
 
         dragging = true;
         sheet.toggleAttribute('data-dragging', true);
-        if (resizable) ({ startHeight, medium, large } = measureDetents(sheet));
+        if (resizable) {
+          ({ startHeight, medium, large } = measureDetents(sheet));
+        }
       }
 
       move.preventDefault();
@@ -225,7 +255,9 @@ function beginDrag(event) {
 
   const end = () => {
     controller.abort();
-    if (!dragging) return;
+    if (!dragging) {
+      return;
+    }
 
     const box = sheet.getBoundingClientRect();
     const height = resizable ? startHeight - (lastY - startY) : box.height;
@@ -234,7 +266,9 @@ function beginDrag(event) {
     const flicked = velocity > DISMISS_VELOCITY && (!resizable || height <= medium);
 
     // The sheet leaves from where the finger let go, unless the page keeps it.
-    if ((lowered / restingHeight > DISMISS_DISTANCE || flicked) && dismiss(sheet)) return;
+    if ((lowered / restingHeight > DISMISS_DISTANCE || flicked) && dismiss(sheet)) {
+      return;
+    }
 
     sheet.removeAttribute('data-dragging');
     sheet.style.removeProperty('--sheet-offset');
@@ -274,7 +308,9 @@ function measureDetents(sheet) {
  */
 function closeFromBackdrop(event) {
   const sheet = event.target;
-  if (!(sheet instanceof HTMLDialogElement) || !(event instanceof MouseEvent)) return;
+  if (!(sheet instanceof HTMLDialogElement) || !(event instanceof MouseEvent)) {
+    return;
+  }
   if (
     !sheet.matches('dialog.sheet:modal[closedby="any"]') ||
     'closedBy' in HTMLDialogElement.prototype
@@ -288,14 +324,18 @@ function closeFromBackdrop(event) {
     event.clientX <= box.right &&
     event.clientY >= box.top &&
     event.clientY <= box.bottom;
-  if (!inside) dismiss(sheet);
+  if (!inside) {
+    dismiss(sheet);
+  }
 }
 
 /** @param {Document} root */
 function avoidKeyboard(root) {
   const view = root.defaultView;
   const viewport = view?.visualViewport;
-  if (!view || !viewport) return;
+  if (!view || !viewport) {
+    return;
+  }
 
   const covered = Math.max(0, view.innerHeight - viewport.height - viewport.offsetTop);
   for (const sheet of root.querySelectorAll('dialog.sheet:modal')) {
