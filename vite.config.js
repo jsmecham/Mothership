@@ -156,7 +156,11 @@ export default defineConfig({
       'typescript/no-unnecessary-type-constraint': 'error',
       'typescript/no-unsafe-declaration-merging': 'error',
       'typescript/no-unsafe-function-type': 'error',
-      'typescript/no-unsafe-type-assertion': 'error',
+      // A JSDoc cast is how JavaScript states a type its selector or markup
+      // guarantees, such as the buttons a menu's query finds; checking each at
+      // run time would add code to every behavior and change nothing it does.
+      // The set leaves the other no-unsafe rules out for JavaScript too.
+      'typescript/no-unsafe-type-assertion': 'off',
       'typescript/no-unsafe-unary-minus': 'error',
       'typescript/no-wrapper-object-types': 'error',
       'typescript/prefer-as-const': 'error',
@@ -222,7 +226,6 @@ export default defineConfig({
         files: ['**'],
         rules: {
           curly: 'off',
-          'typescript/no-unsafe-type-assertion': 'off',
         },
       },
     ],
