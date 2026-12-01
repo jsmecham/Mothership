@@ -120,8 +120,10 @@ artwork or code.
 Vite+ is the development toolchain and `vp` is its command, run as `npx vp` where it
 is not installed globally. It never touches what ships.
 
-- **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks the
-  JSDoc-typed scripts. `vp check --fix` applies the formatting and the safe fixes.
+- **`vp check`** formats with Oxfmt, lints with Oxlint and type-checks every
+  JavaScript file against its JSDoc, strictly, as `jsconfig.json` asks. The files
+  stay JavaScript; the types are in their comments. `vp check --fix` applies the
+  formatting and the safe fixes.
 - **`vp test`** runs the tests with Vitest, and `vp test tests/pages/<name>.test.js`
   runs one file of them. While a change is being made, and before it is committed,
   run the files it affects: the test named for each component, fixture or script it
@@ -188,7 +190,8 @@ is not installed globally. It never touches what ships.
   may carry fixups. The browser is kept between runs, and a push that changes only
   the documents at the repository's root skips the tests, since none reads them.
 - **Dependencies** install with lifecycle scripts disabled. They are the toolchain,
-  the browser driver and axe-core, and none of them ships.
+  the browser driver, axe-core and Node's type declarations, which the type check
+  reads for the scripts and tests, and none of them ships.
 
 ## Deployment
 
