@@ -28,7 +28,7 @@ jobs:
       - uses: voidzero-dev/setup-vp@56918a6d0c629c55ae8b88826a7d47fda85769ee # v1.9.0
         with:
           # The same Vite+ the project depends on, so setup changes only with the repository.
-          version: '1.7.0'
+          version: '1.8.0'
           node-version: '24'
           cache: true
           # Fail where package.json and the lockfile disagree, rather than rewrite the lockfile.
