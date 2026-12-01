@@ -50,7 +50,16 @@ describe('a menu', () => {
     const symbol = await box(page, '#find svg');
     expect(symbol.left).toBeGreaterThan(row.left);
     // The name follows the symbol, at the leading side and not the middle.
-    expect(await style(page, '#find', 'justify-content')).toBe('flex-start');
+    const name = await page.locator('#find').evaluate((command) => {
+      const words = [...command.childNodes].find((node) => node.textContent?.trim());
+      const range = document.createRange();
+      range.selectNodeContents(/** @type {Node} */ (words));
+      const { left, width } = range.getBoundingClientRect();
+      return { left, width };
+    });
+    expect(name.left).toBeGreaterThan(symbol.right);
+    expect(name.left - symbol.right).toBeLessThan(24);
+    expect(name.left + name.width / 2).toBeLessThan(row.left + row.width / 2);
     expect(await style(page, '#find svg', 'fill')).toBe(await style(page, '#find', 'color'));
   });
 
