@@ -26,10 +26,12 @@ describe('springPosition', () => {
   });
 });
 
+/** The furthest a preset's curve reaches. */
+const peak = (/** @type {keyof typeof PRESETS} */ name) =>
+  Math.max(...springCurve(PRESETS[name].duration, PRESETS[name].bounce).stops);
+
 describe('springCurve', () => {
   it('never overshoots without bounce, and overshoots more the bouncier it is', () => {
-    const peak = (/** @type {keyof typeof PRESETS} */ name) =>
-      Math.max(...springCurve(PRESETS[name].duration, PRESETS[name].bounce).stops);
     expect(peak('smooth')).toBe(1);
     expect(peak('snappy')).toBeGreaterThan(1);
     expect(peak('bouncy')).toBeGreaterThan(peak('snappy'));

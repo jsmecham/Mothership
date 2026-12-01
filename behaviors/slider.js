@@ -7,17 +7,6 @@
  * @param {Document} [target]
  */
 export function enhanceSliders(target = document) {
-  /** @param {unknown} slider */
-  const update = (slider) => {
-    if (!(slider instanceof HTMLInputElement) || slider.type !== 'range') return;
-    const least = Number(slider.min || 0);
-    const most = Number(slider.max || 100);
-    const along = most > least ? (Number(slider.value) - least) / (most - least) : 0;
-    slider.style.setProperty('--slider-value', String(along));
-  };
-  /** @param {ParentNode} within */
-  const updateAll = (within) => within.querySelectorAll('input[type="range"]').forEach(update);
-
   target.addEventListener('input', (event) => update(event.target));
   // A form puts its sliders back after its reset event has been heard.
   target.addEventListener('reset', (event) => {
@@ -35,4 +24,26 @@ export function enhanceSliders(target = document) {
     }
   }).observe(target, { childList: true, subtree: true });
   updateAll(target);
+}
+
+/**
+ * Set a slider's `--slider-value` from where its thumb is.
+ *
+ * @param {unknown} slider
+ */
+function update(slider) {
+  if (!(slider instanceof HTMLInputElement) || slider.type !== 'range') return;
+  const least = Number(slider.min || 0);
+  const most = Number(slider.max || 100);
+  const along = most > least ? (Number(slider.value) - least) / (most - least) : 0;
+  slider.style.setProperty('--slider-value', String(along));
+}
+
+/**
+ * Update every slider within a part of the page.
+ *
+ * @param {ParentNode} within
+ */
+function updateAll(within) {
+  within.querySelectorAll('input[type="range"]').forEach(update);
 }

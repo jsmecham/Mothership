@@ -214,13 +214,15 @@ export default defineConfig({
       },
       // The scripts are command-line tools, which report to the terminal.
       { files: ['scripts/**'], rules: { 'no-console': 'off' } },
+      // A function a test hands to the browser runs there alone, so the helpers
+      // it calls live inside it rather than beside it.
+      { files: ['tests/**'], rules: { 'unicorn/consistent-function-scoping': 'off' } },
       // Off while each is decided in a commit of its own.
       {
         files: ['**'],
         rules: {
           curly: 'off',
           'typescript/no-unsafe-type-assertion': 'off',
-          'unicorn/consistent-function-scoping': 'off',
         },
       },
     ],
