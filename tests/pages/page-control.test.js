@@ -68,7 +68,7 @@ describe('a page control', () => {
         const dot = getComputedStyle(link, '::before');
         return {
           color: dot.backgroundColor,
-          size: parseFloat(dot.inlineSize),
+          size: Number.parseFloat(dot.inlineSize),
           radius: dot.borderRadius,
         };
       });

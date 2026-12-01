@@ -37,7 +37,7 @@ describe('a site header', () => {
   it('fades the sections beside them, not over them', async () => {
     const { page } = await pages.open('site-header');
     expect(await style(page, '#sections', 'mask-image')).toContain('linear-gradient');
-    const fade = parseFloat(await style(page, '#sections', 'padding-left'));
+    const fade = Number.parseFloat(await style(page, '#sections', 'padding-left'));
     expect(fade).toBeGreaterThan(0);
 
     // At rest the first section starts clear of the fade at the leading edge.
@@ -84,7 +84,7 @@ describe('a site header', () => {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '53px';
     });
-    expect(parseFloat(await style(page, '#home', 'font-size'))).toBeLessThan(24);
+    expect(Number.parseFloat(await style(page, '#home', 'font-size'))).toBeLessThan(24);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

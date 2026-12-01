@@ -15,9 +15,9 @@ describe('a pop-up button', () => {
     const { page, problems } = await pages.open('pop-up-button');
     expect(await style(page, '#repeat', 'appearance')).toBe('none');
     expect(await style(page, '#repeat', 'background-image')).toContain('linear-gradient');
-    const room = parseFloat(await style(page, '#repeat', 'padding-right'));
-    expect(room).toBeGreaterThan(parseFloat(await style(page, '#repeat', 'padding-left')));
-    expect(parseFloat(await style(page, '#mirrored', 'padding-left'))).toBe(room);
+    const room = Number.parseFloat(await style(page, '#repeat', 'padding-right'));
+    expect(room).toBeGreaterThan(Number.parseFloat(await style(page, '#repeat', 'padding-left')));
+    expect(Number.parseFloat(await style(page, '#mirrored', 'padding-left'))).toBe(room);
     expect(problems).toEqual([]);
   });
 
@@ -53,9 +53,11 @@ describe('a pop-up button', () => {
   it('stands its focus ring off from the choice in a list row', async () => {
     const { page } = await pages.open('pop-up-button');
     await page.locator('#sort').focus();
-    expect(parseFloat(await style(page, '#sort', 'outline-offset'))).toBeGreaterThanOrEqual(3);
+    expect(Number.parseFloat(await style(page, '#sort', 'outline-offset'))).toBeGreaterThanOrEqual(
+      3,
+    );
     await page.locator('#repeat').focus();
-    expect(parseFloat(await style(page, '#repeat', 'outline-offset'))).toBeLessThan(0);
+    expect(Number.parseFloat(await style(page, '#repeat', 'outline-offset'))).toBeLessThan(0);
   });
 
   it('leaves a select that shows its choices as a list without chevrons', async () => {

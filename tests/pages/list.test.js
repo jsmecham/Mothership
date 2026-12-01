@@ -50,7 +50,7 @@ describe('a list', () => {
     const { page } = await pages.open('list');
     const term = await box(page, '#term');
     const value = await box(page, '#value');
-    const line = parseFloat(
+    const line = Number.parseFloat(
       await page.locator('#term').evaluate((t) => getComputedStyle(t).lineHeight),
     );
     expect(term.height).toBeLessThan(line * 1.5);
@@ -61,7 +61,7 @@ describe('a list', () => {
   it('never breaks a short value beside a long label, which wraps instead', async () => {
     for (const width of [320, 390]) {
       const { page } = await pages.open('list', { viewport: { width, height: 800 } });
-      const line = parseFloat(
+      const line = Number.parseFloat(
         await page.locator('#short-value').evaluate((value) => getComputedStyle(value).lineHeight),
       );
       expect((await box(page, '#short-value')).height, `${width}`).toBeLessThan(line * 1.5);
@@ -73,7 +73,7 @@ describe('a list', () => {
     const { page } = await pages.open('list', { viewport: { width: 390, height: 800 } });
     const label = await box(page, '#link-value-row a', { text: true });
     const value = await box(page, '#link-value');
-    const line = parseFloat(
+    const line = Number.parseFloat(
       await page.locator('#link-value').evaluate((value) => getComputedStyle(value).lineHeight),
     );
     expect(value.height).toBeLessThan(line * 1.5);

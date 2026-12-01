@@ -31,7 +31,7 @@ describe('a button', () => {
   it('takes its height from the nearest control size', async () => {
     const { page } = await pages.open('button', desktop);
     const height = async (/** @type {string} */ id) =>
-      parseFloat(await style(page, `#${id}`, 'min-block-size'));
+      Number.parseFloat(await style(page, `#${id}`, 'min-block-size'));
 
     const sizes = await Promise.all(
       ['mini', 'small', 'regular', 'large', 'extra-large'].map(height),
@@ -44,7 +44,7 @@ describe('a button', () => {
   it('is at least 44px tall under a coarse pointer, whatever its size', async () => {
     const { page } = await pages.open('button');
     const coarse = await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches);
-    const height = parseFloat(await style(page, '#mini', 'min-block-size'));
+    const height = Number.parseFloat(await style(page, '#mini', 'min-block-size'));
     expect(height).toBeGreaterThanOrEqual(coarse ? 44 : 28);
   });
 
@@ -140,7 +140,7 @@ describe('a button', () => {
     const busy = await indicator('busy');
     expect(busy.shown).toBe(true);
     expect(busy.turning).toBe('activity-indicator-turn');
-    expect(parseFloat(busy.width)).toBeGreaterThan(12);
+    expect(Number.parseFloat(busy.width)).toBeGreaterThan(12);
     expect((await indicator('idle')).shown).toBe(false);
     expect(await style(page, '#busy', 'pointer-events')).toBe('none');
     // The indicator is beside the label, in the button's one line.

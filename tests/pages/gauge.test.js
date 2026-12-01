@@ -17,7 +17,9 @@ describe('a gauge', () => {
     expect(gauge.width).toBe(390 - 2 * gauge.left);
     expect(gauge.height).toBeGreaterThan(7);
     expect(gauge.height).toBeLessThan(10);
-    expect(parseFloat(await style(page, '#good', 'border-radius'))).toBeGreaterThanOrEqual(4);
+    expect(Number.parseFloat(await style(page, '#good', 'border-radius'))).toBeGreaterThanOrEqual(
+      4,
+    );
     expect(problems).toEqual([]);
   });
 

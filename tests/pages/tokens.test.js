@@ -231,7 +231,7 @@ describe('the environment', () => {
   it('sizes controls by the nearest control size', async () => {
     const { page } = await pages.open('tokens', desktop);
     const height = async (/** @type {string} */ id) =>
-      parseFloat(await resolve(page, `#${id}`, 'var(--control-height)', 'min-block-size'));
+      Number.parseFloat(await resolve(page, `#${id}`, 'var(--control-height)', 'min-block-size'));
 
     const sizes = await Promise.all(
       ['mini', 'small', 'regular', 'large', 'extra-large'].map(height),
@@ -247,7 +247,7 @@ describe('the environment', () => {
     ) => {
       const { page } = await pages.open('tokens', options);
       const coarse = await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches);
-      const size = parseFloat(
+      const size = Number.parseFloat(
         await resolve(page, '#regular', 'var(--target-size)', 'min-block-size'),
       );
       return { coarse, size };

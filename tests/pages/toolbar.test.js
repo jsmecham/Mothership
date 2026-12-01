@@ -59,7 +59,7 @@ describe('a toolbar', () => {
         /** @type {Element} */ (document.querySelector('.toolbar .back')),
         '::before',
       );
-      return { content: style.content, width: parseFloat(style.inlineSize) };
+      return { content: style.content, width: Number.parseFloat(style.inlineSize) };
     });
     expect(chevron.content).toBe('""');
     expect(chevron.width).toBeGreaterThan(5);
@@ -96,7 +96,7 @@ describe('a toolbar', () => {
     await page.evaluate(() => {
       document.documentElement.style.fontSize = '53px';
     });
-    expect(parseFloat(await style(page, '#done', 'font-size'))).toBeLessThan(24);
+    expect(Number.parseFloat(await style(page, '#done', 'font-size'))).toBeLessThan(24);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

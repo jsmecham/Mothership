@@ -65,7 +65,9 @@ describe('an action sheet', () => {
     expect(destroy.left).toBeGreaterThan(sheet.left);
     expect(destroy.right).toBeLessThan(sheet.right);
     expect(save.height).toBeGreaterThanOrEqual(44);
-    expect(parseFloat(await style(page, '#save', 'border-radius'))).toBeGreaterThanOrEqual(22);
+    expect(Number.parseFloat(await style(page, '#save', 'border-radius'))).toBeGreaterThanOrEqual(
+      22,
+    );
     expect(await style(page, '#save', 'background-color')).not.toBe('rgba(0, 0, 0, 0)');
     // Words in the color of text; red is kept for the choice that destroys.
     expect(await style(page, '#save', 'color')).toBe(await style(page, 'h1', 'color'));
@@ -75,8 +77,8 @@ describe('an action sheet', () => {
   it('keeps a title and a line of text small, above the choices', async () => {
     const { page } = await pages.open('action-sheet', still);
     await page.locator('#open-end').click();
-    expect(parseFloat(await style(page, '#more-title', 'font-size'))).toBeLessThan(
-      parseFloat(await style(page, '#one', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#more-title', 'font-size'))).toBeLessThan(
+      Number.parseFloat(await style(page, '#one', 'font-size')),
     );
     expect(await style(page, '#more-title', 'text-align')).toBe('center');
     expect((await box(page, '#more-text')).bottom).toBeLessThanOrEqual(

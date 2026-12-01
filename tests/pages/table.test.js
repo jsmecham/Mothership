@@ -27,13 +27,13 @@ describe('a table', () => {
     expect(await style(page, '#name', 'font-weight')).toBe('400');
     expect(await style(page, '#name-head', 'font-weight')).toBe('600');
     expect(await style(page, '#total', 'font-weight')).toBe('600');
-    expect(parseFloat(await style(page, '#sum', 'border-top-width'))).toBeGreaterThan(0);
+    expect(Number.parseFloat(await style(page, '#sum', 'border-top-width'))).toBeGreaterThan(0);
   });
 
   it('draws a line under every row but the last of the table', async () => {
     const { page } = await pages.open('table');
-    expect(parseFloat(await style(page, '#size', 'border-bottom-width'))).toBeGreaterThan(0);
-    expect(parseFloat(await style(page, '#sum', 'border-bottom-width'))).toBe(0);
+    expect(Number.parseFloat(await style(page, '#size', 'border-bottom-width'))).toBeGreaterThan(0);
+    expect(Number.parseFloat(await style(page, '#sum', 'border-bottom-width'))).toBe(0);
   });
 
   it('scrolls inside its figure where it is too wide, and the page keeps its width', async () => {

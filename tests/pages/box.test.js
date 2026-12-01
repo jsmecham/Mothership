@@ -18,8 +18,8 @@ describe('a box', () => {
     expect(await style(page, '#box', 'background-color')).not.toBe(
       await style(page, 'body', 'background-color'),
     );
-    expect(parseFloat(await style(page, '#box', 'border-top-width'))).toBe(0);
-    expect(parseFloat(await style(page, '#box', 'border-radius'))).toBeGreaterThan(8);
+    expect(Number.parseFloat(await style(page, '#box', 'border-top-width'))).toBe(0);
+    expect(Number.parseFloat(await style(page, '#box', 'border-radius'))).toBeGreaterThan(8);
     expect(problems).toEqual([]);
   });
 
@@ -29,8 +29,8 @@ describe('a box', () => {
     const words = await box(page, '#words');
     expect(title.left).toBe(words.left);
     expect(words.top).toBeGreaterThanOrEqual(title.bottom);
-    expect(parseFloat(await style(page, '#title', 'font-size'))).toBeLessThan(
-      parseFloat(await style(page, '#words', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#title', 'font-size'))).toBeLessThan(
+      Number.parseFloat(await style(page, '#words', 'font-size')),
     );
   });
 
@@ -46,7 +46,7 @@ describe('a box', () => {
     expect(await style(page, '#group', 'background-color')).toBe(
       await style(page, '#box', 'background-color'),
     );
-    expect(parseFloat(await style(page, '#group', 'border-top-width'))).toBe(0);
+    expect(Number.parseFloat(await style(page, '#group', 'border-top-width'))).toBe(0);
     const group = await box(page, '#group');
     const legend = await box(page, '#legend');
     expect(legend.top).toBeGreaterThan(group.top + 8);
@@ -55,7 +55,7 @@ describe('a box', () => {
 
   it('shows its edge where a boundary must be seen', async () => {
     const { page } = await pages.open('box', { contrast: 'more' });
-    expect(parseFloat(await style(page, '#box', 'border-top-width'))).toBe(1);
+    expect(Number.parseFloat(await style(page, '#box', 'border-top-width'))).toBe(1);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

@@ -14,10 +14,10 @@ describe('a status label', () => {
   it('is a small capsule of words, in the middle of its line', async () => {
     const { page, problems } = await pages.open('status-label');
     const label = await box(page, '#neutral');
-    const radius = parseFloat(await style(page, '#neutral', 'border-top-left-radius'));
+    const radius = Number.parseFloat(await style(page, '#neutral', 'border-top-left-radius'));
     expect(radius).toBeGreaterThanOrEqual(label.height / 2 - 1);
-    expect(parseFloat(await style(page, '#neutral', 'font-size'))).toBeLessThan(
-      parseFloat(await style(page, 'body', 'font-size')),
+    expect(Number.parseFloat(await style(page, '#neutral', 'font-size'))).toBeLessThan(
+      Number.parseFloat(await style(page, 'body', 'font-size')),
     );
     // Labels of every tone share a line.
     const centers = await Promise.all(
@@ -40,7 +40,7 @@ describe('a status label', () => {
     for (const [id, name] of Object.entries(glyphs)) {
       const glyph = await page.locator(id).evaluate((label) => {
         const svg = /** @type {SVGElement} */ (label.firstElementChild);
-        const words = parseFloat(getComputedStyle(label).fontSize);
+        const words = Number.parseFloat(getComputedStyle(label).fontSize);
         const { width, height } = svg.getBoundingClientRect();
         return {
           href: svg.querySelector('use')?.getAttribute('href') ?? '',

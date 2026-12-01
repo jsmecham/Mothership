@@ -16,7 +16,7 @@ describe('a progress indicator', () => {
     const bar = await box(page, '#bar');
     expect(bar.width).toBe(390 - 2 * bar.left);
     expect(bar.height).toBeLessThanOrEqual(8);
-    expect(parseFloat(await style(page, '#bar', 'border-radius'))).toBeGreaterThanOrEqual(
+    expect(Number.parseFloat(await style(page, '#bar', 'border-radius'))).toBeGreaterThanOrEqual(
       bar.height / 2,
     );
     expect(problems).toEqual([]);

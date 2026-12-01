@@ -18,7 +18,7 @@ describe('a badge', () => {
     expect(one.width).toBe(one.height);
     expect(many.height).toBe(one.height);
     expect(many.width).toBeGreaterThan(one.width * 1.5);
-    expect(parseFloat(await style(page, '#many', 'border-radius'))).toBeGreaterThanOrEqual(
+    expect(Number.parseFloat(await style(page, '#many', 'border-radius'))).toBeGreaterThanOrEqual(
       many.height / 2,
     );
     expect(problems).toEqual([]);
