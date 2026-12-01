@@ -220,7 +220,6 @@ export default defineConfig({
           'typescript/no-unsafe-type-assertion': 'off',
           'unicorn/consistent-function-scoping': 'off',
           'no-console': 'off',
-          'unicorn/prefer-dom-node-append': 'off',
         },
       },
     ],

@@ -105,7 +105,8 @@ describe('a status label', () => {
           return (light + 0.05) / (dark + 0.05);
         };
         const read = (/** @type {string} */ token) => {
-          const probe = document.body.appendChild(document.createElement('i'));
+          const probe = document.createElement('i');
+          document.body.append(probe);
           probe.style.setProperty('color', `var(${token})`);
           const color = getComputedStyle(probe).color;
           probe.remove();
