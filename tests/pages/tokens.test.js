@@ -175,9 +175,11 @@ describe('the environment', () => {
         };
         /** A token's value, as an element in a subtree with the given class reads it. */
         const read = (/** @type {string} */ token, /** @type {string} */ within = '') => {
-          const holder = document.body.appendChild(document.createElement('div'));
+          const holder = document.createElement('div');
+          document.body.append(holder);
           holder.className = within;
-          const probe = holder.appendChild(document.createElement('i'));
+          const probe = document.createElement('i');
+          holder.append(probe);
           probe.style.setProperty('color', `var(${token})`);
           const color = getComputedStyle(probe).color;
           holder.remove();

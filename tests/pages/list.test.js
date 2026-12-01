@@ -107,7 +107,8 @@ describe('a list', () => {
       page.locator(selector).evaluate((element) => getComputedStyle(element).color);
     expect(await color('#action')).toBe(
       await page.evaluate(() => {
-        const probe = document.body.appendChild(document.createElement('i'));
+        const probe = document.createElement('i');
+        document.body.append(probe);
         probe.style.setProperty('color', 'var(--link)');
         return getComputedStyle(probe).color;
       }),

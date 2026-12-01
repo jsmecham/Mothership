@@ -15,7 +15,8 @@ describe('a tab bar', () => {
     const { page, problems } = await pages.open('tab-bar');
     // The color a link takes, which is the accent made to be read.
     const link = await page.evaluate(() => {
-      const probe = document.body.appendChild(document.createElement('a'));
+      const probe = document.createElement('a');
+      document.body.append(probe);
       const color = getComputedStyle(probe).color;
       probe.remove();
       return color;

@@ -61,7 +61,8 @@ describe('a local bar', () => {
   it('draws only the line beneath the page a person is on under forced colors', async () => {
     const { page } = await pages.open('local-bar', forced);
     const canvas = await page.evaluate(() => {
-      const probe = document.body.appendChild(document.createElement('i'));
+      const probe = document.createElement('i');
+      document.body.append(probe);
       probe.style.setProperty('color', 'Canvas');
       const color = getComputedStyle(probe).color;
       probe.remove();
