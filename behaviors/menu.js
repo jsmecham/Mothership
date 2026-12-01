@@ -17,7 +17,7 @@ function commandsOf(menu) {
  * first command in focus. Without this a menu is a row of buttons, moved between
  * with Tab.
  *
- * @param {Window} [target]
+ * @param {Window & typeof globalThis} [target]
  */
 export function enhanceMenus(target = window) {
   const { document } = target;

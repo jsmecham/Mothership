@@ -66,8 +66,10 @@ describe('a status label', () => {
   });
 
   it.each(
-    ['light', 'dark'].flatMap((scheme) =>
-      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    /** @type {const} */ (['light', 'dark']).flatMap((scheme) =>
+      /** @type {const} */ (['no-preference', 'more']).map(
+        (contrast) => /** @type {const} */ ([scheme, contrast]),
+      ),
     ),
   )(
     'keeps its words legible on its tint on every surface, %s with %s contrast',

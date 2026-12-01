@@ -22,8 +22,11 @@ export function enhanceCheckboxes(target = document) {
     parent.indeterminate = on > 0 && on < boxes.length;
   };
 
-  /** @returns {HTMLInputElement[]} */
-  const parents = () => [...target.querySelectorAll('input[type="checkbox"][aria-controls]')];
+  const parents = () => [
+    .../** @type {NodeListOf<HTMLInputElement>} */ (
+      target.querySelectorAll('input[type="checkbox"][aria-controls]')
+    ),
+  ];
 
   // A checkbox may stand for some that stand for others in turn, so the
   // innermost are brought into step first.

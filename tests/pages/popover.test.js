@@ -62,8 +62,10 @@ describe('a popover', () => {
   });
 
   it.each(
-    ['light', 'dark'].flatMap((scheme) =>
-      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    /** @type {const} */ (['light', 'dark']).flatMap((scheme) =>
+      /** @type {const} */ (['no-preference', 'more']).map(
+        (contrast) => /** @type {const} */ ([scheme, contrast]),
+      ),
     ),
   )(
     'keeps its words legible over any page beneath it where it is a sheet, %s with %s contrast',

@@ -275,7 +275,12 @@ function measureDetents(sheet) {
 function closeFromBackdrop(event) {
   const sheet = event.target;
   if (!(sheet instanceof HTMLDialogElement) || !(event instanceof MouseEvent)) return;
-  if (!sheet.matches('dialog.sheet:modal[closedby="any"]') || 'closedBy' in sheet) return;
+  if (
+    !sheet.matches('dialog.sheet:modal[closedby="any"]') ||
+    'closedBy' in HTMLDialogElement.prototype
+  ) {
+    return;
+  }
 
   const box = sheet.getBoundingClientRect();
   const inside =
