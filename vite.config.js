@@ -219,7 +219,6 @@ export default defineConfig({
           curly: 'off',
           'typescript/no-unsafe-type-assertion': 'off',
           'unicorn/consistent-function-scoping': 'off',
-          'unicorn/prefer-string-replace-all': 'off',
           'no-console': 'off',
           'unicorn/prefer-dom-node-append': 'off',
           'no-promise-executor-return': 'off',

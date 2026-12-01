@@ -16,7 +16,7 @@ describe('the Reminders example', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+      html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
     /** The text a code sample shows, from its place in the page's source. */
     const shown = (/** @type {string} */ id) => {
       const [, code = ''] =
@@ -230,7 +230,7 @@ describe('the Settings example', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+      html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
     /** The text a code sample shows, from its place in the page's source. */
     const shown = (/** @type {string} */ id) => {
       const [, code = ''] =
@@ -310,7 +310,7 @@ describe('the Account example', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+      html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
     /** The text a code sample shows, from its place in the page's source. */
     const shown = (/** @type {string} */ id) => {
       const [, code = ''] =
@@ -427,7 +427,7 @@ describe('the Storage example', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+      html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
     const [, shown = ''] =
       read('docs/examples/storage.html').match(
         /<code id="storage-markup"[^>]*>([\s\S]*?)<\/code>/,
@@ -492,7 +492,7 @@ describe('the Photos example', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
-      html.replace(/\s+/g, ' ').replace(/\s*([<>])\s*/g, '$1');
+      html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
     /** The text a code sample shows, from its place in the page's source. */
     const shown = (/** @type {string} */ id) => {
       const [, code = ''] =

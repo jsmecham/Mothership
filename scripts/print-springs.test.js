@@ -50,9 +50,9 @@ describe('the spring tokens', () => {
   it('are the values the presets derive', () => {
     // The formatter lays a long curve out over many lines; compare without them.
     const tokens = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8')
-      .replace(/\s+/g, ' ')
-      .replace(/\( /g, '(')
-      .replace(/ \)/g, ')');
+      .replaceAll(/\s+/g, ' ')
+      .replaceAll('( ', '(')
+      .replaceAll(' )', ')');
     for (const name of /** @type {(keyof typeof PRESETS)[]} */ (Object.keys(PRESETS))) {
       for (const declaration of springDeclarations(name)) {
         expect(tokens).toContain(declaration);

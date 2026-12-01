@@ -21,7 +21,7 @@ const SECTIONS = /** @type {const} */ ([
 function loss(message) {
   const [, text = ''] =
     /(?:^|\n)BREAKING CHANGE: ([\s\S]*?)(?=\n\n|\n[A-Za-z][A-Za-z-]*: |$)/.exec(message) ?? [];
-  const line = text.replace(/\s+/g, ' ').trim();
+  const line = text.replaceAll(/\s+/g, ' ').trim();
   return line.charAt(0).toUpperCase() + line.slice(1);
 }
 
