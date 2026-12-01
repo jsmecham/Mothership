@@ -131,8 +131,10 @@ describe('the environment', () => {
   );
 
   it.each(
-    ['light', 'dark'].flatMap((scheme) =>
-      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    /** @type {const} */ (['light', 'dark']).flatMap((scheme) =>
+      /** @type {const} */ (['no-preference', 'more']).map(
+        (contrast) => /** @type {const} */ ([scheme, contrast]),
+      ),
     ),
   )(
     'keeps text legible on every surface it sits on, %s with %s contrast',
@@ -240,7 +242,9 @@ describe('the environment', () => {
   });
 
   it('asks 44px of a target under a coarse pointer, and 28px otherwise', async () => {
-    const target = async (/** @type {import('playwright').BrowserContextOptions} */ options) => {
+    const target = async (
+      /** @type {import('playwright').BrowserContextOptions | undefined} */ options,
+    ) => {
       const { page } = await pages.open('tokens', options);
       const coarse = await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches);
       const size = parseFloat(

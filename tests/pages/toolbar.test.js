@@ -118,8 +118,10 @@ describe('the key action in a toolbar', () => {
   });
 
   it.each(
-    ['light', 'dark'].flatMap((scheme) =>
-      ['no-preference', 'more'].map((contrast) => /** @type {const} */ ([scheme, contrast])),
+    /** @type {const} */ (['light', 'dark']).flatMap((scheme) =>
+      /** @type {const} */ (['no-preference', 'more']).map(
+        (contrast) => /** @type {const} */ ([scheme, contrast]),
+      ),
     ),
   )(
     'keeps its words legible at rest, under the pointer and pressed, %s with %s contrast',

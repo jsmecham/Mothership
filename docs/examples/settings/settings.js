@@ -15,7 +15,7 @@ document.addEventListener('input', (event) => {
   const control = event.target;
   if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return;
   if (control.name === 'appearance') choose(['light', 'dark'], control.value);
-  if (control.name === 'accent') {
+  if (control.name === 'accent' && control instanceof HTMLSelectElement) {
     const accents = [...control.options].map((option) => option.value && `accent-${option.value}`);
     choose(accents.filter(Boolean), control.value && `accent-${control.value}`);
   }

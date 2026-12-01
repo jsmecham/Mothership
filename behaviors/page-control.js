@@ -46,7 +46,7 @@ function mark(document, pages) {
  * view without leaving the page or adding to its history. Without it a dot is a
  * link that jumps to its page.
  *
- * @param {Window} [target]
+ * @param {Window & typeof globalThis} [target]
  */
 export function enhancePageControls(target = window) {
   const { document } = target;
