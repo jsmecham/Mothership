@@ -212,6 +212,8 @@ export default defineConfig({
         files: ['**/*.test.js'],
         rules: { 'vitest/require-awaited-expect-poll': 'error' },
       },
+      // The scripts are command-line tools, which report to the terminal.
+      { files: ['scripts/**'], rules: { 'no-console': 'off' } },
       // Off while each is decided in a commit of its own.
       {
         files: ['**'],
@@ -219,7 +221,6 @@ export default defineConfig({
           curly: 'off',
           'typescript/no-unsafe-type-assertion': 'off',
           'unicorn/consistent-function-scoping': 'off',
-          'no-console': 'off',
         },
       },
     ],
