@@ -76,8 +76,8 @@ describe('a status label', () => {
     async (scheme, contrast) => {
       const { page } = await pages.open('status-label', {
         ...desktop,
-        colorScheme: /** @type {'light' | 'dark'} */ (scheme),
-        contrast: /** @type {'no-preference' | 'more'} */ (contrast),
+        colorScheme: scheme,
+        contrast,
       });
       const failures = await page.evaluate(() => {
         const canvas = document.createElement('canvas');

@@ -141,8 +141,8 @@ describe('the environment', () => {
     async (scheme, contrast) => {
       const { page } = await pages.open('tokens', {
         ...desktop,
-        colorScheme: /** @type {'light' | 'dark'} */ (scheme),
-        contrast: /** @type {'no-preference' | 'more'} */ (contrast),
+        colorScheme: scheme,
+        contrast,
       });
       // Each text color on each surface: the page, each grouped level, and a
       // button at rest on each, its translucent fill laid over that level. A
