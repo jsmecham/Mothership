@@ -51,7 +51,7 @@ export function enhanceMenus(target = window) {
     (event) => {
       const menu = event.target;
       if (!(menu instanceof target.HTMLElement) || !menu.matches('.menu[popover]')) return;
-      if (/** @type {ToggleEvent} */ (event).newState !== 'open') return;
+      if (event.newState !== 'open') return;
       commandsOf(menu)[0]?.focus();
     },
     true,

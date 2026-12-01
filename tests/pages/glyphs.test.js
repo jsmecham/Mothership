@@ -96,9 +96,7 @@ describe('a glyph', () => {
 
   it('draws itself where it is opened as an image', async () => {
     const { page } = await pages.open('glyphs');
-    const drawn = await page.$$eval('img', (images) =>
-      images.map((image) => /** @type {HTMLImageElement} */ (image).naturalWidth),
-    );
+    const drawn = await page.$$eval('img', (images) => images.map((image) => image.naturalWidth));
     expect(drawn.every((width) => width > 0)).toBe(true);
   });
 
