@@ -33,10 +33,12 @@ export async function startPages() {
     async open(fixture, options = phone, finished = onTestFinished) {
       const context = await browser.newContext(options);
       // A page closes with its test, so a long file holds only the pages in use.
-      // One opened outside a test stays until the browser stops.
       try {
         finished(() => context.close());
-      } catch {}
+      } catch {
+        // One opened outside a test has no test to close with, and stays until
+        // the browser stops.
+      }
       const page = await context.newPage();
       /** @type {string[]} */
       const problems = [];
