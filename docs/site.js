@@ -10,6 +10,7 @@ import { enhanceScrolling } from '../behaviors/scrolling.js';
 import { enhanceSheets } from '../behaviors/sheet.js';
 import { enhanceSliders } from '../behaviors/slider.js';
 import { enhanceTextFields } from '../behaviors/text-field.js';
+import { AnchoredPopover } from '../elements/anchored-popover.js';
 import { CopyButton } from '../elements/copy-button.js';
 import { IntervalGrid } from '../elements/interval-grid.js';
 import { SegmentGauge } from '../elements/segment-gauge.js';
@@ -25,6 +26,7 @@ enhanceSheets();
 enhanceSliders();
 enhanceTextFields();
 
+AnchoredPopover.define();
 CopyButton.define();
 IntervalGrid.define();
 SegmentGauge.define();

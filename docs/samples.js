@@ -1,6 +1,13 @@
 // The data the docs site's samples of elements that draw data are given. Each
 // sample is found by its id, on the page that shows it.
 
+const popover = document.getElementById('sample-anchored-popover');
+const opener = document.getElementById('sample-anchored-popover-opener');
+if (popover && opener) {
+  /** @type {import('../elements/anchored-popover.js').AnchoredPopover} */ (popover).anchor =
+    opener;
+}
+
 const gauge = document.getElementById('sample-segment-gauge');
 if (gauge) {
   const ring = /** @type {import('../elements/segment-gauge.js').SegmentGauge} */ (gauge);
