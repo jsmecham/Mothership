@@ -18,7 +18,7 @@ styles/
   tokens.css  base.css  layout.css  controls.css  navigation.css
   presentation.css  status.css  transitions.css  utilities.css
 elements/
-  copy-button.js  segment-gauge.js  timeline-list.js
+  copy-button.js  interval-grid.js  segment-gauge.js  timeline-list.js
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
   sheet.js  sidebar.js  slider.js  text-field.js

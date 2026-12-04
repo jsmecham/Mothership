@@ -1,0 +1,49 @@
+// A timeline of three feeds over two days, an hour a cell, and a calendar of one
+// feed over a week, a day a column and an hour a row, every level among them.
+
+/** @typedef {import('../../elements/interval-grid.js').IntervalGrid} IntervalGrid */
+/** @typedef {import('../../elements/interval-grid.js').IntervalLevel} IntervalLevel */
+
+/** @type {IntervalLevel[]} */
+const LEVELS = ['normal', 'routine', 'caution', 'warning', 'critical', 'none'];
+
+/**
+ * The level of an hour: mostly normal, with each other level here and there.
+ *
+ * @param {number} hour
+ * @returns {IntervalLevel}
+ */
+const levelOf = (hour) => (hour % 7 === 3 ? LEVELS[((hour / 7) % LEVELS.length) | 0] : 'normal');
+
+/**
+ * @param {string} feed
+ * @param {number} hour
+ */
+const cell = (feed, hour) => ({
+  from: hour,
+  to: hour + 1,
+  level: levelOf(hour),
+  label: `Hour ${hour + 1}, ${feed}: ${levelOf(hour)}`,
+});
+
+const timeline = /** @type {IntervalGrid} */ (document.getElementById('timeline'));
+timeline.columns = Array.from({ length: 48 }, (_, hour) => ({
+  label: `Hour ${hour + 1}`,
+  tick: hour % 6 === 0 ? `${hour + 1}` : '',
+}));
+timeline.rows = ['coinbase', 'binance-us', 'Check'].map((feed) => ({
+  label: feed,
+  tick: feed,
+  cells: Array.from({ length: 48 }, (_, hour) => cell(feed, hour)),
+}));
+
+const calendar = /** @type {IntervalGrid} */ (document.getElementById('calendar'));
+calendar.columns = Array.from({ length: 7 }, (_, day) => ({
+  label: `Day ${day + 1}`,
+  tick: `${day + 1}`,
+}));
+calendar.rows = Array.from({ length: 24 }, (_, hour) => ({
+  label: `${hour}:00`,
+  tick: hour % 6 === 0 ? `${hour}:00` : '',
+  cells: Array.from({ length: 7 }, (_, day) => cell('coinbase', day * 24 + hour)),
+}));

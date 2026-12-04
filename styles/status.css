@@ -289,6 +289,157 @@
     }
   }
 
+  /* Interval grid. A table of intervals that scrolls sideways within its
+     surface, with its row labels held at the start while it does, each cell at
+     least the 24-point target WCAG asks of one that is pressed. Normal and
+     routine are drawn in the grays, the callouts in yellow, orange and red, and
+     an interval not recorded or not yet known as an outline. The cells' gap is
+     each cell's own transparent edge, so the labels held at the start tile
+     without a gap the scrolled cells could show through. A calendar's row
+     labels are its axis, short and at the end beside the cells. */
+
+  :where(interval-grid) {
+    --interval-grid-cell: max(24px, 1.5rem);
+    --interval-grid-gap: calc(var(--space-1) / 2);
+
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-block: var(--space-3);
+    padding-inline-end: var(--space-3);
+    border-radius: var(--radius-large);
+    background-color: var(--background-grouped-secondary);
+
+    & > :where(table) {
+      inline-size: max-content;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    & :where(th, td) {
+      padding: 0;
+      border-style: none;
+      vertical-align: middle;
+    }
+
+    /* A row's label and the corner above the labels stay at the start while
+       the cells scroll. */
+    & :where(tbody th, thead td) {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      padding-inline: var(--space-3) var(--space-2);
+      background-color: var(--background-grouped-secondary);
+      color: var(--label-secondary);
+      font-size: var(--text-footnote-size);
+      line-height: var(--text-footnote-line);
+      white-space: nowrap;
+    }
+
+    /* A column's label takes no width: it is drawn from the column's start over
+       the columns that follow, which a sparse axis leaves without one. */
+    & :where(thead th) {
+      position: relative;
+      block-size: 1lh;
+      color: var(--label-secondary);
+      font-size: var(--text-caption-1-size);
+      font-weight: normal;
+      line-height: var(--text-caption-1-line);
+
+      & > :where(.tick) {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        white-space: nowrap;
+      }
+    }
+
+    & :where(td) {
+      inline-size: calc(var(--interval-grid-cell) + var(--interval-grid-gap));
+      min-inline-size: calc(var(--interval-grid-cell) + var(--interval-grid-gap));
+      block-size: calc(var(--interval-grid-cell) + var(--interval-grid-gap));
+      border-style: solid;
+      border-color: transparent;
+      border-width: calc(var(--interval-grid-gap) / 2);
+      border-radius: calc(var(--radius-small) / 2 + var(--interval-grid-gap) / 2);
+      background-clip: padding-box;
+      cursor: default;
+    }
+
+    & :where(tbody td) {
+      &:where(.none) {
+        box-shadow: inset 0 0 0 1px var(--separator-opaque);
+      }
+
+      &:where(.normal) {
+        background-color: var(--gray-5);
+      }
+
+      &:where(.routine) {
+        background-color: var(--gray-3);
+      }
+
+      &:where(.caution) {
+        background-color: var(--yellow);
+      }
+
+      &:where(.warning) {
+        background-color: var(--orange);
+      }
+
+      &:where(.critical) {
+        background-color: var(--red);
+      }
+
+      /* The chosen cell is ringed in the text's color, inside its edge, clear of
+         the focus ring. */
+      &:where([aria-selected='true']) {
+        box-shadow: inset 0 0 0 var(--focus-ring-width) var(--label);
+      }
+    }
+
+    /* Under forced colors each level keeps a look of its own in the person's
+       colors. */
+    @media (forced-colors: active) {
+      & :where(tbody td) {
+        forced-color-adjust: none;
+        background-color: Canvas;
+        box-shadow: inset 0 0 0 1px CanvasText;
+
+        &:where(.none) {
+          box-shadow: inset 0 0 0 1px GrayText;
+        }
+
+        &:where(.routine) {
+          background-color: GrayText;
+        }
+
+        &:where(.caution) {
+          background-color: Mark;
+        }
+
+        &:where(.warning) {
+          background-color: Highlight;
+        }
+
+        &:where(.critical) {
+          background-color: CanvasText;
+        }
+
+        &:where([aria-selected='true']) {
+          box-shadow:
+            inset 0 0 0 var(--focus-ring-width) Canvas,
+            inset 0 0 0 calc(2 * var(--focus-ring-width)) LinkText;
+        }
+      }
+    }
+  }
+
+  :where(interval-grid.calendar) :where(tbody th) {
+    text-align: end;
+  }
+
   /* Badge. A count of what waits to be seen: a red capsule, a circle around a
      single digit, with numbers of one width. At the end of a list row it sits
      at the trailing edge. */

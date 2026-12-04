@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Interval Grid</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+    <script type="module" src="interval-grid.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <h1>Feeds</h1>
+      <interval-grid id="timeline" label="Each feed over two days, an hour a cell"></interval-grid>
+      <a href="#calendar" id="after">Calendar</a>
+      <interval-grid
+        id="calendar"
+        class="calendar"
+        label="Coinbase over a week, an hour a cell"
+      ></interval-grid>
+    </main>
+  </body>
+</html>

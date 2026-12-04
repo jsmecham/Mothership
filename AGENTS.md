@@ -150,7 +150,7 @@ is not installed globally. It never touches what ships.
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the notice, the empty state,
-  the copy button, the segment gauge, the glass strip, the timeline list, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
+  the copy button, the segment gauge, the interval grid, the glass strip, the timeline list, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test

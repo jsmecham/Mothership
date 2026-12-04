@@ -11,6 +11,7 @@ import { enhanceSheets } from '../behaviors/sheet.js';
 import { enhanceSliders } from '../behaviors/slider.js';
 import { enhanceTextFields } from '../behaviors/text-field.js';
 import { CopyButton } from '../elements/copy-button.js';
+import { IntervalGrid } from '../elements/interval-grid.js';
 import { SegmentGauge } from '../elements/segment-gauge.js';
 import { TimelineList } from '../elements/timeline-list.js';
 import { highlightCode } from './highlight.js';
@@ -25,6 +26,7 @@ enhanceSliders();
 enhanceTextFields();
 
 CopyButton.define();
+IntervalGrid.define();
 SegmentGauge.define();
 TimelineList.define();
 

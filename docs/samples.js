@@ -22,3 +22,25 @@ if (timeline) {
     { key: 'due', time: '13:00', text: 'It is due at the door.', tone: 'pending' },
   ];
 }
+
+const grid = document.getElementById('sample-interval-grid');
+if (grid) {
+  /** @type {Array<'normal' | 'routine' | 'caution' | 'warning'>} */
+  const day = ['normal', 'normal', 'routine', 'normal', 'caution', 'normal', 'warning', 'normal'];
+  /** @type {import('../elements/interval-grid.js').IntervalGrid} */ (grid).rows = [
+    'Backups',
+    'Sync',
+  ].map((name, row) => ({
+    label: name,
+    tick: name,
+    cells: day.map((level, hour) => {
+      const shown = row === 0 ? level : 'normal';
+      return {
+        from: hour,
+        to: hour + 1,
+        level: shown,
+        label: `${name}, ${hour * 3}:00 to ${hour * 3 + 3}:00: ${shown}`,
+      };
+    }),
+  }));
+}
