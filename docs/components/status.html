@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Badges, empty states, gauges, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
+      content="Badges, empty states, gauges, interval grids, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Status</h1>
         <p class="secondary">
-          Badges, empty states, gauges, notices, progress indicators, segment gauges and status
-          labels: what an app has to tell a person about its state.
+          Badges, empty states, gauges, interval grids, notices, progress indicators, segment gauges
+          and status labels: what an app has to tell a person about its state.
         </p>
       </section>
 
@@ -43,6 +43,7 @@
           <li><a href="#badges">Badges</a></li>
           <li><a href="#empty-states">Empty states</a></li>
           <li><a href="#gauges">Gauges</a></li>
+          <li><a href="#interval-grids">Interval grids</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
           <li><a href="#segment-gauges">Segment gauges</a></li>
@@ -150,6 +151,75 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/gauges">gauges</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="interval-grids">
+        <h2>Interval grids</h2>
+        <p>
+          An interval grid shows how a run of intervals went, a row for each thing and a cell for
+          each interval, the newest at the end. A cell that went as it should is a quiet gray, one
+          that calls for a look yellow, orange or red by how much, and one not known an outline. It
+          scrolls sideways within itself with its row labels held in view, opens at its end, and is
+          one stop for the keyboard, whose arrow keys move from cell to cell.
+        </p>
+        <interval-grid
+          id="sample-interval-grid"
+          label="Backups and sync over a day, three hours a cell"
+        ></interval-grid>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;interval-grid id="day" label="Backups and sync over a day, three hours a cell"&gt;&lt;/interval-grid&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const grid = document.querySelector('#day');
+grid.rows = [
+  {
+    label: 'Backups',
+    tick: 'Backups',
+    cells: [
+      { from: 0, to: 3, level: 'normal', label: 'Backups, 0:00 to 3:00: normal' },
+      { from: 3, to: 6, level: 'caution', label: 'Backups, 3:00 to 6:00: caution' },
+    ],
+  },
+];
+grid.addEventListener('choose', (event) =&gt; {
+  const { row, column, cell } = event.detail;
+});</code></pre>
+        <ul>
+          <li>
+            Give it <code>rows</code>, each a <code>label</code> and its <code>cells</code>, and
+            name it with <code>label</code>. Each cell is an interval, its <code>level</code> and
+            the <code>label</code> that names it to assistive technology: <code>normal</code> and
+            <code>routine</code> are quiet, <code>caution</code>, <code>warning</code> and
+            <code>critical</code> call for a look, and <code>none</code> is not known.
+          </li>
+          <li>
+            An axis can be labelled sparsely and still be read whole: a row's or a column's
+            <code>tick</code> is what is drawn, empty where nothing is, and its
+            <code>label</code> what is read. Give <code>columns</code> to draw a row of column
+            labels above the cells.
+          </li>
+          <li>
+            Enter, Space or a press chooses a cell: it is ringed, and the grid raises
+            <code>choose</code> with its <code>row</code>, its <code>column</code> and the
+            <code>cell</code>. Set <code>chosen</code> to show a choice of the page's own.
+          </li>
+          <li>
+            With the class <code>calendar</code> its row labels are an axis, short and set at the
+            end beside the cells, as the hours of a day are beside its days.
+          </li>
+          <li>Every cell is at least the 24 points a target that is pressed needs.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.
         </p>
       </section>
 
