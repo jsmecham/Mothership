@@ -16,10 +16,20 @@ mothership.css          entry: the layer order, then one import per stylesheet
 mothership.js           entry: registers every element, installs every behavior
 styles/
   tokens.css  base.css  layout.css  controls.css  navigation.css
-  presentation.css  status.css  transitions.css  utilities.css
+  presentation.css  status.css  charts.css  transitions.css  utilities.css
 elements/
   anchored-popover.js  copy-button.js  interval-grid.js  segment-gauge.js
   timeline-list.js
+charts/
+  line-chart.js  category-chart.js  distribution-chart.js  spark-line.js
+                          the chart elements
+  chart-element.js  picture.js  data-table.js  legend.js  axis.js  marks.js
+  ranges.js  references.js  text-measure.js  svg.js
+                          what the elements share in drawing
+  series.js  scale.js  ticks.js  time-ticks.js  band.js  extent.js  limit.js
+  path.js  marker.js  downsample.js  labels.js  nearest.js  cursor.js
+  present.js  distribution.js  table.js
+                          the pure modules: types, scales, paths and data
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
   sheet.js  sidebar.js  slider.js  text-field.js
@@ -40,6 +50,7 @@ docs/  index.html  get-started.html  brand.html
   examples/<name>/        an example that is an app of its own
 tests/
   pages/<name>.test.js    page tests, run against the plain static server
+  modules/<name>.test.js  module tests of the charts' pure modules, under Node
   fixtures/<name>.html  fixtures/<name>.js
                           a fixture, and the data of an element that draws it
   support/
@@ -51,7 +62,7 @@ cloudflare.config.ts  .assetsignore  _headers  _redirects
                         the docs site's deployment
 ```
 
-The two entry files and `styles/`, `elements/`, `behaviors/` and `glyphs/` are
+The two entry files and `styles/`, `elements/`, `charts/`, `behaviors/` and `glyphs/` are
 everything a browser loads and everything the package publishes.
 
 ## Still to build
@@ -66,6 +77,8 @@ everything a browser loads and everything the package publishes.
 
 ### Components
 
+- A place for the charts in an example: the Storage example's use over time,
+  as a line chart beside its gauges.
 - An app shell under one app element as well as under the body. The tab bar,
   sidebar and toolbar are laid out from the body's direct children, so an app
   whose root is a custom element renders them beside itself rather than inside.
@@ -119,7 +132,7 @@ and a place in an example.
 
 Candidates for later, added to the plan when we take them up: tab views, tooltips
 and tips, combo boxes, token fields, steppers, context menus, submenus, path
-controls, outline and column views, rating indicators, charts, sortable tables,
+controls, outline and column views, rating indicators, sortable tables,
 wide-gamut system colors, print styles, declaration files beside each module, a
 toolbar that moves the items that do not fit into its More menu by itself, a
 toolbar that is the draggable title bar of an app installed on a desktop, a recipe

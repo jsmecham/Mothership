@@ -1,0 +1,375 @@
+@layer mothership.components {
+  /* Charts. Pictures of data a page gives: a line chart, a category chart, a
+     distribution chart and a spark line. Each color, size, font and curve is a
+     token, read through a property of the chart's own, so a page restyles a
+     chart by setting those properties or the tokens on it. A series is told
+     from the others by its dash and its marker's shape as well as its color,
+     so the charts read under forced colors and without color. */
+
+  :where(line-chart, category-chart, distribution-chart, spark-line) {
+    --chart-label: var(--label);
+    --chart-label-secondary: var(--label-secondary);
+    --chart-separator: var(--separator);
+    --chart-surface: var(--background);
+    --chart-fill: var(--fill);
+    --chart-now: var(--red);
+    /* The tint over the part of the plot still to come, where the present is drawn so. */
+    --chart-ahead: var(--fill-secondary);
+    --chart-line-width: 2px;
+    /* The series' colors, in their order: the accent, then the system colors
+       that stay apart from it and from one another under the common
+       color-vision deficiencies. */
+    --chart-series-1: var(--accent);
+    --chart-series-2: var(--orange);
+    --chart-series-3: var(--purple);
+    --chart-series-4: var(--teal);
+    --chart-series-5: var(--pink);
+    --chart-series-6: var(--indigo);
+    --chart-series: var(--chart-series-1);
+  }
+
+  :where(line-chart, category-chart, distribution-chart) {
+    display: block;
+  }
+
+  :where(spark-line) {
+    display: inline-block;
+    inline-size: 6em;
+    block-size: 1.5em;
+    vertical-align: middle;
+  }
+
+  /* The pictures and the legends are written in one font. */
+  :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart),
+  :where(line-chart, category-chart) :where(.chart-legend) {
+    font-family: var(--font);
+    font-size: var(--text-caption-1-size);
+  }
+
+  :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(line-chart, category-chart, distribution-chart) > :where(.chart) {
+    block-size: 13rem;
+    touch-action: pan-y;
+    border-radius: var(--radius-small);
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+  /* The texts the gutters are measured with are never seen. */
+  :where(.chart) :where(.chart-measure) {
+    visibility: hidden;
+  }
+
+  /* A chart that is loading is the same picture, held back. */
+  :where(line-chart, category-chart, distribution-chart, spark-line):where([aria-busy='true'])
+    > :where(.chart) {
+    opacity: 0.4;
+  }
+
+  /* The legend: the page's list inside a chart, a line of it reserved before it is filled. */
+  :where(line-chart, category-chart) :where(.chart-legend) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    min-block-size: 1lh;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--chart-label-secondary);
+  }
+
+  /* An entry is one line of the legend, with no margin of a list item's, so
+     the legend keeps the height it reserved as its entries arrive. */
+  :where(.chart-legend) > :where(li) {
+    display: inline-flex;
+    block-size: 1lh;
+    margin: 0;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+
+  :where(.chart-swatch) {
+    flex: none;
+    inline-size: 28px;
+    block-size: 12px;
+    overflow: visible;
+  }
+
+  /* A mark on the horizontal axis: an event at a position, in the label color. */
+  :where(.chart-axis-mark) {
+    --chart-series: var(--chart-label);
+  }
+
+  /* The status a chart makes for itself is heard, not seen; a page's own is the page's to show. */
+  :where(line-chart, category-chart, distribution-chart) > :where(.chart-status) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Every text on a picture wears the secondary label color; the marker
+     beside a line's end label carries the series' color. */
+  :where(.chart) :where(text) {
+    fill: var(--chart-label-secondary);
+  }
+
+  :where(.chart-axis-x) :where(text) {
+    text-anchor: middle;
+  }
+
+  :where(.chart-axis-y) :where(text) {
+    text-anchor: end;
+  }
+
+  :where(.chart-grid) :where(line) {
+    stroke: var(--chart-separator);
+    stroke-width: var(--separator-width);
+    shape-rendering: crispEdges;
+  }
+
+  /* A series is told from the others by its color, its dash and its marker's shape. */
+  :where(.chart, .chart-swatch) :where([data-ordinal='2']) {
+    --chart-series: var(--chart-series-2);
+    --chart-dash: 6 4;
+  }
+
+  :where(.chart, .chart-swatch) :where([data-ordinal='3']) {
+    --chart-series: var(--chart-series-3);
+    --chart-dash: 2 3;
+  }
+
+  :where(.chart, .chart-swatch) :where([data-ordinal='4']) {
+    --chart-series: var(--chart-series-4);
+    --chart-dash: 8 3 2 3;
+  }
+
+  :where(.chart, .chart-swatch) :where([data-ordinal='5']) {
+    --chart-series: var(--chart-series-5);
+    --chart-dash: 12 4;
+  }
+
+  :where(.chart, .chart-swatch) :where([data-ordinal='6']) {
+    --chart-series: var(--chart-series-6);
+    --chart-dash: 2 2 6 2;
+  }
+
+  :where(.chart-line) {
+    fill: none;
+    stroke: var(--chart-series);
+    stroke-width: var(--chart-line-width);
+    stroke-linejoin: round;
+    stroke-dasharray: var(--chart-dash, none);
+  }
+
+  :where(.chart-area) {
+    fill: color-mix(in srgb, var(--chart-series) 14%, transparent);
+    stroke: none;
+  }
+
+  /* A marker wears a ring of the surface, so it stands clear of the lines it sits on. */
+  :where(.chart-marker) {
+    fill: var(--chart-series);
+    stroke: var(--chart-surface);
+    stroke-width: 2px;
+    paint-order: stroke;
+  }
+
+  /* A bar is its series' color, solid for the first series and hatched for
+     those after it, with rounded ends; a whisker is in the label color, so it
+     shows on a bar and off it. */
+  :where(.chart-bar) {
+    fill: var(--chart-series);
+    stroke: var(--chart-series);
+    stroke-width: 1px;
+    rx: 2px;
+  }
+
+  :where(.chart-hatch-ground) {
+    fill: color-mix(in srgb, var(--chart-series) 28%, var(--chart-surface));
+  }
+
+  :where(.chart-hatch-lines) {
+    fill: none;
+    stroke: var(--chart-series);
+    stroke-width: 1.5px;
+  }
+
+  :where(.chart-whisker) {
+    fill: none;
+    stroke: var(--chart-label);
+    stroke-width: 1.5px;
+  }
+
+  :where(.chart-zero) {
+    stroke: var(--chart-label-secondary);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+
+  :where(.chart-crosshair-band) {
+    fill: var(--chart-fill);
+  }
+
+  :where(.chart) :where(.chart-end-label) {
+    font-weight: 600;
+  }
+
+  /* A label on the plot wears a halo of the surface, so a line behind it does not cross it. */
+  :where(.chart-end-label),
+  :where(.chart-reference, .chart-statistic, .chart-range, .chart-mark, .chart-axis-mark)
+    :where(text),
+  :where(.chart-now-label) {
+    stroke: var(--chart-surface);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  :where(.chart-reference) :where(line) {
+    stroke: var(--chart-label-secondary);
+    stroke-width: 1px;
+    stroke-dasharray: 4 3;
+  }
+
+  :where(.chart-reference) :where(rect) {
+    fill: var(--chart-fill);
+  }
+
+  :where(.chart-statistic) :where(line) {
+    stroke: var(--chart-label);
+    stroke-width: 1.5px;
+  }
+
+  :where(.chart-range) :where(rect) {
+    fill: color-mix(in srgb, var(--chart-series-1) 10%, transparent);
+  }
+
+  /* A mark is an event on the plot, in the label color; a page gives one its own. */
+  :where(.chart-mark) {
+    --chart-series: var(--chart-label);
+  }
+
+  :where(.chart-now-line) {
+    stroke: var(--chart-now);
+    stroke-width: 1px;
+  }
+
+  :where(.chart-now-dot, .chart-now-pulse) {
+    r: 3px;
+    fill: var(--chart-now);
+  }
+
+  :where(.chart-now-pulse) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chart-now-pulse 2s var(--ease) infinite;
+  }
+
+  /* What is still to come: a quiet tint under the series, and a hairline where it begins. */
+  :where(.chart-ahead-tint) {
+    fill: var(--chart-ahead);
+  }
+
+  :where(.chart-ahead-edge) {
+    stroke: var(--chart-separator);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+
+  :where(.chart-crosshair-line) {
+    stroke: var(--chart-label-secondary);
+    stroke-width: 1px;
+  }
+
+  @keyframes chart-now-pulse {
+    from {
+      opacity: 0.6;
+      scale: 1;
+    }
+
+    to {
+      opacity: 0;
+      scale: 3.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.chart-now-pulse) {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* Increased contrast: heavier lines, and a stronger tint ahead. The tokens
+     take their own increased-contrast values. */
+  @media (prefers-contrast: more) {
+    :where(line-chart, category-chart, distribution-chart, spark-line) {
+      --chart-line-width: 3px;
+      --chart-ahead: var(--fill);
+    }
+  }
+
+  /* Forced colors: the system's own, and the dashes and the shapes tell the series apart. */
+  @media (forced-colors: active) {
+    :where(line-chart, category-chart, distribution-chart, spark-line) {
+      --chart-label: CanvasText;
+      --chart-label-secondary: CanvasText;
+      --chart-separator: GrayText;
+      --chart-surface: Canvas;
+      --chart-now: Highlight;
+      --chart-series-1: CanvasText;
+      --chart-series-2: CanvasText;
+      --chart-series-3: CanvasText;
+      --chart-series-4: CanvasText;
+      --chart-series-5: CanvasText;
+      --chart-series-6: CanvasText;
+    }
+
+    :where(.chart-hatch-ground) {
+      fill: Canvas;
+    }
+
+    /* A tint has no system color: what is still to come is left as the canvas, its edge drawn. */
+    :where(.chart-ahead-tint) {
+      fill: none;
+    }
+
+    :where(.chart-ahead-edge) {
+      stroke: CanvasText;
+      stroke-dasharray: 2 2;
+    }
+
+    :where(.chart-crosshair-band) {
+      fill: none;
+      stroke: Highlight;
+      stroke-width: 2px;
+    }
+
+    :where(.chart-area),
+    :where(.chart-reference, .chart-range) :where(rect) {
+      fill: none;
+      stroke: GrayText;
+      stroke-width: 1px;
+    }
+
+    :where(.chart-range) :where(rect) {
+      stroke: Highlight;
+      stroke-dasharray: 2 2;
+    }
+  }
+}

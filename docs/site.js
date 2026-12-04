@@ -10,6 +10,9 @@ import { enhanceScrolling } from '../behaviors/scrolling.js';
 import { enhanceSheets } from '../behaviors/sheet.js';
 import { enhanceSliders } from '../behaviors/slider.js';
 import { enhanceTextFields } from '../behaviors/text-field.js';
+import { CategoryChart } from '../charts/category-chart.js';
+import { LineChart } from '../charts/line-chart.js';
+import { SparkLine } from '../charts/spark-line.js';
 import { AnchoredPopover } from '../elements/anchored-popover.js';
 import { CopyButton } from '../elements/copy-button.js';
 import { IntervalGrid } from '../elements/interval-grid.js';
@@ -31,6 +34,10 @@ CopyButton.define();
 IntervalGrid.define();
 SegmentGauge.define();
 TimelineList.define();
+
+LineChart.define();
+CategoryChart.define();
+SparkLine.define();
 
 highlightCode();
 

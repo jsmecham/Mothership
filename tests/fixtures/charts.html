@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Charts</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <main class="stack">
+      <h1>Charts</h1>
+      <line-chart
+        id="chart"
+        scale="time"
+        time-zone="UTC"
+        label="Index against the threshold"
+        description="The index over five minutes, with each side's ask."
+        x-label="Time"
+        end-labels
+      >
+        <details>
+          <summary>Table of values</summary>
+          <p><a download="chart.csv">Download as CSV</a></p>
+          <table></table>
+        </details>
+        <ul class="chart-legend"></ul>
+      </line-chart>
+      <p>
+        Trend
+        <spark-line id="spark" values="3 5 4 8 6 9" label="Rising from 3 to 9"></spark-line>
+      </p>
+    </main>
+  </body>
+</html>
