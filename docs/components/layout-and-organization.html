@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Boxes, disclosure controls, lists and tables: how a view groups what belongs together, and keeps back what is not yet needed."
+      content="Boxes, disclosure controls, glass strips, lists and tables: how a view groups what belongs together, and keeps back what is not yet needed."
     />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Layout and Organization</h1>
         <p class="secondary">
-          Boxes, disclosure controls, lists and tables: how a view groups what belongs together, and
-          keeps back what is not yet needed.
+          Boxes, disclosure controls, glass strips, lists and tables: how a view groups what belongs
+          together, and keeps back what is not yet needed.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#boxes">Boxes</a></li>
           <li><a href="#disclosure-controls">Disclosure controls</a></li>
+          <li><a href="#glass-strips">Glass strips</a></li>
           <li><a href="#lists">Lists</a></li>
           <li><a href="#tables">Tables</a></li>
         </ul>
@@ -135,6 +136,48 @@
           <a
             href="https://developer.apple.com/design/human-interface-guidelines/disclosure-controls"
             >disclosure controls</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="glass-strips">
+        <h2>Glass strips</h2>
+        <p>
+          A glass strip is one band of glass with round ends holding a row of things: a control at
+          its leading end, set in from the band's edge by as much as above and below it, what
+          follows it, and what is marked <code>data-end</code> at its trailing end. It adds no role
+          and no behavior, so what it holds keeps its own.
+        </p>
+        <div class="glass-strip">
+          <button aria-label="Play">▶</button>
+          <p>Morning Walk</p>
+          <p data-end>3:12</p>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;div class="glass-strip"&gt;
+  &lt;button aria-label="Play"&gt;▶&lt;/button&gt;
+  &lt;p&gt;Morning Walk&lt;/p&gt;
+  &lt;p data-end&gt;3:12&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Use it for a summary that floats over what is beneath it, such as what is playing or
+            what a view is doing now, with a control that opens more.
+          </li>
+          <li>
+            Its height, the inset of its leading control, the gap between its items and the room
+            after its last are the properties <code>--glass-strip-height</code>,
+            <code>--glass-strip-inset</code>, <code>--glass-strip-gap</code> and
+            <code>--glass-strip-padding-end</code>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/materials"
+            >materials</a
           >.
         </p>
       </section>
