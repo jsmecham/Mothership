@@ -237,7 +237,7 @@ export default defineConfig({
     forceRerunTriggers: [
       '**/package.json/**',
       '**/vite.config.*/**',
-      '**/{styles,behaviors,elements,docs}/**',
+      '**/{styles,behaviors,elements,charts,docs}/**',
       '**/tests/{fixtures,support}/**',
       '**/mothership.{css,js}',
     ],
@@ -246,6 +246,13 @@ export default defineConfig({
         test: {
           name: 'scripts',
           include: ['scripts/**/*.test.js'],
+        },
+      },
+      {
+        // Module tests run the charts' pure modules under Node, with no page.
+        test: {
+          name: 'modules',
+          include: ['tests/modules/**/*.test.js'],
         },
       },
       {

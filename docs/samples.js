@@ -1,6 +1,13 @@
 // The data the docs site's samples of elements that draw data are given. Each
 // sample is found by its id, on the page that shows it.
 
+/** @import { CategoryChart } from '../charts/category-chart.js' */
+/** @import { LineChart } from '../charts/line-chart.js' */
+
+/** Midnight UTC on the first day the samples show, and a day. */
+const MONDAY = Date.UTC(2026, 5, 1);
+const DAY = 86_400_000;
+
 const popover = document.getElementById('sample-anchored-popover');
 const opener = document.getElementById('sample-anchored-popover-opener');
 if (popover && opener) {
@@ -51,3 +58,46 @@ if (grid) {
     }),
   }));
 }
+
+function giveLineChart() {
+  const chart = /** @type {LineChart | null} */ (document.getElementById('sample-line-chart'));
+  if (!chart) {
+    return;
+  }
+  chart.formatY = (value) => value.toFixed(0);
+  chart.formatTickX = (value) =>
+    new Date(value).toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' });
+  chart.series = [
+    {
+      id: 'completed',
+      label: 'Completed',
+      area: true,
+      points: [4, 6, 5, 8, 7, 9, 11].map((y, day) => ({ x: MONDAY + day * DAY, y })),
+    },
+    {
+      id: 'added',
+      label: 'Added',
+      shape: 'step',
+      points: [6, 5, 7, 6, 8, 7, 9].map((y, day) => ({ x: MONDAY + day * DAY, y })),
+    },
+  ];
+  chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];
+}
+
+function giveCategoryChart() {
+  const chart = /** @type {CategoryChart | null} */ (
+    document.getElementById('sample-category-chart')
+  );
+  if (!chart) {
+    return;
+  }
+  chart.formatY = (value) => value.toFixed(0);
+  chart.categories = ['Groceries', 'Today', 'Work', 'Home'];
+  chart.series = [
+    { id: 'open', label: 'Open', values: [{ value: 5 }, { value: 3 }, { value: 7 }, { value: 2 }] },
+    { id: 'done', label: 'Done', values: [{ value: 8 }, { value: 4 }, { value: 6 }, { value: 5 }] },
+  ];
+}
+
+giveLineChart();
+giveCategoryChart();

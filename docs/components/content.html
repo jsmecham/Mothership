@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Plain HTML, styled with no classes at all." />
+    <meta
+      name="description"
+      content="Plain HTML, styled with no classes at all, and charts of the data a page gives."
+    />
     <title>Content · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
     <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
@@ -28,7 +31,9 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Content</h1>
-        <p class="secondary">Plain HTML, styled with no classes at all.</p>
+        <p class="secondary">
+          Plain HTML, styled with no classes at all, and charts of the data a page gives.
+        </p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
@@ -40,6 +45,7 @@
           <li><a href="#lists">Lists</a></li>
           <li><a href="#quotes">Quotes and figures</a></li>
           <li><a href="#code">Code</a></li>
+          <li><a href="#charts">Charts</a></li>
         </ul>
       </nav>
 
@@ -254,6 +260,95 @@
           <a href="https://developer.apple.com/design/human-interface-guidelines/typography"
             >typography</a
           >.
+        </p>
+      </section>
+
+      <section class="stack" id="charts">
+        <h2>Charts</h2>
+        <p>
+          A chart is a picture of the data a page gives it through its properties: a line chart of
+          values over numbers or time, a category chart of a value for each of a few categories, a
+          distribution chart of how a set of values is spread, and a spark line, a small line that
+          sits among words. Each is named and described for a person who cannot see it, and the
+          arrow keys move its crosshair from value to value, read out as it goes.
+        </p>
+        <div class="sample stack">
+          <line-chart
+            id="sample-line-chart"
+            scale="time"
+            time-zone="UTC"
+            label="Reminders this week"
+            description="Reminders completed and added each day, against a goal of eight."
+            x-label="Day"
+            end-labels
+          >
+            <details>
+              <summary>Table of reminders</summary>
+              <table></table>
+            </details>
+            <ul class="chart-legend"></ul>
+          </line-chart>
+          <category-chart
+            id="sample-category-chart"
+            label="Reminders by list"
+            description="Open and completed reminders in each list."
+            x-label="List"
+          >
+            <ul class="chart-legend"></ul>
+          </category-chart>
+          <p>
+            Completed this week
+            <spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"></spark-line>
+          </p>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;line-chart scale="time" label="Reminders this week" x-label="Day" end-labels&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Table of reminders&lt;/summary&gt;
+    &lt;table&gt;&lt;/table&gt;
+  &lt;/details&gt;
+  &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
+&lt;/line-chart&gt;
+&lt;spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"&gt;&lt;/spark-line&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
+chart.series = [
+  { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
+  { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
+];
+chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
+        <ul>
+          <li>
+            Give every chart a <code>label</code> and a <code>description</code> that says what it
+            shows, and put a <code>table</code> inside it, in a disclosure where it should wait to
+            be asked for: the chart fills it with the same data, and an
+            <code>a download</code> beside it with the data as CSV.
+          </li>
+          <li>
+            Each series is told from the others by its dash and the shape of its marker as well as
+            its color, so a chart reads without color and in a person's own colors.
+          </li>
+          <li>
+            The chart holds no words of its own. Its series' labels and the formats of its values
+            are the page's, set with <code>formatX</code> and <code>formatY</code>.
+          </li>
+          <li>
+            Nothing on the page moves as data arrives. Reserve the widths of the axis' labels and
+            the lines' end labels with <code>reserve-y</code> and <code>reserve-end</code>, and mark
+            a chart that is loading with <code>aria-busy="true"</code>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.
         </p>
       </section>
 

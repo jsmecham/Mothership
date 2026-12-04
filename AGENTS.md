@@ -68,9 +68,13 @@ artwork or code.
   conventional uppercase root documents and names a tool requires. Source files
   are `.js`, `.css` and `.html`.
 - **One thing per file, named for it.** A module exports the one class or function
-  its file name describes; a stylesheet is named for its category.
+  its file name describes; a stylesheet is named for its category. A module of
+  the charts that is not an element holds one concern, named for it, and exports
+  the functions and types that concern is made of.
 - **Self-contained files.** A stylesheet wraps itself in its layer and a module
-  stands alone. Only the library's entry files import.
+  stands alone. Only the library's entry files import, and the charts: `charts/`
+  holds the chart elements and the pure modules they are built on, which import
+  one another and nothing outside the folder.
 - **One home per component.** A component's rules are one contiguous, named section
   of one stylesheet.
 - **Siblings share a name.** An element or behavior has a test, a fixture and a docs
@@ -138,8 +142,12 @@ is not installed globally. It never touches what ships.
   file that was. CI runs `vp test`, which remembers nothing. Vitest cannot
   find the affected files itself, since a page test loads its styles in a browser
   and does not import them. `vp test --watch tests/pages/<name>.test.js` runs a file
-  again whenever a stylesheet, a behavior, an element, a fixture or a docs page
-  changes. A script's tests sit beside it. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
+  again whenever a stylesheet, a behavior, an element, a chart, a fixture or a docs page
+  changes. A script's tests sit beside it. Module tests, in `tests/modules`, run the
+  charts' pure modules under Node, with no page: the scales and their ticks, for
+  numbers and for time in a zone, the paths and the markers, extents, limits,
+  bins and quantiles, bands, the nearest position, the crosshair's keys,
+  downsampling, where the labels go, and the table and the CSV. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
@@ -150,7 +158,7 @@ is not installed globally. It never touches what ships.
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the notice, the empty state,
-  the copy button, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
+  the copy button, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test
@@ -212,8 +220,8 @@ is not a dependency.
   with no file is answered by `404.html` with a 404 status. It exports a plain
   object and imports nothing, so it loads without the Cloudflare CLI installed.
 - **`.assetsignore`** leaves everything out, then names what is published: the two
-  entry files, `styles/`, `elements/`, `behaviors/`, `glyphs/`, `brand/`,
-  `docs/` and `404.html`. A new shipped folder is added there.
+  entry files, `styles/`, `elements/`, `charts/`, `behaviors/`, `glyphs/`,
+  `brand/`, `docs/` and `404.html`. A new shipped folder is added there.
 - **`_headers`** carries the content security policy of `scripts/serve.js` to every
   response, with two allowances for Cloudflare Web Analytics: its script, and the
   report it sends to the site's own address. Cloudflare adds that script to each
@@ -314,7 +322,7 @@ checked and published.
   version into the package as it publishes, so no commit is made for a release.
 - **The package** is `@jsmecham/mothership` on GitHub Packages, the registry
   `package.json` names. It holds the two entry files and `styles/`, `elements/`,
-  `behaviors/` and `glyphs/`. Installing it takes a GitHub token, as that registry asks of
+  `charts/`, `behaviors/` and `glyphs/`. Installing it takes a GitHub token, as that registry asks of
   every package.
 - **The release** on GitHub carries the digests `scripts/print-digests.js` prints,
   as a file `sha256sum --check` reads, so a copy of the shipped files can be

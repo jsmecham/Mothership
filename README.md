@@ -29,8 +29,9 @@ components: controls, from buttons and toggles to text fields, sliders and picke
 lists, timeline lists, tables, disclosure controls and glass strips; a toolbar, a
 tab bar, a sidebar, a site header and a local bar; sheets, popovers, anchored
 popovers, menus, action sheets and alerts; progress indicators, gauges, segment
-gauges, interval grids, badges, status labels and notices; and transitions between
-pages. Five examples put them to work as small apps.
+gauges, interval grids, badges, status labels and notices; line, category and
+distribution charts and spark lines, drawn from the data a page gives; and
+transitions between pages. Five examples put them to work as small apps.
 
 - [docs/index.html](docs/index.html), published at
   <https://mothership.style/>, introduces the library and links to its

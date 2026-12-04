@@ -13,6 +13,7 @@
     "mothership.js",
     "styles",
     "elements",
+    "charts",
     "behaviors",
     "glyphs"
   ],
@@ -31,6 +32,7 @@
     "./mothership.css": "./mothership.css",
     "./styles/*": "./styles/*",
     "./elements/*": "./elements/*",
+    "./charts/*": "./charts/*",
     "./behaviors/*": "./behaviors/*",
     "./glyphs/*": "./glyphs/*"
   },
