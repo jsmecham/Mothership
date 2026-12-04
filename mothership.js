@@ -9,6 +9,7 @@ import { enhanceSidebars } from './behaviors/sidebar.js';
 import { enhanceSliders } from './behaviors/slider.js';
 import { enhanceTextFields } from './behaviors/text-field.js';
 import { CopyButton } from './elements/copy-button.js';
+import { SegmentGauge } from './elements/segment-gauge.js';
 import { TimelineList } from './elements/timeline-list.js';
 
 enhanceButtons();
@@ -23,4 +24,5 @@ enhanceSliders();
 enhanceTextFields();
 
 CopyButton.define();
+SegmentGauge.define();
 TimelineList.define();

@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Badges, empty states, gauges, notices, progress indicators and status labels: what an app has to tell a person about its state."
+      content="Badges, empty states, gauges, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Status</h1>
         <p class="secondary">
-          Badges, empty states, gauges, notices, progress indicators and status labels: what an app
-          has to tell a person about its state.
+          Badges, empty states, gauges, notices, progress indicators, segment gauges and status
+          labels: what an app has to tell a person about its state.
         </p>
       </section>
 
@@ -45,6 +45,7 @@
           <li><a href="#gauges">Gauges</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
+          <li><a href="#segment-gauges">Segment gauges</a></li>
           <li><a href="#status-labels">Status labels</a></li>
         </ul>
       </nav>
@@ -234,6 +235,70 @@
             href="https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
             >progress indicators</a
           >.
+        </p>
+      </section>
+
+      <section class="stack" id="segment-gauges">
+        <h2>Segment gauges</h2>
+        <p>
+          A segment gauge is a ring with a word at its center. Cut into segments, each arc fills as
+          far as a step of something has gone, in the color of its state; as one value, the ring is
+          the whole of a range, with a tick at a mark and a knob at the value, green where the value
+          stands at or above the mark and red below it.
+        </p>
+        <div class="row">
+          <button
+            class="segment-gauge-sample"
+            aria-label="2 of 4, two steps done and one under way"
+          >
+            <segment-gauge id="sample-segment-gauge"></segment-gauge>
+          </button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;button aria-label="2 of 4, two steps done and one under way"&gt;
+  &lt;segment-gauge id="steps"&gt;&lt;/segment-gauge&gt;
+&lt;/button&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const gauge = document.querySelector('#steps');
+gauge.segments = [
+  { state: 'positive', fraction: 1 },
+  { state: 'positive', fraction: 1 },
+  { state: 'caution', fraction: 0.6 },
+  { state: 'off', fraction: 0 },
+];
+gauge.center = '2 of 4';</code></pre>
+        <ul>
+          <li>
+            Give it <code>segments</code>, each a <code>state</code> and the
+            <code>fraction</code> of its arc that is filled, or a <code>reading</code>, a
+            <code>mark</code> and a <code>value</code> from 0 to 1, with a <code>value</code> of
+            <code>null</code> where none is known. A reading stands over the segments while it is
+            set.
+          </li>
+          <li>
+            A <code>positive</code> segment fills green, one that calls for
+            <code>caution</code> yellow, and one that is <code>off</code> shows a gray track alone.
+            Any other state is carried as the segment's <code>data-state</code> for the page to
+            color, and <code>--segment-gauge-positive</code>, <code>--segment-gauge-caution</code>,
+            <code>--segment-gauge-up</code> and <code>--segment-gauge-down</code> recolor the rest
+            on the gauge or around it.
+          </li>
+          <li>
+            Its <code>center</code> and <code>note</code> are words of the page's own. The ring is a
+            picture assistive technology skips, so the control or the words around it say what it
+            shows, and include the words at its center.
+          </li>
+          <li>It fills the box it is given: size the control or the place that holds it.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/gauges">gauges</a>.
         </p>
       </section>
 
