@@ -84,7 +84,9 @@ artwork or code.
   `innerHTML`, and neither needs markup injected for it. Children are found when an
   event arrives, state is styled through ARIA, native pseudo-classes and custom
   states, a custom event never takes a native event's name, and upgrading moves
-  nothing on the page.
+  nothing on the page. An element that draws what a page gives it as data, such
+  as a ring gauge, a timeline or a chart, makes the parts it draws inside itself,
+  and a page sets that data through its properties.
 - **Glyphs.** `glyphs/<name>.svg` holds one of Mothership's own glyphs, drawn for
   it and never traced from another set, and named for its shape, such as
   `check-circle`. Each draws on a 20-point square as a `<symbol id="glyph">` with
@@ -97,8 +99,8 @@ artwork or code.
   `docs/get-started.html` the way in, and `docs/foundations/` and `docs/components/`
   hold one page per topic, grouped and named as the Human Interface Guidelines group
   them. It is a site to read, not an app: each page opens with the site header, and
-  it links the stylesheet and, through `docs/site.js`, only the behaviors it uses, so
-  its pages dissolve into one another. `docs/docs.css`, `docs/docs.js` and `docs/highlight.js`, which colors the code samples, are the
+  it links the stylesheet and, through `docs/site.js`, only the behaviors and elements it uses, so
+  its pages dissolve into one another. `docs/docs.css`, `docs/docs.js`, `docs/highlight.js`, which colors the code samples, and `docs/samples.js`, which gives the samples of elements that draw data their data, are the
   site's own and sit outside the library's layers. The site shows one list of
   reminders throughout: the same reminders, in the same states, with the same words,
   in the overview's first scene and in the Reminders example, whose own styles and
@@ -148,7 +150,7 @@ is not installed globally. It never touches what ships.
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the notice, the empty state,
-  the copy button, the glass strip, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
+  the copy button, the glass strip, the timeline list, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test
@@ -171,7 +173,7 @@ is not installed globally. It never touches what ships.
   sections are moved between by its tab bar, which a wide window turns into its sidebar, an album is opened and left, a picture is opened among those of the library or its album, at the
   one chosen, and the next is scrolled to, each picture is seen to load, and its manifest is held to the app it installs. Each example is
   held to a manifest and an icon of its own, the same on its pages as in its manifest. A page test loads the
-  fixture of its own name in `tests/fixtures`, or a docs page by its path.
+  fixture of its own name in `tests/fixtures`, or a docs page by its path. A fixture of an element that draws data gives it that data from a module of the same name beside it, since the policy refuses a script written in the page.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
   a page by hand. An address with no file gets `404.html` and a 404 status, as the
   deployed site answers it.

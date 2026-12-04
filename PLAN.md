@@ -18,7 +18,7 @@ styles/
   tokens.css  base.css  layout.css  controls.css  navigation.css
   presentation.css  status.css  transitions.css  utilities.css
 elements/
-  copy-button.js
+  copy-button.js  timeline-list.js
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
   sheet.js  sidebar.js  slider.js  text-field.js
@@ -31,7 +31,7 @@ brand/
   app-icon-<size>.png     the app icon rendered once, where a platform takes no SVG
 
 docs/  index.html  get-started.html  brand.html
-  docs.css  docs.js  highlight.js  site.js
+  docs.css  docs.js  highlight.js  samples.js  site.js
                           the site's own styles and JavaScript
   foundations/<topic>.html  components/<category>.html
   examples/index.html     the examples, and a page for each
@@ -39,7 +39,8 @@ docs/  index.html  get-started.html  brand.html
   examples/<name>/        an example that is an app of its own
 tests/
   pages/<name>.test.js    page tests, run against the plain static server
-  fixtures/<name>.html
+  fixtures/<name>.html  fixtures/<name>.js
+                          a fixture, and the data of an element that draws it
   support/
 scripts/
   <verb-noun>.js  <verb-noun>.test.js
