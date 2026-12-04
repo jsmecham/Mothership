@@ -182,6 +182,15 @@
   backdrop-filter: var(--glass-backdrop);
 }
 
+/* A segment gauge on a component page sits in a round button of a size it can
+   fill. */
+.segment-gauge-sample {
+  inline-size: 4rem;
+  block-size: 4rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
 /* The points the overview makes. Each opens with a scene: the library itself
    at work on a ground of color, there to be looked at and not used. */
 .points {

@@ -1,6 +1,18 @@
 // The data the docs site's samples of elements that draw data are given. Each
 // sample is found by its id, on the page that shows it.
 
+const gauge = document.getElementById('sample-segment-gauge');
+if (gauge) {
+  const ring = /** @type {import('../elements/segment-gauge.js').SegmentGauge} */ (gauge);
+  ring.segments = [
+    { state: 'positive', fraction: 1 },
+    { state: 'positive', fraction: 1 },
+    { state: 'caution', fraction: 0.6 },
+    { state: 'off', fraction: 0 },
+  ];
+  ring.center = '2 of 4';
+}
+
 const timeline = document.getElementById('sample-timeline-list');
 if (timeline) {
   /** @type {import('../elements/timeline-list.js').TimelineList} */ (timeline).entries = [

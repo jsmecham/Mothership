@@ -184,6 +184,111 @@
     margin-inline: var(--space-4);
   }
 
+  /* Segment gauge. A ring that fills its box, with a word at its center and a
+     note beneath. In segments, each arc's track is quiet and its fill takes the
+     color of its state: green where it is positive, yellow where it calls for
+     caution, and a gray track alone where it is off. As a value, the arc
+     between the mark and the knob is green where the value stands at or above
+     the mark and red below it, and the word at the center takes that color too.
+     Each color is read through a property of the gauge's own, so a page or a
+     part of it can give its own, as it can the stroke's width in the ring's
+     100-wide drawing. */
+
+  :where(segment-gauge) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+
+    & > :where(svg) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+  }
+
+  :where(.segment-gauge-track, .segment-gauge-fill) {
+    fill: none;
+    stroke-width: var(--segment-gauge-width, 8);
+    stroke-linecap: round;
+  }
+
+  :where(.segment-gauge-track) {
+    stroke: var(--fill);
+  }
+
+  :where(.segment-gauge-segment[data-state='positive']) > :where(.segment-gauge-fill) {
+    stroke: var(--segment-gauge-positive, var(--green));
+  }
+
+  :where(.segment-gauge-segment[data-state='caution']) > :where(.segment-gauge-fill) {
+    stroke: var(--segment-gauge-caution, var(--yellow));
+  }
+
+  :where(.segment-gauge-segment[data-state='off']) > :where(.segment-gauge-track) {
+    stroke: var(--gray);
+    opacity: 0.55;
+  }
+
+  :where(segment-gauge:state(up)) :where(.segment-gauge-fill) {
+    stroke: var(--segment-gauge-up, var(--green));
+  }
+
+  :where(segment-gauge:state(down)) :where(.segment-gauge-fill) {
+    stroke: var(--segment-gauge-down, var(--destructive));
+  }
+
+  :where(.segment-gauge-mark) {
+    stroke: var(--label);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  :where(.segment-gauge-knob) {
+    fill: var(--background-elevated);
+    stroke: var(--label);
+    stroke-width: 3;
+  }
+
+  :where(.segment-gauge-center, .segment-gauge-note) {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  :where(.segment-gauge-center) {
+    fill: var(--label);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  :where(.segment-gauge-note) {
+    fill: var(--label-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  :where(segment-gauge:state(up)) :where(.segment-gauge-center) {
+    fill: var(--segment-gauge-up, var(--green));
+  }
+
+  :where(segment-gauge:state(down)) :where(.segment-gauge-center) {
+    fill: var(--segment-gauge-down, var(--destructive));
+  }
+
+  @media (forced-colors: active) {
+    :where(.segment-gauge-track) {
+      stroke: GrayText;
+    }
+
+    :where(.segment-gauge-fill, .segment-gauge-mark, .segment-gauge-knob) {
+      stroke: CanvasText;
+    }
+
+    :where(segment-gauge:is(:state(up), :state(down))) :where(.segment-gauge-center) {
+      fill: CanvasText;
+    }
+  }
+
   /* Badge. A count of what waits to be seen: a red capsule, a circle around a
      single digit, with numbers of one width. At the end of a list row it sits
      at the trailing edge. */

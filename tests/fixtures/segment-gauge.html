@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Segment Gauge</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+    <script type="module" src="segment-gauge.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <div class="grid">
+        <button aria-label="0:52 left, 2 of 4 steps done">
+          <segment-gauge id="segments"></segment-gauge>
+        </button>
+        <figure aria-label="One step, done"><segment-gauge id="one"></segment-gauge></figure>
+        <figure aria-label="Above its mark"><segment-gauge id="up"></segment-gauge></figure>
+        <figure aria-label="Below its mark"><segment-gauge id="down"></segment-gauge></figure>
+        <figure aria-label="No value yet"><segment-gauge id="unknown"></segment-gauge></figure>
+      </div>
+    </main>
+  </body>
+</html>
