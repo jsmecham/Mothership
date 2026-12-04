@@ -1,0 +1,126 @@
+/**
+ * @typedef {object} TimelineEntry One entry of a timeline.
+ * @property {string} key Unique within the timeline; an entry keeps its row
+ *   while its key stays.
+ * @property {string} time When it happened, in the page's words.
+ * @property {string} text What happened.
+ * @property {'neutral' | 'positive' | 'caution' | 'destructive' | 'pending'} tone
+ *   The color of its dot; `pending` is an entry still to come.
+ */
+
+/**
+ * A list of what happened, in order. `<timeline-list>` draws its `entries` as an
+ * ordered list of grouped rows, each its time, a dot in its entry's tone and its
+ * words, the tone carried as the row's `data-tone`; an entry still to come is
+ * quiet. A row is kept by its entry's key, so an entry that stays keeps its row
+ * as others come and go. Its `label` names the list.
+ */
+export class TimelineList extends HTMLElement {
+  static observedAttributes = ['label'];
+
+  /**
+   * Register the element, unless its name is taken.
+   *
+   * @param {string} [name]
+   */
+  static define(name = 'timeline-list') {
+    if (!customElements.get(name)) {
+      customElements.define(name, this);
+    }
+  }
+
+  /** @type {ReadonlyArray<TimelineEntry>} */
+  #entries = [];
+  /** @type {HTMLOListElement | null} */
+  #list = null;
+
+  /** The entries, in the order they are drawn. */
+  get entries() {
+    return this.#entries;
+  }
+
+  set entries(entries) {
+    this.#entries = entries;
+    this.#render();
+  }
+
+  connectedCallback() {
+    if (!this.#list) {
+      this.#list = document.createElement('ol');
+      this.#list.className = 'list';
+      this.replaceChildren(this.#list);
+    }
+    this.#label();
+    this.#render();
+  }
+
+  attributeChangedCallback() {
+    this.#label();
+  }
+
+  #label() {
+    const label = this.getAttribute('label');
+    if (!this.#list) {
+      return;
+    }
+    if (label === null) {
+      this.#list.removeAttribute('aria-label');
+    } else {
+      this.#list.setAttribute('aria-label', label);
+    }
+  }
+
+  /** A row for each entry, in the entries' order, a row kept for each key that stays. */
+  #render() {
+    const list = this.#list;
+    if (!list) {
+      return;
+    }
+    /** @type {Map<string, HTMLLIElement>} */
+    const kept = new Map();
+    for (const row of list.children) {
+      const key = row instanceof HTMLLIElement ? row.dataset.key : undefined;
+      if (row instanceof HTMLLIElement && key !== undefined) {
+        kept.set(key, row);
+      }
+    }
+    const rows = this.#entries.map((entry) => {
+      const row = kept.get(entry.key) ?? TimelineList.#row(entry.key);
+      kept.delete(entry.key);
+      if (row.dataset.tone !== entry.tone) {
+        row.dataset.tone = entry.tone;
+      }
+      const [time, , text] = row.children;
+      if (time.textContent !== entry.time) {
+        time.textContent = entry.time;
+      }
+      if (text.textContent !== entry.text) {
+        text.textContent = entry.text;
+      }
+      return row;
+    });
+    for (const row of kept.values()) {
+      row.remove();
+    }
+    rows.forEach((row, index) => {
+      if (list.children[index] !== row) {
+        list.insertBefore(row, list.children[index] ?? null);
+      }
+    });
+  }
+
+  /** @param {string} key */
+  static #row(key) {
+    const row = document.createElement('li');
+    row.dataset.key = key;
+    const time = document.createElement('span');
+    time.className = 'timeline-list-time';
+    const dot = document.createElement('span');
+    dot.className = 'timeline-list-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.className = 'timeline-list-text';
+    row.append(time, dot, text);
+    return row;
+  }
+}

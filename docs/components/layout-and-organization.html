@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Boxes, disclosure controls, glass strips, lists and tables: how a view groups what belongs together, and keeps back what is not yet needed."
+      content="Boxes, disclosure controls, glass strips, lists, tables and timeline lists: how a view groups what belongs together, and keeps back what is not yet needed."
     />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Layout and Organization</h1>
         <p class="secondary">
-          Boxes, disclosure controls, glass strips, lists and tables: how a view groups what belongs
-          together, and keeps back what is not yet needed.
+          Boxes, disclosure controls, glass strips, lists, tables and timeline lists: how a view
+          groups what belongs together, and keeps back what is not yet needed.
         </p>
       </section>
 
@@ -45,6 +45,7 @@
           <li><a href="#glass-strips">Glass strips</a></li>
           <li><a href="#lists">Lists</a></li>
           <li><a href="#tables">Tables</a></li>
+          <li><a href="#timeline-lists">Timeline lists</a></li>
         </ul>
       </nav>
 
@@ -337,6 +338,53 @@
             Hold the table in a figure, so a wide one scrolls without widening the page, and give
             the figure <code>tabindex="0"</code>, so a person at a keyboard can reach it and scroll
             it.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+            >lists and tables</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="timeline-lists">
+        <h2>Timeline lists</h2>
+        <p>
+          A timeline list is a list of what happened, in order: each row its time, a dot in its tone
+          and its words. An entry still to come is an empty dot and quiet words. Each row is kept by
+          its entry's key, so an entry that stays keeps its row as others come and go.
+        </p>
+        <timeline-list id="sample-timeline-list" label="The delivery so far"></timeline-list>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;timeline-list id="delivery" label="The delivery so far"&gt;&lt;/timeline-list&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const timeline = document.querySelector('#delivery');
+timeline.entries = [
+  { key: 'placed', time: '9:02', text: 'The order was placed.', tone: 'neutral' },
+  { key: 'packed', time: '9:40', text: 'It was packed.', tone: 'positive' },
+  { key: 'late', time: '11:15', text: 'The van left late.', tone: 'caution' },
+  { key: 'due', time: '13:00', text: 'It is due at the door.', tone: 'pending' },
+];</code></pre>
+        <ul>
+          <li>
+            Give it <code>entries</code>, each a <code>key</code>, a <code>time</code>, its
+            <code>text</code> and a <code>tone</code>: <code>neutral</code>, <code>positive</code>,
+            <code>caution</code>, <code>destructive</code>, or <code>pending</code> for an entry
+            still to come. Name the list with <code>label</code>.
+          </li>
+          <li>
+            The dot's color is never all an entry says: its words carry what happened.
+            <code>--timeline-list-positive</code>, <code>--timeline-list-caution</code> and
+            <code>--timeline-list-destructive</code> recolor the dots on the list or around it.
           </li>
         </ul>
         <p class="list-footer">
