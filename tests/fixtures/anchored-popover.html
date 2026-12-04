@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Anchored Popover</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+    <script type="module" src="anchored-popover.js"></script>
+  </head>
+  <body class="grouped">
+    <header class="toolbar">
+      <button id="start" popovertarget="list">List</button>
+      <span class="title">Groceries</span>
+      <button id="end" popovertarget="details">Details</button>
+    </header>
+    <main class="stack">
+      <h1>Groceries</h1>
+      <p id="behind">Twelve reminders, three of them due today.</p>
+      <p>Paragraph 1.</p>
+      <p>Paragraph 2.</p>
+      <p>Paragraph 3.</p>
+      <p>Paragraph 4.</p>
+      <p>Paragraph 5.</p>
+      <p>Paragraph 6.</p>
+      <p>Paragraph 7.</p>
+      <p>Paragraph 8.</p>
+      <p>Paragraph 9.</p>
+      <p>Paragraph 10.</p>
+      <p>Paragraph 11.</p>
+      <p>Paragraph 12.</p>
+    </main>
+    <footer class="stack">
+      <button id="below" popovertarget="summary">Summary</button>
+    </footer>
+
+    <anchored-popover id="details" popover aria-labelledby="details-title">
+      <div class="stack">
+        <h2 id="details-title" tabindex="-1" data-autofocus>List Details</h2>
+        <ul class="list">
+          <li>
+            <label
+              >Show Completed <input type="checkbox" switch role="switch" id="completed" checked
+            /></label>
+          </li>
+        </ul>
+      </div>
+    </anchored-popover>
+
+    <anchored-popover id="list" popover aria-labelledby="list-title">
+      <div class="stack">
+        <h2 id="list-title">Lists</h2>
+        <p>Groceries, Garden and Work.</p>
+      </div>
+    </anchored-popover>
+
+    <anchored-popover id="summary" popover side="top" aria-labelledby="summary-title">
+      <div class="stack" id="summary-body">
+        <h2 id="summary-title" tabindex="-1" data-autofocus>Summary</h2>
+        <p>Paragraph 1.</p>
+        <p>Paragraph 2.</p>
+        <p>Paragraph 3.</p>
+        <p>Paragraph 4.</p>
+        <p>Paragraph 5.</p>
+        <p>Paragraph 6.</p>
+        <p>Paragraph 7.</p>
+        <p>Paragraph 8.</p>
+        <p>Paragraph 9.</p>
+        <p>Paragraph 10.</p>
+      </div>
+    </anchored-popover>
+  </body>
+</html>

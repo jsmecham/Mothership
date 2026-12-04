@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Action sheets, alerts, page controls, popovers and sheets: content presented over the page, and an ordered few pages to swipe between."
+      content="Action sheets, alerts, anchored popovers, page controls, popovers and sheets: content presented over the page, and an ordered few pages to swipe between."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Presentation</h1>
         <p class="secondary">
-          Action sheets, alerts, page controls, popovers and sheets: content presented over the
-          page, and an ordered few pages to swipe between.
+          Action sheets, alerts, anchored popovers, page controls, popovers and sheets: content
+          presented over the page, and an ordered few pages to swipe between.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#action-sheets">Action sheets</a></li>
           <li><a href="#alerts">Alerts</a></li>
+          <li><a href="#anchored-popovers">Anchored popovers</a></li>
           <li><a href="#page-controls">Page controls</a></li>
           <li><a href="#popovers">Popovers</a></li>
           <li><a href="#sheets">Sheets</a></li>
@@ -175,6 +176,84 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/alerts">alerts</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="anchored-popovers">
+        <h2>Anchored popovers</h2>
+        <p>
+          An anchored popover is a popover that stays beside the control it belongs to at every
+          width, with an arrow pointing at that control, as a popover on iPad does. It opens on the
+          side of the control its <code>side</code> attribute names, centered on the control and
+          kept a margin inside the window, and its body scrolls where the room on that side is too
+          short for it.
+        </p>
+        <div class="row">
+          <button id="sample-anchored-popover-opener" popovertarget="sample-anchored-popover">
+            Sharing
+          </button>
+        </div>
+        <anchored-popover
+          id="sample-anchored-popover"
+          popover
+          aria-labelledby="sample-anchored-popover-title"
+        >
+          <div class="stack">
+            <h2 id="sample-anchored-popover-title" tabindex="-1" data-autofocus>Sharing</h2>
+            <p>Sam and two others can see and change this list.</p>
+          </div>
+        </anchored-popover>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;button id="sharing-button" popovertarget="sharing"&gt;Sharing&lt;/button&gt;
+
+&lt;anchored-popover id="sharing" popover aria-labelledby="sharing-title"&gt;
+  &lt;div class="stack"&gt;
+    &lt;h2 id="sharing-title" tabindex="-1" data-autofocus&gt;Sharing&lt;/h2&gt;
+    &lt;p&gt;Sam and two others can see and change this list.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/anchored-popover&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const popover = document.querySelector('#sharing');
+popover.anchor = document.querySelector('#sharing-button');</code></pre>
+        <ul>
+          <li>
+            Give it its control as <code>anchor</code>. The control then opens it, and says that it
+            does and whether it is open with <code>aria-haspopup</code>,
+            <code>aria-controls</code> and <code>aria-expanded</code>.
+          </li>
+          <li>
+            Opening it moves the focus to the element inside it marked <code>data-autofocus</code>,
+            or to the popover itself; Escape, or a tap outside it, puts it away and gives the focus
+            back to its control.
+          </li>
+          <li>
+            Its one child is its body. Name the popover with <code>aria-labelledby</code>, from a
+            heading in that body.
+          </li>
+          <li>
+            Use a <a href="#popovers">popover</a> where a narrow window may show it as a sheet, and
+            an anchored popover where what it shows belongs beside its control at any width.
+          </li>
+          <li>
+            Its width, its margin from the window, its distance from the control and the room around
+            its content are the properties <code>--anchored-popover-max-width</code>,
+            <code>--anchored-popover-gutter</code>, <code>--anchored-popover-gap</code> and
+            <code>--anchored-popover-padding</code>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/popovers"
+            >popovers</a
+          >.
         </p>
       </section>
 
