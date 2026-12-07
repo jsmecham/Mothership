@@ -144,6 +144,19 @@ describe('a timeline list', () => {
     expect(written).toEqual({ lists: 0, same: true, text: '11:20The van is nearly here.' });
   });
 
+  it('sets each time on one line, in a column the dots line up beside', async () => {
+    const { page } = await open();
+    const times = await page.locator('#timeline .timeline-list-time').evaluateAll((all) =>
+      all.map((time) => {
+        const lines = document.createRange();
+        lines.selectNodeContents(time);
+        return { lines: lines.getClientRects().length, end: time.getBoundingClientRect().right };
+      }),
+    );
+    expect(times.map((time) => time.lines)).toEqual([1, 1, 1, 1, 1]);
+    expect(new Set(times.map((time) => Math.round(time.end))).size).toBe(1);
+  });
+
   it('follows its label', async () => {
     const { page } = await open();
     const named = () => page.locator('#timeline ol').getAttribute('aria-label');
