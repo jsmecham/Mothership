@@ -78,8 +78,6 @@ everything a browser loads and everything the package publishes.
 ### Components
 
 - A place for tips in an example.
-- A place for the charts in an example: the Storage example's use over time,
-  as a line chart beside its gauges.
 - A place for metrics and a dashboard in an example: the Storage example's
   figures at a glance, as a row of metrics beside its use over time in a
   dashboard, above its lists.
