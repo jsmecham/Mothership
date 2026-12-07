@@ -12,6 +12,7 @@ import { enhanceSliders } from '../behaviors/slider.js';
 import { enhanceTextFields } from '../behaviors/text-field.js';
 import { enhanceTooltips } from '../behaviors/tooltip.js';
 import { CategoryChart } from '../charts/category-chart.js';
+import { DistributionChart } from '../charts/distribution-chart.js';
 import { LineChart } from '../charts/line-chart.js';
 import { SparkLine } from '../charts/spark-line.js';
 import { AnchoredPopover } from '../elements/anchored-popover.js';
@@ -41,6 +42,7 @@ TimelineList.define();
 
 LineChart.define();
 CategoryChart.define();
+DistributionChart.define();
 SparkLine.define();
 
 highlightCode();
