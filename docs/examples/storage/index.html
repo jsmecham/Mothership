@@ -15,7 +15,9 @@
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="../../../mothership.css" />
+    <link rel="stylesheet" href="storage.css" />
     <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="storage.js"></script>
   </head>
   <body class="grouped">
     <a class="skip-link" href="#content">Skip to Content</a>
@@ -37,15 +39,80 @@
           <label for="used">172 of 200 GB used</label>
           <meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"></meter>
         </div>
-        <ul class="list">
-          <li>Photos <span class="detail">96 GB</span></li>
-          <li>Messages <span class="detail">41 GB</span></li>
-          <li>Documents <span class="detail">28 GB</span></li>
-          <li>Backups <span class="detail">7 GB</span></li>
+        <div class="segmented-control" role="radiogroup" aria-label="Period">
+          <label><input type="radio" name="period" value="week" checked /> Week</label>
+          <label><input type="radio" name="period" value="month" /> Month</label>
+          <label><input type="radio" name="period" value="year" /> Year</label>
+        </div>
+        <line-chart
+          id="usage"
+          scale="time"
+          time-zone="UTC"
+          label="Storage used"
+          description="Gigabytes in use at the end of each day, against the plan's 200 GB."
+          x-label="Date"
+          end-labels
+        >
+          <details>
+            <summary>Table of storage used</summary>
+            <table></table>
+          </details>
+        </line-chart>
+        <ul class="list monospaced-digits">
+          <li>
+            Photos
+            <span class="detail"
+              ><spark-line
+                values="80 84 87 90 92 94 96"
+                label="Rising from 80 to 96 GB"
+              ></spark-line>
+              96 GB</span
+            >
+          </li>
+          <li>
+            Messages
+            <span class="detail"
+              ><spark-line
+                values="35 36 38 38 39 40 41"
+                label="Rising from 35 to 41 GB"
+              ></spark-line>
+              41 GB</span
+            >
+          </li>
+          <li>
+            Documents
+            <span class="detail"
+              ><spark-line
+                values="31 30 30 29 29 28 28"
+                label="Falling from 31 to 28 GB"
+              ></spark-line>
+              28 GB</span
+            >
+          </li>
+          <li>
+            Backups
+            <span class="detail"
+              ><spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"></spark-line> 7 GB</span
+            >
+          </li>
         </ul>
         <div class="box">
           <h2>Plan</h2>
           <p>200 GB, shared with up to five people. It renews on the first of each month.</p>
+          <div class="row">
+            <button id="plans-button" popovertarget="plans">Compare Plans</button>
+          </div>
+          <anchored-popover id="plans" popover aria-labelledby="plans-title">
+            <div class="stack">
+              <h2 id="plans-title" tabindex="-1" data-autofocus>Plans</h2>
+              <ul class="list monospaced-digits">
+                <li>50 GB <span class="detail">$1 a month</span></li>
+                <li>200 GB <span class="detail">$3 a month</span></li>
+                <li>2 TB <span class="detail">$10 a month</span></li>
+              </ul>
+              <p class="list-footer">Every plan can be shared with up to five people.</p>
+            </div>
+          </anchored-popover>
         </div>
       </section>
 
@@ -88,10 +155,28 @@
             </tfoot>
           </table>
         </figure>
+        <distribution-chart
+          id="file-sizes"
+          label="File sizes"
+          description="How many files there are of each size, for the files under 100 MB."
+          x-label="Size in MB"
+          count-label="Files"
+          bins="10"
+        >
+          <details>
+            <summary>Table of files by size</summary>
+            <table></table>
+          </details>
+        </distribution-chart>
       </section>
 
       <section class="stack">
         <p class="list-header">Backup</p>
+        <div class="glass-strip">
+          <button type="button" id="pause-backup">Pause</button>
+          <p id="backup-state">Backing up photos</p>
+          <p data-end class="monospaced-digits">2 min left</p>
+        </div>
         <div class="field">
           <label for="backup">Backing up 3 of 8 photos</label>
           <progress id="backup" value="3" max="8"></progress>
@@ -103,10 +188,15 @@
             <progress aria-label="Looking for other devices"></progress>
           </li>
         </ul>
+        <timeline-list id="backup-activity" label="Recent backup activity"></timeline-list>
       </section>
 
       <section class="stack">
         <p class="list-header">Devices</p>
+        <div class="row">
+          <div class="devices-gauge"><segment-gauge id="devices-gauge"></segment-gauge></div>
+          <p>1 of 3 devices backed up today. The iPhone missed its last two backups.</p>
+        </div>
         <ul class="list">
           <li>
             <a href="#content">iPhone <span class="badge">2</span></a>
@@ -129,6 +219,7 @@
           A badge counts the backups a device has missed, and a status label says where each device
           stands.
         </p>
+        <interval-grid id="backups-week" label="Backups this week, by device"></interval-grid>
       </section>
 
       <section class="stack">
