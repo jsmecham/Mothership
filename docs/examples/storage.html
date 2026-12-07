@@ -33,10 +33,12 @@
         <img class="app-icon" src="storage/icon.svg" alt="" width="72" height="72" />
         <h1>Storage</h1>
         <p class="secondary">
-          One page that reports on an account's storage: a notice, a gauge, a box, a table, a
-          progress bar, an activity indicator, a badge, status labels, an empty state and a copy
-          button, among lists, and a popover of options. It has no styles and no JavaScript of its
-          own.
+          One page that reports on an account's storage: a notice, a gauge, a segmented control and
+          a line chart of storage used, spark lines beside each kind of file, a box with an anchored
+          popover of plans, a table and a distribution chart of file sizes, a glass strip, a
+          progress bar, an activity indicator and a timeline of the backup, a segment gauge, a
+          badge, status labels and an interval grid for the devices, and an empty state with a copy
+          button, among lists, and a popover of options.
         </p>
         <div class="row">
           <a class="button prominent" href="storage/index.html">Open Storage</a>
@@ -47,7 +49,8 @@
         <h2>Markup</h2>
         <p>
           The page, whole: a toolbar, sections that each say one thing about the account, and a
-          popover of options that the toolbar opens.
+          popover of options that the toolbar opens. Its JavaScript fills the charts and the status
+          elements.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -71,15 +74,80 @@
       &lt;label for="used"&gt;172 of 200 GB used&lt;/label&gt;
       &lt;meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"&gt;&lt;/meter&gt;
     &lt;/div&gt;
-    &lt;ul class="list"&gt;
-      &lt;li&gt;Photos &lt;span class="detail"&gt;96 GB&lt;/span&gt;&lt;/li&gt;
-      &lt;li&gt;Messages &lt;span class="detail"&gt;41 GB&lt;/span&gt;&lt;/li&gt;
-      &lt;li&gt;Documents &lt;span class="detail"&gt;28 GB&lt;/span&gt;&lt;/li&gt;
-      &lt;li&gt;Backups &lt;span class="detail"&gt;7 GB&lt;/span&gt;&lt;/li&gt;
+    &lt;div class="segmented-control" role="radiogroup" aria-label="Period"&gt;
+      &lt;label&gt;&lt;input type="radio" name="period" value="week" checked /&gt; Week&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="period" value="month" /&gt; Month&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="period" value="year" /&gt; Year&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;line-chart
+      id="usage"
+      scale="time"
+      time-zone="UTC"
+      label="Storage used"
+      description="Gigabytes in use at the end of each day, against the plan's 200 GB."
+      x-label="Date"
+      end-labels
+    &gt;
+      &lt;details&gt;
+        &lt;summary&gt;Table of storage used&lt;/summary&gt;
+        &lt;table&gt;&lt;/table&gt;
+      &lt;/details&gt;
+    &lt;/line-chart&gt;
+    &lt;ul class="list monospaced-digits"&gt;
+      &lt;li&gt;
+        Photos
+        &lt;span class="detail"
+          &gt;&lt;spark-line
+            values="80 84 87 90 92 94 96"
+            label="Rising from 80 to 96 GB"
+          &gt;&lt;/spark-line&gt;
+          96 GB&lt;/span
+        &gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Messages
+        &lt;span class="detail"
+          &gt;&lt;spark-line
+            values="35 36 38 38 39 40 41"
+            label="Rising from 35 to 41 GB"
+          &gt;&lt;/spark-line&gt;
+          41 GB&lt;/span
+        &gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Documents
+        &lt;span class="detail"
+          &gt;&lt;spark-line
+            values="31 30 30 29 29 28 28"
+            label="Falling from 31 to 28 GB"
+          &gt;&lt;/spark-line&gt;
+          28 GB&lt;/span
+        &gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Backups
+        &lt;span class="detail"
+          &gt;&lt;spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"&gt;&lt;/spark-line&gt; 7 GB&lt;/span
+        &gt;
+      &lt;/li&gt;
     &lt;/ul&gt;
     &lt;div class="box"&gt;
       &lt;h2&gt;Plan&lt;/h2&gt;
       &lt;p&gt;200 GB, shared with up to five people. It renews on the first of each month.&lt;/p&gt;
+      &lt;div class="row"&gt;
+        &lt;button id="plans-button" popovertarget="plans"&gt;Compare Plans&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;anchored-popover id="plans" popover aria-labelledby="plans-title"&gt;
+        &lt;div class="stack"&gt;
+          &lt;h2 id="plans-title" tabindex="-1" data-autofocus&gt;Plans&lt;/h2&gt;
+          &lt;ul class="list monospaced-digits"&gt;
+            &lt;li&gt;50 GB &lt;span class="detail"&gt;$1 a month&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;200 GB &lt;span class="detail"&gt;$3 a month&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;2 TB &lt;span class="detail"&gt;$10 a month&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;p class="list-footer"&gt;Every plan can be shared with up to five people.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/anchored-popover&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -122,10 +190,28 @@
         &lt;/tfoot&gt;
       &lt;/table&gt;
     &lt;/figure&gt;
+    &lt;distribution-chart
+      id="file-sizes"
+      label="File sizes"
+      description="How many files there are of each size, for the files under 100 MB."
+      x-label="Size in MB"
+      count-label="Files"
+      bins="10"
+    &gt;
+      &lt;details&gt;
+        &lt;summary&gt;Table of files by size&lt;/summary&gt;
+        &lt;table&gt;&lt;/table&gt;
+      &lt;/details&gt;
+    &lt;/distribution-chart&gt;
   &lt;/section&gt;
 
   &lt;section class="stack"&gt;
     &lt;p class="list-header"&gt;Backup&lt;/p&gt;
+    &lt;div class="glass-strip"&gt;
+      &lt;button type="button" id="pause-backup"&gt;Pause&lt;/button&gt;
+      &lt;p id="backup-state"&gt;Backing up photos&lt;/p&gt;
+      &lt;p data-end class="monospaced-digits"&gt;2 min left&lt;/p&gt;
+    &lt;/div&gt;
     &lt;div class="field"&gt;
       &lt;label for="backup"&gt;Backing up 3 of 8 photos&lt;/label&gt;
       &lt;progress id="backup" value="3" max="8"&gt;&lt;/progress&gt;
@@ -137,16 +223,28 @@
         &lt;progress aria-label="Looking for other devices"&gt;&lt;/progress&gt;
       &lt;/li&gt;
     &lt;/ul&gt;
+    &lt;timeline-list id="backup-activity" label="Recent backup activity"&gt;&lt;/timeline-list&gt;
   &lt;/section&gt;
 
   &lt;section class="stack"&gt;
     &lt;p class="list-header"&gt;Devices&lt;/p&gt;
+    &lt;div class="row"&gt;
+      &lt;div class="devices-gauge"&gt;&lt;segment-gauge id="devices-gauge"&gt;&lt;/segment-gauge&gt;&lt;/div&gt;
+      &lt;p&gt;1 of 3 devices backed up today. The iPhone missed its last two backups.&lt;/p&gt;
+    &lt;/div&gt;
     &lt;ul class="list"&gt;
       &lt;li&gt;
         &lt;a href="#content"&gt;iPhone &lt;span class="badge"&gt;2&lt;/span&gt;&lt;/a&gt;
       &lt;/li&gt;
       &lt;li&gt;
-        &lt;a href="#content"&gt;iPad &lt;span class="status-label positive"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="../../../glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;Backed Up&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#content"
+          &gt;iPad
+          &lt;span class="status-label positive"
+            &gt;&lt;svg class="icon" aria-hidden="true"&gt;
+              &lt;use href="../../../glyphs/check-circle.svg#glyph" /&gt;&lt;/svg
+            &gt;Backed Up&lt;/span
+          &gt;&lt;/a
+        &gt;
       &lt;/li&gt;
       &lt;li&gt;
         &lt;a href="#content"&gt;Mac &lt;span class="status-label"&gt;Paused&lt;/span&gt;&lt;/a&gt;
@@ -156,6 +254,7 @@
       A badge counts the backups a device has missed, and a status label says where each device
       stands.
     &lt;/p&gt;
+    &lt;interval-grid id="backups-week" label="Backups this week, by device"&gt;&lt;/interval-grid&gt;
   &lt;/section&gt;
 
   &lt;section class="stack"&gt;
@@ -183,6 +282,176 @@
   &lt;/ul&gt;
   &lt;p class="list-footer"&gt;Backups wait for Wi-Fi while cellular data is off.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+      </section>
+
+      <section class="stack" id="styles">
+        <h2>Styles</h2>
+        <p>
+          The library draws everything but the size of the ring of devices backed up, which fills
+          the box it is given, and the room beside it for the words that say what it shows.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code id="storage-styles">/* The Storage example's own styles. The library does the rest. */
+
+/* The ring of devices backed up, beside the words that say what it shows,
+   which take the rest of the row and wrap there. */
+.devices-gauge {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 4rem;
+}
+
+.devices-gauge + p {
+  flex: 1 1 0;
+}</code></pre>
+      </section>
+
+      <section class="stack" id="javascript">
+        <h2>JavaScript</h2>
+        <p>
+          The lists, the table and the popovers need none. This gives the charts, the timeline, the
+          gauge and the grid their data, switches the chart between a week, a month and a year, and
+          pauses and resumes the backup.
+        </p>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code id="storage-javascript">// The Storage example's own JavaScript: it gives the charts and the status
+// elements their data, switches the chart of storage used between a week, a
+// month and a year, and pauses and resumes the backup. The library does the
+// rest.
+
+/** @import { DistributionChart } from '../../../charts/distribution-chart.js' */
+/** @import { LineChart } from '../../../charts/line-chart.js' */
+/** @import { IntervalGrid } from '../../../elements/interval-grid.js' */
+/** @import { SegmentGauge } from '../../../elements/segment-gauge.js' */
+/** @import { TimelineList } from '../../../elements/timeline-list.js' */
+
+// The library registers its elements as it loads; their data waits for them.
+await Promise.all(
+  ['line-chart', 'distribution-chart', 'timeline-list', 'segment-gauge', 'interval-grid'].map(
+    (name) =&gt; customElements.whenDefined(name),
+  ),
+);
+
+const DAY = 24 * 60 * 60 * 1000;
+/** The last day the chart shows: November 30, 2026, at midnight UTC. */
+const LAST = Date.UTC(2026, 10, 30);
+
+/**
+ * The gigabytes in use on each of a number of days, ending on the last, as a
+ * steady rise with a little noise and a clear-out a third of the way along.
+ */
+function used(/** @type {number} */ days, /** @type {number} */ step) {
+  return Array.from({ length: days }, (_, index) =&gt; {
+    const along = index / (days - 1);
+    const noise = Math.sin(index * 1.7) * 1.5;
+    const clearOut = along &gt; 0.33 ? -9 : 0;
+    return {
+      x: LAST - (days - 1 - index) * step,
+      y: Math.round(138 + along * 43 + noise + clearOut),
+    };
+  });
+}
+
+/** @type {Record&lt;string, { points: { x: number, y: number }[], tick: Intl.DateTimeFormatOptions }&gt;} */
+const PERIODS = {
+  week: { points: used(7, DAY), tick: { weekday: 'short', timeZone: 'UTC' } },
+  month: { points: used(30, DAY), tick: { month: 'short', day: 'numeric', timeZone: 'UTC' } },
+  year: { points: used(12, 30 * DAY), tick: { month: 'short', timeZone: 'UTC' } },
+};
+
+const usage = /** @type {LineChart} */ (document.getElementById('usage'));
+usage.formatY = (value) =&gt; `${value.toFixed(0)} GB`;
+usage.formatX = (value) =&gt;
+  new Date(value).toLocaleDateString(undefined, { dateStyle: 'medium', timeZone: 'UTC' });
+
+/** Show the chart of storage used over one period. */
+function show(/** @type {string} */ period) {
+  const { points, tick } = PERIODS[period];
+  usage.formatTickX = (value) =&gt; new Date(value).toLocaleDateString(undefined, tick);
+  usage.series = [{ id: 'used', label: 'Used', area: true, points }];
+  usage.references = [{ id: 'plan', label: 'Plan', y: 200 }];
+}
+
+show('week');
+
+document.addEventListener('input', (event) =&gt; {
+  const control = event.target;
+  if (control instanceof HTMLInputElement &amp;&amp; control.name === 'period') {
+    show(control.value);
+  }
+});
+
+const sizes = /** @type {DistributionChart} */ (document.getElementById('file-sizes'));
+sizes.formatX = (value) =&gt; value.toFixed(0);
+sizes.formatY = (value) =&gt; value.toFixed(0);
+sizes.domainX = [0, 100];
+// Many small files and a few large ones: a size for each of 80 files.
+sizes.values = Array.from({ length: 80 }, (_, index) =&gt; 2 + ((index * 37) % 97) ** 2 / 100);
+sizes.statistics = [{ id: 'median', label: 'Median', x: 24 }];
+
+const activity = /** @type {TimelineList} */ (document.getElementById('backup-activity'));
+activity.entries = [
+  { key: 'mac', time: '18:30', text: 'Backups of the Mac were paused yesterday.', tone: 'neutral' },
+  {
+    key: 'iphone',
+    time: '2:00',
+    text: 'The iPhone missed its backup: it was not on Wi-Fi.',
+    tone: 'caution',
+  },
+  { key: 'ipad', time: '9:41', text: 'The iPad backed up.', tone: 'positive' },
+  { key: 'next', time: '23:00', text: 'The iPhone backs up tonight.', tone: 'pending' },
+];
+
+const gauge = /** @type {SegmentGauge} */ (document.getElementById('devices-gauge'));
+gauge.segments = [
+  { state: 'positive', fraction: 1 },
+  { state: 'caution', fraction: 0.5 },
+  { state: 'off', fraction: 0 },
+];
+gauge.center = '1 of 3';
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+/**
+ * Each device's week: backed up, missed, or not backed up because it was paused.
+ * @type {Record&lt;string, ('normal' | 'caution' | 'none')[]&gt;}
+ */
+const WEEK = {
+  iPhone: ['normal', 'normal', 'normal', 'normal', 'normal', 'caution', 'caution'],
+  iPad: ['normal', 'normal', 'normal', 'normal', 'normal', 'normal', 'normal'],
+  Mac: ['normal', 'normal', 'normal', 'none', 'none', 'none', 'none'],
+};
+const WORDS = { normal: 'backed up', caution: 'missed', none: 'paused' };
+
+const week = /** @type {IntervalGrid} */ (document.getElementById('backups-week'));
+week.columns = DAYS.map((day) =&gt; ({ label: day, tick: day.slice(0, 1) }));
+week.rows = Object.entries(WEEK).map(([device, levels]) =&gt; ({
+  label: device,
+  tick: device,
+  cells: levels.map((level, day) =&gt; ({
+    from: day,
+    to: day + 1,
+    level,
+    label: `${device}, ${DAYS[day]}: ${WORDS[level]}`,
+  })),
+}));
+
+const pause = /** @type {HTMLButtonElement} */ (document.getElementById('pause-backup'));
+const state = /** @type {HTMLElement} */ (document.getElementById('backup-state'));
+pause.addEventListener('click', () =&gt; {
+  const paused = pause.textContent === 'Resume';
+  pause.textContent = paused ? 'Pause' : 'Resume';
+  state.textContent = paused ? 'Backing up photos' : 'Backup paused';
+});</code></pre>
       </section>
 
       <footer class="stack site-footer">
