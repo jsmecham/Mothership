@@ -361,7 +361,8 @@
      control at its leading end, set in from the band's edge by as much as
      above and below it, what follows it, and the children marked `data-end`
      at its trailing end. It adds no role and no behavior, so what it holds
-     keeps its own. */
+     keeps its own. Where the band is narrow, what follows the control wraps,
+     and the control and the end children keep their words whole. */
 
   :where(.glass-strip) {
     --glass-strip-height: auto;
@@ -370,6 +371,7 @@
     --glass-strip-padding-end: var(--space-6);
 
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--glass-strip-gap);
     box-sizing: border-box;
@@ -384,6 +386,14 @@
       var(--shadow-glass);
     -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
+
+    /* What follows the control takes the room the control and the end
+       children leave, and wraps within it. Only where they do not fit beside
+       one another, at the largest text sizes, does an end child move to a line
+       of its own. */
+    & > :where(:not(:first-child, [data-end])) {
+      flex: 1 1 0;
+    }
 
     & > :where([data-end]) {
       margin-inline-start: auto;
