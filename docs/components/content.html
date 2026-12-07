@@ -296,6 +296,19 @@
           >
             <ul class="chart-legend"></ul>
           </category-chart>
+          <distribution-chart
+            id="sample-distribution-chart"
+            label="Time to complete a reminder"
+            description="How many days each of this month's completed reminders was open."
+            x-label="Days open"
+            count-label="Reminders"
+            bins="8"
+          >
+            <details>
+              <summary>Table of reminders by days open</summary>
+              <table></table>
+            </details>
+          </distribution-chart>
           <p>
             Completed this week
             <spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"></spark-line>
@@ -314,6 +327,7 @@
   &lt;/details&gt;
   &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
 &lt;/line-chart&gt;
+&lt;distribution-chart label="Time to complete a reminder" x-label="Days open" bins="8"&gt;&lt;/distribution-chart&gt;
 &lt;spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"&gt;&lt;/spark-line&gt;</code></pre>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -324,7 +338,10 @@ chart.series = [
   { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
   { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
 ];
-chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
+chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];
+
+distribution.values = [1, 2, 2, 3, 3, 3, 4, 5, 7, 12];
+distribution.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
         <ul>
           <li>
             Give every chart a <code>label</code> and a <code>description</code> that says what it
