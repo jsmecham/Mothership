@@ -238,9 +238,12 @@
     line-height: var(--text-subheadline-line);
   }
 
+  /* The column is as wide as a clock's time, 00:00, so times line up, and a
+     longer time widens its own row rather than breaking. */
   :where(.timeline-list-time) {
     flex: none;
-    inline-size: 2.75em;
+    min-inline-size: 5ch;
+    white-space: nowrap;
     color: var(--label-secondary);
     font-size: var(--text-footnote-size);
     text-align: end;
