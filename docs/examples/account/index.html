@@ -30,7 +30,11 @@
 
       <section class="stack">
         <ul class="list">
-          <li>Name <span class="detail" id="account-name">Taylor Reyes</span></li>
+          <li>
+            <button commandfor="change-name" command="show-modal" aria-haspopup="dialog">
+              Name <span class="detail" id="account-name">Taylor Reyes</span>
+            </button>
+          </li>
           <li>Email <span class="detail" id="account-email">taylor@example.com</span></li>
         </ul>
         <p class="list-footer">You sign in with this email address.</p>
@@ -55,6 +59,28 @@
         </p>
       </section>
     </main>
+
+    <dialog class="sheet" id="change-name" closedby="any" aria-labelledby="change-name-title">
+      <header class="toolbar">
+        <button commandfor="change-name" command="request-close">Cancel</button>
+        <h2 id="change-name-title" tabindex="-1" autofocus>Name</h2>
+        <button class="primary" form="change-name-form">Done</button>
+      </header>
+      <form method="dialog" class="stack" id="change-name-form">
+        <div class="field">
+          <label for="new-name">Name</label>
+          <input
+            id="new-name"
+            name="name"
+            type="text"
+            value="Taylor Reyes"
+            autocomplete="name"
+            enterkeyhint="done"
+            required
+          />
+        </div>
+      </form>
+    </dialog>
 
     <dialog
       class="alert"

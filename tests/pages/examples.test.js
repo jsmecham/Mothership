@@ -347,6 +347,29 @@ describe('the Account example', () => {
     );
   });
 
+  it('changes the name in a sheet that its Name row opens', async () => {
+    const { page, problems } = await pages.open('docs/examples/account/index.html');
+    const row = page.getByRole('button', { name: /^Name/ });
+    expect(await row.getAttribute('aria-haspopup')).toBe('dialog');
+    await row.click();
+    const sheet = page.locator('#change-name');
+    const open = () => sheet.evaluate((dialog) => /** @type {HTMLDialogElement} */ (dialog).open);
+    await expect.poll(open).toBe(true);
+    expect(await page.getByRole('dialog', { name: 'Name' }).count()).toBe(1);
+    const field = sheet.getByRole('textbox', { name: 'Name' });
+    expect(await field.inputValue()).toBe('Taylor Reyes');
+    await field.fill('Sam Okafor');
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect.poll(open).toBe(false);
+    expect(await page.locator('#account-name').textContent()).toBe('Sam Okafor');
+    await row.click();
+    await expect.poll(() => field.inputValue()).toBe('Sam Okafor');
+    await sheet.getByRole('button', { name: 'Cancel' }).click();
+    await expect.poll(open).toBe(false);
+    expect(await page.locator('#account-name').textContent()).toBe('Sam Okafor');
+    expect(problems).toEqual([]);
+  });
+
   it('opens at its page to sign in from its page in the docs', async () => {
     const { page } = await pages.open('docs/examples/account.html');
     await page.getByRole('link', { name: 'Open Account' }).click();
