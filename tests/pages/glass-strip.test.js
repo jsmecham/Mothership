@@ -36,6 +36,22 @@ describe('a glass strip', () => {
     expect(time.left).toBeGreaterThan((await box(page, '#title')).right);
   });
 
+  it('wraps what follows its control, and keeps its control and its end children whole', async () => {
+    const { page } = await pages.open('glass-strip', phone);
+    const line = Number.parseFloat(await style(page, '#left', 'line-height'));
+    for (const id of ['#pause', '#left']) {
+      expect(
+        await page.locator(id).evaluate((element) => element.getClientRects().length),
+        id,
+      ).toBe(1);
+    }
+    expect((await box(page, '#left')).height).toBeLessThan(line * 1.5);
+    expect(
+      await page.locator('#pause').evaluate((button) => button.scrollWidth <= button.clientWidth),
+    ).toBe(true);
+    expect((await box(page, '#long-title')).height).toBeGreaterThan(line * 1.5);
+  });
+
   it('takes its height, inset, gap and end padding from properties of its own', async () => {
     const { page } = await pages.open('glass-strip', phone);
     await page.evaluate(() => {
