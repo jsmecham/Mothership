@@ -169,6 +169,18 @@ describe('the Reminders example', () => {
     await expect.poll(async () => (await showing()).length).toBe(4);
   });
 
+  it('charts the open and completed reminders of each list on the page of lists', async () => {
+    const { page, problems } = await pages.open(home);
+    const chart = page.getByRole('img', { name: 'Reminders by list' });
+    await expect.poll(() => page.locator('#lists-chart .chart rect').count()).toBeGreaterThan(0);
+    expect(await chart.count()).toBe(1);
+    await page.getByText('Table of reminders by list').click();
+    await expect
+      .poll(() => page.locator('#lists-chart table tbody th').allTextContents())
+      .toEqual(['Today', 'Groceries']);
+    expect(problems).toEqual([]);
+  });
+
   it.each(['index.html', 'today.html', 'groceries.html'])(
     'can be installed as an app from %s',
     async (name) => {

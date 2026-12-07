@@ -36,7 +36,8 @@
           A small app across three pages: a page of lists, and a page for each list. Opening a list
           pushes, its back button pops, and a sheet adds a reminder. A menu holds a list's commands,
           an alert asks before the completed reminders are cleared, and an action sheet asks before
-          a named reminder is thrown away. The overview runs its Today list.
+          a named reminder is thrown away. A category chart on the page of lists counts each list's
+          open and completed reminders. The overview runs its Today list.
         </p>
         <div class="row">
           <a class="button prominent" href="reminders/index.html">Open Reminders</a>
@@ -65,7 +66,7 @@
           <span role="status" hidden>Copied</span>
         </copy-button>
         <pre tabindex="0"><code>reminders/
-  index.html      the lists
+  index.html      the lists, and a chart of them
   today.html      a list
   groceries.html  a list</code></pre>
         <ul>
@@ -308,7 +309,8 @@
         <p>
           The pages, the back button and the sheet need none of the example's own. This counts the
           reminders, searches them, adds the one a person names in the sheet, completes them all,
-          hides or clears the completed ones, and asks before it throws anything away.
+          hides or clears the completed ones, asks before it throws anything away, and gives the
+          page of lists its chart of open and completed reminders.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -318,8 +320,11 @@
           tabindex="0"
         ><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, searches
 // them, adds the one named in the sheet where its priority puts it, completes
-// them all, hides or clears the completed ones, and asks before it throws
-// anything away. The library does the rest.
+// them all, hides or clears the completed ones, asks before it throws anything
+// away, and charts each list's open and completed reminders. The library does
+// the rest.
+
+/** @import { CategoryChart } from '../../../charts/category-chart.js' */
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
@@ -429,7 +434,21 @@ form?.addEventListener('submit', () =&gt; {
   refresh();
 });
 
-refresh();</code></pre>
+refresh();
+
+// The chart of the lists, on the page of lists: its data waits for the library
+// to register the element.
+const lists = document.getElementById('lists-chart');
+if (lists) {
+  await customElements.whenDefined('category-chart');
+  const chart = /** @type {CategoryChart} */ (lists);
+  chart.formatY = (value) =&gt; value.toFixed(0);
+  chart.categories = ['Today', 'Groceries'];
+  chart.series = [
+    { id: 'open', label: 'Open', values: [{ value: 4 }, { value: 3 }] },
+    { id: 'completed', label: 'Completed', values: [{ value: 6 }, { value: 9 }] },
+  ];
+}</code></pre>
       </section>
 
       <footer class="stack site-footer">

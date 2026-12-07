@@ -1,7 +1,10 @@
 // The Reminders example's own JavaScript: it counts the reminders, searches
 // them, adds the one named in the sheet where its priority puts it, completes
-// them all, hides or clears the completed ones, and asks before it throws
-// anything away. The library does the rest.
+// them all, hides or clears the completed ones, asks before it throws anything
+// away, and charts each list's open and completed reminders. The library does
+// the rest.
+
+/** @import { CategoryChart } from '../../../charts/category-chart.js' */
 
 const reminders = document.getElementById('reminders');
 const status = document.getElementById('reminders-status');
@@ -112,3 +115,17 @@ form?.addEventListener('submit', () => {
 });
 
 refresh();
+
+// The chart of the lists, on the page of lists: its data waits for the library
+// to register the element.
+const lists = document.getElementById('lists-chart');
+if (lists) {
+  await customElements.whenDefined('category-chart');
+  const chart = /** @type {CategoryChart} */ (lists);
+  chart.formatY = (value) => value.toFixed(0);
+  chart.categories = ['Today', 'Groceries'];
+  chart.series = [
+    { id: 'open', label: 'Open', values: [{ value: 4 }, { value: 3 }] },
+    { id: 'completed', label: 'Completed', values: [{ value: 6 }, { value: 9 }] },
+  ];
+}

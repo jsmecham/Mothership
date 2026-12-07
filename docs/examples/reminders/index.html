@@ -16,6 +16,7 @@
     <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="../../../mothership.css" />
     <script type="module" src="../../../mothership.js" blocking="render" async></script>
+    <script type="module" src="reminders.js"></script>
   </head>
   <body class="grouped">
     <a class="skip-link" href="#content">Skip to Content</a>
@@ -39,6 +40,20 @@
           An example of a site that works as an app does. Each list is a page beneath this one, so
           opening it pushes, and its back button pops.
         </p>
+      </section>
+      <section class="stack">
+        <category-chart
+          id="lists-chart"
+          label="Reminders by list"
+          description="Open and completed reminders in each list."
+          x-label="List"
+        >
+          <details>
+            <summary>Table of reminders by list</summary>
+            <table></table>
+          </details>
+          <ul class="chart-legend"></ul>
+        </category-chart>
       </section>
     </main>
   </body>
