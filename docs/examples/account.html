@@ -34,9 +34,9 @@
         <h1>Account</h1>
         <p class="secondary">
           Three pages around one account: a page to sign in, a page to create an account, and the
-          account itself, which a person can sign out of or delete. Its forms are text fields with
-          hints and an error, a button that is busy while it waits, and an alert before the account
-          is deleted. It has no styles of its own.
+          account itself, whose name a person can change in a sheet, and which they can sign out of
+          or delete. Its forms are text fields with hints and an error, a button that is busy while
+          it waits, and an alert before the account is deleted. It has no styles of its own.
         </p>
         <div class="row">
           <a class="button prominent" href="account/sign-in.html">Open Account</a>
@@ -146,7 +146,10 @@
 
       <section class="stack" id="the-account">
         <h2>The account</h2>
-        <p>The account's page, whole. Signing out is a link back to the page to sign in.</p>
+        <p>
+          The account's page, whole. The name is a row that opens a sheet to change it, and signing
+          out is a link back to the page to sign in.
+        </p>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
@@ -161,7 +164,11 @@
 
   &lt;section class="stack"&gt;
     &lt;ul class="list"&gt;
-      &lt;li&gt;Name &lt;span class="detail" id="account-name"&gt;Taylor Reyes&lt;/span&gt;&lt;/li&gt;
+      &lt;li&gt;
+        &lt;button commandfor="change-name" command="show-modal" aria-haspopup="dialog"&gt;
+          Name &lt;span class="detail" id="account-name"&gt;Taylor Reyes&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/li&gt;
       &lt;li&gt;Email &lt;span class="detail" id="account-email"&gt;taylor@example.com&lt;/span&gt;&lt;/li&gt;
     &lt;/ul&gt;
     &lt;p class="list-footer"&gt;You sign in with this email address.&lt;/p&gt;
@@ -187,6 +194,28 @@
   &lt;/section&gt;
 &lt;/main&gt;
 
+&lt;dialog class="sheet" id="change-name" closedby="any" aria-labelledby="change-name-title"&gt;
+  &lt;header class="toolbar"&gt;
+    &lt;button commandfor="change-name" command="request-close"&gt;Cancel&lt;/button&gt;
+    &lt;h2 id="change-name-title" tabindex="-1" autofocus&gt;Name&lt;/h2&gt;
+    &lt;button class="primary" form="change-name-form"&gt;Done&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;form method="dialog" class="stack" id="change-name-form"&gt;
+    &lt;div class="field"&gt;
+      &lt;label for="new-name"&gt;Name&lt;/label&gt;
+      &lt;input
+        id="new-name"
+        name="name"
+        type="text"
+        value="Taylor Reyes"
+        autocomplete="name"
+        enterkeyhint="done"
+        required
+      /&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
 &lt;dialog
   class="alert"
   id="delete-account"
@@ -210,7 +239,7 @@
         <p>
           An account needs a server, and this example has none. Its JavaScript stands in for one: it
           answers the forms after a moment, keeps the account that signed in while the tab is open,
-          and forgets it when a person signs out or deletes it.
+          with the name a person gives it, and forgets it when a person signs out or deletes it.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -315,6 +344,25 @@ const email = document.getElementById('account-email');
 if (signedIn &amp;&amp; name &amp;&amp; email) {
   name.textContent = signedIn.name;
   email.textContent = signedIn.email;
+}
+
+// The sheet to change the name opens holding the name as it is, and the name
+// it is given is the account's from then on.
+const sheet = document.getElementById('change-name');
+const changeName = /** @type {HTMLFormElement | null} */ (
+  document.getElementById('change-name-form')
+);
+const newName = /** @type {HTMLInputElement | null} */ (document.getElementById('new-name'));
+if (sheet &amp;&amp; changeName &amp;&amp; newName &amp;&amp; name &amp;&amp; email) {
+  sheet.addEventListener('beforetoggle', (event) =&gt; {
+    if (event.newState === 'open') {
+      newName.value = name.textContent ?? '';
+    }
+  });
+  changeName.addEventListener('submit', () =&gt; {
+    name.textContent = newName.value.trim() || name.textContent;
+    remember({ name: name.textContent, email: email.textContent ?? '' });
+  });
 }
 
 document.getElementById('sign-out')?.addEventListener('click', () =&gt; remember(null));

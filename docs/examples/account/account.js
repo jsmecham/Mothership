@@ -97,6 +97,25 @@ if (signedIn && name && email) {
   email.textContent = signedIn.email;
 }
 
+// The sheet to change the name opens holding the name as it is, and the name
+// it is given is the account's from then on.
+const sheet = document.getElementById('change-name');
+const changeName = /** @type {HTMLFormElement | null} */ (
+  document.getElementById('change-name-form')
+);
+const newName = /** @type {HTMLInputElement | null} */ (document.getElementById('new-name'));
+if (sheet && changeName && newName && name && email) {
+  sheet.addEventListener('beforetoggle', (event) => {
+    if (event.newState === 'open') {
+      newName.value = name.textContent ?? '';
+    }
+  });
+  changeName.addEventListener('submit', () => {
+    name.textContent = newName.value.trim() || name.textContent;
+    remember({ name: name.textContent, email: email.textContent ?? '' });
+  });
+}
+
 document.getElementById('sign-out')?.addEventListener('click', () => remember(null));
 
 const remove = /** @type {HTMLDialogElement | null} */ (document.getElementById('delete-account'));
