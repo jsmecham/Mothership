@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta
-      name="description"
-      content="Plain HTML, styled with no classes at all, and charts of the data a page gives."
-    />
+    <meta name="description" content="Plain HTML, styled with no classes at all." />
     <title>Content · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
     <link rel="apple-touch-icon" href="../../brand/app-icon-180.png" />
@@ -31,9 +28,7 @@
     <main class="stack" id="content">
       <section class="stack">
         <h1>Content</h1>
-        <p class="secondary">
-          Plain HTML, styled with no classes at all, and charts of the data a page gives.
-        </p>
+        <p class="secondary">Plain HTML, styled with no classes at all.</p>
       </section>
 
       <nav class="stack contents" aria-label="On this page">
@@ -45,7 +40,6 @@
           <li><a href="#lists">Lists</a></li>
           <li><a href="#quotes">Quotes and figures</a></li>
           <li><a href="#code">Code</a></li>
-          <li><a href="#charts">Charts</a></li>
         </ul>
       </nav>
 
@@ -263,205 +257,10 @@
         </p>
       </section>
 
-      <section class="stack" id="charts">
-        <h2>Charts</h2>
-        <p>
-          A chart is a picture of the data a page gives it through its properties: a line chart of
-          values over numbers or time, a category chart of a value for each of a few categories, a
-          distribution chart of how a set of values is spread, and a spark line, a small line that
-          sits among words. Each is named and described for a person who cannot see it, and the
-          arrow keys move its crosshair from value to value, read out as it goes.
-        </p>
-        <div class="sample stack">
-          <line-chart
-            id="sample-line-chart"
-            scale="time"
-            time-zone="UTC"
-            label="Reminders this week"
-            description="Reminders completed and added each day, against a goal of eight."
-            x-label="Day"
-            end-labels
-          >
-            <details>
-              <summary>Table of reminders</summary>
-              <table></table>
-            </details>
-            <ul class="chart-legend"></ul>
-          </line-chart>
-          <category-chart
-            id="sample-category-chart"
-            label="Reminders by list"
-            description="Open and completed reminders in each list."
-            x-label="List"
-          >
-            <ul class="chart-legend"></ul>
-          </category-chart>
-          <distribution-chart
-            id="sample-distribution-chart"
-            label="Time to complete a reminder"
-            description="How many days each of this month's completed reminders was open."
-            x-label="Days open"
-            count-label="Reminders"
-            bins="8"
-          >
-            <details>
-              <summary>Table of reminders by days open</summary>
-              <table></table>
-            </details>
-          </distribution-chart>
-          <p>
-            Completed this week
-            <spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"></spark-line>
-          </p>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre
-          tabindex="0"
-        ><code>&lt;line-chart scale="time" label="Reminders this week" x-label="Day" end-labels&gt;
-  &lt;details&gt;
-    &lt;summary&gt;Table of reminders&lt;/summary&gt;
-    &lt;table&gt;&lt;/table&gt;
-  &lt;/details&gt;
-  &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
-&lt;/line-chart&gt;
-&lt;distribution-chart label="Time to complete a reminder" x-label="Days open" bins="8"&gt;&lt;/distribution-chart&gt;
-&lt;spark-line values="4 6 5 8 7 9 11" label="Rising from 4 to 11"&gt;&lt;/spark-line&gt;</code></pre>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
-chart.series = [
-  { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
-  { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
-];
-chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];
-
-distribution.values = [1, 2, 2, 3, 3, 3, 4, 5, 7, 12];
-distribution.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
-        <ul>
-          <li>
-            Give every chart a <code>label</code> and a <code>description</code> that says what it
-            shows, and put a <code>table</code> inside it, in a disclosure where it should wait to
-            be asked for: the chart fills it with the same data, and an
-            <code>a download</code> beside it with the data as CSV.
-          </li>
-          <li>
-            Each series is told from the others by its dash and the shape of its marker as well as
-            its color, so a chart reads without color and in a person's own colors.
-          </li>
-          <li>
-            The series' colors, in their order, are the properties
-            <code>--chart-series-1</code> to <code>--chart-series-6</code>, set on the chart,
-            ideally from tokens. Under forced colors every series is drawn in the text's color,
-            whatever a page gave it.
-          </li>
-          <li>
-            The chart holds no words of its own. Its series' labels and the formats of its values
-            are the page's, set with <code>formatX</code> and <code>formatY</code>.
-          </li>
-          <li>
-            Where a series has no value, give its point <code>y: null</code>. The line and its area
-            stop at the value before that gap and start again at the value after it, and a value
-            alone between two gaps is a dash. The table, the CSV and the crosshair keep the gap's
-            position, with no value there. In a spark line's <code>values</code>, anything that is
-            not a number is a gap.
-          </li>
-          <li>
-            Nothing on the page moves as data arrives. Reserve the widths of the axis' labels and
-            the lines' end labels with <code>reserve-y</code> and <code>reserve-end</code>, and mark
-            a chart that is loading with <code>aria-busy="true"</code>. Write
-            <code>reserve-end</code> as a name and a value, such as
-            <code>reserve-end="Simulated -$000.00"</code>: where the chart is too narrow for both on
-            one line, each end label's value is set under its name, and the gutter keeps room for
-            the longer of the two.
-          </li>
-          <li>
-            A vertical axis left to the data fits its values and references in steps of 1, 2, 2.5 or
-            5 times a power of ten, as many as the chart's height has room for, so it ends close to
-            the values. A reference at zero keeps zero in view.
-          </li>
-          <li>
-            The halos around a chart's labels and the rings around its markers are the surface it
-            sits on, <code>--surface</code>, so they match a box, a list or a grouped page without a
-            color of the chart's own.
-          </li>
-          <li>
-            A line chart, a category chart and a distribution chart tell of each drawing in a
-            <code>draw</code> event, in the animation frame they drew in, so a page that draws over
-            a chart, or reads where its parts are, does so then.
-          </li>
-        </ul>
-        <p>
-          A line chart that holds more than it shows is given the ends of all of it as
-          <code>extentX</code>. Its <code>domainX</code> is then a view a person moves through the
-          rest: by scrolling the picture sideways with a finger, a wheel, a trackpad or the scroll
-          bar, and by moving the crosshair beyond the view with the arrow keys.
-        </p>
-        <div class="sample stack">
-          <line-chart
-            id="sample-line-chart-view"
-            scale="time"
-            time-zone="UTC"
-            label="Reminders completed each day"
-            description="Reminders completed each day for half a year. Four weeks are in view."
-            x-label="Day"
-          >
-            <details>
-              <summary>Table of days</summary>
-              <table></table>
-            </details>
-          </line-chart>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre tabindex="0"><code>const day = 86_400_000;
-chart.extentX = [january, today];
-chart.domainX = [today - 28 * day, today];
-chart.addEventListener('view', (event) =&gt; {
-  // The view a person moved to, and whether it is at an end of the extent.
-  const { domainX, atStart, atEnd } = event.detail;
-});</code></pre>
-        <ul>
-          <li>
-            A chart tells of each move a person makes in a <code>view</code> event and never moves
-            its view itself, not as points are appended and not as <code>extentX</code> changes
-            around it. The page moves the view by setting <code>domainX</code>, of which no event
-            tells, so a page that keeps the newest data in view sets it as the data arrives, for as
-            long as the last <code>view</code> event had <code>atEnd</code>.
-          </li>
-          <li>
-            A page that sets <code>domainX</code> while a move is under way, as a button that goes
-            back to the newest data does, takes the view from that move: what carries on after a
-            swipe moves nothing and raises no <code>view</code> event. A finger put on the chart, or
-            a scroll that comes after a pause, is a move of its own.
-          </li>
-          <li>
-            Where the view moves, a finger dragged across the picture moves it, so the crosshair
-            goes where a finger taps, and keeps its value as the view moves on. The Home and End
-            keys take the view to its ends with the crosshair.
-          </li>
-          <li>
-            The chart draws only what is in view. Its table and its CSV hold all the data, and a
-            vertical axis left to the data spans all of it, so the axis stands still as the view
-            moves.
-          </li>
-        </ul>
-        <p class="list-footer">
-          Guided by the Human Interface Guidelines on
-          <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.
-        </p>
-      </section>
-
       <nav class="pager" aria-label="Previous and next">
-        <a class="previous" href="index.html" rel="prev">
+        <a class="previous" href="charts.html" rel="prev">
           <small class="secondary">Previous</small>
-          Components
+          Charts
         </a>
         <a class="next" href="layout-and-organization.html" rel="next">
           <small class="secondary">Next</small>
