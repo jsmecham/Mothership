@@ -119,10 +119,7 @@ everything a browser loads and everything the package publishes.
 
 ## Sequence
 
-1. **Tag the first version.** It is ready when the five examples pass every check
-   and have been looked at on an iPhone, an iPad and a Mac, with VoiceOver.
-
-What is still to build follows in the order it is taken up. A component is
+What is still to build is taken up in the order it is listed here. A component is
 complete when it has every applicable state (rest, hover, pressed, focus,
 selected, disabled, invalid, busy), every adaptation the adaptive-by-default
 principle names, a working form without script, tests for the checkable guidance,

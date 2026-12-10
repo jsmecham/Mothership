@@ -25,11 +25,12 @@ routing, data and autosave.
 ## What it holds
 
 The foundations: tokens, Dynamic Type, plain HTML, icons, utilities and layout. The
-components: controls, from buttons and toggles to text fields, sliders and pickers;
-lists, timeline lists, tables, disclosure controls and glass strips; a toolbar, a
-tab bar, a sidebar, a site header and a local bar; sheets, popovers, anchored
-popovers, menus, action sheets and alerts; progress indicators, gauges, segment
-gauges, interval grids, badges, status labels and notices; line, category and
+components: controls, from buttons and toggles to text fields, sliders and pickers,
+and copy buttons; lists, timeline lists, tables, disclosure controls and glass
+strips; a toolbar, a tab bar, a sidebar, a site header, a local bar and search
+fields; sheets, popovers, anchored popovers, menus, action sheets, alerts, and
+pages with page controls; progress indicators, gauges, segment gauges, interval
+grids, badges, status labels, notices and empty states; line, category and
 distribution charts and spark lines, drawn from the data a page gives; and
 transitions between pages. Five examples put them to work as small apps.
 
