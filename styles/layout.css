@@ -231,20 +231,27 @@
     display: block;
   }
 
+  /* The rows share three columns, the times', the dots' and the words', so
+     every dot lines up beside the longest time, which never breaks. */
+  :where(timeline-list > .list) {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: var(--space-2);
+  }
+
   :where(timeline-list > .list > li) {
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: var(--space-2);
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
     min-block-size: 0;
     padding-block: var(--space-2);
     font-size: var(--text-subheadline-size);
     line-height: var(--text-subheadline-line);
   }
 
-  /* The column is as wide as a clock's time, 00:00, so times line up, and a
-     longer time widens its own row rather than breaking. */
+  /* The column is at least as wide as a clock's time, 00:00. */
   :where(.timeline-list-time) {
-    flex: none;
     min-inline-size: 5ch;
     white-space: nowrap;
     color: var(--label-secondary);
@@ -254,7 +261,6 @@
   }
 
   :where(.timeline-list-dot) {
-    flex: none;
     inline-size: 0.625rem;
     block-size: 0.625rem;
     margin-block-start: 0.35em;

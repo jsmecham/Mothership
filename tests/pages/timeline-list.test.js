@@ -121,6 +121,22 @@ describe('a timeline list', () => {
     expect(new Set(times.map((time) => Math.round(time.end))).size).toBe(1);
   });
 
+  it('lines its dots up beside the longest time, whatever the times are like', async () => {
+    const { page } = await open();
+    await page.locator('#timeline').evaluate((element) => {
+      /** @type {any} */ (element).entries = [
+        { key: 'day', time: 'Thu', text: 'Paused.' },
+        { key: 'morning', time: '2:00 AM', text: 'Missed.' },
+        { key: 'night', time: '11:00 PM', text: 'Backs up tonight.' },
+      ];
+    });
+    const dots = await page
+      .locator('#timeline .timeline-list-dot')
+      .evaluateAll((all) => all.map((dot) => Math.round(dot.getBoundingClientRect().left)));
+    expect(dots).toHaveLength(3);
+    expect(new Set(dots).size).toBe(1);
+  });
+
   it('takes the data a page gave it before it was defined', async () => {
     const { page } = await open();
     const drawn = await page.evaluate(() => {
