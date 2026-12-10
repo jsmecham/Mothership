@@ -46,6 +46,11 @@ describe('serve', () => {
     expect((await fetch(`${server.url}/missing.css`)).status).toBe(404);
   });
 
+  it('answers 404 for an address that does not decode, and goes on serving', async () => {
+    expect((await fetch(`${server.url}/%E0.css`)).status).toBe(404);
+    expect((await fetch(`${server.url}/page.css`)).status).toBe(200);
+  });
+
   it("answers a missing file with the root's 404.html, where it has one", async () => {
     writeFileSync(join(root, '404.html'), '<!doctype html><title>Nowhere</title>');
     const response = await fetch(`${server.url}/docs/missing.html`);

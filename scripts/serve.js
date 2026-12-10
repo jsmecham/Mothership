@@ -41,7 +41,14 @@ export const POLICY = [
 export function serve(root, port = 0) {
   const base = resolve(root);
   const server = createServer((request, response) => {
-    const path = decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname);
+    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    let path;
+    try {
+      path = decodeURIComponent(pathname);
+    } catch {
+      // An address that does not decode names no file: no name holds a null.
+      path = '/\0';
+    }
     let file = resolve(base, `.${path}`);
     if (existsSync(file) && statSync(file).isDirectory()) {
       file = resolve(file, 'index.html');
