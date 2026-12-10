@@ -237,9 +237,9 @@ export default defineConfig({
     forceRerunTriggers: [
       '**/package.json/**',
       '**/vite.config.*/**',
-      '**/{styles,behaviors,elements,charts,docs}/**',
+      '**/{styles,behaviors,elements,charts,glyphs,brand,docs}/**',
       '**/tests/{fixtures,support}/**',
-      '**/mothership.{css,js}',
+      '**/{mothership.css,mothership.js,404.html}',
     ],
     projects: [
       {
