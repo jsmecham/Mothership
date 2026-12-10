@@ -58,11 +58,6 @@
     block-size: 13rem;
     touch-action: pan-y;
     border-radius: var(--radius-small);
-
-    &:focus-visible {
-      outline: var(--focus-ring-width) solid var(--focus-ring-color);
-      outline-offset: var(--focus-ring-offset);
-    }
   }
 
   /* The texts the gutters are measured with are never seen. */

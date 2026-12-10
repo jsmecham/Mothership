@@ -309,7 +309,6 @@
     }
 
     &:focus-visible {
-      outline: var(--focus-ring-width) solid var(--focus-ring-color);
       outline-offset: calc(-1 * var(--focus-ring-width));
     }
   }
