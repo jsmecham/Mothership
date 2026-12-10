@@ -32,15 +32,15 @@
 }
 
 #reminders [data-priority='1'] label::before {
-  content: '!';
+  content: '!' / 'Low priority';
 }
 
 #reminders [data-priority='2'] label::before {
-  content: '!!';
+  content: '!!' / 'Medium priority';
 }
 
 #reminders [data-priority='3'] label::before {
-  content: '!!!';
+  content: '!!!' / 'High priority';
 }
 
 /* The action sheet that asks before a named reminder is thrown away opens

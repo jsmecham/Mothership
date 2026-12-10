@@ -169,6 +169,13 @@ describe('the Reminders example', () => {
     await expect.poll(async () => (await showing()).length).toBe(4);
   });
 
+  it('names a reminder by its priority in words, where the page marks it with exclamation marks', async () => {
+    const { page } = await pages.open('docs/examples/reminders/today.html');
+    expect(
+      await page.getByRole('checkbox', { name: 'High priority Record the walkthrough' }).count(),
+    ).toBe(1);
+  });
+
   it('charts the open and completed reminders of each list on the page of lists', async () => {
     const { page, problems } = await pages.open(home);
     const chart = page.getByRole('img', { name: 'Reminders by list' });
