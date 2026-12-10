@@ -12,7 +12,7 @@ import { downsample } from './downsample.js';
 import { extent } from './extent.js';
 import { areaPath, shapePath } from './path.js';
 import { linearScale } from './scale.js';
-import { frames, set, show, svg } from './svg.js';
+import { frames, set, show, svg, text } from './svg.js';
 
 /** @import { Domain, Point } from './series.js' */
 
@@ -79,7 +79,8 @@ export class SparkLine extends HTMLElement {
    * @param {...Point} points
    */
   appendPoints(...points) {
-    this.#points = [...this.points, ...points];
+    this.#points ??= [...this.points];
+    this.#points.push(...points);
     this.#frames.request();
   }
 
@@ -125,8 +126,8 @@ export class SparkLine extends HTMLElement {
     }
     const label = this.getAttribute('label');
     const title = root.querySelector('title');
-    if (title && title.textContent !== (label ?? '')) {
-      title.textContent = label ?? '';
+    if (title) {
+      text(title, label ?? '');
     }
     set(root, 'role', label === null ? null : 'img');
     set(root, 'aria-label', label);

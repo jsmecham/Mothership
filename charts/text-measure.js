@@ -58,6 +58,11 @@ export class TextMeasure {
       return cached;
     }
     const width = element.getComputedTextLength();
+    // A streaming chart labels new values and times without end; the widths
+    // are measured again rather than kept without bound.
+    if (this.#widths.size >= 500) {
+      this.#widths.clear();
+    }
     this.#widths.set(key, width);
     return width;
   }

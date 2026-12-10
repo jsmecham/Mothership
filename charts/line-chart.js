@@ -200,6 +200,8 @@ export class LineChart extends ChartElement {
   #formatTickX = null;
   /** @type {Map<string, Drawn>} */
   #drawn = new Map();
+  /** @type {{ zone: string | undefined, format: Intl.DateTimeFormat } | null} */
+  #readsX = null;
   /** @type {Array<Row> | null} */
   #rows = null;
   /** @type {Scale | null} */
@@ -512,11 +514,18 @@ export class LineChart extends ChartElement {
       return String(value);
     }
     const timeZone = this.#timeZone;
-    return new Intl.DateTimeFormat(undefined, {
-      dateStyle: 'medium',
-      timeStyle: 'medium',
-      ...(timeZone === undefined ? {} : { timeZone }),
-    }).format(value);
+    // One format for every row and crosshair reading, made again for another time zone.
+    if (!this.#readsX || this.#readsX.zone !== timeZone) {
+      this.#readsX = {
+        zone: timeZone,
+        format: new Intl.DateTimeFormat(undefined, {
+          dateStyle: 'medium',
+          timeStyle: 'medium',
+          ...(timeZone === undefined ? {} : { timeZone }),
+        }),
+      };
+    }
+    return this.#readsX.format.format(value);
   }
 
   /**
@@ -665,6 +674,12 @@ export class LineChart extends ChartElement {
         d = shapePath(shape, points, x.position, yAt);
       }
       set(line, 'd', d);
+      // Only a line of every point can be added to; a downsampled one is drawn whole.
+      if (points === held.points) {
+        this.#drawn.set(held.series.id, { key: seriesKey, points, count: points.length, d });
+      } else {
+        this.#drawn.delete(held.series.id);
+      }
       set(line, 'clip-path', `url(#${parts.clipId})`);
       set(area, 'clip-path', `url(#${parts.clipId})`);
       set(
