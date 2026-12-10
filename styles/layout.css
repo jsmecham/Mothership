@@ -115,23 +115,14 @@
       text-decoration: none;
     }
 
-    & > :where(*) > :where(a):only-child {
-      /* A value that does not fit beside its label moves below it, at the
-         trailing edge, as rows do at the largest text sizes. */
+    /* A row that leads on, a link or a button that shows a value, carries a
+       disclosure indicator at its trailing edge, whatever the row wraps to. A
+       value that does not fit beside its label moves below it, at the trailing
+       edge, as rows do at the largest text sizes. */
+    & > :where(*) > :where(a, button:has(> .detail)):only-child {
       flex-wrap: wrap;
-      /* Disclosure indicator, held at the trailing edge whatever the row wraps to. */
       position: relative;
       padding-inline-end: calc(var(--margin) + 1.25em);
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: var(--fill-tertiary);
-        }
-      }
-
-      &:active {
-        background-color: var(--fill);
-      }
 
       &::after {
         content: '';
@@ -149,6 +140,18 @@
 
       &:dir(rtl)::after {
         rotate: -135deg;
+      }
+    }
+
+    & > :where(*) > :where(a):only-child {
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--fill-tertiary);
+        }
+      }
+
+      &:active {
+        background-color: var(--fill);
       }
 
       /* A link to a place on the same page discloses nothing new. */

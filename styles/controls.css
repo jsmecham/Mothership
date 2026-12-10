@@ -184,30 +184,12 @@
     }
   }
 
+  /* Its disclosure indicator is the list's, drawn as a linked row's is, in
+     room the row's button rule would otherwise take back. */
   :where(.list > *) > :where(button:has(> .detail)):only-child {
-    position: relative;
-    flex-wrap: wrap;
     justify-content: space-between;
     padding-inline-end: calc(var(--margin) + 1.25em);
     color: inherit;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset-block-start: 50%;
-      inset-inline-end: calc(var(--margin) + 0.15em);
-      inline-size: 0.45em;
-      block-size: 0.45em;
-      border: solid var(--label-tertiary);
-      border-width: 1.5px 1.5px 0 0;
-      border-start-end-radius: 1px;
-      translate: 0 -50%;
-      rotate: 45deg;
-    }
-
-    &:dir(rtl)::after {
-      rotate: -135deg;
-    }
   }
 
   /* A button that holds a state says so with `aria-pressed`. Pressed, it is

@@ -147,6 +147,10 @@ describe('a list', () => {
     );
     const detail = await box(page, '#opens-detail');
     expect(row.right - detail.right).toBeLessThan(48);
+    // Its value stops as far short of the indicator as a linked row's does.
+    const linked = await box(page, '#link-row');
+    const linkedDetail = await box(page, '#link-row .detail');
+    expect(row.right - detail.right).toBeCloseTo(linked.right - linkedDetail.right, 0);
   });
 
   it('fills a button row under the pointer and when pressed, without shrinking it', async () => {
