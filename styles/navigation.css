@@ -159,7 +159,7 @@
 
     /* On glass the magnifying glass is as dark as the text a person types. */
     & :where(input[type='search']) {
-      --glyph: var(--label);
+      --search-field-glyph: var(--label);
     }
 
     &

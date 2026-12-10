@@ -51,8 +51,12 @@ describe('a search field', () => {
     }
     expect(await style(page, '#search', 'backdrop-filter')).toBe('none');
     // On glass the magnifying glass is as dark as the text.
-    expect(await style(page, '#in-toolbar', '--glyph')).toBe(await style(page, 'body', '--label'));
-    expect(await style(page, '#search', '--glyph')).not.toBe(await style(page, 'body', '--label'));
+    expect(await style(page, '#in-toolbar', '--search-field-glyph')).toBe(
+      await style(page, 'body', '--label'),
+    );
+    expect(await style(page, '#search', '--search-field-glyph')).not.toBe(
+      await style(page, 'body', '--label'),
+    );
     // The field takes the room the pop-up button leaves.
     const field = await box(page, '#in-toolbar');
     const scope = await box(page, '#scope');
