@@ -223,7 +223,6 @@
      where there is no room. A tap outside it, or Escape, puts it away. */
 
   :where(.action-sheet, .menu, .popover):where([popover]) {
-    box-sizing: border-box;
     inset: auto;
     inline-size: max-content;
     /* Measured against the window: beside a button there is only the room the
@@ -350,7 +349,6 @@
       align-items: center;
       justify-content: flex-start;
       gap: var(--space-3);
-      box-sizing: border-box;
       inline-size: 100%;
       min-block-size: 44px;
       padding-block: var(--space-2);
@@ -550,7 +548,6 @@
     --anchored-popover-gap: 10px;
     --anchored-popover-padding: var(--space-4);
 
-    box-sizing: border-box;
     inset: auto;
     inline-size: max-content;
     min-inline-size: min(15rem, 100% - 2 * var(--anchored-popover-gutter));
@@ -595,7 +592,6 @@
     }
 
     & > :where(*) {
-      box-sizing: border-box;
       min-block-size: 0;
       padding: var(--anchored-popover-padding);
       overflow-y: auto;
@@ -652,7 +648,6 @@
      not. */
 
   :where(dialog.alert) {
-    box-sizing: border-box;
     inline-size: min(100% - 2 * var(--margin), 18.75rem);
     max-block-size: calc(100dvh - 2 * var(--space-6));
     /* The buttons reach nearer the edge than the words above them do. */

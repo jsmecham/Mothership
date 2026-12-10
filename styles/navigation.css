@@ -419,7 +419,6 @@
     /* Each page's link is as tall as the bar, so the line beneath the page a
        person is on rests on the bar's own lower edge. */
     & > :where(nav) :where(a) {
-      box-sizing: border-box;
       border-block: 2px solid transparent;
     }
 
@@ -454,7 +453,6 @@
     z-index: 11;
     display: flex;
     gap: 2px;
-    box-sizing: border-box;
     inline-size: fit-content;
     max-inline-size: calc(
       100% - 2 * var(--margin) - env(safe-area-inset-left) - env(safe-area-inset-right)
@@ -604,7 +602,6 @@
      popover, a panel a button brings in from the leading edge. */
 
   :where(.sidebar) {
-    box-sizing: border-box;
     padding: var(--space-3);
 
     /* Under forced colors glass has no surface or shadow, so an edge sets the
@@ -723,7 +720,6 @@
       content: '';
       position: absolute;
       inset: 0;
-      box-sizing: border-box;
       inline-size: 1.3em;
       block-size: 1em;
       margin: auto;

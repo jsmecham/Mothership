@@ -920,7 +920,6 @@
     ) {
     /* One height, set outright: a browser gives the value inside a height of its
        own, which would make the capsule as tall as the row. */
-    box-sizing: border-box;
     block-size: calc(1lh + var(--space-3));
     min-block-size: 0;
     margin-block: calc(-1 * var(--space-2));

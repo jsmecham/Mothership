@@ -444,7 +444,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
     min-inline-size: 1.25rem;
     block-size: 1.25rem;
     /* Little enough that one digit, in any font, leaves the badge a circle. */
@@ -479,7 +478,6 @@
     flex: 0 1 auto;
     align-items: center;
     gap: 0.35em;
-    box-sizing: border-box;
     min-inline-size: 0;
     min-block-size: 1.5rem;
     padding: 0.15em 0.6em;
@@ -658,7 +656,6 @@
       content: '';
       position: absolute;
       inset: 0;
-      box-sizing: border-box;
       inline-size: 0.62em;
       block-size: 0.74em;
       margin: auto;

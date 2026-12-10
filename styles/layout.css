@@ -301,7 +301,6 @@
 
     & > :where(*) {
       flex: none;
-      box-sizing: border-box;
       inline-size: 100%;
       margin: 0;
       scroll-snap-align: center;
@@ -373,7 +372,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--glass-strip-gap);
-    box-sizing: border-box;
     block-size: var(--glass-strip-height);
     padding-block: var(--glass-strip-inset);
     padding-inline: var(--glass-strip-inset) var(--glass-strip-padding-end);
@@ -432,7 +430,6 @@
     &::before {
       content: '';
       flex: none;
-      box-sizing: border-box;
       inline-size: 0.5em;
       block-size: 0.5em;
       margin-inline: 0.05em;
