@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { startPages } from '#support/pages.js';
 
@@ -82,6 +83,18 @@ describe('the stylesheet', () => {
     expect(report.rules).toBeGreaterThan(0);
     expect(report.faults).toEqual([]);
     expect(problems).toEqual([]);
+  });
+
+  it('gives Safari the prefixed property beside each that it reads only so', () => {
+    for (const name of readdirSync('styles')) {
+      const css = readFileSync(`styles/${name}`, 'utf8');
+      const plain = css.match(/(?<!-webkit-)user-select:[^;]+;/g) ?? [];
+      const prefixed = css.match(/-webkit-user-select:[^;]+;/g) ?? [];
+      expect(
+        prefixed.map((declaration) => declaration.replace('-webkit-', '')),
+        name,
+      ).toEqual(plain);
+    }
   });
 
   it('declares its layers in the order a page relies on', async () => {

@@ -425,6 +425,8 @@
     padding-inline: var(--margin);
     list-style: none;
     cursor: default;
+    /* Safari selects text by the prefixed property alone. */
+    -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
 

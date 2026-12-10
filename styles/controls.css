@@ -21,6 +21,8 @@
     text-decoration: none;
     text-wrap: balance;
     cursor: default;
+    /* Safari selects text by the prefixed property alone. */
+    -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
     transition:
@@ -719,6 +721,8 @@
     line-height: var(--text-body-line);
     /* One weight for every segment, so choosing one moves no label. */
     font-weight: 500;
+    /* Safari selects text by the prefixed property alone. */
+    -webkit-user-select: none;
     user-select: none;
 
     @media (prefers-contrast: more) {
