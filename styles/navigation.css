@@ -603,6 +603,9 @@
 
   :where(.sidebar) {
     padding: var(--space-3);
+    /* Its text stops growing well before the largest text sizes. */
+    font-size: min(var(--text-body-size), 1.375 * 17px);
+    line-height: var(--text-body-line);
 
     /* Under forced colors glass has no surface or shadow, so an edge sets the
        panel off from the page. */
@@ -610,9 +613,6 @@
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
-    /* Its text stops growing well before the largest text sizes. */
-    font-size: min(var(--text-body-size), 1.375 * 17px);
-    line-height: var(--text-body-line);
 
     & :where(ul, ol) {
       display: grid;

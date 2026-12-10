@@ -86,8 +86,8 @@
       overflow-wrap: break-word;
     }
 
-    /* The separator starts at the text, not at the edge of the row. */
-    /* Between rows: a hidden row neither draws a separator nor earns the next one. */
+    /* Between rows, starting at the text rather than the row's edge: a hidden
+       row neither draws a separator nor earns the next one. */
     & > :where(:not([hidden]) ~ *)::before {
       content: '';
       position: absolute;
@@ -116,6 +116,13 @@
     }
 
     & > :where(*) > :where(a):only-child {
+      /* A value that does not fit beside its label moves below it, at the
+         trailing edge, as rows do at the largest text sizes. */
+      flex-wrap: wrap;
+      /* Disclosure indicator, held at the trailing edge whatever the row wraps to. */
+      position: relative;
+      padding-inline-end: calc(var(--margin) + 1.25em);
+
       @media (hover: hover) {
         &:hover {
           background-color: var(--fill-tertiary);
@@ -125,13 +132,6 @@
       &:active {
         background-color: var(--fill);
       }
-
-      /* A value that does not fit beside its label moves below it, at the
-         trailing edge, as rows do at the largest text sizes. */
-      flex-wrap: wrap;
-      /* Disclosure indicator, held at the trailing edge whatever the row wraps to. */
-      position: relative;
-      padding-inline-end: calc(var(--margin) + 1.25em);
 
       &::after {
         content: '';
