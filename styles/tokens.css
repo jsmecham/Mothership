@@ -299,14 +299,6 @@
       --separator: light-dark(#86868b, #a1a1a6);
       --separator-opaque: light-dark(#86868b, #a1a1a6);
       --separator-width: 1px;
-      --glass: var(--background-elevated);
-      --glass-thick: var(--background-elevated);
-      --glass-edge: var(--separator);
-      --glass-backdrop: none;
-      --material-thin: var(--background-elevated);
-      --material: var(--background-elevated);
-      --material-thick: var(--background-elevated);
-      --material-backdrop: none;
       --link: light-dark(#004a94, #8ec5ff);
       /* System colors under increased contrast: the HIG's specifications. */
       --red: light-dark(rgb(233 21 45), rgb(255 97 101));
@@ -329,7 +321,9 @@
       --gray-6: light-dark(rgb(235 235 240), rgb(36 36 38));
     }
 
-    @media (prefers-reduced-transparency: reduce) {
+    /* Glass and materials are opaque where a person asks for more contrast or
+       less transparency. */
+    @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
       --glass: var(--background-elevated);
       --glass-thick: var(--background-elevated);
       --glass-edge: var(--separator);
