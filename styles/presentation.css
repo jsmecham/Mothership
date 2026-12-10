@@ -164,7 +164,7 @@
 
     /* Compact widths present the sheet from the bottom edge, floating clear of the
        screen's edges and its corners. */
-    @media (max-width: 37.5em) {
+    @media (width <= 37.5em) {
       --sheet-edge: bottom;
       --sheet-inset: var(--space-2);
 

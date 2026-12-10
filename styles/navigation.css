@@ -47,7 +47,7 @@
     @supports (animation-timeline: scroll()) {
       &::before {
         opacity: 0;
-        animation: toolbar-edge-appear linear both;
+        animation: toolbar-appear linear both;
         animation-timeline: scroll(root block);
         animation-range: 0 1.5rem;
       }
@@ -249,7 +249,7 @@
         /* Hidden until the timeline says otherwise, so the title cannot show for
            the moment before the browser has measured the page. */
         opacity: 0;
-        animation: toolbar-title-appear linear both;
+        animation: toolbar-appear linear both;
         animation-timeline: --toolbar-title;
         /* From the title half gone to the title wholly gone. */
         animation-range: exit 50% exit 100%;
@@ -837,7 +837,7 @@
      floats at the leading side, with the page beside it. A button that says the
      sidebar is put away, with `aria-expanded="false"`, puts it away: it is then
      the popover it is in a narrow window. */
-  @media (min-width: 48em) {
+  @media (width >= 48em) {
     :where(body:has(> .sidebar):not(:has(.sidebar-toggle[aria-expanded='false']))) {
       --sidebar-size: min(17.5rem, 40vw);
       padding-inline-start: var(--sidebar-size);
@@ -887,13 +887,7 @@
     }
   }
 
-  @keyframes toolbar-edge-appear {
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes toolbar-title-appear {
+  @keyframes toolbar-appear {
     to {
       opacity: 1;
     }
