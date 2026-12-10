@@ -65,6 +65,14 @@ export class AnchoredPopover extends HTMLElement {
   }
 
   connectedCallback() {
+    // A property a page set before the element was defined hides its setter.
+    for (const name of ['anchor']) {
+      if (Object.hasOwn(this, name)) {
+        const value = Reflect.get(this, name);
+        Reflect.deleteProperty(this, name);
+        Reflect.set(this, name, value);
+      }
+    }
     if (!this.#name) {
       AnchoredPopover.#named += 1;
       this.#name = `--anchored-popover-${AnchoredPopover.#named}`;

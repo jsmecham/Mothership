@@ -233,6 +233,20 @@ describe('an anchored popover', () => {
     expect(await page.locator('#start').getAttribute('aria-controls')).toBe('details');
   });
 
+  it('takes the control a page gave it before it was defined', async () => {
+    const { page } = await open(phone);
+    const controls = await page.evaluate(() => {
+      const control = /** @type {HTMLElement} */ (document.querySelector('#below'));
+      const popover = /** @type {any} */ (document.createElement('late-popover'));
+      popover.anchor = control;
+      document.body.append(popover);
+      const defined = /** @type {any} */ (customElements.get('anchored-popover'));
+      defined.define.call(class extends defined {}, 'late-popover');
+      return control.getAttribute('aria-controls') === popover.id;
+    });
+    expect(controls).toBe(true);
+  });
+
   it('grows from its place as it opens, and holds still where motion is reduced', async () => {
     const moving = await pages.open('anchored-popover', phone);
     await moving.page.locator('#end').tap();

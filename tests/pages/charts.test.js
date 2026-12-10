@@ -1803,6 +1803,62 @@ describe('the charts', () => {
     });
   }
 
+  it('take the data a page gave them before they were defined', async () => {
+    const { page } = await open();
+    const drawn = await page.evaluate(async () => {
+      /** @type {Record<string, (element: any) => void>} */
+      const given = {
+        'line-chart': (element) => {
+          element.series = [
+            {
+              id: 'a',
+              label: 'A',
+              points: [
+                { x: 0, y: 1 },
+                { x: 1, y: 2 },
+              ],
+            },
+          ];
+        },
+        'category-chart': (element) => {
+          element.categories = ['One'];
+          element.series = [{ id: 'a', label: 'A', values: [{ value: 3 }] }];
+        },
+        'distribution-chart': (element) => {
+          element.values = [1, 2, 2, 3];
+        },
+        'spark-line': (element) => {
+          element.points = [
+            { x: 0, y: 1 },
+            { x: 1, y: 2 },
+          ];
+        },
+      };
+      /** @type {Record<string, number>} */
+      const marks = {};
+      for (const [name, give] of Object.entries(given)) {
+        const late = `late-${name}`;
+        const element = document.createElement(late);
+        element.setAttribute('label', late);
+        give(element);
+        document.body.append(element);
+        const defined = /** @type {any} */ (customElements.get(name));
+        defined.define.call(class extends defined {}, late);
+        await new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
+        marks[name] =
+          name === 'spark-line'
+            ? (element.querySelector('.chart-line')?.getAttribute('d') ?? '').length
+            : /** @type {any} */ (element).csv.split('\r\n').filter(Boolean).length - 1;
+      }
+      return marks;
+    });
+    for (const [name, count] of Object.entries(drawn)) {
+      expect(count, name).toBeGreaterThan(0);
+    }
+  });
+
   it('pass the accessibility checker drawn, with a table open, in the light and the dark appearance', async () => {
     const { page } = await draw();
     await page.locator('#chart summary').click();

@@ -268,6 +268,26 @@ describe('an interval grid', () => {
     expect(new Set(looks).size).toBe(6);
   });
 
+  it('takes the data a page gave it before it was defined', async () => {
+    const { page } = await open();
+    const drawn = await page.evaluate(() => {
+      const element = /** @type {any} */ (document.createElement('late-interval-grid'));
+      element.columns = [{ label: 'Monday', tick: 'M' }];
+      element.rows = [
+        {
+          label: 'iPad',
+          tick: 'iPad',
+          cells: [{ from: 0, to: 1, level: 'normal', label: 'iPad, Monday' }],
+        },
+      ];
+      document.body.append(element);
+      const defined = /** @type {any} */ (customElements.get('interval-grid'));
+      defined.define.call(class extends defined {}, 'late-interval-grid');
+      return element.querySelectorAll('tbody td').length === 1;
+    });
+    expect(drawn).toBe(true);
+  });
+
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'interval-grid')).toEqual([]);
   });

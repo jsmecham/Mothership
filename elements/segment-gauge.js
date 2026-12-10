@@ -163,6 +163,14 @@ export class SegmentGauge extends HTMLElement {
   }
 
   connectedCallback() {
+    // A property a page set before the element was defined hides its setter.
+    for (const name of ['segments', 'reading', 'center', 'note']) {
+      if (Object.hasOwn(this, name)) {
+        const value = Reflect.get(this, name);
+        Reflect.deleteProperty(this, name);
+        Reflect.set(this, name, value);
+      }
+    }
     if (!this.#ring) {
       const picture = document.createElementNS(NAMESPACE, 'svg');
       picture.setAttribute('viewBox', '0 0 100 100');

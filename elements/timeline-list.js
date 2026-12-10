@@ -45,6 +45,14 @@ export class TimelineList extends HTMLElement {
   }
 
   connectedCallback() {
+    // A property a page set before the element was defined hides its setter.
+    for (const name of ['entries']) {
+      if (Object.hasOwn(this, name)) {
+        const value = Reflect.get(this, name);
+        Reflect.deleteProperty(this, name);
+        Reflect.set(this, name, value);
+      }
+    }
     if (!this.#list) {
       this.#list = document.createElement('ol');
       this.#list.className = 'list';

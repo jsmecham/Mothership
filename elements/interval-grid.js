@@ -157,6 +157,14 @@ export class IntervalGrid extends HTMLElement {
   }
 
   connectedCallback() {
+    // A property a page set before the element was defined hides its setter.
+    for (const name of ['rows', 'columns', 'chosen']) {
+      if (Object.hasOwn(this, name)) {
+        const value = Reflect.get(this, name);
+        Reflect.deleteProperty(this, name);
+        Reflect.set(this, name, value);
+      }
+    }
     if (this.#table.parentNode !== this) {
       this.append(this.#table);
     }

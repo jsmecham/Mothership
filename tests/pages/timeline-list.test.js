@@ -121,6 +121,19 @@ describe('a timeline list', () => {
     expect(new Set(times.map((time) => Math.round(time.end))).size).toBe(1);
   });
 
+  it('takes the data a page gave it before it was defined', async () => {
+    const { page } = await open();
+    const drawn = await page.evaluate(() => {
+      const element = /** @type {any} */ (document.createElement('late-timeline-list'));
+      element.entries = [{ key: 'one', time: '9:41', text: 'Backed up.' }];
+      document.body.append(element);
+      const defined = /** @type {any} */ (customElements.get('timeline-list'));
+      defined.define.call(class extends defined {}, 'late-timeline-list');
+      return element.querySelectorAll('li').length === 1;
+    });
+    expect(drawn).toBe(true);
+  });
+
   it('follows its label', async () => {
     const { page } = await open();
     const named = () => page.locator('#timeline ol').getAttribute('aria-label');

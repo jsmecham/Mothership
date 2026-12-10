@@ -84,6 +84,14 @@ export class SparkLine extends HTMLElement {
   }
 
   connectedCallback() {
+    // A property a page set before the element was defined hides its setter.
+    for (const name of ['points', 'domainY']) {
+      if (Object.hasOwn(this, name)) {
+        const value = Reflect.get(this, name);
+        Reflect.deleteProperty(this, name);
+        Reflect.set(this, name, value);
+      }
+    }
     if (!this.#svg) {
       this.#svg = svg('svg', 'chart');
       this.#svg.append(

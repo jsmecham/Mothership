@@ -209,6 +209,20 @@ describe('a segment gauge', () => {
     );
   });
 
+  it('takes the data a page gave it before it was defined', async () => {
+    const { page } = await open();
+    const drawn = await page.evaluate(() => {
+      const element = /** @type {any} */ (document.createElement('late-segment-gauge'));
+      element.segments = [{ state: 'positive', fraction: 1 }];
+      element.center = '1 of 1';
+      document.body.append(element);
+      const defined = /** @type {any} */ (customElements.get('segment-gauge'));
+      defined.define.call(class extends defined {}, 'late-segment-gauge');
+      return element.textContent.includes('1 of 1') && element.querySelectorAll('path').length > 0;
+    });
+    expect(drawn).toBe(true);
+  });
+
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'segment-gauge')).toEqual([]);
   });

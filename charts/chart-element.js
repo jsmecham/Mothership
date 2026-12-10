@@ -186,6 +186,7 @@ export class ChartElement extends HTMLElement {
   }
 
   connectedCallback() {
+    this.#upgrade();
     const parts = (this.parts ??= this.build());
     this.#controller = new AbortController();
     const { signal } = this.#controller;
@@ -220,6 +221,26 @@ export class ChartElement extends HTMLElement {
   attributeChangedCallback() {
     this.#name();
     this.changed();
+  }
+
+  /**
+   * Hand each property a page set before the element was defined to its
+   * setter, which the property otherwise hides.
+   */
+  #upgrade() {
+    for (
+      let prototype = Object.getPrototypeOf(this);
+      prototype !== HTMLElement.prototype;
+      prototype = Object.getPrototypeOf(prototype)
+    ) {
+      for (const [name, property] of Object.entries(Object.getOwnPropertyDescriptors(prototype))) {
+        if (property.set && Object.hasOwn(this, name)) {
+          const value = Reflect.get(this, name);
+          Reflect.deleteProperty(this, name);
+          Reflect.set(this, name, value);
+        }
+      }
+    }
   }
 
   #name() {

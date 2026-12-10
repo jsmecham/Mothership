@@ -90,7 +90,8 @@ artwork or code.
   states, a custom event never takes a native event's name, and upgrading moves
   nothing on the page. An element that draws what a page gives it as data, such
   as a ring gauge, a timeline or a chart, makes the parts it draws inside itself,
-  and a page sets that data through its properties.
+  and a page sets that data through its properties, which take effect even when
+  set before the element is defined.
 - **Glyphs.** `glyphs/<name>.svg` holds one of Mothership's own glyphs, drawn for
   it and never traced from another set, and named for its shape, such as
   `check-circle`. Each draws on a 20-point square as a `<symbol id="glyph">` with
