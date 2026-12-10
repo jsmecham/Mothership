@@ -6,6 +6,7 @@ import {
   overflowing,
   phone,
   startPages,
+  still,
 } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
@@ -22,7 +23,6 @@ afterAll(() => pages.stop());
  * in a third of the time. Most tests check where a sheet ends up and not how it
  * travels; those that check its travel open the fixture as it comes.
  */
-const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
 const stillDesktop = { ...desktop, reducedMotion: /** @type {const} */ ('reduce') };
 
 /**

@@ -6,6 +6,7 @@ import {
   overflowing,
   phone,
   startPages,
+  still,
   style,
 } from '#support/pages.js';
 
@@ -17,9 +18,6 @@ beforeAll(async () => {
 });
 
 afterAll(() => pages.stop());
-
-/** A phone where motion is reduced, so an alert is in place at once. */
-const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
 
 /** Whether an alert is open, and what it closed with. */
 const state = (/** @type {import('playwright').Page} */ page, /** @type {string} */ id) =>

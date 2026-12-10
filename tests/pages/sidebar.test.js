@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, desktop, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, desktop, overflowing, phone, startPages, still, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -9,9 +9,6 @@ beforeAll(async () => {
 });
 
 afterAll(() => pages.stop());
-
-/** A phone where motion is reduced, so the sidebar is in place at once. */
-const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
 
 /** Whether the sidebar is shown as a popover. */
 const open = (/** @type {import('playwright').Page} */ page) =>

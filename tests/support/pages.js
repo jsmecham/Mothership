@@ -8,6 +8,9 @@ import { serve } from '#scripts/serve.js';
 /** A phone held upright, with a finger for a pointer. */
 export const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
+/** A phone on which a person has asked for reduced motion. */
+export const still = /** @type {const} */ ({ ...phone, reducedMotion: 'reduce' });
+
 /** A phone on which a person has chosen their own colors for everything. */
 export const forced = /** @type {const} */ ({ ...phone, forcedColors: 'active' });
 

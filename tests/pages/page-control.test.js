@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { box, overflowing, phone, startPages, style } from '#support/pages.js';
+import { box, overflowing, phone, startPages, still, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -9,9 +9,6 @@ beforeAll(async () => {
 });
 
 afterAll(() => pages.stop());
-
-/** A phone where motion is reduced, so a page is in view at once. */
-const still = { ...phone, reducedMotion: /** @type {const} */ ('reduce') };
 
 /** The ids of the dots that are marked as the page in view. */
 const marked = (/** @type {import('playwright').Page} */ page) =>
