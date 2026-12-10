@@ -32,6 +32,7 @@ export class CopyButton extends HTMLElement {
   disconnectedCallback() {
     this.removeEventListener('click', this);
     clearTimeout(this.#timer);
+    this.#acknowledge(false);
   }
 
   /**

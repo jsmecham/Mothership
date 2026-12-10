@@ -97,6 +97,23 @@ describe('a copy button', () => {
     expect(await style(page, '#for', 'display')).toBe('none');
   });
 
+  it('leaves the state `copied` behind as it leaves the page', async () => {
+    const { page } = await open();
+    await page.locator('#value button').click();
+    await expect.poll(() => copied(page, 'value')).toBe(true);
+    const moved = await page.locator('#value').evaluate((element) => {
+      element.remove();
+      document.body.append(element);
+      return {
+        copied: element.matches(':state(copied)'),
+        said: [...element.querySelectorAll('[role="status"]')].some(
+          (status) => !(/** @type {HTMLElement} */ (status).hidden),
+        ),
+      };
+    });
+    expect(moved).toEqual({ copied: false, said: false });
+  });
+
   it('registers under its name only once', async () => {
     const { page, problems } = await open();
     await page.evaluate(() => {
