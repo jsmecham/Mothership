@@ -81,11 +81,13 @@ export function enhancePageControls(target = window) {
   );
 
   document.addEventListener('click', (event) => {
-    const link = /** @type {Element} */ (event.target).closest?.('.page-control > a[href^="#"]');
-    if (!link || event.defaultPrevented) {
+    const dot =
+      event.target instanceof target.Element
+        ? event.target.closest('.page-control > a[href^="#"]')
+        : null;
+    if (!(dot instanceof target.HTMLAnchorElement) || event.defaultPrevented) {
       return;
     }
-    const dot = /** @type {HTMLAnchorElement} */ (link);
     const page = document.getElementById(decodeURIComponent(dot.hash.slice(1)));
     if (!page?.parentElement?.matches('.pages')) {
       return;

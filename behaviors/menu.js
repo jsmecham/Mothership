@@ -23,7 +23,8 @@ export function enhanceMenus(target = window) {
   const { document } = target;
 
   document.addEventListener('keydown', (event) => {
-    const menu = /** @type {Element} */ (event.target).closest?.('.menu[popover]');
+    const menu =
+      event.target instanceof target.Element ? event.target.closest('.menu[popover]') : null;
     if (!menu || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
       return;
     }

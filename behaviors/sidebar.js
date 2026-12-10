@@ -57,9 +57,10 @@ export function enhanceSidebars(target = window) {
   target.addEventListener('pagereveal', restore);
 
   document.addEventListener('click', (event) => {
-    const button = /** @type {Element} */ (event.target).closest?.(
-      '.sidebar-toggle[aria-expanded]',
-    );
+    const button =
+      event.target instanceof Element
+        ? event.target.closest('.sidebar-toggle[aria-expanded]')
+        : null;
     if (!button || !wide.matches || event.defaultPrevented) {
       return;
     }

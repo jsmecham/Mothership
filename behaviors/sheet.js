@@ -3,17 +3,25 @@ const DISMISS_DISTANCE = 0.3;
 /** A flick this fast, in pixels per millisecond, dismisses at any distance. */
 const DISMISS_VELOCITY = 0.5;
 
-/** Sheets whose exit is under way, so a second request does not restart it. */
+/**
+ * Sheets whose exit is under way, so a second request does not restart it.
+ *
+ * @type {WeakSet<HTMLDialogElement>}
+ */
 const leaving = new WeakSet();
-/** The detent each resized sheet opened at, which it returns to once closed. */
+/**
+ * The detent each resized sheet opened at, which it returns to once closed.
+ *
+ * @type {WeakMap<HTMLDialogElement, string>}
+ */
 const openedAt = new WeakMap();
 
 /**
  * Enhance every `dialog.sheet` under `target`: leave with the motion it arrived
  * with, dismiss by swipe when presented from the bottom edge, resize between
  * its detents when it carries a grabber, close on a tap outside where
- * `closedby` is not built in, and stay above the on-screen keyboard. Listeners are delegated, so sheets added or replaced later behave
- * the same.
+ * `closedby` is not built in, and stay above the on-screen keyboard. Listeners
+ * are delegated, so sheets added or replaced later behave the same.
  *
  * @param {Document} [target]
  */
@@ -63,8 +71,9 @@ async function leave(sheet, returnValue) {
   sheet.removeAttribute('data-leaving');
   sheet.style.removeProperty('--sheet-offset');
   sheet.style.removeProperty('--sheet-size');
-  if (openedAt.has(sheet)) {
-    rest(sheet, openedAt.get(sheet));
+  const opened = openedAt.get(sheet);
+  if (opened !== undefined) {
+    rest(sheet, opened);
   }
   leaving.delete(sheet);
 }
@@ -89,7 +98,7 @@ function grabberOf(sheet) {
  */
 function rest(sheet, detent) {
   if (!openedAt.has(sheet)) {
-    openedAt.set(sheet, sheet.dataset.detent);
+    openedAt.set(sheet, sheet.dataset.detent ?? detent);
   }
   sheet.dataset.detent = detent;
   grabberOf(sheet)?.setAttribute('aria-expanded', String(detent === 'large'));

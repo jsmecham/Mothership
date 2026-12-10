@@ -178,7 +178,8 @@ export function enhanceNavigation(target = window) {
   // A back button whose page is the one before this goes back to it, so the
   // tab's history shrinks as a stack does instead of growing.
   document.addEventListener('click', (event) => {
-    const link = /** @type {Element} */ (event.target).closest?.('body > .toolbar > a.back');
+    const link =
+      event.target instanceof Element ? event.target.closest('body > .toolbar > a.back') : null;
     if (!link || !pageBefore(target) || event.defaultPrevented) {
       return;
     }
@@ -194,7 +195,8 @@ export function enhanceNavigation(target = window) {
   // `pop`, `present` for a page that rises over this one, `dismiss` for the way
   // back down, or `dissolve` to say that it does not travel at all.
   document.addEventListener('click', (event) => {
-    const link = /** @type {Element} */ (event.target).closest?.('a[data-transition]');
+    const link =
+      event.target instanceof Element ? event.target.closest('a[data-transition]') : null;
     if (!link || event.defaultPrevented) {
       return;
     }
