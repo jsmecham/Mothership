@@ -299,10 +299,6 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
     & > :where(*) {
       flex: none;
       box-sizing: border-box;
@@ -387,7 +383,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-glass);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
 
     /* What follows the control takes the room the control and the end

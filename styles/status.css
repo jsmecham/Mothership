@@ -62,10 +62,6 @@
     background: conic-gradient(transparent 12%, currentColor);
     color: var(--label-secondary);
     vertical-align: middle;
-    -webkit-mask:
-      repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
-      radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
-    -webkit-mask-composite: source-in;
     mask:
       repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
       radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
@@ -707,7 +703,6 @@
       box-shadow:
         inset 0 1px 0 var(--glass-edge),
         inset 0 0 0 var(--separator-width) var(--glass-edge);
-      -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
     }
   }

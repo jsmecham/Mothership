@@ -30,7 +30,6 @@
       z-index: -1;
       border-block-end: var(--separator-width) solid var(--separator);
       background-color: color-mix(in srgb, var(--scroll-edge) 72%, transparent);
-      -webkit-backdrop-filter: var(--material-backdrop);
       backdrop-filter: var(--material-backdrop);
       pointer-events: none;
 
@@ -65,9 +64,7 @@
         color-mix(in srgb, var(--scroll-edge) 85%, transparent) 40%,
         transparent
       );
-      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
-      -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
       mask-image: linear-gradient(to bottom, black 55%, transparent);
 
       @media (prefers-contrast: more),
@@ -76,9 +73,7 @@
         inset-block-end: 0;
         border-block-end: 1px solid var(--separator);
         background-color: var(--scroll-edge);
-        -webkit-backdrop-filter: none;
         backdrop-filter: none;
-        -webkit-mask-image: none;
         mask-image: none;
       }
     }
@@ -111,7 +106,6 @@
         inset 0 1px 0 var(--glass-edge),
         inset 0 0 0 var(--separator-width) var(--glass-edge),
         var(--shadow-glass);
-      -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
 
       @media (hover: hover) {
@@ -144,7 +138,6 @@
         inset 0 1px 0 var(--glass-edge),
         inset 0 0 0 var(--separator-width) var(--glass-edge),
         var(--shadow-glass);
-      -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
     }
 
@@ -340,7 +333,6 @@
     inset-block-start: 0;
     z-index: 10;
     background-color: color-mix(in srgb, var(--scroll-edge) 72%, transparent);
-    -webkit-backdrop-filter: var(--material-backdrop);
     backdrop-filter: var(--material-backdrop);
 
     @media (prefers-contrast: more),
@@ -348,7 +340,6 @@
       (forced-colors: active) {
       border-block-end-width: 1px;
       background-color: var(--scroll-edge);
-      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
   }
@@ -375,7 +366,6 @@
     /* Its text stops growing well before the largest text sizes. */
     font-size: min(var(--text-footnote-size), 1.375 * 13px);
     line-height: var(--text-footnote-line);
-    -webkit-backdrop-filter: var(--material-backdrop);
     backdrop-filter: var(--material-backdrop);
 
     @media (prefers-contrast: more),
@@ -383,7 +373,6 @@
       (forced-colors: active) {
       border-block-end-width: 1px;
       background-color: var(--scroll-edge);
-      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -480,7 +469,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-glass);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
 
     /* Under forced colors glass has no surface or shadow, so an edge sets the
@@ -511,7 +499,6 @@
       line-height: 1.2;
       text-decoration: none;
       white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
 
       @media (hover: hover) {
         &:hover {
@@ -649,7 +636,6 @@
       color: var(--label);
       text-decoration: none;
       overflow-wrap: anywhere;
-      -webkit-tap-highlight-color: transparent;
 
       @media (hover: hover) {
         &:hover {
@@ -805,7 +791,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-sheet);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
     translate: calc(-100% - var(--space-4));
     transition:
@@ -882,7 +867,6 @@
         inset 0 1px 0 var(--glass-edge),
         inset 0 0 0 var(--separator-width) var(--glass-edge),
         var(--shadow-glass);
-      -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
       translate: none;
     }

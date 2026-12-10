@@ -27,7 +27,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-sheet);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
     opacity: 0;
     scale: 0.96;
@@ -241,7 +240,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-popover);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
     position-area: block-end span-inline-end;
     position-try-fallbacks:
@@ -574,7 +572,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-popover);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
     position-area: block-end span-all;
     justify-self: anchor-center;
@@ -616,7 +613,6 @@
       inline-size: calc(2 * var(--anchored-popover-gap));
       block-size: var(--anchored-popover-gap);
       background-color: var(--glass);
-      -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       pointer-events: none;
@@ -671,7 +667,6 @@
       inset 0 1px 0 var(--glass-edge),
       inset 0 0 0 var(--separator-width) var(--glass-edge),
       var(--shadow-sheet);
-    -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
     opacity: 0;
     scale: 1.06;
@@ -795,7 +790,6 @@
       /* The dot is small; what a finger touches is as tall as any control. */
       block-size: max(var(--target-size), 1.5rem);
       border-radius: var(--radius-small);
-      -webkit-tap-highlight-color: transparent;
 
       &::before {
         content: '';

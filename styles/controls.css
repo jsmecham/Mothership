@@ -248,10 +248,6 @@
       block-size: 1.1em;
       border-radius: var(--radius-full);
       background: conic-gradient(transparent 12%, currentColor);
-      -webkit-mask:
-        repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
-        radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
-      -webkit-mask-composite: source-in;
       mask:
         repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
         radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
