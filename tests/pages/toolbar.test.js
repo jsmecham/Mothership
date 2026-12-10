@@ -26,8 +26,7 @@ describe('a toolbar above a page with its own title', () => {
       const title = /** @type {Element} */ (document.querySelector('main h1'));
       scrollTo({ top: title.getBoundingClientRect().bottom + scrollY + 8, behavior: 'instant' });
     });
-    await page.waitForTimeout(100);
-    expect(await opacity()).toBe(1);
+    await expect.poll(opacity).toBe(1);
     expect(problems).toEqual([]);
   });
 });
@@ -44,8 +43,7 @@ describe('a toolbar', () => {
     const { page } = await pages.open('toolbar');
     expect(await edge(page)).toBe(0);
     await page.evaluate(() => scrollTo({ top: 200, behavior: 'instant' }));
-    await page.waitForTimeout(100);
-    expect(await edge(page)).toBe(1);
+    await expect.poll(() => edge(page)).toBe(1);
 
     // A page too short to scroll has nothing to pass beneath the toolbar.
     const short = await pages.open('toolbar', { viewport: { width: 390, height: 4000 } });

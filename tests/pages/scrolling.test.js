@@ -33,7 +33,13 @@ describe('a link to a place on the same page', () => {
       ...desktop,
       reducedMotion: 'reduce',
     });
-    await page.waitForTimeout(200);
+    // The behavior chooses in the frame after the page is shown; wait out the next.
+    await page.evaluate(
+      () =>
+        new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        }),
+    );
     expect(
       await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
     ).toBe('auto');

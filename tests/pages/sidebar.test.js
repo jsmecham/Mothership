@@ -77,10 +77,9 @@ describe('a sidebar in a narrow window', () => {
 
     await page.locator('#toggle').click();
     expect(await open(page)).toBe(true);
-    await page.waitForTimeout(100);
+    await expect.poll(async () => (await box(page, '#sidebar')).left).toBeLessThan(20);
     const sidebar = await box(page, '#sidebar');
     expect(sidebar.left).toBeGreaterThanOrEqual(0);
-    expect(sidebar.left).toBeLessThan(20);
     expect(sidebar.right).toBeLessThan(phone.viewport.width - 40);
     expect(sidebar.height).toBeGreaterThan(phone.viewport.height - 40);
     expect(problems).toEqual([]);
