@@ -69,11 +69,9 @@ if (signIn && password && error) {
     error.hidden = !wrong;
     if (wrong) {
       password.setAttribute('aria-invalid', 'true');
+      password.focus();
     } else {
       password.removeAttribute('aria-invalid');
-    }
-    if (wrong) {
-      password.focus();
     }
     return !wrong;
   });
