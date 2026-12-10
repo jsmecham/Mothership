@@ -781,8 +781,9 @@
       display: grid;
       flex: none;
       place-items: center;
-      inline-size: 1.125rem;
-      /* The dot is small; what a finger touches is as tall as any control. */
+      /* The dot is small; what a finger touches is as tall as any control, and
+         as wide as the smallest target WCAG allows, 24 pixels. */
+      inline-size: max(1.5rem, 24px);
       block-size: max(var(--target-size), 1.5rem);
       border-radius: var(--radius-small);
 

@@ -78,6 +78,10 @@ describe('a page control', () => {
     expect(current.radius).toBe('50%');
     expect(current.color).toBe(await style(page, 'h1', 'color'));
     expect(other.color).not.toBe(current.color);
+    // Each dot is a target at least 24 pixels square, the dots side by side.
+    const target = await box(page, '#second');
+    expect(target.width).toBeGreaterThanOrEqual(24);
+    expect(target.height).toBeGreaterThanOrEqual(24);
     // What a finger touches is as tall as any control.
     expect((await box(page, '#first')).height).toBeGreaterThanOrEqual(44);
   });
