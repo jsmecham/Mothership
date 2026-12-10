@@ -3,18 +3,22 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const FIRST_VERSION = '0.1.0';
-const SUBJECT = /^(?<type>[a-z]+)(?:\([^)]*\))?(?<bang>!)?: /;
+const SUBJECT = /^(?<type>[a-z]+)(?:\((?<scope>[^)]*)\))?(?<bang>!)?: /;
+
+/** The scopes of what the package leaves out, which no consumer sees. */
+const UNSHIPPED = new Set(['site', 'ci', 'repo']);
 
 /**
  * Name the strongest change a commit message makes: breaking, a feature, a
- * patch-level change, or none.
+ * patch-level change, or none. A change to the docs site, the checks or the
+ * repository is none, since the package does not ship it.
  *
  * @param {string} message
  * @returns {'breaking' | 'feature' | 'patch' | 'none'}
  */
 export function classify(message) {
   const match = SUBJECT.exec(message);
-  if (!match?.groups) {
+  if (!match?.groups || UNSHIPPED.has(match.groups.scope ?? '')) {
     return 'none';
   }
   if (match.groups.bang || /^BREAKING CHANGE: /m.test(message)) {

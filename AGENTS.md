@@ -300,7 +300,8 @@ is not a dependency.
 
 Versions follow from the commit log. Below 1.0.0, a breaking change bumps the minor
 and `feat`, `fix` and `perf` bump the patch. From 1.0.0, a breaking change bumps
-the major, `feat` the minor, and `fix` and `perf` the patch.
+the major, `feat` the minor, and `fix` and `perf` the patch. A commit scoped to
+`site`, `ci` or `repo` calls for no version, since the package does not ship it.
 
 A change is breaking when a documented name (token, class, element, attribute,
 event, layer or export) is removed or renamed, required markup changes, the root

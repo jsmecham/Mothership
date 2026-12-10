@@ -17,6 +17,9 @@ describe('classify', () => {
     [breaking, 'breaking'],
     [breakingByFooter, 'breaking'],
     ['Merge branch main', 'none'],
+    ['feat(site): add the Account example', 'none'],
+    ['fix(ci): run the page tests in WebKit', 'none'],
+    ['fix(repo): ignore the editor folder', 'none'],
   ])('reads %j as %s', (message, change) => {
     expect(classify(message)).toBe(change);
   });
