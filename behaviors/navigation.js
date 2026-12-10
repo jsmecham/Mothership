@@ -69,6 +69,9 @@ const BACK = 'mothership-navigation-back';
 const DECLARED = 'mothership-navigation-declared';
 const ARRIVED = 'mothership-navigation-arrived';
 
+/** How long ago, in milliseconds, a move that began on the page before still counts. */
+const RECENT = 3000;
+
 /** The way back from each way in: what a page that arrived one way leaves by. */
 const WAY_BACK = /** @type {const} */ ({ push: 'pop', present: 'dismiss' });
 
@@ -83,6 +86,23 @@ function recall(target, key) {
     return target.sessionStorage.getItem(key);
   } catch {
     return null;
+  }
+}
+
+/**
+ * What the tab's storage holds under `key` as an object, or an empty one where
+ * it holds nothing that reads as one.
+ *
+ * @param {Window} target
+ * @param {string} key
+ * @returns {Record<string, unknown>}
+ */
+function recallObject(target, key) {
+  try {
+    const value = JSON.parse(recall(target, key) ?? '{}');
+    return value !== null && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
   }
 }
 
@@ -121,8 +141,7 @@ function pageBefore(target) {
   if (before.pathname === here.pathname || directionOf(here, before) === 'push') {
     return null;
   }
-  /** @type {Record<string, string>} */
-  const titles = JSON.parse(recall(target, TITLES) ?? '{}');
+  const titles = /** @type {Record<string, string>} */ (recallObject(target, TITLES));
   return { url, title: titles[before.pathname] ?? null };
 }
 
@@ -206,8 +225,7 @@ export function enhanceNavigation(target = window) {
 
   target.addEventListener('pagehide', () => {
     note(target, LEFT, target.location.href);
-    /** @type {Record<string, string>} */
-    const titles = JSON.parse(recall(target, TITLES) ?? '{}');
+    const titles = /** @type {Record<string, string>} */ (recallObject(target, TITLES));
     titles[target.location.pathname] = nameOf(document);
     note(target, TITLES, JSON.stringify(titles));
   });
@@ -216,20 +234,21 @@ export function enhanceNavigation(target = window) {
     pointBack(target);
     // A back button's move began moments ago, and goes back wherever it leads.
     const wentBack =
-      Date.now() - Number(recall(target, BACK) ?? 0) < 3000 ||
+      Date.now() - Number(recall(target, BACK) ?? 0) < RECENT ||
       target.navigation?.activation?.navigationType === 'traverse';
     note(target, BACK, '0');
     const from = pageLeft(target);
     const here = new URL(target.location.href);
 
     // What the link that led here said, if one did so moments ago.
-    const { type: said = null, at = 0 } = JSON.parse(recall(target, DECLARED) ?? '{}');
+    const { type: said = null, at = 0 } = /** @type {{ type?: string | null, at?: number }} */ (
+      recallObject(target, DECLARED)
+    );
     note(target, DECLARED, '{}');
-    const declared = Date.now() - at < 3000 ? said : null;
+    const declared = Date.now() - at < RECENT ? said : null;
 
-    /** How each page was arrived at, so that going back from it retraces the way. */
-    /** @type {Record<string, string>} */
-    const arrived = JSON.parse(recall(target, ARRIVED) ?? '{}');
+    // How each page was arrived at, so that going back from it retraces the way.
+    const arrived = /** @type {Record<string, string>} */ (recallObject(target, ARRIVED));
     const left = from ? new URL(from).pathname : '';
     const retraced = WAY_BACK[/** @type {keyof typeof WAY_BACK} */ (arrived[left])];
 

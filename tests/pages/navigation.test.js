@@ -147,6 +147,20 @@ describe("a bar's back button", busy, () => {
     expect(await back.getAttribute('href')).toBe('index.html');
   });
 
+  it('goes on as if it remembered nothing where the tab holds what it cannot read', async () => {
+    const { page, problems } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
+    await page.evaluate(() => {
+      for (const key of ['titles', 'declared', 'arrived']) {
+        sessionStorage.setItem(`mothership-navigation-${key}`, '{');
+      }
+    });
+    await page.click('#to-other');
+    await page.waitForURL('**/other.html');
+    await expect.poll(() => page.locator('.toolbar .back').textContent()).toBe('detail');
+    // The browser may decline the transition itself; nothing the behavior read may throw.
+    expect(problems.filter((problem) => /JSON|SyntaxError/.test(problem))).toEqual([]);
+  });
+
   it('names the page before this one and returns to it', async () => {
     const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
     await page.click('#to-other');
