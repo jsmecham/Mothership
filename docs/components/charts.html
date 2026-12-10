@@ -126,14 +126,19 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre tabindex="0"><code>&lt;category-chart label="Reminders by list" x-label="List"&gt;
+        <pre tabindex="0"><code>&lt;category-chart
+  label="Reminders by list"
+  description="Open and completed reminders in each list."
+  x-label="List"
+&gt;
   &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
 &lt;/category-chart&gt;</code></pre>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre tabindex="0"><code>chart.categories = ['Groceries', 'Today', 'Work', 'Home'];
+        <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
+chart.categories = ['Groceries', 'Today', 'Work', 'Home'];
 chart.series = [
   { id: 'open', label: 'Open', values: [{ value: 5 }, { value: 3 }, { value: 7 }, { value: 2 }] },
   { id: 'done', label: 'Done', values: [{ value: 8 }, { value: 4 }, { value: 6 }, { value: 5 }] },
@@ -184,9 +189,13 @@ chart.series = [
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre
-          tabindex="0"
-        ><code>&lt;distribution-chart label="Time to complete a reminder" x-label="Days open" bins="8"&gt;
+        <pre tabindex="0"><code>&lt;distribution-chart
+  label="Time to complete a reminder"
+  description="How many days each of this month's completed reminders was open."
+  x-label="Days open"
+  count-label="Reminders"
+  bins="8"
+&gt;
   &lt;details&gt;
     &lt;summary&gt;Table of reminders by days open&lt;/summary&gt;
     &lt;table&gt;&lt;/table&gt;
@@ -196,9 +205,11 @@ chart.series = [
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre tabindex="0"><code>chart.domainX = [0, 16];
-chart.values = [1, 2, 2, 3, 3, 3, 4, 5, 7, 12];
-chart.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
+        <pre tabindex="0"><code>chart.formatX = (value) =&gt; value.toFixed(0);
+chart.formatY = (value) =&gt; value.toFixed(0);
+chart.domainX = [0, 16];
+chart.values = [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 6, 7, 9, 12, 15];
+chart.statistics = [{ id: 'median', label: 'Median', x: 3.5 }];</code></pre>
         <ul>
           <li>
             Give it <code>values</code>; <code>appendValues(…values)</code> adds more.
@@ -249,9 +260,14 @@ chart.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre
-          tabindex="0"
-        ><code>&lt;line-chart scale="time" label="Reminders this week" x-label="Day" end-labels&gt;
+        <pre tabindex="0"><code>&lt;line-chart
+  scale="time"
+  time-zone="UTC"
+  label="Reminders this week"
+  description="Reminders completed and added each day, against a goal of eight."
+  x-label="Day"
+  end-labels
+&gt;
   &lt;details&gt;
     &lt;summary&gt;Table of reminders&lt;/summary&gt;
     &lt;table&gt;&lt;/table&gt;
@@ -263,6 +279,8 @@ chart.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
           <span role="status" hidden>Copied</span>
         </copy-button>
         <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
+chart.formatTickX = (value) =&gt;
+  new Date(value).toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' });
 chart.series = [
   { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
   { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
