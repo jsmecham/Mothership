@@ -53,6 +53,19 @@ describe.concurrent.each(docs)('%s', (path) => {
     });
   }
 
+  // The overview introduces the library in three scenes rather than sections to look up.
+  if (path !== 'docs/index.html') {
+    it('lists its sections under "On this page" in their order, where it has three or more', async () => {
+      const sections = await opened.page
+        .locator('main > section[id]')
+        .evaluateAll((all) => all.map((section) => `#${section.id}`));
+      const listed = await opened.page
+        .locator('nav[aria-label="On this page"] a')
+        .evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+      expect(listed).toEqual(sections.length >= 3 || listed.length ? sections : []);
+    });
+  }
+
   if (path.startsWith('docs/components/') && !path.endsWith('/index.html')) {
     it('sets its sections in the order of the alphabet, after one on what they all share', async () => {
       const names = await opened.page.locator('nav[aria-label="On this page"] a').allTextContents();
