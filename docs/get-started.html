@@ -55,9 +55,9 @@
       <section class="stack" id="get-the-library">
         <h2>Get the library</h2>
         <p>
-          The library is two entry files and three folders of what they load: stylesheets, elements
-          and behaviors. It has no build, so the files a release holds are the files a page links.
-          Take them as a package, or as a copy.
+          The library is two entry files, four folders of what they load (stylesheets, elements,
+          charts and behaviors) and a folder of glyphs a page places itself. It has no build, so the
+          files a release holds are the files a page links. Take them as a package, or as a copy.
         </p>
         <p>
           The package is <code>@jsmecham/mothership</code>, on GitHub Packages. That registry asks
@@ -80,7 +80,7 @@
           A copy needs no token and no npm. Each
           <a href="https://github.com/jsmecham/Mothership/releases">release</a> lists what it
           breaks, adds and fixes, and carries the SHA-256 digest of every file it ships. Copy the
-          two entry files and the three folders from the release's source, then check the copy
+          two entry files and the five folders from the release's source, then check the copy
           against the digests, a file named for its version, from the folder that holds the copy.
         </p>
         <copy-button>
@@ -235,6 +235,7 @@
         </copy-button>
         <pre tabindex="0"><code>declare module '@jsmecham/mothership';
 declare module '@jsmecham/mothership/behaviors/*';
+declare module '@jsmecham/mothership/charts/*';
 declare module '@jsmecham/mothership/elements/*';</code></pre>
       </section>
 

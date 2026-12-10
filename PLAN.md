@@ -77,8 +77,6 @@ everything a browser loads and everything the package publishes.
 
 ### Components
 
-- A place for the charts in an example: the Storage example's use over time,
-  as a line chart beside its gauges.
 - An app shell under one app element as well as under the body. The tab bar,
   sidebar and toolbar are laid out from the body's direct children, so an app
   whose root is a custom element renders them beside itself rather than inside.

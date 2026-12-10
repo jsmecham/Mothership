@@ -1,0 +1,13 @@
+/* The Storage example's own styles. The library does the rest. */
+
+/* The ring of devices backed up, beside the words that say what it shows,
+   which take the rest of the row and wrap there. */
+.devices-gauge {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 4rem;
+}
+
+.devices-gauge + p {
+  flex: 1 1 0;
+}

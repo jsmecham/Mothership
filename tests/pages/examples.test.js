@@ -169,6 +169,18 @@ describe('the Reminders example', () => {
     await expect.poll(async () => (await showing()).length).toBe(4);
   });
 
+  it('charts the open and completed reminders of each list on the page of lists', async () => {
+    const { page, problems } = await pages.open(home);
+    const chart = page.getByRole('img', { name: 'Reminders by list' });
+    await expect.poll(() => page.locator('#lists-chart .chart rect').count()).toBeGreaterThan(0);
+    expect(await chart.count()).toBe(1);
+    await page.getByText('Table of reminders by list').click();
+    await expect
+      .poll(() => page.locator('#lists-chart table tbody th').allTextContents())
+      .toEqual(['Today', 'Groceries']);
+    expect(problems).toEqual([]);
+  });
+
   it.each(['index.html', 'today.html', 'groceries.html'])(
     'can be installed as an app from %s',
     async (name) => {
@@ -335,6 +347,29 @@ describe('the Account example', () => {
     );
   });
 
+  it('changes the name in a sheet that its Name row opens', async () => {
+    const { page, problems } = await pages.open('docs/examples/account/index.html');
+    const row = page.getByRole('button', { name: /^Name/ });
+    expect(await row.getAttribute('aria-haspopup')).toBe('dialog');
+    await row.click();
+    const sheet = page.locator('#change-name');
+    const open = () => sheet.evaluate((dialog) => /** @type {HTMLDialogElement} */ (dialog).open);
+    await expect.poll(open).toBe(true);
+    expect(await page.getByRole('dialog', { name: 'Name' }).count()).toBe(1);
+    const field = sheet.getByRole('textbox', { name: 'Name' });
+    expect(await field.inputValue()).toBe('Taylor Reyes');
+    await field.fill('Sam Okafor');
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect.poll(open).toBe(false);
+    expect(await page.locator('#account-name').textContent()).toBe('Sam Okafor');
+    await row.click();
+    await expect.poll(() => field.inputValue()).toBe('Sam Okafor');
+    await sheet.getByRole('button', { name: 'Cancel' }).click();
+    await expect.poll(open).toBe(false);
+    expect(await page.locator('#account-name').textContent()).toBe('Sam Okafor');
+    expect(problems).toEqual([]);
+  });
+
   it('opens at its page to sign in from its page in the docs', async () => {
     const { page } = await pages.open('docs/examples/account.html');
     await page.getByRole('link', { name: 'Open Account' }).click();
@@ -425,22 +460,28 @@ describe('the Account example', () => {
 describe('the Storage example', () => {
   const app = 'docs/examples/storage/index.html';
 
-  it('has a page in the docs that shows the markup it is made of', () => {
+  it('has a page in the docs that shows the markup, styles and JavaScript it runs', () => {
     const read = (/** @type {string} */ path) => readFileSync(path, 'utf8');
     /** Markup without the line breaks and indentation a formatter chooses. */
     const shape = (/** @type {string} */ html) =>
       html.replaceAll(/\s+/g, ' ').replaceAll(/\s*([<>])\s*/g, '$1');
-    const [, shown = ''] =
-      read('docs/examples/storage.html').match(
-        /<code id="storage-markup"[^>]*>([\s\S]*?)<\/code>/,
-      ) ?? [];
+    /** The text a code sample shows, from its place in the page's source. */
+    const shown = (/** @type {string} */ id) => {
+      const [, code = ''] =
+        read('docs/examples/storage.html').match(
+          new RegExp(`<code id="${id}"[^>]*>([\\s\\S]*?)</code>`),
+        ) ?? [];
+      return code.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    };
     const [, body = ''] =
       read(app).match(/(<header class="toolbar">[\s\S]*<\/div>)\s*<\/body>/) ?? [];
 
     expect(body).not.toBe('');
-    expect(
-      shape(shown.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')),
-    ).toBe(shape(body));
+    expect(shape(shown('storage-markup'))).toBe(shape(body));
+    expect(shown('storage-styles').trim()).toBe(read('docs/examples/storage/storage.css').trim());
+    expect(shown('storage-javascript').trim()).toBe(
+      read('docs/examples/storage/storage.js').trim(),
+    );
   });
 
   it('opens from its page in the docs', async () => {
@@ -473,7 +514,7 @@ describe('the Storage example', () => {
       '.notice',
       'meter',
       '.box',
-      'table',
+      'figure table',
       'progress[value]',
       'progress:not([value])',
       '.badge',
@@ -483,6 +524,55 @@ describe('the Storage example', () => {
     }
     expect(await page.locator('.empty-state copy-button button').isVisible()).toBe(true);
     expect(problems).toEqual([]);
+  });
+
+  it('draws its charts and status elements from its data', async () => {
+    const { page, problems } = await pages.open(app);
+    const drawn = {
+      '#usage': '#usage .chart path',
+      '#file-sizes': '#file-sizes .chart rect',
+      'spark-line': 'spark-line svg',
+      '#devices-gauge': '#devices-gauge svg',
+      '#backup-activity': '#backup-activity li',
+      '#backups-week': '#backups-week td',
+    };
+    for (const [part, marks] of Object.entries(drawn)) {
+      await expect.poll(() => page.locator(marks).count(), { message: part }).toBeGreaterThan(0);
+    }
+    expect(await page.locator('#backups-week tbody td').count()).toBe(21);
+    expect(await page.locator('#backup-activity li').count()).toBe(4);
+    expect(problems).toEqual([]);
+  });
+
+  it('switches its chart of storage used between a week, a month and a year', async () => {
+    const { page } = await pages.open(app);
+    const rows = page.locator('#usage table tbody tr');
+    await page.getByText('Table of storage used').click();
+    await expect.poll(() => rows.count()).toBe(7);
+    await page.getByRole('radio', { name: 'Month' }).check();
+    await expect.poll(() => rows.count()).toBe(30);
+    await page.getByRole('radio', { name: 'Year' }).check();
+    await expect.poll(() => rows.count()).toBe(12);
+  });
+
+  it('compares its plans in a popover anchored to its button', async () => {
+    const { page } = await pages.open(app);
+    const button = page.getByRole('button', { name: 'Compare Plans' });
+    await button.click();
+    const plans = page.locator('#plans');
+    await expect.poll(() => plans.isVisible()).toBe(true);
+    expect(await plans.getByRole('heading', { name: 'Plans' }).isVisible()).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => plans.isVisible()).toBe(false);
+  });
+
+  it('pauses and resumes its backup from its glass strip', async () => {
+    const { page } = await pages.open(app);
+    const strip = page.locator('.glass-strip');
+    await strip.getByRole('button', { name: 'Pause' }).click();
+    expect(await strip.textContent()).toContain('Backup paused');
+    await strip.getByRole('button', { name: 'Resume' }).click();
+    expect(await strip.textContent()).toContain('Backing up photos');
   });
 });
 

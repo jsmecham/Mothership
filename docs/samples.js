@@ -2,6 +2,7 @@
 // sample is found by its id, on the page that shows it.
 
 /** @import { CategoryChart } from '../charts/category-chart.js' */
+/** @import { DistributionChart } from '../charts/distribution-chart.js' */
 /** @import { LineChart } from '../charts/line-chart.js' */
 
 /** Midnight UTC on the first day the samples show, and a day. */
@@ -99,5 +100,20 @@ function giveCategoryChart() {
   ];
 }
 
+function giveDistributionChart() {
+  const chart = /** @type {DistributionChart | null} */ (
+    document.getElementById('sample-distribution-chart')
+  );
+  if (!chart) {
+    return;
+  }
+  chart.formatX = (value) => value.toFixed(0);
+  chart.formatY = (value) => value.toFixed(0);
+  chart.domainX = [0, 16];
+  chart.values = [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 6, 7, 9, 12, 15];
+  chart.statistics = [{ id: 'median', label: 'Median', x: 3.5 }];
+}
+
 giveLineChart();
 giveCategoryChart();
+giveDistributionChart();
