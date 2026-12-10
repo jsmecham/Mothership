@@ -111,7 +111,11 @@
   &lt;input type="search" placeholder="Search Reminders" aria-label="Search" /&gt;
 &lt;/search&gt;</code></pre>
         <ul>
-          <li>Say what can be searched in the placeholder, and name the field with a label.</li>
+          <li>
+            Say what can be searched in the placeholder, and name the field in
+            <code>aria-label</code>: unlike other fields, a search field shows no label, and its
+            placeholder is a hint, not a name.
+          </li>
           <li>
             Search as a person types where it can be done, and show the likeliest results first.
           </li>
