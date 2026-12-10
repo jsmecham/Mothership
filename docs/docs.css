@@ -1153,10 +1153,6 @@ section[id] {
     display: contents;
   }
 
-  #try-it .playground-options {
-    justify-content: flex-start;
-  }
-
   #try-it > h2 {
     grid-row: 2;
   }
@@ -1167,6 +1163,7 @@ section[id] {
 
   #try-it .playground-options {
     grid-row: 4;
+    justify-content: flex-start;
   }
 
   #try-it .playground-options + .playground-options {
