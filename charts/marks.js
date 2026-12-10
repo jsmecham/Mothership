@@ -42,7 +42,7 @@ export function square(x, y, side) {
  */
 
 /**
- * Draws the marks into their group: each a group of its shape and its label
+ * Draw the marks into their group: each a group of its shape and its label
  * (none where the mark's `drawLabel` is false), hidden where `where` gives it
  * no place. Each shape's square is added to `taken`; the labels' requests are
  * returned in the marks' order.

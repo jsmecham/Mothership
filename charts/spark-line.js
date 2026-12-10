@@ -74,7 +74,7 @@ export class SparkLine extends HTMLElement {
   }
 
   /**
-   * Adds points to the end of the line.
+   * Add points to the end of the line.
    *
    * @param {...Point} points
    */

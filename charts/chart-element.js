@@ -69,7 +69,7 @@ export class ChartElement extends HTMLElement {
   #height = 0;
 
   /**
-   * Makes the picture's parts inside the element.
+   * Make the picture's parts inside the element.
    *
    * @protected
    * @returns {P}
@@ -79,7 +79,7 @@ export class ChartElement extends HTMLElement {
   }
 
   /**
-   * Draws the picture in its frame.
+   * Draw the picture in its frame.
    *
    * @protected
    * @param {P} parts
@@ -88,7 +88,7 @@ export class ChartElement extends HTMLElement {
   render(parts, frame) {}
 
   /**
-   * Draws the crosshair where it is, or puts it away.
+   * Draw the crosshair where it is, or put it away.
    *
    * @protected
    */
@@ -128,7 +128,7 @@ export class ChartElement extends HTMLElement {
   }
 
   /**
-   * Moves the crosshair to where the pointer is.
+   * Move the crosshair to where the pointer is.
    *
    * @protected
    * @param {PointerEvent} event
@@ -278,7 +278,7 @@ export class ChartElement extends HTMLElement {
   }
 
   /**
-   * Draws the picture at its size, the plot's top three quarters of the font's
+   * Draw the picture at its size, the plot's top three quarters of the font's
    * size below the picture's and its bottom twice the font's size above the
    * picture's.
    */
@@ -300,7 +300,7 @@ export class ChartElement extends HTMLElement {
   }
 
   /**
-   * Moves the crosshair to a position, or puts it away, and says so.
+   * Move the crosshair to a position, or put it away, and say so.
    *
    * @protected
    * @param {number | null} index

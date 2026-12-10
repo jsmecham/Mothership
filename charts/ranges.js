@@ -11,7 +11,7 @@ import { keyed, set, show, svg, text } from './svg.js';
 const GAP = 8;
 
 /**
- * Draws the ranges on the plot, each in a group named by its id and carrying
+ * Draw the ranges on the plot, each in a group named by its id and carrying
  * its emphasis, as the part of it inside the horizontal axis, down the whole
  * plot or, with a low or a high, as far as the vertical axis puts them; a range
  * outside the axis is hidden. A label asks for a place inside the range's top,

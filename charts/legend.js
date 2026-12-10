@@ -20,7 +20,7 @@ const WIDTH = 28;
 const HEIGHT = 12;
 
 /**
- * Fills the page's `<ul class="chart-legend">` (or `<ol>`) inside the chart,
+ * Fill the page's `<ul class="chart-legend">` (or `<ol>`) inside the chart,
  * where there is one, with an item per entry, in their order: a picture of the
  * series, hidden from a person who hears the label after it, and the label. An
  * item is kept from one filling to the next by its entry's id.

@@ -16,7 +16,7 @@ import { set, svg } from './svg.js';
 let pictures = 0;
 
 /**
- * Makes the picture as the element's first child: an image a person can
+ * Make the picture as the element's first child: an image a person can
  * focus, named by its title and described by its description, with a status
  * element after it unless the page brought its own.
  *

@@ -32,7 +32,7 @@ export class TextMeasure {
   }
 
   /**
-   * Reads the font's size from the picture; the widths measured in another
+   * Read the font's size from the picture; the widths measured in another
    * size are forgotten.
    *
    * @param {SVGSVGElement} picture
@@ -93,7 +93,7 @@ export class TextMeasure {
   }
 
   /**
-   * Places the labels in their order, each where `place` puts it clear of the
+   * Place the labels in their order, each where `place` puts it clear of the
    * boxes in `taken`, which its own box then joins.
    *
    * @param {ReadonlyArray<LabelRequest>} requests

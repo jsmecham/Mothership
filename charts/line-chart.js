@@ -356,7 +356,7 @@ export class LineChart extends ChartElement {
   }
 
   /**
-   * Adds points to the end of the series `id`. Where the axes do not move for
+   * Add points to the end of the series `id`. Where the axes do not move for
    * them, only their segments are added to the line already drawn.
    *
    * @param {string} id

@@ -21,7 +21,7 @@ export function svg(name, className) {
 }
 
 /**
- * Sets or, with null, removes an attribute, only when it changed.
+ * Set or, with null, remove an attribute, only when it changed.
  *
  * @param {Element} element
  * @param {string} name
@@ -41,7 +41,7 @@ export function set(element, name, value) {
 }
 
 /**
- * Sets an element's text, only when it changed.
+ * Set an element's text, only when it changed.
  *
  * @param {Element} element
  * @param {string} value
@@ -53,7 +53,7 @@ export function text(element, value) {
 }
 
 /**
- * Shows or hides an element; the stylesheet gives `hidden` its meaning inside
+ * Show or hide an element; the stylesheet gives `hidden` its meaning inside
  * an SVG.
  *
  * @param {Element} element

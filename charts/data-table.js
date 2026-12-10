@@ -19,7 +19,7 @@
  */
 
 /**
- * Fills a table: a head of `head`, one column heading each, unless the page
+ * Fill a table: a head of `head`, one column heading each, unless the page
  * wrote a head of its own, and a row per record, whose first cell is the row's
  * heading.
  *
@@ -93,7 +93,7 @@ export class DataTable {
   }
 
   /**
-   * Fills the table and the link as a disclosure inside the chart opens, until
+   * Fill the table and the link as a disclosure inside the chart opens, until
    * the signal ends.
    *
    * @param {AbortSignal} signal
@@ -110,7 +110,7 @@ export class DataTable {
   }
 
   /**
-   * Brings the page's `<a download>` and `<table>` inside the chart up to
+   * Bring the page's `<a download>` and `<table>` inside the chart up to
    * date, each unless it is current or in a closed disclosure: the link is
    * given the address of the CSV, and the table its head and its rows.
    */
@@ -132,7 +132,7 @@ export class DataTable {
     fillTable(table, this.#source.head(), this.#source.records());
   }
 
-  /** Gives up the CSV's address, when the chart leaves the document. */
+  /** Give up the CSV's address, when the chart leaves the document. */
   release() {
     if (this.#download !== null) {
       URL.revokeObjectURL(this.#download);

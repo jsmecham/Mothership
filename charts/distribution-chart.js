@@ -121,7 +121,7 @@ export class DistributionChart extends ChartElement {
   }
 
   /**
-   * Adds values to those drawn.
+   * Add values to those drawn.
    *
    * @param {...number} values
    */

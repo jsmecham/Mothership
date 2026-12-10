@@ -51,7 +51,7 @@ export function gutter(measureY, reserve, measure) {
 }
 
 /**
- * Draws the vertical axis: a label at each tick, in the gutter left of the
+ * Draw the vertical axis: a label at each tick, in the gutter left of the
  * plot, and a line of the grid across the plot from `left` to `right`.
  *
  * @param {{ axisY: SVGGElement, grid: SVGGElement }} groups
@@ -93,7 +93,7 @@ export function drawAxisY(groups, ticks, y, format, left, right, font) {
  */
 
 /**
- * Draws the horizontal axis' labels, given from the picture's left to its
+ * Draw the horizontal axis' labels, given from the picture's left to its
  * right, each centred under its place below the plot. A label stays inside the
  * picture, the first and the last moved inward where they would leave it, and
  * gives way to the one before it.
@@ -128,7 +128,7 @@ export function drawAxisX(axis, labels, width, bottom, font, measure) {
 }
 
 /**
- * Clips what is drawn on the plot to the plot and two pixels above and below
+ * Clip what is drawn on the plot to the plot and two pixels above and below
  * it, so that a line along its top or its bottom is drawn whole.
  *
  * @param {SVGRectElement} clip

@@ -31,8 +31,8 @@ export function referenceValues(references) {
 }
 
 /**
- * Draws the references across the plot, each in a group named by its id, and
- * hides one that is outside the vertical axis. A line's label asks for a place
+ * Draw the references across the plot, each in a group named by its id, and
+ * hide one that is outside the vertical axis. A line's label asks for a place
  * on the line, at the plot's right or its left, above it or below; a band's,
  * inside the band's top.
  *
