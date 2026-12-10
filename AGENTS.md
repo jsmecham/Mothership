@@ -155,7 +155,7 @@ is not installed globally. It never touches what ships.
   `mothership` layer, no `!important`, no id selectors, no asset URLs, and no
   `background` shorthand holding a custom property, which reads back from the
   CSSOM as empty longhands and hides the token from a page's own checks), the tokens,
-  the document base, the utilities, the skip link, the icon, layout, the list, the box, the
+  the document base, the utilities, the skip link, the icon, the glyphs, layout, the list, the box, the
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the notice, the empty state,
