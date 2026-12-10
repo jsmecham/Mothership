@@ -436,17 +436,17 @@ form?.addEventListener('submit', () =&gt; {
 
 refresh();
 
-// The chart of the lists, on the page of lists: its data waits for the library
-// to register the element.
-const lists = document.getElementById('lists-chart');
-if (lists) {
-  await customElements.whenDefined('category-chart');
-  const chart = /** @type {CategoryChart} */ (lists);
+// The chart of the lists, on the page of lists: each list's open and
+// completed reminders.
+const chart = /** @type {CategoryChart | null} */ (document.getElementById('lists-chart'));
+if (chart) {
   chart.formatY = (value) =&gt; value.toFixed(0);
+  // Whole reminders: an axis up to four, with a tick at each.
+  chart.domainY = [0, 4];
   chart.categories = ['Today', 'Groceries'];
   chart.series = [
-    { id: 'open', label: 'Open', values: [{ value: 4 }, { value: 3 }] },
-    { id: 'completed', label: 'Completed', values: [{ value: 6 }, { value: 9 }] },
+    { id: 'open', label: 'Open', values: [{ value: 2 }, { value: 2 }] },
+    { id: 'completed', label: 'Completed', values: [{ value: 2 }, { value: 1 }] },
   ];
 }</code></pre>
       </section>
