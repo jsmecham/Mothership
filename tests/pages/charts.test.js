@@ -659,6 +659,47 @@ describe('a line chart', () => {
     expect(lines).toHaveLength(12);
   });
 
+  it('re-reads its table, and puts its crosshair away, when its horizontal domain changes', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    await chart.locator('summary').click();
+    const first = () => chart.locator('tbody tr th').first().textContent();
+    await expect.poll(first).toBe('May 1, 2026, 12:00:00 PM');
+    await chart.locator('svg').first().focus();
+    await page.keyboard.press('Home');
+    await expect.poll(() => chart.locator('[role="status"]').textContent()).not.toBe('');
+    const told = chart.evaluate(
+      (element) =>
+        new Promise((done) => {
+          element.addEventListener(
+            'crosshair',
+            (event) => done(/** @type {CustomEvent} */ (event).detail),
+            { once: true },
+          );
+        }),
+    );
+    await chart.evaluate((element, start) => {
+      // Highest first: the axis runs backwards, and so does the table.
+      /** @type {LineChart} */ (element).domainX = [start + 300_000, start];
+    }, START);
+    expect(await told).toBeNull();
+    expect(await chart.locator('[role="status"]').textContent()).toBe('');
+    await expect.poll(first).toBe('May 1, 2026, 12:04:30 PM');
+  });
+
+  it('reads the crosshair again in the words of an announce given while it is shown', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    await chart.locator('svg').first().focus();
+    await page.keyboard.press('Home');
+    const status = chart.locator('[role="status"]');
+    await expect.poll(() => status.textContent()).not.toBe('');
+    await chart.evaluate((element) => {
+      /** @type {LineChart} */ (element).announce = (position) => `At ${position.index}`;
+    });
+    expect(await status.textContent()).toBe('At 0');
+  });
+
   it("refreshes its open table's heading when its x-label changes", async () => {
     const { page } = await draw();
     const chart = page.locator('#chart');

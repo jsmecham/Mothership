@@ -150,7 +150,7 @@ export class CategoryChart extends ChartElement {
 
   set categories(value) {
     this.#categories = value;
-    this.cursor = null;
+    this.move(null);
     this.changed();
   }
 

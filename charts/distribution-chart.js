@@ -116,7 +116,7 @@ export class DistributionChart extends ChartElement {
 
   set values(value) {
     this.#values = [...value];
-    this.cursor = null;
+    this.move(null);
     this.changed();
   }
 

@@ -174,6 +174,10 @@ export class ChartElement extends HTMLElement {
 
   set announce(value) {
     this.#announce = value;
+    const position = this.crosshair;
+    if (position && this.parts) {
+      text(this.parts.status, this.#read(position));
+    }
   }
 
   /**

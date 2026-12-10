@@ -95,7 +95,8 @@
  */
 
 /**
- * A closed interval of values, lowest first.
+ * A closed interval of values, its ends in the order an axis runs them: the
+ * highest first runs the axis backwards.
  *
  * @typedef {readonly [number, number]} Domain
  */

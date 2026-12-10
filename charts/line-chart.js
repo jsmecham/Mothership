@@ -227,7 +227,7 @@ export class LineChart extends ChartElement {
     this.#held = value.map((series) => ({ series, points: series.points, appended: null }));
     this.#drawn.clear();
     this.#rows = null;
-    this.cursor = null;
+    this.move(null);
     this.changed();
   }
 
@@ -306,7 +306,8 @@ export class LineChart extends ChartElement {
   set domainX(value) {
     this.#domainX = value;
     this.#rows = null;
-    this.frames.request();
+    this.move(null);
+    this.changed();
   }
 
   /** The vertical axis' ends; null for nice ends around the series and the references. */
