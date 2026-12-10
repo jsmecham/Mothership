@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { phone, startPages, violations } from '#support/pages.js';
 
 /** Every docs page, by its path from the repository root. */
@@ -120,6 +121,37 @@ describe.concurrent.each(docs)('%s', (path) => {
       return document.documentElement.scrollWidth > document.documentElement.clientWidth;
     });
     expect(overflows).toBe(false);
+  });
+});
+
+describe('the pages read in order', () => {
+  /** The page a page's pager leads to, by the relation its link names. */
+  const follow = (/** @type {string} */ path, /** @type {'next' | 'prev'} */ relation) => {
+    const [, href] =
+      new RegExp(`href="([^"]+)" rel="${relation}"`).exec(readFileSync(path, 'utf8')) ?? [];
+    return href ? join(dirname(path), href).replaceAll('\\', '/') : null;
+  };
+
+  it('run from Get Started to Brand through every section the site navigation names, and back', () => {
+    /** @type {string[]} */
+    const read = [];
+    for (let path = /** @type {string | null} */ ('docs/get-started.html'); path;) {
+      read.push(path);
+      const next = follow(path, 'next');
+      if (next) {
+        expect(follow(next, 'prev')).toBe(path);
+      }
+      path = next;
+    }
+    const sections = [
+      ...readFileSync('docs/brand.html', 'utf8').matchAll(
+        /<nav aria-label="Site">([\s\S]*?)<\/nav>/g,
+      ),
+    ]
+      .flatMap(([, links = '']) => [...links.matchAll(/href="([^"]+)"/g)])
+      .map(([, href = '']) => join('docs', href));
+    expect(read.filter((path) => sections.includes(path))).toEqual(sections);
+    expect(read.at(-1)).toBe('docs/brand.html');
   });
 });
 
