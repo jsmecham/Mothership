@@ -233,6 +233,24 @@ describe('an anchored popover', () => {
     expect(await page.locator('#start').getAttribute('aria-controls')).toBe('details');
   });
 
+  it('takes back what it gave its control as it leaves the page, and gives it again as it returns', async () => {
+    const { page } = await open(phone);
+    const control = page.locator('#end');
+    const named = () =>
+      control.evaluate((button) => ({
+        controls: button.getAttribute('aria-controls'),
+        popup: button.getAttribute('aria-haspopup'),
+        anchor: button.style.getPropertyValue('anchor-name'),
+      }));
+    const given = await named();
+    expect(given.controls).toBe('details');
+    const popover = await page.locator('#details').elementHandle();
+    await popover?.evaluate((element) => element.remove());
+    expect(await named()).toEqual({ controls: null, popup: null, anchor: '' });
+    await popover?.evaluate((element) => document.body.append(element));
+    expect(await named()).toEqual(given);
+  });
+
   it('takes the control a page gave it before it was defined', async () => {
     const { page } = await open(phone);
     const controls = await page.evaluate(() => {

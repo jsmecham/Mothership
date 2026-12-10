@@ -44,6 +44,8 @@ export class AnchoredPopover extends HTMLElement {
   #frame = null;
   /** @type {AbortController | null} */
   #controller = null;
+  /** Whether the element gave the control its `aria-haspopup`, rather than the page. */
+  #gavePopup = false;
 
   /** The control that opens the popover, or null where none is set. */
   get anchor() {
@@ -51,14 +53,8 @@ export class AnchoredPopover extends HTMLElement {
   }
 
   set anchor(control) {
-    const before = this.#anchor;
-    if (before && before !== control) {
-      before.style.removeProperty('anchor-name');
-      before.removeAttribute('aria-controls');
-      before.removeAttribute('aria-expanded');
-      if (before instanceof HTMLButtonElement) {
-        before.popoverTargetElement = null;
-      }
+    if (this.#anchor !== control) {
+      this.#release();
     }
     this.#anchor = control;
     this.#connect();
@@ -105,6 +101,7 @@ export class AnchoredPopover extends HTMLElement {
       cancelAnimationFrame(this.#frame);
     }
     this.#frame = null;
+    this.#release();
   }
 
   /** @param {Event} event */
@@ -126,10 +123,29 @@ export class AnchoredPopover extends HTMLElement {
     control.setAttribute('aria-controls', this.id);
     if (!control.hasAttribute('aria-haspopup')) {
       control.setAttribute('aria-haspopup', 'dialog');
+      this.#gavePopup = true;
     }
     control.setAttribute('aria-expanded', String(this.matches(':popover-open')));
     if (control instanceof HTMLButtonElement) {
       control.popoverTargetElement = this;
+    }
+  }
+
+  /** Take back from the control what the element gave it, while it is not the popover's. */
+  #release() {
+    const control = this.#anchor;
+    if (!control) {
+      return;
+    }
+    control.style.removeProperty('anchor-name');
+    control.removeAttribute('aria-controls');
+    control.removeAttribute('aria-expanded');
+    if (this.#gavePopup) {
+      control.removeAttribute('aria-haspopup');
+      this.#gavePopup = false;
+    }
+    if (control instanceof HTMLButtonElement) {
+      control.popoverTargetElement = null;
     }
   }
 
