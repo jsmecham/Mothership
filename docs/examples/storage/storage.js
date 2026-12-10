@@ -4,17 +4,11 @@
 // rest.
 
 /** @import { DistributionChart } from '../../../charts/distribution-chart.js' */
+/** @import { AnchoredPopover } from '../../../elements/anchored-popover.js' */
 /** @import { LineChart } from '../../../charts/line-chart.js' */
 /** @import { IntervalGrid } from '../../../elements/interval-grid.js' */
 /** @import { SegmentGauge } from '../../../elements/segment-gauge.js' */
 /** @import { TimelineList } from '../../../elements/timeline-list.js' */
-
-// The library registers its elements as it loads; their data waits for them.
-await Promise.all(
-  ['line-chart', 'distribution-chart', 'timeline-list', 'segment-gauge', 'interval-grid'].map(
-    (name) => customElements.whenDefined(name),
-  ),
-);
 
 const DAY = 24 * 60 * 60 * 1000;
 /** The last day the chart shows: November 30, 2026, at midnight UTC. */
@@ -75,15 +69,15 @@ sizes.statistics = [{ id: 'median', label: 'Median', x: 24 }];
 
 const activity = /** @type {TimelineList} */ (document.getElementById('backup-activity'));
 activity.entries = [
-  { key: 'mac', time: '18:30', text: 'Backups of the Mac were paused yesterday.', tone: 'neutral' },
+  { key: 'mac', time: 'Thu', text: 'Backups of the Mac were paused.', tone: 'neutral' },
   {
     key: 'iphone',
-    time: '2:00',
+    time: '2:00 AM',
     text: 'The iPhone missed its backup: it was not on Wi-Fi.',
     tone: 'caution',
   },
-  { key: 'ipad', time: '9:41', text: 'The iPad backed up.', tone: 'positive' },
-  { key: 'next', time: '23:00', text: 'The iPhone backs up tonight.', tone: 'pending' },
+  { key: 'ipad', time: '9:41 AM', text: 'The iPad backed up.', tone: 'positive' },
+  { key: 'next', time: '11:00 PM', text: 'The iPhone backs up tonight.', tone: 'pending' },
 ];
 
 const gauge = /** @type {SegmentGauge} */ (document.getElementById('devices-gauge'));
@@ -118,6 +112,10 @@ week.rows = Object.entries(WEEK).map(([device, levels]) => ({
     label: `${device}, ${DAYS[day]}: ${WORDS[level]}`,
   })),
 }));
+
+// The popover that compares the plans opens beside the button that opens it.
+const plans = /** @type {AnchoredPopover} */ (document.getElementById('plans'));
+plans.anchor = document.getElementById('plans-button');
 
 const pause = /** @type {HTMLButtonElement} */ (document.getElementById('pause-backup'));
 const state = /** @type {HTMLElement} */ (document.getElementById('backup-state'));

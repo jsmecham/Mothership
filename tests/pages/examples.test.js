@@ -555,12 +555,14 @@ describe('the Storage example', () => {
     await expect.poll(() => rows.count()).toBe(12);
   });
 
-  it('compares its plans in a popover anchored to its button', async () => {
+  it('compares its plans in a popover anchored to the button that opens it', async () => {
     const { page } = await pages.open(app);
     const button = page.getByRole('button', { name: 'Compare Plans' });
+    await expect.poll(() => button.getAttribute('aria-controls')).toBe('plans');
     await button.click();
     const plans = page.locator('#plans');
     await expect.poll(() => plans.isVisible()).toBe(true);
+    await expect.poll(() => button.getAttribute('aria-expanded')).toBe('true');
     expect(await plans.getByRole('heading', { name: 'Plans' }).isVisible()).toBe(true);
     await page.keyboard.press('Escape');
     await expect.poll(() => plans.isVisible()).toBe(false);
