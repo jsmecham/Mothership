@@ -34,48 +34,75 @@
       <nav class="stack contents" aria-label="On this page">
         <p class="list-header">On this page</p>
         <ul class="list">
-          <li><a href="#text">Text</a></li>
-          <li><a href="#headings">Headings</a></li>
+          <li><a href="#code">Code</a></li>
           <li><a href="#dividers">Dividers</a></li>
+          <li><a href="#headings">Headings</a></li>
           <li><a href="#lists">Lists</a></li>
           <li><a href="#quotes">Quotes and figures</a></li>
-          <li><a href="#code">Code</a></li>
+          <li><a href="#text">Text</a></li>
         </ul>
       </nav>
 
-      <section class="stack" id="text">
-        <h2>Text</h2>
-        <p>Paragraphs and the words inside them need no classes. Meaning comes from the element.</p>
+      <section class="stack" id="code">
+        <h2>Code</h2>
+        <p>
+          Code, keys and sample output use the monospaced font. A block scrolls sideways and never
+          widens the page.
+        </p>
         <div class="sample stack">
           <p>
-            A paragraph is body text at a comfortable measure. Inside it, a
-            <a href="#text">link</a> takes the accent, <strong>strong text</strong> is semibold,
-            <em>emphasis</em> is italic, and <mark>marked text</mark> is highlighted.
+            Set <code>--accent</code> on any element, press <kbd>Return</kbd> to confirm, and expect
+            <samp>Done</samp>.
           </p>
-          <p>
-            <small>Small print steps down a size.</small> An abbreviation such as
-            <abbr title="Human Interface Guidelines">HIG</abbr> is underlined, and E = mc<sup
-              >2</sup
-            >
-            and H<sub>2</sub>O keep the line height even.
-          </p>
+          <copy-button>
+            <button aria-label="Copy"></button>
+            <span role="status" hidden>Copied</span>
+          </copy-button>
+          <pre tabindex="0"><code>:root {
+  --accent: #0a7d4f;
+}</code></pre>
         </div>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre
-          tabindex="0"
-        ><code>&lt;p&gt;A &lt;a href="/next"&gt;link&lt;/a&gt;, &lt;strong&gt;strong text&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt; and &lt;mark&gt;marked text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
+        <pre tabindex="0"><code>Press &lt;kbd&gt;Return&lt;/kbd&gt; to confirm.
+&lt;pre tabindex="0"&gt;&lt;code&gt;:root { --accent: #0a7d4f; }&lt;/code&gt;&lt;/pre&gt;</code></pre>
         <ul>
           <li>
-            Reach for an element for what it means, not how it looks: <code>strong</code> for
-            importance, <code>em</code> for stress.
+            Mark a key with <code>kbd</code>, code with <code>code</code> and output with
+            <code>samp</code>; each is set apart in its own way.
           </li>
           <li>
-            A link takes the accent. Among words it is underlined, so it is told from them by more
-            than its color; one that stands alone, as a row or a tab does, is underlined under a
-            pointer and under increased contrast.
+            A code block scrolls where a line is longer than the page is wide. Give it
+            <code>tabindex="0"</code>, so a person at a keyboard can reach it and scroll it.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/typography"
+            >typography</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="dividers">
+        <h2>Dividers</h2>
+        <p>A horizontal rule is a hairline in the separator color.</p>
+        <div class="sample stack">
+          <p>Above the divider.</p>
+          <hr />
+          <p>Below the divider.</p>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;hr /&gt;</code></pre>
+        <ul>
+          <li>
+            Space separates groups first. A divider is for a break that space alone does not make
+            clear.
           </li>
         </ul>
       </section>
@@ -106,27 +133,6 @@
           <li>
             A text-style class, such as <code>title-2</code> or <code>footnote</code>, gives any
             element the look of a level without its meaning.
-          </li>
-        </ul>
-      </section>
-
-      <section class="stack" id="dividers">
-        <h2>Dividers</h2>
-        <p>A horizontal rule is a hairline in the separator color.</p>
-        <div class="sample stack">
-          <p>Above the divider.</p>
-          <hr />
-          <p>Below the divider.</p>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre tabindex="0"><code>&lt;hr /&gt;</code></pre>
-        <ul>
-          <li>
-            Space separates groups first. A divider is for a break that space alone does not make
-            clear.
           </li>
         </ul>
       </section>
@@ -214,47 +220,41 @@
         </ul>
       </section>
 
-      <section class="stack" id="code">
-        <h2>Code</h2>
-        <p>
-          Code, keys and sample output use the monospaced font. A block scrolls sideways and never
-          widens the page.
-        </p>
+      <section class="stack" id="text">
+        <h2>Text</h2>
+        <p>Paragraphs and the words inside them need no classes. Meaning comes from the element.</p>
         <div class="sample stack">
           <p>
-            Set <code>--accent</code> on any element, press <kbd>Return</kbd> to confirm, and expect
-            <samp>Done</samp>.
+            A paragraph is body text at a comfortable measure. Inside it, a
+            <a href="#text">link</a> takes the accent, <strong>strong text</strong> is semibold,
+            <em>emphasis</em> is italic, and <mark>marked text</mark> is highlighted.
           </p>
-          <copy-button>
-            <button aria-label="Copy"></button>
-            <span role="status" hidden>Copied</span>
-          </copy-button>
-          <pre tabindex="0"><code>:root {
-  --accent: #0a7d4f;
-}</code></pre>
+          <p>
+            <small>Small print steps down a size.</small> An abbreviation such as
+            <abbr title="Human Interface Guidelines">HIG</abbr> is underlined, and E = mc<sup
+              >2</sup
+            >
+            and H<sub>2</sub>O keep the line height even.
+          </p>
         </div>
         <copy-button>
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre tabindex="0"><code>Press &lt;kbd&gt;Return&lt;/kbd&gt; to confirm.
-&lt;pre tabindex="0"&gt;&lt;code&gt;:root { --accent: #0a7d4f; }&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        <pre
+          tabindex="0"
+        ><code>&lt;p&gt;A &lt;a href="/next"&gt;link&lt;/a&gt;, &lt;strong&gt;strong text&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt; and &lt;mark&gt;marked text&lt;/mark&gt;.&lt;/p&gt;</code></pre>
         <ul>
           <li>
-            Mark a key with <code>kbd</code>, code with <code>code</code> and output with
-            <code>samp</code>; each is set apart in its own way.
+            Reach for an element for what it means, not how it looks: <code>strong</code> for
+            importance, <code>em</code> for stress.
           </li>
           <li>
-            A code block scrolls where a line is longer than the page is wide. Give it
-            <code>tabindex="0"</code>, so a person at a keyboard can reach it and scroll it.
+            A link takes the accent. Among words it is underlined, so it is told from them by more
+            than its color; one that stands alone, as a row or a tab does, is underlined under a
+            pointer and under increased contrast.
           </li>
         </ul>
-        <p class="list-footer">
-          Guided by the Human Interface Guidelines on
-          <a href="https://developer.apple.com/design/human-interface-guidelines/typography"
-            >typography</a
-          >.
-        </p>
       </section>
 
       <nav class="pager" aria-label="Previous and next">

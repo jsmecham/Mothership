@@ -53,6 +53,15 @@ describe.concurrent.each(docs)('%s', (path) => {
     });
   }
 
+  if (path.startsWith('docs/components/') && !path.endsWith('/index.html')) {
+    it('sets its sections in the order of the alphabet, after one on what they all share', async () => {
+      const names = await opened.page.locator('nav[aria-label="On this page"] a').allTextContents();
+      const [first = ''] = names;
+      const components = first.startsWith('Every ') ? names.slice(1) : names;
+      expect(components).toEqual([...components].sort((one, other) => one.localeCompare(other)));
+    });
+  }
+
   it('links only to pages that exist', async () => {
     const { page } = opened;
     const links = await page.evaluate(() =>

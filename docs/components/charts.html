@@ -41,9 +41,9 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#every-chart">Every chart</a></li>
-          <li><a href="#line-charts">Line charts</a></li>
           <li><a href="#category-charts">Category charts</a></li>
           <li><a href="#distribution-charts">Distribution charts</a></li>
+          <li><a href="#line-charts">Line charts</a></li>
           <li><a href="#spark-lines">Spark lines</a></li>
         </ul>
       </nav>
@@ -104,93 +104,6 @@
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.
         </p>
-      </section>
-
-      <section class="stack" id="line-charts">
-        <h2>Line charts</h2>
-        <p>
-          A line chart draws one or more series over a horizontal axis of numbers or of time, each a
-          line, steps, a smooth curve or an area, with the references, ranges, marks and present
-          moment a page wants beside them.
-        </p>
-        <div class="sample stack">
-          <line-chart
-            id="sample-line-chart"
-            scale="time"
-            time-zone="UTC"
-            label="Reminders this week"
-            description="Reminders completed and added each day, against a goal of eight."
-            x-label="Day"
-            end-labels
-          >
-            <details>
-              <summary>Table of reminders</summary>
-              <table></table>
-            </details>
-            <ul class="chart-legend"></ul>
-          </line-chart>
-        </div>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre
-          tabindex="0"
-        ><code>&lt;line-chart scale="time" label="Reminders this week" x-label="Day" end-labels&gt;
-  &lt;details&gt;
-    &lt;summary&gt;Table of reminders&lt;/summary&gt;
-    &lt;table&gt;&lt;/table&gt;
-  &lt;/details&gt;
-  &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
-&lt;/line-chart&gt;</code></pre>
-        <copy-button>
-          <button aria-label="Copy"></button>
-          <span role="status" hidden>Copied</span>
-        </copy-button>
-        <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
-chart.series = [
-  { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
-  { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
-];
-chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
-        <ul>
-          <li>
-            Give it <code>series</code>, each an <code>id</code>, a <code>label</code> and its
-            <code>points</code> of <code>x</code> and <code>y</code> in ascending order of
-            <code>x</code>. A series' <code>shape</code> is <code>line</code>, <code>step</code> or
-            <code>smooth</code>; <code>area</code> fills beneath it; <code>marker</code> chooses its
-            marker's shape; and a series whose <code>listed</code> is false is drawn and named
-            nowhere else. <code>appendPoints(id, …points)</code> adds points to a series already
-            drawn.
-          </li>
-          <li>
-            With <code>scale="time"</code> the horizontal axis is of time, its values epoch
-            milliseconds and its ticks read in <code>time-zone</code>, or the person's own where
-            none is given; <code>formatTickX</code> writes a tick's label. <code>x-label</code>
-            names the axis in the table and the CSV.
-          </li>
-          <li>
-            <code>end-labels</code> names each line at its end. <code>references</code> are
-            horizontal lines at a <code>y</code> or bands <code>from</code> one value
-            <code>to</code> another; <code>ranges</code> shade the plot from one <code>x</code> to
-            another, between a <code>low</code> and a <code>high</code> where they are given;
-            <code>marks</code> are points with a shape and a label, and
-            <code>marks-label</code> gives them a column of the table; <code>axisMarks</code> mark
-            places on the horizontal axis itself.
-          </li>
-          <li>
-            <code>now</code> is the present moment: a line across the plot that
-            <code>now-label</code> names, or with <code>now-shape="tint"</code> a tint over the part
-            still to come.
-          </li>
-          <li>
-            <code>domainX</code> and <code>domainY</code> fix the axes, highest first to run one
-            backwards, so they stand still as points are appended. A value outside a vertical domain
-            is cut off at the plot's edge, or with <code>clamp</code> drawn on it; the table and the
-            crosshair read the value itself. <code>limitY</code> keeps an axis left to the data
-            inside two values, so one far value does not flatten the rest.
-          </li>
-        </ul>
       </section>
 
       <section class="stack" id="category-charts">
@@ -304,6 +217,93 @@ chart.statistics = [{ id: 'median', label: 'Median', x: 3 }];</code></pre>
           <li>
             <code>from-label</code>, <code>to-label</code> and <code>count-label</code> name the
             CSV's columns.
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" id="line-charts">
+        <h2>Line charts</h2>
+        <p>
+          A line chart draws one or more series over a horizontal axis of numbers or of time, each a
+          line, steps, a smooth curve or an area, with the references, ranges, marks and present
+          moment a page wants beside them.
+        </p>
+        <div class="sample stack">
+          <line-chart
+            id="sample-line-chart"
+            scale="time"
+            time-zone="UTC"
+            label="Reminders this week"
+            description="Reminders completed and added each day, against a goal of eight."
+            x-label="Day"
+            end-labels
+          >
+            <details>
+              <summary>Table of reminders</summary>
+              <table></table>
+            </details>
+            <ul class="chart-legend"></ul>
+          </line-chart>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;line-chart scale="time" label="Reminders this week" x-label="Day" end-labels&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Table of reminders&lt;/summary&gt;
+    &lt;table&gt;&lt;/table&gt;
+  &lt;/details&gt;
+  &lt;ul class="chart-legend"&gt;&lt;/ul&gt;
+&lt;/line-chart&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>chart.formatY = (value) =&gt; value.toFixed(0);
+chart.series = [
+  { id: 'completed', label: 'Completed', area: true, points: [{ x: monday, y: 4 }, …] },
+  { id: 'added', label: 'Added', shape: 'step', points: [{ x: monday, y: 6 }, …] },
+];
+chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
+        <ul>
+          <li>
+            Give it <code>series</code>, each an <code>id</code>, a <code>label</code> and its
+            <code>points</code> of <code>x</code> and <code>y</code> in ascending order of
+            <code>x</code>. A series' <code>shape</code> is <code>line</code>, <code>step</code> or
+            <code>smooth</code>; <code>area</code> fills beneath it; <code>marker</code> chooses its
+            marker's shape; and a series whose <code>listed</code> is false is drawn and named
+            nowhere else. <code>appendPoints(id, …points)</code> adds points to a series already
+            drawn.
+          </li>
+          <li>
+            With <code>scale="time"</code> the horizontal axis is of time, its values epoch
+            milliseconds and its ticks read in <code>time-zone</code>, or the person's own where
+            none is given; <code>formatTickX</code> writes a tick's label. <code>x-label</code>
+            names the axis in the table and the CSV.
+          </li>
+          <li>
+            <code>end-labels</code> names each line at its end. <code>references</code> are
+            horizontal lines at a <code>y</code> or bands <code>from</code> one value
+            <code>to</code> another; <code>ranges</code> shade the plot from one <code>x</code> to
+            another, between a <code>low</code> and a <code>high</code> where they are given;
+            <code>marks</code> are points with a shape and a label, and
+            <code>marks-label</code> gives them a column of the table; <code>axisMarks</code> mark
+            places on the horizontal axis itself.
+          </li>
+          <li>
+            <code>now</code> is the present moment: a line across the plot that
+            <code>now-label</code> names, or with <code>now-shape="tint"</code> a tint over the part
+            still to come.
+          </li>
+          <li>
+            <code>domainX</code> and <code>domainY</code> fix the axes, highest first to run one
+            backwards, so they stand still as points are appended. A value outside a vertical domain
+            is cut off at the plot's edge, or with <code>clamp</code> drawn on it; the table and the
+            crosshair read the value itself. <code>limitY</code> keeps an axis left to the data
+            inside two values, so one far value does not flatten the rest.
           </li>
         </ul>
       </section>

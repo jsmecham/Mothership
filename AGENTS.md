@@ -254,7 +254,8 @@ is not a dependency.
   introduces it.
 - **A docs page is shaped as its neighbors are.** A page with three or more
   sections lists them under "On this page", in the order they appear. A component
-  page sets its sections in the order of the alphabet. A page's description says
+  page sets its sections in the order of the alphabet, after a section on what
+  they all share, where it has one. A page's description says
   what its opening paragraph says, and names every subject the page covers. A
   component's section ends by naming the Human Interface Guidelines page that
   guided it, where there is one. Every example page's title ends with the site's
