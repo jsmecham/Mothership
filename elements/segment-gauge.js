@@ -1,8 +1,9 @@
 /**
  * @typedef {object} GaugeSegment One arc of the ring in segments.
  * @property {string} state A word the arc is colored by, carried as its
- *   `data-state`: `positive`, `caution` and `off` have colors of their own, and a
- *   page colors any other.
+ *   `data-state`: its color is the property `--segment-gauge-<state>`.
+ *   `positive`, `caution` and `off` have colors of their own, and a page gives
+ *   any other its color.
  * @property {number} fraction How far the arc's fill runs, from 0 to 1.
  */
 
@@ -228,6 +229,11 @@ export class SegmentGauge extends HTMLElement {
       const from = count === 1 ? 0 : index * each + GAP / 2;
       const to = count === 1 ? 359.9 : (index + 1) * each - GAP / 2;
       const group = drawn('g', 'segment', { 'data-state': segment.state });
+      // The arc is pointed at the color a page gives its state.
+      group.style.setProperty(
+        '--segment-gauge-segment',
+        `var(--segment-gauge-${CSS.escape(segment.state)})`,
+      );
       group.append(drawn('path', 'track', { d: arcPath(from, to) }));
       const fraction = Math.min(1, Math.max(0, segment.fraction));
       if (fraction > 0) {

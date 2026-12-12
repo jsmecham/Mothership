@@ -174,6 +174,21 @@ describe('a segment gauge', () => {
     expect(
       await painted(page, '#segments [data-state="caution"] .segment-gauge-fill', 'stroke'),
     ).toBe('rgb(1, 2, 3)');
+    // A state of the page's own has no color until the page gives it one.
+    await page.evaluate(() => {
+      const gauge = /** @type {any} */ (document.getElementById('one'));
+      gauge.segments = [{ state: 'waiting', fraction: 0.5 }];
+    });
+    const waiting = '#one [data-state="waiting"] .segment-gauge-fill';
+    expect(await painted(page, waiting, 'stroke')).toBe('none');
+    await page.evaluate(() => {
+      document.body.style.setProperty('--segment-gauge-waiting', 'var(--blue)');
+      document.body.style.setProperty('--segment-gauge-off', 'rgb(4, 5, 6)');
+    });
+    expect(await painted(page, waiting, 'stroke')).toBe(await token(page, '--blue'));
+    expect(await painted(page, '#segments [data-state="off"] .segment-gauge-track', 'stroke')).toBe(
+      'rgb(4, 5, 6)',
+    );
   });
 
   it('says its words at its center and beneath it, and is a picture assistive technology skips', async () => {
