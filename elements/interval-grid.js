@@ -1,15 +1,18 @@
 /**
  * @typedef {'none' | 'normal' | 'routine' | 'caution' | 'warning' | 'critical'} IntervalLevel
- * A cell's level: `normal` and `routine` are quiet, `caution`, `warning` and
- * `critical` call for a look, and `none` is an interval not recorded or not yet
- * known.
+ * The levels of the default legend: `normal` and `routine` are quiet, `caution`,
+ * `warning` and `critical` call for a look, and `none` is an interval not
+ * recorded or not yet known. A page with a legend of its own names its levels
+ * in their place, as the `Level` each of these types takes.
  */
 
 /**
+ * @template {string} [Level=IntervalLevel]
  * @typedef {object} IntervalCell One cell: an interval and how it went.
  * @property {number} from Where the interval starts.
  * @property {number} to Where it ends, not included.
- * @property {IntervalLevel} level
+ * @property {Level} level The level it is drawn by, carried as the cell's
+ *   `data-level`: its color is the property `--interval-grid-level-<level>`.
  * @property {string} label Its accessible name: the interval and what it says,
  *   in the page's words.
  */
@@ -22,8 +25,16 @@
  */
 
 /**
- * @typedef {IntervalAxis & { cells: ReadonlyArray<IntervalCell> }} IntervalRow
+ * @template {string} [Level=IntervalLevel]
+ * @typedef {IntervalAxis & { cells: ReadonlyArray<IntervalCell<Level>> }} IntervalRow
  * One row: its label and its cells, one per column.
+ */
+
+/**
+ * @template {string} [Level=IntervalLevel]
+ * @typedef {object} IntervalLegendEntry One level of a legend, in the page's words.
+ * @property {Level} level
+ * @property {string} label What the level means, as the legend drawn says it.
  */
 
 /**
@@ -32,7 +43,21 @@
  * @property {number} column
  */
 
-/** @typedef {IntervalPlace & { cell: IntervalCell }} IntervalChoice What `choose` carries. */
+/**
+ * @template {string} [Level=IntervalLevel]
+ * @typedef {IntervalPlace & { cell: IntervalCell<Level> }} IntervalChoice What `choose` carries.
+ */
+
+/**
+ * The levels of the default legend that have a color, in the order of their
+ * places in it.
+ *
+ * @type {ReadonlyArray<string>}
+ */
+const LEVELS = ['normal', 'routine', 'caution', 'warning', 'critical'];
+
+/** Every level of the default legend: a cell of one carries it as its class as well. */
+const NAMED = new Set(['none', ...LEVELS]);
 
 /**
  * The keys that move the focus, by the rows and columns each steps in a grid
@@ -75,6 +100,27 @@ function attributeOf(element, name, value) {
 }
 
 /**
+ * Draw an element, a cell or a legend's swatch, by a level: the level is its
+ * `data-level`, its place in the legend, from one, is its `data-ordinal`, and it
+ * is pointed at the two properties a page gives the level, its color and the
+ * system color that stands for it under forced colors.
+ *
+ * @param {HTMLElement} element
+ * @param {string} level
+ * @param {number} place The level's place in the legend, or -1 where it has none.
+ */
+function levelOf(element, level, place) {
+  attributeOf(element, 'data-ordinal', place < 0 ? null : String(place + 1));
+  if (element.dataset.level === level) {
+    return;
+  }
+  element.dataset.level = level;
+  const name = CSS.escape(level);
+  element.style.setProperty('--interval-grid-cell-level', `var(--interval-grid-level-${name})`);
+  element.style.setProperty('--interval-grid-cell-forced', `var(--interval-grid-forced-${name})`);
+}
+
+/**
  * Fill a header cell with an axis label: the tick drawn, the label read. A row's
  * label drawn whole is the header's own text; a column's tick is always drawn
  * apart, so it takes no width from its column.
@@ -110,6 +156,20 @@ function axisOf(header, axis, plain) {
  * cell, which is shown as chosen and raises `choose`. It scrolls sideways within
  * itself with its row labels held in view, and opens at its end, where the
  * newest interval is. It holds no words of its own: its `label` names it.
+ *
+ * A level is a name, and its color is the page's to give: a cell of the level
+ * `win` is filled with the property `--interval-grid-level-win`, and a level
+ * given no color is an outline. The default legend gives `normal`, `routine`,
+ * `caution`, `warning` and `critical` their colors and leaves `none` an outline.
+ * A page with levels of its own names them, in order, as its `legend`, each with
+ * the words for it, and the page's `<ul class="interval-grid-legend">` (or
+ * `<ol>`) inside the element, where there is one, is filled with a swatch and
+ * those words for each. Under forced colors a level is told from the others by
+ * its place in the legend, which gives it one of six looks in the person's own
+ * colors, or by the system color the page gives it as
+ * `--interval-grid-forced-<level>`.
+ *
+ * @template {string} [Level=IntervalLevel]
  */
 export class IntervalGrid extends HTMLElement {
   static observedAttributes = ['label'];
@@ -125,10 +185,12 @@ export class IntervalGrid extends HTMLElement {
     }
   }
 
-  /** @type {ReadonlyArray<IntervalRow>} */
+  /** @type {ReadonlyArray<IntervalRow<Level>>} */
   #rows = [];
   /** @type {ReadonlyArray<IntervalAxis>} */
   #columns = [];
+  /** @type {ReadonlyArray<IntervalLegendEntry<Level>> | null} */
+  #legend = null;
   /** @type {IntervalPlace | null} */
   #chosen = null;
   /**
@@ -157,8 +219,9 @@ export class IntervalGrid extends HTMLElement {
   }
 
   connectedCallback() {
+    // The table comes first, so a legend the page placed inside follows it.
     if (this.#table.parentNode !== this) {
-      this.append(this.#table);
+      this.prepend(this.#table);
     }
     this.#table.addEventListener('keydown', this);
     this.#table.addEventListener('click', this);
@@ -187,6 +250,19 @@ export class IntervalGrid extends HTMLElement {
 
   set rows(rows) {
     this.#rows = rows;
+    this.#render();
+  }
+
+  /**
+   * The page's legend: its levels in order, each with its words, or null for
+   * the default legend, which has no words and so is not drawn.
+   */
+  get legend() {
+    return this.#legend;
+  }
+
+  set legend(legend) {
+    this.#legend = legend;
     this.#render();
   }
 
@@ -237,9 +313,46 @@ export class IntervalGrid extends HTMLElement {
     return { row, column: Math.min(Math.max(place.column, 0), lastColumn) };
   }
 
+  /** The levels the legend names, in the order of their places in it. */
+  get #levels() {
+    return this.#legend?.map((entry) => entry.level) ?? LEVELS;
+  }
+
+  /**
+   * Fill the page's list inside the grid, where there is one, with an item for
+   * each level its legend names: a swatch drawn as a cell of the level is,
+   * hidden from a person who hears the words after it, and those words.
+   */
+  #key() {
+    const list = this.querySelector('ul.interval-grid-legend, ol.interval-grid-legend');
+    if (!list) {
+      return;
+    }
+    const entries = this.#legend ?? [];
+    while (list.children.length > entries.length) {
+      list.lastElementChild?.remove();
+    }
+    while (list.children.length < entries.length) {
+      const swatch = document.createElement('span');
+      swatch.className = 'interval-grid-swatch';
+      swatch.setAttribute('aria-hidden', 'true');
+      const item = document.createElement('li');
+      item.append(swatch, document.createElement('span'));
+      list.append(item);
+    }
+    entries.forEach((entry, place) => {
+      const [swatch, words] = list.children[place].children;
+      if (swatch instanceof HTMLElement && words) {
+        levelOf(swatch, entry.level, place);
+        textOf(words, entry.label);
+      }
+    });
+  }
+
   /** The rows and columns, their cells reused where the grid keeps its shape. */
   #render() {
     const width = this.#width;
+    const levels = this.#levels;
     const fromEnd = this.#endDistance();
     // The column labels, after a corner above the row labels.
     if (this.#columns.length === 0) {
@@ -289,7 +402,8 @@ export class IntervalGrid extends HTMLElement {
       }
       source.cells.forEach((cell, c) => {
         const element = row.cells[c + 1];
-        attributeOf(element, 'class', cell.level);
+        levelOf(element, cell.level, levels.indexOf(cell.level));
+        attributeOf(element, 'class', NAMED.has(cell.level) ? cell.level : null);
         attributeOf(element, 'aria-label', cell.label);
         const chosen = this.#chosen?.row === r && this.#chosen.column === c;
         attributeOf(element, 'aria-selected', String(chosen));
@@ -297,6 +411,7 @@ export class IntervalGrid extends HTMLElement {
         attributeOf(element, 'tabindex', focusable ? '0' : '-1');
       });
     });
+    this.#key();
     // A grid at its end stays there as it grows, so the newest interval stays in view.
     if (fromEnd !== null && fromEnd <= 1) {
       this.#toEnd();
@@ -382,7 +497,7 @@ export class IntervalGrid extends HTMLElement {
     }
     this.#chosen = place;
     this.#render();
-    /** @type {IntervalChoice} */
+    /** @type {IntervalChoice<Level>} */
     const detail = { ...place, cell };
     this.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail }));
   }

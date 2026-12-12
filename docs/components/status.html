@@ -158,8 +158,10 @@
         <h2>Interval grids</h2>
         <p>
           An interval grid shows how a run of intervals went, a row for each thing and a cell for
-          each interval, the newest at the end. A cell that went as it should is a quiet gray, one
-          that calls for a look yellow, orange or red by how much, and one not known an outline. It
+          each interval, the newest at the end. A cell is filled with the color of its level. In the
+          default legend a cell that went as it should is a quiet gray, one that calls for a look
+          yellow, orange or red by how much, and one not known an outline; a page with levels of its
+          own gives each its color, and the grid draws the legend that says what each means. It
           scrolls sideways within itself with its row labels held in view, opens at its end, and is
           one stop for the keyboard, whose arrow keys move from cell to cell.
         </p>
@@ -192,13 +194,87 @@ grid.rows = [
 grid.addEventListener('choose', (event) =&gt; {
   const { row, column, cell } = event.detail;
 });</code></pre>
+        <p>
+          A page's own levels are names it chooses. Each takes its color from a property named for
+          it, and the legend names them in order, with the words for each.
+        </p>
+        <interval-grid
+          id="sample-interval-grid-legend"
+          label="Reminders over two weeks, a day a cell"
+        >
+          <ul class="interval-grid-legend"></ul>
+        </interval-grid>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>&lt;interval-grid id="weeks" label="Reminders over two weeks, a day a cell"&gt;
+  &lt;ul class="interval-grid-legend"&gt;&lt;/ul&gt;
+&lt;/interval-grid&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>#weeks {
+  --interval-grid-level-done: var(--green);
+  --interval-grid-level-late: var(--orange);
+  --interval-grid-level-missed: var(--red);
+}</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const grid = document.querySelector('#weeks');
+grid.legend = [
+  { level: 'done', label: 'Done' },
+  { level: 'late', label: 'Late' },
+  { level: 'missed', label: 'Missed' },
+];
+grid.rows = [
+  {
+    label: 'Groceries',
+    tick: 'Groceries',
+    cells: [
+      { from: 0, to: 1, level: 'done', label: 'Groceries, Monday: done' },
+      { from: 1, to: 2, level: 'missed', label: 'Groceries, Tuesday: missed' },
+    ],
+  },
+];</code></pre>
         <ul>
           <li>
             Give it <code>rows</code>, each a <code>label</code> and its <code>cells</code>, and
             name it with <code>label</code>. Each cell is an interval, its <code>level</code> and
-            the <code>label</code> that names it to assistive technology: <code>normal</code> and
-            <code>routine</code> are quiet, <code>caution</code>, <code>warning</code> and
-            <code>critical</code> call for a look, and <code>none</code> is not known.
+            the <code>label</code> that names it to assistive technology.
+          </li>
+          <li>
+            The default legend has six levels: <code>normal</code> and <code>routine</code> are
+            quiet, <code>caution</code>, <code>warning</code> and <code>critical</code> call for a
+            look, and <code>none</code> is not known.
+          </li>
+          <li>
+            A level is drawn in the color of the property
+            <code>--interval-grid-level-<var>level</var></code
+            >, set on the grid or around it, so a page gives a level of its own a color, or one of
+            the default legend another. Take the color from a token, such as <code>--green</code>,
+            and it follows the appearance and increased contrast. A level given no color is an
+            outline, as <code>none</code> is.
+          </li>
+          <li>
+            Name a page's own levels, in order, as <code>legend</code>, each with its
+            <code>level</code> and the <code>label</code> that says what it means. A
+            <code>ul</code> or an <code>ol</code> with the class
+            <code>interval-grid-legend</code> inside the grid is filled with a swatch and those
+            words for each, and stays in view while the cells scroll. A color means only what the
+            legend says it does, so show the legend wherever the levels are the page's own.
+          </li>
+          <li>
+            The color is never all a cell says: its <code>label</code> carries the level in words.
+            Under forced colors no level keeps its color. Each of the legend's first six takes a
+            look of its own from its place in the legend, in a person's own colors, and
+            <code>--interval-grid-forced-<var>level</var></code> gives a level the system color to
+            fill it with there, such as <code>Highlight</code>.
           </li>
           <li>
             An axis can be labelled sparsely and still be read whole: a row's or a column's
