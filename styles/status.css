@@ -500,7 +500,9 @@
 
   /* Badge. A count of what waits to be seen: a red capsule, a circle around a
      single digit, with numbers of one width. At the end of a list row it sits
-     at the trailing edge. */
+     at the trailing edge. Its color and that of its numbers are read through
+     properties of its own, `--badge-tone` and `--badge-ink`, so a page or a
+     part of it can give its own. */
 
   :where(.badge) {
     display: inline-flex;
@@ -513,8 +515,8 @@
     padding-inline: 0.28rem;
     border-radius: var(--radius-full);
     /* A red that white text meets the contrast gate on, in either appearance. */
-    background: rgb(233 21 45);
-    color: #fff;
+    background-color: var(--badge-tone, rgb(233 21 45));
+    color: var(--badge-ink, #fff);
     font-size: var(--text-footnote-size);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
