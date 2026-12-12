@@ -1301,6 +1301,27 @@ describe('a line chart', () => {
     expect(new Set(dashes).size).toBe(3);
   });
 
+  it('draws a series in the color a page gives its place, and in the text’s color under forced colors', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    const line = chart.locator('.chart-line').first();
+    await chart.evaluate((element) => {
+      /** @type {HTMLElement} */ (element).style.setProperty('--chart-series-1', 'rgb(1, 2, 3)');
+    });
+    expect(await css(line, 'stroke')).toBe('rgb(1, 2, 3)');
+    await page.emulateMedia({ forcedColors: 'active' });
+    const text = await page.evaluate(() => {
+      const probe = document.createElement('i');
+      probe.style.forcedColorAdjust = 'none';
+      probe.style.color = 'CanvasText';
+      document.body.append(probe);
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    });
+    await expect.poll(() => css(line, 'stroke')).toBe(text);
+  });
+
   it('draws heavier lines under increased contrast', async () => {
     const { page } = await draw();
     const line = page.locator('#chart .chart-series [data-series="index"] .chart-line');
