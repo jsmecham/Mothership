@@ -186,7 +186,7 @@
           width, with an arrow pointing at that control, as a popover on iPad does. It opens on the
           side of the control its <code>side</code> attribute names, centered on the control and
           kept a margin inside the window, and its body scrolls where the room on that side is too
-          short for it.
+          short for it. As the page scrolls it moves with its control, on the side it opened on.
         </p>
         <div class="row">
           <button id="sample-anchored-popover-opener" popovertarget="sample-anchored-popover">
@@ -239,6 +239,13 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
             heading in that body.
           </li>
           <li>
+            Open, it is in the state <code>below</code> or <code>above</code>, by the side of its
+            control it stands on, which is the other side from the one <code>side</code> names where
+            that side has not the room for a line of its content. It keeps the side while the page
+            scrolls, and is laid out afresh only when the window or its content changes size, or a
+            scroll has pushed it out of the window.
+          </li>
+          <li>
             Use a <a href="#popovers">popover</a> where a narrow window may show it as a sheet, and
             an anchored popover where what it shows belongs beside its control at any width.
           </li>
@@ -246,7 +253,8 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
             Its width, its margin from the window, its distance from the control and the room around
             its content are the properties <code>--anchored-popover-max-width</code>,
             <code>--anchored-popover-gutter</code>, <code>--anchored-popover-gap</code> and
-            <code>--anchored-popover-padding</code>.
+            <code>--anchored-popover-padding</code>, and <code>--anchored-popover-surface</code> is
+            the color of the popover and its arrow alike, ideally a token.
           </li>
         </ul>
         <p class="list-footer">

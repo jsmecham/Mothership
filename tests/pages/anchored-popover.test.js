@@ -97,7 +97,7 @@ async function expectPlaced(page, id, control) {
   expect(panel.bottom).toBeLessThanOrEqual(viewport.height - GUTTER + 0.5);
   const isBelow = panel.top >= opener.bottom;
   expect(isBelow || panel.bottom <= opener.top).toBe(true);
-  // The arrow is placed in the frame after the popover says it has opened.
+  // The arrow is placed as the popover says it has opened.
   const middle = opener.left + opener.width / 2;
   const clear = Math.min(Math.max(middle, panel.left + 20), panel.right - 20);
   await expect
@@ -197,6 +197,154 @@ describe('an anchored popover', () => {
     expect(await style(page, '#summary-body', 'overflow-y')).toBe('auto');
   });
 
+  /**
+   * Make the page long, with the Summary button in the middle of it and its
+   * popover on the side beneath, then scroll the button near the window's top
+   * and open the popover.
+   *
+   * @param {import('playwright').Page} page
+   */
+  async function openMidPage(page) {
+    await page.evaluate(() => {
+      const main = /** @type {HTMLElement} */ (document.querySelector('main'));
+      const control = /** @type {HTMLElement} */ (document.getElementById('below'));
+      document.getElementById('summary')?.removeAttribute('side');
+      main.append(control);
+      for (let more = 0; more < 40; more += 1) {
+        main.append(Object.assign(document.createElement('p'), { textContent: `More ${more}.` }));
+      }
+      control.scrollIntoView({ block: 'start' });
+      window.scrollBy(0, -80);
+    });
+    await page.locator('#below').tap();
+    await expectPlaced(page, 'summary', '#below');
+  }
+
+  /**
+   * Scroll the page and wait until it has been drawn there.
+   *
+   * @param {import('playwright').Page} page
+   * @param {number} by
+   */
+  const scroll = (page, by) =>
+    page.evaluate(
+      (by) =>
+        new Promise((done) => {
+          window.scrollBy(0, by);
+          requestAnimationFrame(() => requestAnimationFrame(() => done(undefined)));
+        }),
+      by,
+    );
+
+  it('listens for no scrolling', async () => {
+    const { page } = await open(phone);
+    const heard = await page.evaluate(async () => {
+      /** @type {string[]} */
+      const heard = [];
+      const listen = Reflect.get(EventTarget.prototype, 'addEventListener');
+      EventTarget.prototype.addEventListener = function hear(type, ...rest) {
+        if (type.startsWith('scroll')) {
+          heard.push(type);
+        }
+        return Reflect.apply(listen, this, [type, ...rest]);
+      };
+      // A popover made, given its control, opened and closed, start to finish.
+      const control = document.createElement('button');
+      control.textContent = 'Fresh';
+      const popover = /** @type {any} */ (document.createElement('anchored-popover'));
+      popover.append(document.createElement('div'));
+      document.body.append(control, popover);
+      popover.anchor = control;
+      popover.showPopover();
+      await new Promise((done) => {
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      });
+      popover.hidePopover();
+      EventTarget.prototype.addEventListener = listen;
+      return heard;
+    });
+    expect(heard).toEqual([]);
+  });
+
+  it('moves with its control as the page scrolls, its side and its arrow kept, and reads no layout', async () => {
+    const { page, problems } = await open(phone);
+    await openMidPage(page);
+    expect(await below(page, 'summary')).toBe(true);
+    const before = await box(page, '#summary');
+    // Every reading of where the popover or its control stands, from here on.
+    await page.evaluate(() => {
+      const read = Reflect.get(Element.prototype, 'getBoundingClientRect');
+      Object.assign(window, { readings: 0 });
+      Element.prototype.getBoundingClientRect = function count() {
+        if (this.id === 'summary' || this.id === 'below') {
+          /** @type {any} */ (window).readings += 1;
+        }
+        return Reflect.apply(read, this, []);
+      };
+    });
+    for (let step = 0; step < 4; step += 1) {
+      await scroll(page, -40);
+    }
+    expect(await page.evaluate(() => /** @type {any} */ (window).readings)).toBe(0);
+    const after = await box(page, '#summary');
+    expect(after.top - before.top).toBeCloseTo(160, 0);
+    expect(after.height).toBe(before.height);
+    await expectPlaced(page, 'summary', '#below');
+    expect(await below(page, 'summary')).toBe(true);
+    expect(problems).toEqual([]);
+  });
+
+  it('is laid out afresh where a scroll pushes it out of the window: shorter, then on the other side', async () => {
+    const { page } = await open(phone);
+    await openMidPage(page);
+    const whole = await box(page, '#summary');
+    // The room beneath the control shrinks: the popover stays there, its body scrolling.
+    await scroll(page, -400);
+    await expect.poll(async () => (await box(page, '#summary')).height).toBeLessThan(whole.height);
+    await expectPlaced(page, 'summary', '#below');
+    expect(await below(page, 'summary')).toBe(true);
+    // No room is left beneath it: the popover takes the side above, and its arrow with it.
+    await scroll(page, -300);
+    await expect.poll(() => below(page, 'summary')).toBe(false);
+    await expectPlaced(page, 'summary', '#below');
+    expect(
+      await page.locator('#summary').evaluate((popover) => popover.matches(':state(above)')),
+    ).toBe(true);
+  });
+
+  it('is laid out afresh when the window changes size', async () => {
+    const { page } = await open(phone);
+    await page.locator('#end').tap();
+    await expectPlaced(page, 'details', '#end');
+    const before = await box(page, '#end');
+    await page.setViewportSize({ width: 600, height: 500 });
+    await expect.poll(async () => (await box(page, '#end')).left).toBeGreaterThan(before.left);
+    await expectPlaced(page, 'details', '#end');
+    expect(await below(page, 'details')).toBe(true);
+  });
+
+  it('stands its arrow at its control again when what it holds changes its size', async () => {
+    const { page } = await open(phone);
+    // A control near the window's edge, so the popover cannot center on it.
+    await page.evaluate(() => {
+      const control = /** @type {HTMLElement} */ (document.getElementById('below'));
+      Object.assign(control.style, { position: 'fixed', top: '300px', left: '8px' });
+      document.getElementById('summary')?.removeAttribute('side');
+    });
+    await page.locator('#below').tap();
+    await expectPlaced(page, 'summary', '#below');
+    const before = await box(page, '#summary');
+    await page.evaluate(() => {
+      const wide = document.createElement('p');
+      wide.textContent = 'A line long enough that the popover grows wider to hold all of it.';
+      document.getElementById('summary-body')?.append(wide);
+    });
+    await expect
+      .poll(async () => (await box(page, '#summary')).width)
+      .toBeGreaterThan(before.width);
+    await expectPlaced(page, 'summary', '#below');
+  });
+
   it('goes by Escape, giving the focus back to its control, and by a tap outside it', async () => {
     const { page } = await open(phone);
     const control = page.locator('#end');
@@ -250,8 +398,29 @@ describe('an anchored popover', () => {
     });
     await page.locator('#end').click();
     expect(await showing(page, 'details')).toBe(true);
+    // Its arrow is on the edge that faces its control, at its own middle.
+    const panel = await box(page, '#details');
+    const point = await arrow(page, 'details');
+    expect(Math.abs(point.bottom - panel.top)).toBeLessThan(1);
+    expect(Math.abs(point.middle - (panel.left + panel.width / 2))).toBeLessThan(1);
     await page.keyboard.press('Escape');
     await expect.poll(() => showing(page, 'details')).toBe(false);
+  });
+
+  it('takes the color of its surface and its arrow from one property', async () => {
+    const { page } = await open(phone);
+    await page.locator('#details').evaluate((popover) => {
+      /** @type {HTMLElement} */ (popover).style.setProperty(
+        '--anchored-popover-surface',
+        'rgb(1, 2, 3)',
+      );
+    });
+    await page.locator('#end').tap();
+    expect(await style(page, '#details', 'background-color')).toBe('rgb(1, 2, 3)');
+    const drawn = await page
+      .locator('#details')
+      .evaluate((popover) => getComputedStyle(popover, '::before').backgroundColor);
+    expect(drawn).toBe('rgb(1, 2, 3)');
   });
 
   it('keeps an edge and its arrow under forced colors', async () => {

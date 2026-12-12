@@ -544,13 +544,17 @@
      the side its `side` names, centered on the control and kept a margin inside
      the window, in the room the window leaves on that side. Its one child is its
      body, which scrolls where that room is too short for it; its arrow is a
-     triangle of the same glass on the edge that faces the control. */
+     triangle of the same glass on the edge that faces the control, both read
+     through one property of the popover's own, so a page that gives it another
+     surface gives the arrow the same. The browser moves it with its control as
+     the page scrolls. */
 
   :where(anchored-popover) {
     --anchored-popover-max-width: 24rem;
     --anchored-popover-gutter: var(--space-4);
     --anchored-popover-gap: 10px;
     --anchored-popover-padding: var(--space-4);
+    --anchored-popover-surface: var(--glass);
 
     box-sizing: border-box;
     inset: auto;
@@ -560,6 +564,9 @@
       var(--anchored-popover-max-width),
       100% - 2 * var(--anchored-popover-gutter)
     );
+    /* Never shorter than a line of what it holds, so where a side has not the
+       room for that, the popover takes the other. */
+    min-block-size: calc(1lh + 2 * var(--anchored-popover-padding));
     max-block-size: calc(100% - var(--anchored-popover-gutter) - var(--anchored-popover-gap));
     margin-block: var(--anchored-popover-gap);
     margin-inline: var(--anchored-popover-gutter);
@@ -567,7 +574,7 @@
     overflow: visible;
     border: 0;
     border-radius: var(--radius-sheet);
-    background-color: var(--glass);
+    background-color: var(--anchored-popover-surface);
     color: var(--label);
     text-align: start;
     box-shadow:
@@ -593,6 +600,21 @@
       position-area: block-start span-all;
     }
 
+    /* Once the element has found which side the popover opened on, it holds it
+       there, so a scroll moves the popover with its control and never across
+       it; the element lets it go to be laid out afresh. */
+    &:state(held) {
+      position-try-fallbacks: none;
+    }
+
+    &:state(held):state(below) {
+      position-area: block-end span-all;
+    }
+
+    &:state(held):state(above) {
+      position-area: block-start span-all;
+    }
+
     &:focus-visible {
       outline: none;
     }
@@ -606,20 +628,29 @@
       border-radius: inherit;
     }
 
-    /* The arrow stands outside the edge that faces the control: beneath the
-       popover until it is placed, and above it once it opens below. */
+    /* The arrow stands outside the edge that faces the control: above the
+       popover where it is beneath its control, as it is unless its `side` or
+       the room in the window puts it above, and beneath it there. Until the
+       element has found the control's middle, the arrow is at the popover's,
+       where the control's is unless the window's edge is near. */
     &::before {
       content: '';
       position: absolute;
-      inset-block-start: 100%;
+      inset-block-end: 100%;
       inset-inline-start: calc(var(--anchored-popover-arrow-at, 50%) - var(--anchored-popover-gap));
       inline-size: calc(2 * var(--anchored-popover-gap));
       block-size: var(--anchored-popover-gap);
-      background-color: var(--glass);
+      background-color: var(--anchored-popover-surface);
       -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
       pointer-events: none;
+    }
+
+    &:where([side='top'])::before,
+    &:state(above)::before {
+      inset-block: 100% auto;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
     }
 
     &:state(below)::before {
