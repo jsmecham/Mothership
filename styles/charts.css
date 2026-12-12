@@ -324,9 +324,13 @@
     }
   }
 
-  /* Forced colors: the system's own, and the dashes and the shapes tell the series apart. */
+  /* Forced colors: the system's own, and the dashes and the shapes tell the
+     series apart. They are set on the picture and the legend as well as on the
+     chart, so a color a page gave the chart does not reach what is drawn. */
   @media (forced-colors: active) {
-    :where(line-chart, category-chart, distribution-chart, spark-line) {
+    :where(line-chart, category-chart, distribution-chart, spark-line),
+    :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart),
+    :where(line-chart, category-chart) :where(.chart-legend) {
       --chart-label: CanvasText;
       --chart-label-secondary: CanvasText;
       --chart-separator: GrayText;
@@ -338,6 +342,7 @@
       --chart-series-4: CanvasText;
       --chart-series-5: CanvasText;
       --chart-series-6: CanvasText;
+      --chart-series: CanvasText;
     }
 
     :where(.chart-hatch-ground) {

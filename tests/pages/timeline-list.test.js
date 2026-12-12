@@ -78,6 +78,21 @@ describe('a timeline list', () => {
       document.body.style.setProperty('--timeline-list-positive', 'rgb(1, 2, 3)');
     });
     expect(await dot('positive')).toBe('rgb(1, 2, 3)');
+    // A tone of the page's own is the neutral gray until the page gives it a color.
+    await page.evaluate(() => {
+      const timeline = /** @type {any} */ (document.getElementById('timeline'));
+      const [ordered, ...rest] = timeline.entries;
+      timeline.entries = [{ ...ordered, tone: 'returned' }, ...rest];
+    });
+    expect(await dot('returned')).toBe(await token(page, '--gray'));
+    await page.evaluate(() => {
+      document.body.style.setProperty('--timeline-list-returned', 'var(--purple)');
+      document.body.style.setProperty('--timeline-list-pending', 'rgb(4, 5, 6)');
+    });
+    expect(await dot('returned')).toBe(await token(page, '--purple'));
+    expect(
+      await style(page, '#timeline li[data-tone="pending"] .timeline-list-dot', 'box-shadow'),
+    ).toContain('rgb(4, 5, 6)');
   });
 
   it('keeps the row of each entry that stays as entries come, go and change', async () => {

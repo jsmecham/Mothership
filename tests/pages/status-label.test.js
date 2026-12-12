@@ -65,6 +65,20 @@ describe('a status label', () => {
     ).toBe(4);
   });
 
+  it('takes a tone of the page’s own as two properties: the color of its tint and of its words', async () => {
+    const { page } = await pages.open('status-label');
+    await page.evaluate(() => {
+      const label = /** @type {HTMLElement} */ (document.getElementById('neutral'));
+      label.style.setProperty('--status-label-tone', 'rgb(0, 0, 200)');
+      label.style.setProperty('--status-label-ink', 'rgb(1, 2, 3)');
+    });
+    expect(await style(page, '#neutral', 'color')).toBe('rgb(1, 2, 3)');
+    // The capsule is the tone, thinned to a tint.
+    expect(await style(page, '#neutral', 'background-color')).toMatch(
+      /^color\(srgb 0 0 0\.78\d* \/ 0\.12\)$/,
+    );
+  });
+
   it.each(
     /** @type {const} */ (['light', 'dark']).flatMap((scheme) =>
       /** @type {const} */ (['no-preference', 'more']).map(
