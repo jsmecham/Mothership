@@ -544,14 +544,17 @@
      the side its `side` names, centered on the control and kept a margin inside
      the window, in the room the window leaves on that side. Its one child is its
      body, which scrolls where that room is too short for it; its arrow is a
-     triangle of the same glass on the edge that faces the control. The browser
-     moves it with its control as the page scrolls. */
+     triangle of the same glass on the edge that faces the control, both read
+     through one property of the popover's own, so a page that gives it another
+     surface gives the arrow the same. The browser moves it with its control as
+     the page scrolls. */
 
   :where(anchored-popover) {
     --anchored-popover-max-width: 24rem;
     --anchored-popover-gutter: var(--space-4);
     --anchored-popover-gap: 10px;
     --anchored-popover-padding: var(--space-4);
+    --anchored-popover-surface: var(--glass);
 
     box-sizing: border-box;
     inset: auto;
@@ -571,7 +574,7 @@
     overflow: visible;
     border: 0;
     border-radius: var(--radius-sheet);
-    background-color: var(--glass);
+    background-color: var(--anchored-popover-surface);
     color: var(--label);
     text-align: start;
     box-shadow:
@@ -637,7 +640,7 @@
       inset-inline-start: calc(var(--anchored-popover-arrow-at, 50%) - var(--anchored-popover-gap));
       inline-size: calc(2 * var(--anchored-popover-gap));
       block-size: var(--anchored-popover-gap);
-      background-color: var(--glass);
+      background-color: var(--anchored-popover-surface);
       -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
       clip-path: polygon(50% 0, 100% 100%, 0 100%);
