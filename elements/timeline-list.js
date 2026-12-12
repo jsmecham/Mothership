@@ -1,19 +1,30 @@
 /**
+ * @typedef {'neutral' | 'positive' | 'caution' | 'destructive' | 'pending'} TimelineTone
+ * The tones with a color of their own; `pending` is an entry still to come. A
+ * page with tones of its own names them in their place, as the `Tone` each of
+ * these types takes.
+ */
+
+/**
+ * @template {string} [Tone=TimelineTone]
  * @typedef {object} TimelineEntry One entry of a timeline.
  * @property {string} key Unique within the timeline; an entry keeps its row
  *   while its key stays.
  * @property {string} time When it happened, in the page's words.
  * @property {string} text What happened.
- * @property {'neutral' | 'positive' | 'caution' | 'destructive' | 'pending'} tone
- *   The color of its dot; `pending` is an entry still to come.
+ * @property {Tone} tone What its dot is colored by, carried as the row's
+ *   `data-tone`: the dot's color is the property `--timeline-list-<tone>`.
  */
 
 /**
  * A list of what happened, in order. `<timeline-list>` draws its `entries` as an
  * ordered list of grouped rows, each its time, a dot in its entry's tone and its
  * words, the tone carried as the row's `data-tone`; an entry still to come is
- * quiet. A row is kept by its entry's key, so an entry that stays keeps its row
- * as others come and go. Its `label` names the list.
+ * quiet. A dot's color is the property `--timeline-list-<tone>`, which a page
+ * gives a tone of its own. A row is kept by its entry's key, so an entry that
+ * stays keeps its row as others come and go. Its `label` names the list.
+ *
+ * @template {string} [Tone=TimelineTone]
  */
 export class TimelineList extends HTMLElement {
   static observedAttributes = ['label'];
@@ -29,7 +40,7 @@ export class TimelineList extends HTMLElement {
     }
   }
 
-  /** @type {ReadonlyArray<TimelineEntry>} */
+  /** @type {ReadonlyArray<TimelineEntry<Tone>>} */
   #entries = [];
   /** @type {HTMLOListElement | null} */
   #list = null;
@@ -89,6 +100,11 @@ export class TimelineList extends HTMLElement {
       kept.delete(entry.key);
       if (row.dataset.tone !== entry.tone) {
         row.dataset.tone = entry.tone;
+        // The row is pointed at the color a page gives its tone.
+        row.style.setProperty(
+          '--timeline-list-tone',
+          `var(--timeline-list-${CSS.escape(entry.tone)})`,
+        );
       }
       const [time, , text] = row.children;
       if (time.textContent !== entry.time) {
