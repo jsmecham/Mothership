@@ -191,6 +191,14 @@
   border-radius: 50%;
 }
 
+/* The interval grid whose levels are the page's own takes each one's color
+   from a token. */
+#sample-interval-grid-legend {
+  --interval-grid-level-done: var(--green);
+  --interval-grid-level-late: var(--orange);
+  --interval-grid-level-missed: var(--red);
+}
+
 /* The points the overview makes. Each opens with a scene: the library itself
    at work on a ground of color, there to be looked at and not used. */
 .points {

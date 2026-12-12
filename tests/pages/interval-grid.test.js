@@ -55,9 +55,10 @@ describe('an interval grid', () => {
     ]);
     expect(await grid.locator('tbody tr').first().locator('td').count()).toBe(48);
     const caution = grid.getByRole('gridcell', { name: 'Hour 18, coinbase: caution' });
+    expect(await caution.getAttribute('data-level')).toBe('caution');
     expect(await caution.getAttribute('class')).toBe('caution');
     for (const level of ['none', 'normal', 'routine', 'caution', 'warning', 'critical']) {
-      expect(await grid.locator(`tbody td.${level}`).count()).toBeGreaterThan(0);
+      expect(await grid.locator(`tbody td[data-level="${level}"]`).count()).toBeGreaterThan(0);
     }
     expect(problems).toEqual([]);
   });
@@ -266,6 +267,158 @@ describe('an interval grid', () => {
       }),
     );
     expect(new Set(looks).size).toBe(6);
+  });
+
+  /**
+   * The colors a list of tokens and system colors resolve to, in their order.
+   *
+   * @param {import('playwright').Page} page
+   * @param {string[]} colors
+   */
+  const resolved = (page, colors) =>
+    page.evaluate((colors) => {
+      const probe = document.createElement('i');
+      probe.style.forcedColorAdjust = 'none';
+      document.body.append(probe);
+      const found = colors.map((color) => {
+        probe.style.backgroundColor = color;
+        return getComputedStyle(probe).backgroundColor;
+      });
+      probe.remove();
+      return found;
+    }, colors);
+
+  /**
+   * The fill and the edge of the first cell of each of the trades' levels, and
+   * of each swatch of their legend.
+   *
+   * @param {import('playwright').Page} page
+   */
+  const trades = (page) =>
+    page.evaluate(() => {
+      /** @param {Element | null} element */
+      const look = (element) => {
+        const drawn = getComputedStyle(/** @type {Element} */ (element));
+        return { fill: drawn.backgroundColor, edge: drawn.boxShadow };
+      };
+      return {
+        cells: Object.fromEntries(
+          ['win', 'loss', 'refusal', 'none'].map((level) => [
+            level,
+            look(document.querySelector(`#trades td[data-level="${level}"]`)),
+          ]),
+        ),
+        swatches: [...document.querySelectorAll('#trades .interval-grid-swatch')].map(look),
+      };
+    });
+
+  it('draws a page’s own levels in the colors the page gives them, and one given none as an outline', async () => {
+    const { page, problems } = await open();
+    const [green, red, orange, outline] = await resolved(page, [
+      'var(--green)',
+      'var(--red)',
+      'var(--orange)',
+      'var(--separator-opaque)',
+    ]);
+    const { cells } = await trades(page);
+    expect(cells.win.fill).toBe(green);
+    expect(cells.loss.fill).toBe(red);
+    expect(cells.refusal.fill).toBe(orange);
+    expect(cells.none.fill).toBe('rgba(0, 0, 0, 0)');
+    expect(cells.none.edge).toContain(outline);
+    const grid = page.getByRole('grid', {
+      name: 'Each market’s trades over a day, an hour a cell',
+    });
+    const win = grid.getByRole('gridcell', { name: 'BTC, 0:00: win' });
+    expect(await win.getAttribute('data-level')).toBe('win');
+    // Only a level of the default legend is a class as well.
+    expect(await win.getAttribute('class')).toBeNull();
+    expect(problems).toEqual([]);
+  });
+
+  it('fills the page’s list with its legend, a swatch drawn as the level’s cells are beside its words', async () => {
+    const { page } = await open();
+    const items = page.locator('#trades .interval-grid-legend > li');
+    expect(await items.allTextContents()).toEqual(['Win', 'Loss', 'Refused']);
+    expect(await items.first().locator('.interval-grid-swatch').getAttribute('aria-hidden')).toBe(
+      'true',
+    );
+    const { cells, swatches } = await trades(page);
+    expect(swatches.map((swatch) => swatch.fill)).toEqual([
+      cells.win.fill,
+      cells.loss.fill,
+      cells.refusal.fill,
+    ]);
+    // The list follows the cells, and stays in view as they scroll.
+    const table = await box(page, '#trades > table');
+    const before = await box(page, '#trades .interval-grid-legend');
+    expect(before.top).toBeGreaterThanOrEqual(table.bottom);
+    await page.locator('#trades').evaluate((grid) => {
+      grid.scrollLeft = 0;
+    });
+    const after = await box(page, '#trades .interval-grid-legend');
+    expect(Math.abs(after.left - before.left)).toBeLessThan(1);
+    expect(after.width).toBe(before.width);
+    // A legend that changes is drawn again, and none leaves the list empty.
+    await page.evaluate(() => {
+      const grid = /** @type {any} */ (document.getElementById('trades'));
+      grid.legend = [{ level: 'loss', label: 'Lost' }];
+    });
+    expect(await items.allTextContents()).toEqual(['Lost']);
+    expect(await items.locator('.interval-grid-swatch').getAttribute('data-level')).toBe('loss');
+    await page.evaluate(() => {
+      const grid = /** @type {any} */ (document.getElementById('trades'));
+      grid.legend = null;
+    });
+    expect(await items.count()).toBe(0);
+  });
+
+  it('takes a color for a level from a part of the page, a default level’s among them', async () => {
+    const { page } = await open();
+    await page.evaluate(() => {
+      document.body.style.setProperty('--interval-grid-level-normal', 'rgb(1, 2, 3)');
+      document.body.style.setProperty('--interval-grid-level-none', 'rgb(4, 5, 6)');
+      document.body.style.setProperty('--interval-grid-level-win', 'rgb(7, 8, 9)');
+    });
+    expect(await style(page, '#timeline td[data-level="normal"]', 'background-color')).toBe(
+      'rgb(1, 2, 3)',
+    );
+    expect(await style(page, '#timeline td[data-level="none"]', 'background-color')).toBe(
+      'rgb(4, 5, 6)',
+    );
+    // The grid's own color for a level is nearer than the page's.
+    expect(await style(page, '#trades td[data-level="win"]', 'background-color')).not.toBe(
+      'rgb(7, 8, 9)',
+    );
+  });
+
+  it('tells a page’s levels apart under forced colors by their place in the legend, or by the system color given', async () => {
+    const { page } = await open(forced);
+    const [canvas, gray, mark, highlight, green] = await resolved(page, [
+      'Canvas',
+      'GrayText',
+      'Mark',
+      'Highlight',
+      'var(--green)',
+    ]);
+    const drawn = await trades(page);
+    // No level keeps the page's color: each takes the look of its place.
+    expect(drawn.cells.win.fill).not.toBe(green);
+    expect([drawn.cells.win.fill, drawn.cells.loss.fill, drawn.cells.refusal.fill]).toEqual([
+      canvas,
+      gray,
+      mark,
+    ]);
+    const looks = Object.values(drawn.cells).map((cell) => `${cell.fill} ${cell.edge}`);
+    expect(new Set(looks).size).toBe(4);
+    expect(drawn.swatches.map((swatch) => swatch.fill)).toEqual([canvas, gray, mark]);
+    await page.evaluate(() => {
+      const grid = /** @type {HTMLElement} */ (document.getElementById('trades'));
+      grid.style.setProperty('--interval-grid-forced-win', 'Highlight');
+    });
+    const given = await trades(page);
+    expect(given.cells.win.fill).toBe(highlight);
+    expect(given.swatches[0].fill).toBe(highlight);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {

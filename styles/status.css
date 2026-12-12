@@ -291,12 +291,16 @@
 
   /* Interval grid. A table of intervals that scrolls sideways within its
      surface, with its row labels held at the start while it does, each cell at
-     least the 24-point target WCAG asks of one that is pressed. Normal and
-     routine are drawn in the grays, the callouts in yellow, orange and red, and
-     an interval not recorded or not yet known as an outline. The cells' gap is
-     each cell's own transparent edge, so the labels held at the start tile
-     without a gap the scrolled cells could show through. A calendar's row
-     labels are its axis, short and at the end beside the cells. */
+     least the 24-point target WCAG asks of one that is pressed. A cell is
+     filled with the color of its level, the property
+     `--interval-grid-level-<level>`, which a page or a part of it gives a level
+     of its own, ideally from the tokens; a level given no color is an outline.
+     In the default legend normal and routine are drawn in the grays, the
+     callouts in yellow, orange and red, and an interval not recorded or not yet
+     known as an outline. The cells' gap is each cell's own transparent edge, so
+     the labels held at the start tile without a gap the scrolled cells could
+     show through. A calendar's row labels are its axis, short and at the end
+     beside the cells. */
 
   :where(interval-grid) {
     --interval-grid-cell: max(24px, 1.5rem);
@@ -367,71 +371,116 @@
       cursor: default;
     }
 
-    & :where(tbody td) {
-      &:where(.none) {
-        box-shadow: inset 0 0 0 1px var(--separator-opaque);
-      }
+    /* The legend: the page's list inside the grid, held in view beneath the
+       cells while they scroll, each level's words beside a swatch drawn as its
+       cells are. */
+    & > :where(.interval-grid-legend) {
+      position: sticky;
+      inset-inline-start: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-4);
+      margin: var(--space-2) 0 0;
+      padding: 0;
+      padding-inline-start: var(--space-3);
+      list-style: none;
+      color: var(--label-secondary);
+      font-size: var(--text-footnote-size);
+      line-height: var(--text-footnote-line);
 
-      &:where(.normal) {
-        background-color: var(--gray-5);
-      }
-
-      &:where(.routine) {
-        background-color: var(--gray-3);
-      }
-
-      &:where(.caution) {
-        background-color: var(--yellow);
-      }
-
-      &:where(.warning) {
-        background-color: var(--orange);
-      }
-
-      &:where(.critical) {
-        background-color: var(--red);
-      }
-
-      /* The chosen cell is ringed in the text's color, inside its edge, clear of
-         the focus ring. */
-      &:where([aria-selected='true']) {
-        box-shadow: inset 0 0 0 var(--focus-ring-width) var(--label);
+      & > :where(li) {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        margin: 0;
       }
     }
 
-    /* Under forced colors each level keeps a look of its own in the person's
-       colors. */
+    & :where(.interval-grid-swatch) {
+      flex: none;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      border-radius: calc(var(--radius-small) / 4);
+    }
+
+    /* A cell and a swatch are pointed at their level's color by the element.
+       The color fills them, and where a level has none its outline is drawn. */
+    & :where(tbody td, .interval-grid-swatch) {
+      --interval-grid-cell-fill: var(--interval-grid-cell-level);
+
+      background-color: var(--interval-grid-cell-fill, transparent);
+      box-shadow: inset 0 0 0 1px var(--interval-grid-cell-fill, var(--separator-opaque));
+
+      /* The default legend's colors, which a page's own for the level replace. */
+      &:where([data-level='normal']) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-level, var(--gray-5));
+      }
+
+      &:where([data-level='routine']) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-level, var(--gray-3));
+      }
+
+      &:where([data-level='caution']) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-level, var(--yellow));
+      }
+
+      &:where([data-level='warning']) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-level, var(--orange));
+      }
+
+      &:where([data-level='critical']) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-level, var(--red));
+      }
+    }
+
+    /* The chosen cell is ringed in the text's color, inside its edge, clear of
+       the focus ring. */
+    & :where(tbody td[aria-selected='true']) {
+      box-shadow: inset 0 0 0 var(--focus-ring-width) var(--label);
+    }
+
+    /* Under forced colors no level keeps the page's color. Each is told from
+       the others in the person's own: by the system color the page gives it,
+       the property `--interval-grid-forced-<level>`, or else by its place in
+       the legend, the first six of which each have a look. A level the legend
+       does not name is a quiet outline. */
     @media (forced-colors: active) {
-      & :where(tbody td) {
+      & :where(tbody td, .interval-grid-swatch) {
+        --interval-grid-cell-fill: var(--interval-grid-cell-forced, Canvas);
+
         forced-color-adjust: none;
-        background-color: Canvas;
+        background-color: var(--interval-grid-cell-fill);
         box-shadow: inset 0 0 0 1px CanvasText;
 
-        &:where(.none) {
+        &:where(:not([data-ordinal])) {
           box-shadow: inset 0 0 0 1px GrayText;
         }
 
-        &:where(.routine) {
-          background-color: GrayText;
+        &:where([data-ordinal='2']) {
+          --interval-grid-cell-fill: var(--interval-grid-cell-forced, GrayText);
         }
 
-        &:where(.caution) {
-          background-color: Mark;
+        &:where([data-ordinal='3']) {
+          --interval-grid-cell-fill: var(--interval-grid-cell-forced, Mark);
         }
 
-        &:where(.warning) {
-          background-color: Highlight;
+        &:where([data-ordinal='4']) {
+          --interval-grid-cell-fill: var(--interval-grid-cell-forced, Highlight);
         }
 
-        &:where(.critical) {
-          background-color: CanvasText;
+        &:where([data-ordinal='5']) {
+          --interval-grid-cell-fill: var(--interval-grid-cell-forced, CanvasText);
         }
 
-        &:where([aria-selected='true']) {
-          box-shadow:
-            inset 0 0 0 var(--focus-ring-width) Canvas,
-            inset 0 0 0 calc(2 * var(--focus-ring-width)) LinkText;
+        &:where([data-ordinal='6']) {
+          --interval-grid-cell-fill: var(--interval-grid-cell-forced, LinkText);
         }
+      }
+
+      & :where(tbody td[aria-selected='true']) {
+        box-shadow:
+          inset 0 0 0 var(--focus-ring-width) Canvas,
+          inset 0 0 0 calc(2 * var(--focus-ring-width)) LinkText;
       }
     }
   }

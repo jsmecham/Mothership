@@ -59,6 +59,27 @@ if (grid) {
   }));
 }
 
+const weeks = document.getElementById('sample-interval-grid-legend');
+if (weeks) {
+  /** @typedef {'done' | 'late' | 'missed' | 'none'} Kept How a day's reminders went. */
+  /** @type {Kept[]} */
+  const days = ['done', 'done', 'late', 'done', 'missed', 'done', 'none'];
+  const lists = /** @type {import('../elements/interval-grid.js').IntervalGrid<Kept>} */ (weeks);
+  lists.legend = [
+    { level: 'done', label: 'Done' },
+    { level: 'late', label: 'Late' },
+    { level: 'missed', label: 'Missed' },
+  ];
+  lists.rows = ['Groceries', 'Work'].map((name, row) => ({
+    label: name,
+    tick: name,
+    cells: Array.from({ length: 14 }, (_, day) => {
+      const kept = days[(day + row * 2) % days.length];
+      return { from: day, to: day + 1, level: kept, label: `${name}, day ${day + 1}: ${kept}` };
+    }),
+  }));
+}
+
 function giveLineChart() {
   const chart = /** @type {LineChart | null} */ (document.getElementById('sample-line-chart'));
   if (!chart) {
