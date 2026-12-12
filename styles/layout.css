@@ -221,8 +221,9 @@
   /* Timeline list. A list of what happened, in order: each row its time at its
      leading edge, a dot in its tone and its words. The dot is gray where the
      entry is neutral, green where it is positive, yellow where it calls for
-     caution and red where it went wrong, each read through a property of the
-     list's own; an entry still to come is an empty dot and quiet words. */
+     caution and red where it went wrong; an entry still to come is an empty dot
+     and quiet words. Each color is the property `--timeline-list-<tone>`,
+     which a page gives a tone of its own, on the list or around it. */
 
   :where(timeline-list) {
     display: block;
@@ -247,31 +248,33 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* A row is pointed at its tone's color by the element; a tone given none
+     is the neutral gray. */
   :where(.timeline-list-dot) {
     flex: none;
     inline-size: 0.625rem;
     block-size: 0.625rem;
     margin-block-start: 0.35em;
     border-radius: 50%;
-    background-color: var(--gray);
+    background-color: var(--timeline-list-tone, var(--gray));
   }
 
   :where(timeline-list li[data-tone='positive']) > :where(.timeline-list-dot) {
-    background-color: var(--timeline-list-positive, var(--green));
+    background-color: var(--timeline-list-tone, var(--green));
   }
 
   :where(timeline-list li[data-tone='caution']) > :where(.timeline-list-dot) {
-    background-color: var(--timeline-list-caution, var(--yellow));
+    background-color: var(--timeline-list-tone, var(--yellow));
   }
 
   :where(timeline-list li[data-tone='destructive']) > :where(.timeline-list-dot) {
-    background-color: var(--timeline-list-destructive, var(--destructive));
+    background-color: var(--timeline-list-tone, var(--destructive));
   }
 
   :where(timeline-list li[data-tone='pending']) {
     & > :where(.timeline-list-dot) {
       background-color: transparent;
-      box-shadow: inset 0 0 0 1.5px var(--label-tertiary);
+      box-shadow: inset 0 0 0 1.5px var(--timeline-list-tone, var(--label-tertiary));
     }
 
     & > :where(.timeline-list-text) {

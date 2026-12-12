@@ -382,9 +382,12 @@ timeline.entries = [
             still to come. Name the list with <code>label</code>.
           </li>
           <li>
-            The dot's color is never all an entry says: its words carry what happened.
-            <code>--timeline-list-positive</code>, <code>--timeline-list-caution</code> and
-            <code>--timeline-list-destructive</code> recolor the dots on the list or around it.
+            The dot's color is never all an entry says: its words carry what happened. A dot's color
+            is the property <code>--timeline-list-<var>tone</var></code
+            >, set on the list or around it, ideally from a token: it gives a tone of the page's own
+            its color, and <code>--timeline-list-positive</code>,
+            <code>--timeline-list-caution</code> and the rest another to those five. A tone given no
+            color is the neutral gray.
           </li>
         </ul>
         <p class="list-footer">
