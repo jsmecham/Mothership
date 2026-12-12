@@ -97,7 +97,10 @@
 
   /* Gauge. The native meter element: a track filled as far as its value, for a
      level that is read, not a task that advances. The fill is green in the part
-     of the range the meter is told is best, yellow beside it and red beyond. */
+     of the range the meter is told is best, yellow beside it and red beyond,
+     each read through a property of the gauge's own, `--gauge-good`,
+     `--gauge-fair` and `--gauge-poor`, so a page or a part of it can give its
+     own. */
 
   :where(meter) {
     --gauge-thickness: 0.5rem;
@@ -135,7 +138,7 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background-color: var(--green);
+      background-color: var(--gauge-good, var(--green));
       background-image: none;
     }
 
@@ -145,7 +148,7 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background-color: var(--yellow);
+      background-color: var(--gauge-fair, var(--yellow));
       background-image: none;
     }
 
@@ -155,22 +158,22 @@
       inset-inline-start: 0;
       block-size: var(--gauge-thickness);
       border-radius: var(--radius-full);
-      background-color: var(--red);
+      background-color: var(--gauge-poor, var(--red));
       background-image: none;
     }
 
     &::-moz-meter-bar {
       border-radius: var(--radius-full);
-      background-color: var(--green);
+      background-color: var(--gauge-good, var(--green));
       background-image: none;
     }
 
     &:-moz-meter-sub-optimum::-moz-meter-bar {
-      background-color: var(--yellow);
+      background-color: var(--gauge-fair, var(--yellow));
     }
 
     &:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-      background-color: var(--red);
+      background-color: var(--gauge-poor, var(--red));
     }
 
     @media (forced-colors: active) {
