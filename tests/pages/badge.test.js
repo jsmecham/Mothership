@@ -34,6 +34,16 @@ describe('a badge', () => {
     expect(await style(page, '#one', 'color')).toBe('rgb(255, 255, 255)');
   });
 
+  it('takes its color and its numbers’ from properties a page sets on it or around it', async () => {
+    const { page } = await pages.open('badge');
+    await page.evaluate(() => {
+      document.body.style.setProperty('--badge-tone', 'rgb(1, 2, 3)');
+      document.body.style.setProperty('--badge-ink', 'rgb(250, 251, 252)');
+    });
+    expect(await style(page, '#one', 'background-color')).toBe('rgb(1, 2, 3)');
+    expect(await style(page, '#in-row', 'color')).toBe('rgb(250, 251, 252)');
+  });
+
   it('sits at the trailing edge of a list row, inside the row', async () => {
     const { page } = await pages.open('badge');
     const row = await box(page, '#row');
