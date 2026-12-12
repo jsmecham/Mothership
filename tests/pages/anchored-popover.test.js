@@ -407,6 +407,22 @@ describe('an anchored popover', () => {
     await expect.poll(() => showing(page, 'details')).toBe(false);
   });
 
+  it('takes the color of its surface and its arrow from one property', async () => {
+    const { page } = await open(phone);
+    await page.locator('#details').evaluate((popover) => {
+      /** @type {HTMLElement} */ (popover).style.setProperty(
+        '--anchored-popover-surface',
+        'rgb(1, 2, 3)',
+      );
+    });
+    await page.locator('#end').tap();
+    expect(await style(page, '#details', 'background-color')).toBe('rgb(1, 2, 3)');
+    const drawn = await page
+      .locator('#details')
+      .evaluate((popover) => getComputedStyle(popover, '::before').backgroundColor);
+    expect(drawn).toBe('rgb(1, 2, 3)');
+  });
+
   it('keeps an edge and its arrow under forced colors', async () => {
     const { page } = await open(forced);
     await page.locator('#end').tap();
