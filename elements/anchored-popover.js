@@ -15,8 +15,16 @@
  * on as it loads, or else to the popover; closing it while the focus is inside or
  * nowhere gives the focus back to the control. Its one child is its body, which
  * scrolls where the room is too short for it, and its arrow is drawn on the edge
- * that faces the control, at the control's middle, in the state `below` when the
- * popover opens beneath it.
+ * that faces the control, at the control's middle.
+ *
+ * Once it has opened it is in the state `below` or `above`, by the side of the
+ * control the window left it room on, and in the state `held`: it keeps that
+ * side while the page scrolls, the browser moves it with its control, and the
+ * element does nothing. The element looks again at where the popover stands,
+ * and where its arrow does, only when it opens, when the window or the popover
+ * changes size, and when a scroll has pushed it out of the window: it then lets
+ * the browser lay the popover out afresh, in the room there now is, and holds
+ * it where it is found.
  */
 export class AnchoredPopover extends HTMLElement {
   /** How near either end of the popover's edge its arrow may stand, in pixels. */
@@ -44,6 +52,28 @@ export class AnchoredPopover extends HTMLElement {
   #frame = null;
   /** @type {AbortController | null} */
   #controller = null;
+  /** The popover's size when it was last placed, as its width and height. */
+  #size = '';
+  /** Tells of the popover changing size, as what it holds does. */
+  #resized = new ResizeObserver(() => {
+    if (`${this.offsetWidth} ${this.offsetHeight}` !== this.#size) {
+      this.#schedule();
+    }
+  });
+  /** Tells of the popover being pushed out of the window, as a scroll may. */
+  #clipped = new IntersectionObserver(
+    (entries) => {
+      const latest = entries.at(-1);
+      if (!latest) {
+        return;
+      }
+      const { boundingClientRect: box, intersectionRect: seen } = latest;
+      if (box.width - seen.width > 1 || box.height - seen.height > 1) {
+        this.#schedule();
+      }
+    },
+    { threshold: 1 },
+  );
 
   /** The control that opens the popover, or null where none is set. */
   get anchor() {
@@ -62,6 +92,7 @@ export class AnchoredPopover extends HTMLElement {
     }
     this.#anchor = control;
     this.#connect();
+    this.#schedule();
   }
 
   connectedCallback() {
@@ -86,13 +117,13 @@ export class AnchoredPopover extends HTMLElement {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.addEventListener('toggle', this, { signal });
-    window.addEventListener('resize', this, { signal });
-    window.addEventListener('scroll', this, { signal, capture: true, passive: true });
+    this.#watch(this.matches(':popover-open'));
   }
 
   disconnectedCallback() {
     this.#controller?.abort();
     this.#controller = null;
+    this.#watch(false);
     if (this.#frame !== null) {
       cancelAnimationFrame(this.#frame);
     }
@@ -130,11 +161,12 @@ export class AnchoredPopover extends HTMLElement {
     // not take the focus the reopen moved in, so the state read is the one now.
     const open = this.matches(':popover-open');
     this.#anchor?.setAttribute('aria-expanded', String(open));
+    this.#watch(open);
     if (open) {
       const first = this.querySelector('[autofocus], [data-autofocus]');
       const focused = first instanceof HTMLElement ? first : this;
       focused.focus({ preventScroll: true });
-      this.#schedule();
+      this.#place();
       return;
     }
     const active = document.activeElement;
@@ -143,18 +175,50 @@ export class AnchoredPopover extends HTMLElement {
     }
   }
 
+  /**
+   * Watch the popover while it is open, for what may move it or its arrow, and
+   * let go of the side it was held on once it has closed.
+   *
+   * @param {boolean} open
+   */
+  #watch(open) {
+    this.#resized.disconnect();
+    this.#clipped.disconnect();
+    window.removeEventListener('resize', this);
+    if (open) {
+      this.#resized.observe(this);
+      this.#clipped.observe(this);
+      window.addEventListener('resize', this);
+    } else {
+      const { states } = this.#internals;
+      states.delete('held');
+      states.delete('below');
+      states.delete('above');
+      this.#size = '';
+    }
+  }
+
+  /**
+   * Place the popover again, once for all that asked: it is let go in the next
+   * frame, so the browser lays it out in the room there now is, and placed in
+   * the frame after, where that layout is found.
+   */
   #schedule() {
     if (this.#frame !== null || !this.matches(':popover-open')) {
       return;
     }
     this.#frame = requestAnimationFrame(() => {
-      this.#frame = null;
-      this.#place();
+      this.#internals.states.delete('held');
+      this.#frame = requestAnimationFrame(() => {
+        this.#frame = null;
+        this.#place();
+      });
     });
   }
 
   /**
-   * The arrow on the edge that faces the control, at the control's middle, never
+   * Hold the popover on the side the browser laid it out on, and stand its
+   * arrow on the edge that faces the control, at the control's middle, never
    * nearer either end of that edge than its clearance.
    */
   #place() {
@@ -162,18 +226,23 @@ export class AnchoredPopover extends HTMLElement {
     if (!control || !this.matches(':popover-open')) {
       return;
     }
-    // The popover's own layout box, which the scale it opens with does not move.
-    const left = this.offsetLeft;
+    // Where the popover and its control are seen now, however far the page has
+    // scrolled since the popover was laid out. The scale it opens with leaves
+    // its middle where it is, and its own width is its layout box's.
     const width = this.offsetWidth;
+    const own = this.getBoundingClientRect();
     const target = control.getBoundingClientRect();
-    if (this.offsetTop >= target.top + target.height / 2) {
-      this.#internals.states.add('below');
-    } else {
-      this.#internals.states.delete('below');
-    }
-    const middle = target.left + target.width / 2 - left;
+    const below = own.top + own.height / 2 >= target.top + target.height / 2;
+    const { states } = this.#internals;
+    states.delete(below ? 'above' : 'below');
+    states.add(below ? 'below' : 'above');
+    states.add('held');
+    this.#size = `${width} ${this.offsetHeight}`;
+    const middle = target.left + target.width / 2 - (own.left + own.width / 2 - width / 2);
     const clearance = AnchoredPopover.clearance;
-    const at = Math.min(width - clearance, Math.max(clearance, middle));
-    this.style.setProperty('--anchored-popover-arrow-at', `${at.toFixed(1)}px`);
+    const at = `${Math.min(width - clearance, Math.max(clearance, middle)).toFixed(1)}px`;
+    if (this.style.getPropertyValue('--anchored-popover-arrow-at') !== at) {
+      this.style.setProperty('--anchored-popover-arrow-at', at);
+    }
   }
 }
