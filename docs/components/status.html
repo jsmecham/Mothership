@@ -509,6 +509,12 @@ gauge.center = '2 of 4';</code></pre>
             <code>check-circle</code> for positive, <code>exclamation-circle</code> for caution and
             <code>xmark-circle</code> for destructive. A neutral label has none.
           </li>
+          <li>
+            A tone of the page's own is a class that sets two properties on the label:
+            <code>--status-label-tone</code>, the color its capsule is tinted with, ideally a token,
+            and <code>--status-label-ink</code>, the color of its words, which must meet the
+            contrast text needs on that tint.
+          </li>
           <li>Say the state in a word or two, in title case, as a short status is written.</li>
           <li>
             Its words are the state, so a screen reader reads them as written. The tone adds nothing

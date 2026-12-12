@@ -533,7 +533,9 @@
      needs watching orange and one that needs a person's attention red, and
      each leads with its glyph, placed in the label's markup. The words carry
      the state, so the tones never rest on color alone; they meet the text
-     contrast gate on their own tint on every surface. */
+     contrast gate on their own tint on every surface. A tone is two properties
+     of the label's own, the color of its tint and that of its words, which a
+     page's class sets for a tone of its own. */
 
   :where(.status-label) {
     --status-label-tone: var(--gray);
