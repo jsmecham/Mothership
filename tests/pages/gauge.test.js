@@ -62,6 +62,24 @@ describe('a gauge', () => {
     expect(poor[0]).toBeGreaterThan(poor[1] ?? 0);
   });
 
+  it('takes each of its three colors from a property a page sets on it or around it', async () => {
+    const { page } = await pages.open('gauge');
+    await page.evaluate(() => {
+      document.body.style.setProperty('--gauge-good', 'rgb(10, 20, 200)');
+      document.body.style.setProperty('--gauge-fair', 'rgb(200, 20, 200)');
+      const poor = /** @type {HTMLElement} */ (document.getElementById('poor'));
+      poor.style.setProperty('--gauge-poor', 'rgb(20, 200, 200)');
+    });
+    /** The color painted a tenth of the way along a gauge. */
+    const start = async (/** @type {string} */ id) => {
+      const gauge = await box(page, `#${id}`);
+      return colorAt(page, gauge.left + gauge.width * 0.1, gauge.top + gauge.height / 2);
+    };
+    expect(apart(await start('good'), [10, 20, 200])).toBeLessThan(9);
+    expect(apart(await start('fair'), [200, 20, 200])).toBeLessThan(9);
+    expect(apart(await start('poor'), [20, 200, 200])).toBeLessThan(9);
+  });
+
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
     expect(await overflowing(pages, 'gauge')).toEqual([]);
   });
