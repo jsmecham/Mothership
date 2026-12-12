@@ -186,8 +186,9 @@
 
   /* Segment gauge. A ring that fills its box, with a word at its center and a
      note beneath. In segments, each arc's track is quiet and its fill takes the
-     color of its state: green where it is positive, yellow where it calls for
-     caution, and a gray track alone where it is off. As a value, the arc
+     color of its state, the property `--segment-gauge-<state>`: green where it
+     is positive, yellow where it calls for caution, a gray track alone where
+     it is off, and the color a page gives any other state. As a value, the arc
      between the mark and the knob is green where the value stands at or above
      the mark and red below it, and the word at the center takes that color too.
      Each color is read through a property of the gauge's own, so a page or a
@@ -217,16 +218,21 @@
     stroke: var(--fill);
   }
 
+  /* A segment is pointed at its state's color by the element. */
+  :where(.segment-gauge-segment) > :where(.segment-gauge-fill) {
+    stroke: var(--segment-gauge-segment, none);
+  }
+
   :where(.segment-gauge-segment[data-state='positive']) > :where(.segment-gauge-fill) {
-    stroke: var(--segment-gauge-positive, var(--green));
+    stroke: var(--segment-gauge-segment, var(--green));
   }
 
   :where(.segment-gauge-segment[data-state='caution']) > :where(.segment-gauge-fill) {
-    stroke: var(--segment-gauge-caution, var(--yellow));
+    stroke: var(--segment-gauge-segment, var(--yellow));
   }
 
   :where(.segment-gauge-segment[data-state='off']) > :where(.segment-gauge-track) {
-    stroke: var(--gray);
+    stroke: var(--segment-gauge-segment, var(--gray));
     opacity: 0.55;
   }
 

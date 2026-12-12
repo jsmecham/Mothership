@@ -430,10 +430,12 @@ gauge.center = '2 of 4';</code></pre>
           <li>
             A <code>positive</code> segment fills green, one that calls for
             <code>caution</code> yellow, and one that is <code>off</code> shows a gray track alone.
-            Any other state is carried as the segment's <code>data-state</code> for the page to
-            color, and <code>--segment-gauge-positive</code>, <code>--segment-gauge-caution</code>,
-            <code>--segment-gauge-up</code> and <code>--segment-gauge-down</code> recolor the rest
-            on the gauge or around it.
+            A segment's color is the property <code>--segment-gauge-<var>state</var></code
+            >, set on the gauge or around it, ideally from a token: it gives a state of the page's
+            own its color, and <code>--segment-gauge-positive</code>,
+            <code>--segment-gauge-caution</code> and <code>--segment-gauge-off</code> another to
+            those three. <code>--segment-gauge-up</code> and <code>--segment-gauge-down</code>
+            recolor a value above and below its mark.
           </li>
           <li>
             Its <code>center</code> and <code>note</code> are words of the page's own. The ring is a
