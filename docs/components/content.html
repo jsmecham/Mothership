@@ -337,6 +337,12 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             its color, so a chart reads without color and in a person's own colors.
           </li>
           <li>
+            The series' colors, in their order, are the properties
+            <code>--chart-series-1</code> to <code>--chart-series-6</code>, set on the chart,
+            ideally from tokens. Under forced colors every series is drawn in the text's color,
+            whatever a page gave it.
+          </li>
+          <li>
             The chart holds no words of its own. Its series' labels and the formats of its values
             are the page's, set with <code>formatX</code> and <code>formatY</code>.
           </li>
