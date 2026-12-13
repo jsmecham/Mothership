@@ -7,7 +7,9 @@
 // status element and told to the page. A chart says where a crosshair that is
 // away first goes, and hears of each position a key moved it to. A chart gives its picture's parts, its
 // drawing, its positions, how each reads, and its data's table and CSV, by
-// overriding the methods here that do nothing of their own.
+// overriding the methods here that do nothing of their own. A chart whose data
+// grows tells its table which rows changed, and gives its rows and its CSV's
+// records from one of them on.
 import { moveCursor } from './cursor.js';
 import { DataTable } from './data-table.js';
 import { frames, set, text } from './svg.js';
@@ -50,8 +52,9 @@ export class ChartElement extends HTMLElement {
    */
   data = new DataTable(this, {
     head: () => this.tableHead(),
-    records: () => this.tableRecords(),
+    records: (from) => this.tableRecords(from),
     csv: () => this.csv,
+    csvRecords: (from) => this.csvRecords(from),
   });
   /**
    * The crosshair's position, or null where it is put away.
@@ -180,12 +183,15 @@ export class ChartElement extends HTMLElement {
   }
 
   /**
-   * The table's rows, the first cell of each its heading.
+   * The table's rows from the `from`th on, the first cell of each its
+   * heading. A chart that tells its table of nothing but the whole of its
+   * data is asked for them all.
    *
    * @protected
+   * @param {number} [from]
    * @returns {ReadonlyArray<ReadonlyArray<string>>}
    */
-  tableRecords() {
+  tableRecords(from) {
     return [];
   }
 
@@ -196,6 +202,20 @@ export class ChartElement extends HTMLElement {
    */
   get csv() {
     return '';
+  }
+
+  /**
+   * The CSV's records from the `from`th on, each ended, the header the first
+   * of them and the table's row `n` the record `n + 1`: what a chart whose
+   * data grows gives, so that its CSV grows by what was added. Null for a CSV
+   * that is made whole.
+   *
+   * @protected
+   * @param {number} from
+   * @returns {ReadonlyArray<string> | null}
+   */
+  csvRecords(from) {
+    return null;
   }
 
   /**

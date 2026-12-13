@@ -25,10 +25,13 @@
 // a `<table>` and an `<a download>` inside the element, the same data as a
 // table and as CSV, each kept up to date, or filled as the disclosure inside
 // the element that holds it opens; with `marks-label` they have a column of
-// that name, which names the marks at each position. A mark whose `drawLabel`
-// is false is drawn without its label, which the table alone gives. A series
-// whose `listed` is false is drawn and named nowhere else: not in the table,
-// the CSV, the legend or at the crosshair.
+// that name, which names the marks at each position. A point appended at the
+// end of the positions adds its row to the table and its record to the CSV and
+// leaves the others as they are; data set anew, a point that comes before the
+// last position and an axis turned round fill them whole. A mark whose
+// `drawLabel` is false is drawn without its label, which the table alone
+// gives. A series whose `listed` is false is drawn and named nowhere else: not
+// in the table, the CSV, the legend or at the crosshair.
 //
 // With `extentX` the horizontal axis is a view a person moves between the ends
 // of that extent. The picture then sits in a scroller the browser scrolls
@@ -80,7 +83,7 @@ import { drawReferences, referenceValues } from './references.js';
 import { linearScale, timeScale } from './scale.js';
 import { Scroller } from './scroller.js';
 import { keyed, pool, set, show, svg, text } from './svg.js';
-import { csv, rowsOf, withMarks } from './table.js';
+import { addPoint, csv, csvRecord, rowsOf, withMarks } from './table.js';
 import { niceDomain } from './ticks.js';
 import { timeInterval, timeTickFormat } from './time-ticks.js';
 import {
@@ -100,7 +103,7 @@ import {
 /** @import { Picture } from './picture.js' */
 /** @import { Scale } from './scale.js' */
 /** @import { AxisMark, Domain, Format, Mark, Point, Range, Reference, Series } from './series.js' */
-/** @import { MarkedRow, Row } from './table.js' */
+/** @import { Row } from './table.js' */
 /** @import { LabelRequest } from './text-measure.js' */
 /** @import { Track } from './view.js' */
 
@@ -259,8 +262,20 @@ export class LineChart extends ChartElement {
   #formatTickX = null;
   /** @type {Map<string, Drawn>} */
   #drawn = new Map();
-  /** @type {Array<Row> | null} */
+  /**
+   * The positions the listed series have values at, in the axis' order, once
+   * asked for; a point appended at their end is added to them.
+   *
+   * @type {Array<Row> | null}
+   */
   #rows = null;
+  /**
+   * The table's rows where it names the marks, kept as the positions are: the
+   * positions, and a row for each mark that is at none of them.
+   *
+   * @type {Array<Row> | null}
+   */
+  #marked = null;
   /** @type {Scale | null} */
   #x = null;
   /** @type {Scale | null} */
@@ -367,9 +382,11 @@ export class LineChart extends ChartElement {
     const reversed = this.#reversed;
     this.#domainX = value;
     this.#placed = true;
-    // The positions are in the axis' order, and are the same until it turns round.
+    // The positions are in the axis' order, and are the same until it turns
+    // round: then the table and the CSV are in the other order too.
     if (this.#reversed !== reversed) {
       this.#rows = null;
+      this.changed();
     }
     this.frames.request();
   }
@@ -444,7 +461,9 @@ export class LineChart extends ChartElement {
 
   /**
    * Adds points to the end of the series `id`. Where the axes do not move for
-   * them, only their segments are added to the line already drawn.
+   * them, only their segments are added to the line already drawn, and where
+   * they come at the end of the positions, only their rows to the table and
+   * their records to the CSV.
    *
    * @param {string} id
    * @param {...Point} points
@@ -455,7 +474,7 @@ export class LineChart extends ChartElement {
       return;
     }
     const listed = this.#listed;
-    const index = listed.indexOf(held);
+    const column = listed.indexOf(held);
     if (!held.appended) {
       held.appended = [...held.points];
       held.points = held.appended;
@@ -467,22 +486,54 @@ export class LineChart extends ChartElement {
     }
     for (const point of points) {
       held.appended.push(point);
-      const last = this.#rows?.at(-1);
-      const beyond = !last || (this.#reversed ? point.x < last.x : point.x > last.x);
-      // A series the table does not name adds no row.
-      if (index < 0) {
-        continue;
-      }
-      if (this.#rows && Number.isFinite(point.y) && beyond) {
-        this.#rows.push({
-          x: point.x,
-          points: listed.map((_, column) => (column === index ? point : null)),
-        });
-      } else if (Number.isFinite(point.y)) {
-        this.#rows = null;
+      // A series the table does not name adds no row, and a gap is no value.
+      if (column >= 0 && Number.isFinite(point.y) && Number.isFinite(point.x)) {
+        this.#appended(point, column, listed.length);
       }
     }
-    this.changed();
+    this.frames.request();
+  }
+
+  /**
+   * A point was appended to the listed series in column `column`, of `count`:
+   * at the end of the positions it joins them, and the table and the CSV are
+   * out of date from its row on. Anywhere else, the positions are made anew
+   * and the table and the CSV filled whole.
+   *
+   * @param {Point} point
+   * @param {number} column
+   * @param {number} count
+   */
+  #appended(point, column, count) {
+    const reversed = this.#reversed;
+    const position = this.#rows ? addPoint(this.#rows, point, column, count, reversed) : -1;
+    if (position < 0) {
+      this.#rows = null;
+      this.changed();
+      return;
+    }
+    if (this.#marksLabel === null) {
+      this.data.staleFrom(position);
+      return;
+    }
+    // A mark at no position has a row of its own, which a point comes before, after or into.
+    const row = this.#marked ? addPoint(this.#marked, point, column, count, reversed) : -1;
+    if (row < 0) {
+      this.changed();
+    } else {
+      this.data.staleFrom(row);
+    }
+  }
+
+  /**
+   * The data or how it reads changed as a whole: the table's rows are made
+   * anew, as the table and the CSV are filled.
+   *
+   * @protected
+   */
+  changed() {
+    this.#marked = null;
+    super.changed();
   }
 
   /**
@@ -1211,14 +1262,15 @@ export class LineChart extends ChartElement {
    * The rows of the table and the CSV: the positions, with the marks where
    * they have a column.
    *
-   * @returns {ReadonlyArray<MarkedRow>}
+   * @returns {ReadonlyArray<Row>}
    */
   #tableRows() {
     const rows = this.#rowsNow();
     if (this.#marksLabel === null) {
-      return rows.map((row) => ({ ...row, marks: [] }));
+      return rows;
     }
-    return withMarks(rows, this.#marks, this.#listed.length, this.#reversed);
+    this.#marked ??= withMarks(rows, this.#marks, this.#listed.length, this.#reversed);
+    return this.#marked;
   }
 
   /**
@@ -1235,27 +1287,60 @@ export class LineChart extends ChartElement {
     ];
   }
 
-  /** @protected */
-  tableRecords() {
+  /**
+   * @protected
+   * @param {number} [from]
+   */
+  tableRecords(from = 0) {
     const marked = this.#marksLabel !== null;
-    return this.#tableRows().map((row) => [
-      this.#readX(row.x),
-      ...row.points.map((point) => (point ? this.#formatY(point.y) : '')),
-      ...(marked ? [row.marks.join(', ')] : []),
-    ]);
+    return this.#tableRows()
+      .slice(from)
+      .map((row) => [
+        this.#readX(row.x),
+        ...row.points.map((point) => (point ? this.#formatY(point.y) : '')),
+        ...(marked ? [row.marks?.join(', ') ?? ''] : []),
+      ]);
+  }
+
+  /** The CSV's header: the names of its columns. */
+  #csvHead() {
+    const marks = this.#marksLabel;
+    return [
+      this.getAttribute('x-label') ?? 'x',
+      ...this.#labels(),
+      ...(marks === null ? [] : [marks]),
+    ];
+  }
+
+  /**
+   * The CSV's rows from the `from`th on: a position per record, a time as ISO
+   * 8601, the values as they are.
+   *
+   * @param {number} from
+   */
+  #csvRows(from) {
+    const time = this.#time;
+    const marked = this.#marksLabel !== null;
+    return this.#tableRows()
+      .slice(from)
+      .map((row) => [
+        time ? new Date(row.x).toISOString() : row.x,
+        ...row.points.map((point) => point?.y ?? null),
+        ...(marked ? [row.marks?.join(', ') ?? ''] : []),
+      ]);
   }
 
   /** The data as CSV: a position per record, a time as ISO 8601, the values as they are. */
   get csv() {
-    const time = this.#time;
-    const marks = this.#marksLabel;
-    return csv(
-      [this.getAttribute('x-label') ?? 'x', ...this.#labels(), ...(marks === null ? [] : [marks])],
-      this.#tableRows().map((row) => [
-        time ? new Date(row.x).toISOString() : row.x,
-        ...row.points.map((point) => point?.y ?? null),
-        ...(marks === null ? [] : [row.marks.join(', ')]),
-      ]),
-    );
+    return csv(this.#csvHead(), this.#csvRows(0));
+  }
+
+  /**
+   * @protected
+   * @param {number} from
+   */
+  csvRecords(from) {
+    const rows = this.#csvRows(Math.max(0, from - 1)).map(csvRecord);
+    return from === 0 ? [csvRecord(this.#csvHead()), ...rows] : rows;
   }
 }

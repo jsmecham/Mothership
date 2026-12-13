@@ -516,6 +516,49 @@ async function downloaded(page, link) {
 }
 
 /**
+ * Marks each row of a chart's table with its place, so that a row which is
+ * later still the element it was is told from one made since.
+ *
+ * @param {Locator} chart
+ */
+const markRows = (chart) =>
+  chart.locator('tbody tr').evaluateAll((rows) => {
+    rows.forEach((row, index) => row.setAttribute('data-kept', String(index)));
+  });
+
+/**
+ * A chart's table as it stands, once the frame a change is drawn in has
+ * passed: the cells of each row, and how many of the rows are the elements
+ * `markRows` marked, each where it was.
+ *
+ * @param {Locator} chart
+ */
+const tableOf = (chart) =>
+  chart.evaluate(async (element) => {
+    await new Promise((done) => {
+      requestAnimationFrame(() => requestAnimationFrame(done));
+    });
+    const rows = [...element.querySelectorAll('tbody tr')];
+    return {
+      rows: rows.map((row) => [...row.children].map((cell) => cell.textContent ?? '')),
+      kept: rows.filter((row, index) => row.getAttribute('data-kept') === String(index)).length,
+    };
+  });
+
+/**
+ * Has a chart fill its table and its CSV whole, as it does when how its data
+ * reads changes: its values are given the format they have.
+ *
+ * @param {Locator} chart
+ */
+const refill = (chart) =>
+  chart.evaluate((element) => {
+    const one = /** @type {LineChart} */ (element);
+    const format = one.formatY;
+    one.formatY = (value) => format(value);
+  });
+
+/**
  * Whether two boxes share no area, but for half a pixel.
  *
  * @param {{ left: number, right: number, top: number, bottom: number }} a
@@ -810,6 +853,214 @@ describe('a line chart', () => {
       'Index 110.0',
     );
     expect(await chart.locator('tbody tr').count()).toBe(11);
+  });
+
+  it('adds the row of a point appended to a long table, and leaves the other rows the elements they were', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const link = chart.getByRole('link', { name: 'Download as CSV' });
+    await chart.locator('summary').click();
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(3601);
+    await markRows(chart);
+    await chart.evaluate(
+      (element, at) => {
+        /** @type {LineChart} */ (element).appendPoints('index', { x: at, y: 111 });
+      },
+      START + HOUR + 1000,
+    );
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(3602);
+    // The hour's rows are the rows they were, and the point's row follows them.
+    const appended = await tableOf(chart);
+    expect(appended.kept).toBe(3601);
+    expect(appended.rows.at(-1)).toEqual(['May 1, 2026, 1:00:01 PM', '111.0']);
+    // The CSV has the point's record after the hour's.
+    const file = await downloaded(page, link);
+    expect(file.text).toBe(
+      await chart.evaluate((element) => /** @type {LineChart} */ (element).csv),
+    );
+    expect(file.text.split('\r\n').slice(-3)).toEqual([
+      `2026-05-01T13:00:00.000Z,${105 + 10 * Math.sin(3600 / 40)}`,
+      '2026-05-01T13:00:01.000Z,111',
+      '',
+    ]);
+    // Filled whole, the table is of rows made anew that read the same, and the CSV is the same file.
+    await refill(chart);
+    const whole = await tableOf(chart);
+    expect(whole.kept).toBe(0);
+    expect(whole.rows).toEqual(appended.rows);
+    expect((await downloaded(page, link)).text).toBe(file.text);
+  });
+
+  it('writes a point at the last position into its row, and fills the table whole where its rows are not its last', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    const link = chart.getByRole('link', { name: 'Download as CSV' });
+    /**
+     * @param {string} id
+     * @param {number} after Seconds after the chart's start.
+     * @param {number} y
+     */
+    const append = (id, after, y) =>
+      chart.evaluate(
+        (element, { id, x, y }) => /** @type {LineChart} */ (element).appendPoints(id, { x, y }),
+        { id, x: START + after * 1000, y },
+      );
+    /** The table and the CSV are what a chart filling them whole writes. */
+    const whole = async () => {
+      const table = await tableOf(chart);
+      const file = await downloaded(page, link);
+      expect(file.text).toBe(
+        await chart.evaluate((element) => /** @type {LineChart} */ (element).csv),
+      );
+      await refill(chart);
+      const anew = await tableOf(chart);
+      expect(anew.kept).toBe(0);
+      expect(anew.rows).toEqual(table.rows);
+      expect((await downloaded(page, link)).text).toBe(file.text);
+    };
+    await chart.locator('summary').click();
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(10);
+    await markRows(chart);
+    // A new position is a new row.
+    await append('index', 300, 110);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(11);
+    expect((await tableOf(chart)).kept).toBe(10);
+    // Another series' point at that position, in a later frame, is written into the row.
+    await markRows(chart);
+    await append('ask-up', 300, 106);
+    await expect
+      .poll(async () => (await tableOf(chart)).rows.at(-1))
+      .toEqual(['May 1, 2026, 12:05:00 PM', '110.0', '106.0', '']);
+    expect((await tableOf(chart)).kept).toBe(11);
+    await whole();
+    // A table in a closed disclosure is given, as it opens, the rows that came while it was closed.
+    await markRows(chart);
+    await chart.locator('summary').click();
+    await append('index', 330, 111);
+    await append('ask-down', 330, 96);
+    await append('index', 360, 109);
+    expect((await tableOf(chart)).rows).toHaveLength(11);
+    await chart.locator('summary').click();
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(13);
+    const opened = await tableOf(chart);
+    expect(opened.kept).toBe(11);
+    expect(opened.rows.slice(-2)).toEqual([
+      ['May 1, 2026, 12:05:30 PM', '111.0', '', '96.0'],
+      ['May 1, 2026, 12:06:00 PM', '109.0', '', ''],
+    ]);
+    await whole();
+    // A point before the last position has its row among the others: the table is filled whole.
+    await markRows(chart);
+    await append('ask-down', 200, 98);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(14);
+    const among = await tableOf(chart);
+    expect(among.kept).toBe(0);
+    expect(among.rows[7]).toEqual(['May 1, 2026, 12:03:20 PM', '', '', '98.0']);
+    await whole();
+    // A table the page put in the place of the one the chart filled is filled whole.
+    await chart.evaluate((element) => {
+      element.querySelector('table')?.replaceWith(document.createElement('table'));
+    });
+    await append('index', 390, 108);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(15);
+    expect(await chart.locator('thead th').allTextContents()).toEqual([
+      'Time',
+      'Index',
+      'Ask up',
+      'Ask down',
+    ]);
+    await whole();
+    // An axis turned round has its table and its CSV in the other order.
+    await markRows(chart);
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).domainX = [start + 400_000, start];
+    }, START);
+    await expect
+      .poll(async () => (await tableOf(chart)).rows[0])
+      .toEqual(['May 1, 2026, 12:06:30 PM', '108.0', '', '']);
+    expect((await tableOf(chart)).kept).toBe(0);
+    // There a point at the end is one at a lower position.
+    await markRows(chart);
+    await append('index', -30, 99);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(16);
+    const turned = await tableOf(chart);
+    expect(turned.kept).toBe(15);
+    expect(turned.rows.at(-1)).toEqual(['May 1, 2026, 11:59:30 AM', '99.0', '', '']);
+    await whole();
+  });
+
+  it('keeps the rows of a table that names the marks as points are appended around the rows of marks alone', async () => {
+    const { page } = await countdown({ 'marks-label': 'Event' });
+    const chart = page.locator('#countdown');
+    /**
+     * @param {string} id
+     * @param {number} x
+     * @param {number} y
+     */
+    const append = (id, x, y) =>
+      chart.evaluate(
+        (element, { id, x, y }) => /** @type {LineChart} */ (element).appendPoints(id, { x, y }),
+        { id, x, y },
+      );
+    /** @param {number} x */
+    const mark = (x) =>
+      chart.evaluate((element, x) => {
+        const one = /** @type {LineChart} */ (element);
+        one.marks = [...one.marks, { id: `ahead-${x}`, label: `Ahead ${x}`, x, y: 0.5 }];
+      }, x);
+    /** The table is what a chart filling it whole writes, and reads as the CSV does. */
+    const whole = async () => {
+      const table = await tableOf(chart);
+      const records = await chart.evaluate((element) =>
+        /** @type {LineChart} */ (element).csv.trim().split('\r\n'),
+      );
+      expect(table.rows.map((row) => `${row[0]},${row[3]}`)).toEqual(
+        records.slice(1).map((record) => `${record.split(',')[0]},${record.split(',')[3]}`),
+      );
+      await refill(chart);
+      const anew = await tableOf(chart);
+      expect(anew.kept).toBe(0);
+      expect(anew.rows).toEqual(table.rows);
+    };
+    // A table the page adds is filled when the chart is next drawn.
+    await chart.evaluate((element) => element.append(document.createElement('table')));
+    await refill(chart);
+    // The marks at 400 and at 100 are at no position of the series, and have rows of their own.
+    await expect
+      .poll(async () => (await tableOf(chart)).rows.map((row) => row[0]))
+      .toEqual(['400', '300', '240', '180', '120', '100', '90']);
+    // A point beyond every row adds its own.
+    await markRows(chart);
+    await append('up', 60, 0.95);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(8);
+    const added = await tableOf(chart);
+    expect(added.kept).toBe(7);
+    expect(added.rows.at(-1)).toEqual(['60', '0.95', '', '']);
+    await whole();
+    // A point at the position of a mark still to come is written into the mark's row.
+    await mark(30);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(9);
+    await markRows(chart);
+    await append('down', 30, 0.1);
+    await expect
+      .poll(async () => (await tableOf(chart)).rows.at(-1))
+      .toEqual(['30', '', '0.10', 'Ahead 30']);
+    expect((await tableOf(chart)).kept).toBe(9);
+    await whole();
+    // A point before the row of a mark still to come has its row among the others.
+    await mark(10);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(10);
+    await markRows(chart);
+    await append('up', 20, 0.97);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(11);
+    const among = await tableOf(chart);
+    expect(among.kept).toBe(0);
+    expect(among.rows.slice(-3)).toEqual([
+      ['30', '', '0.10', 'Ahead 30'],
+      ['20', '0.97', '', ''],
+      ['10', '', '', 'Ahead 10'],
+    ]);
+    await whole();
   });
 
   it('moves nothing because data arrived: the box and the gutters stay as they are', async () => {
