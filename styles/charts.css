@@ -39,14 +39,18 @@
     vertical-align: middle;
   }
 
-  /* The pictures and the legends are written in one font. */
-  :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart),
+  /* The pictures and the legends are written in one font. A line chart whose
+     view a person moves holds its picture in a scroller, where the picture is
+     styled as it is in the chart. */
+  :where(line-chart, category-chart, distribution-chart, spark-line, .chart-scroller)
+    > :where(.chart),
   :where(line-chart, category-chart) :where(.chart-legend) {
     font-family: var(--font);
     font-size: var(--text-caption-1-size);
   }
 
-  :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart) {
+  :where(line-chart, category-chart, distribution-chart, spark-line, .chart-scroller)
+    > :where(.chart) {
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -54,7 +58,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :where(line-chart, category-chart, distribution-chart) > :where(.chart) {
+  :where(line-chart, category-chart, distribution-chart, .chart-scroller) > :where(.chart) {
     block-size: 13rem;
     touch-action: pan-y;
     border-radius: var(--radius-small);
@@ -65,6 +69,44 @@
     }
   }
 
+  /* The scroller of a line chart whose view a person moves: the browser
+     scrolls it sideways, by a swipe, a wheel, a trackpad or its scroll bar, and
+     the picture stays where it is inside it, drawn again for where the scroller
+     is. It is as wide as the picture and longer inside by `--chart-travel`,
+     which the chart sets. Its scroll bar has its room whether or not there is
+     anywhere to scroll to, so nothing moves as data arrives; a swipe up or down
+     scrolls the page, and one that reaches an end goes no further than the
+     scroller. What a picture draws beyond its own box, such as a label longer
+     than its gutter, is cut off there, and adds nothing to the scroller's
+     length. */
+  :where(line-chart) > :where(.chart-scroller) {
+    display: grid;
+    grid-template-columns: calc(100% + var(--chart-travel, 0px));
+    container-type: inline-size;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-small);
+
+    /* The ring of a picture that has the focus is the scroller's, which would cut the picture's own off. */
+    &:where(:has(> .chart:focus-visible)) {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+  :where(.chart-scroller) > :where(.chart) {
+    position: sticky;
+    inset-inline-start: 0;
+    inline-size: 100cqi;
+    overflow: hidden;
+    touch-action: pan-x pan-y;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
   /* The texts the gutters are measured with are never seen. */
   :where(.chart) :where(.chart-measure) {
     visibility: hidden;
@@ -72,7 +114,7 @@
 
   /* A chart that is loading is the same picture, held back. */
   :where(line-chart, category-chart, distribution-chart, spark-line):where([aria-busy='true'])
-    > :where(.chart) {
+    > :where(.chart, .chart-scroller) {
     opacity: 0.4;
   }
 
@@ -329,7 +371,8 @@
      chart, so a color a page gave the chart does not reach what is drawn. */
   @media (forced-colors: active) {
     :where(line-chart, category-chart, distribution-chart, spark-line),
-    :where(line-chart, category-chart, distribution-chart, spark-line) > :where(.chart),
+    :where(line-chart, category-chart, distribution-chart, spark-line, .chart-scroller)
+      > :where(.chart),
     :where(line-chart, category-chart) :where(.chart-legend) {
       --chart-label: CanvasText;
       --chart-label-secondary: CanvasText;

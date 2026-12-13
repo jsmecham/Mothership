@@ -352,6 +352,57 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             a chart that is loading with <code>aria-busy="true"</code>.
           </li>
         </ul>
+        <p>
+          A line chart that holds more than it shows is given the ends of all of it as
+          <code>extentX</code>. Its <code>domainX</code> is then a view a person moves through the
+          rest: by scrolling the picture sideways with a finger, a wheel, a trackpad or the scroll
+          bar, and by moving the crosshair beyond the view with the arrow keys.
+        </p>
+        <div class="sample stack">
+          <line-chart
+            id="sample-line-chart-view"
+            scale="time"
+            time-zone="UTC"
+            label="Reminders completed each day"
+            description="Reminders completed each day for half a year. Four weeks are in view."
+            x-label="Day"
+          >
+            <details>
+              <summary>Table of days</summary>
+              <table></table>
+            </details>
+          </line-chart>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const day = 86_400_000;
+chart.extentX = [january, today];
+chart.domainX = [today - 28 * day, today];
+chart.addEventListener('view', (event) =&gt; {
+  // The view a person moved to, and whether it is at an end of the extent.
+  const { domainX, atStart, atEnd } = event.detail;
+});</code></pre>
+        <ul>
+          <li>
+            A chart tells of each move a person makes in a <code>view</code> event and never moves
+            its view itself, not as points are appended and not as <code>extentX</code> changes
+            around it. The page moves the view by setting <code>domainX</code>, of which no event
+            tells, so a page that keeps the newest data in view sets it as the data arrives, for as
+            long as the last <code>view</code> event had <code>atEnd</code>.
+          </li>
+          <li>
+            Where the view moves, a finger dragged across the picture moves it, so the crosshair
+            goes where a finger taps, and keeps its value as the view moves on. The Home and End
+            keys take the view to its ends with the crosshair.
+          </li>
+          <li>
+            The chart draws only what is in view. Its table and its CSV hold all the data, and a
+            vertical axis left to the data spans all of it, so the axis stands still as the view
+            moves.
+          </li>
+        </ul>
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.

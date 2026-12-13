@@ -31,6 +31,16 @@ test('a cursor that is away starts at the last position', () => {
   expect(moveCursor('Home', null, 10)).toBe(0);
 });
 
+test('a cursor that is away starts at the entry it is given, held among the positions', () => {
+  expect(moveCursor('ArrowRight', null, 10, 4)).toBe(4);
+  expect(moveCursor('PageUp', null, 10, 4)).toBe(4);
+  expect(moveCursor('ArrowLeft', null, 10, 40)).toBe(9);
+  expect(moveCursor('ArrowLeft', null, 10, -1)).toBe(0);
+  // Home and End are the ends whatever the entry, and a cursor that is there moves from where it is.
+  expect(moveCursor('End', null, 10, 4)).toBe(9);
+  expect(moveCursor('ArrowRight', 6, 10, 4)).toBe(7);
+});
+
 test('another key, or no position, moves nothing', () => {
   expect(moveCursor('a', 5, 10)).toBeUndefined();
   expect(moveCursor('Tab', null, 10)).toBeUndefined();

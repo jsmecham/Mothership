@@ -4,7 +4,8 @@
 // frame in that size; the page's table and CSV of the data; and the crosshair,
 // moved by the pointer or the keyboard (the arrow keys by one position, Page Up
 // and Page Down by a tenth, Home and End; Escape puts it away), read into the
-// status element and told to the page. A chart gives its picture's parts, its
+// status element and told to the page. A chart says where a crosshair that is
+// away first goes, and hears of each position a key moved it to. A chart gives its picture's parts, its
 // drawing, its positions, how each reads, and its data's table and CSV, by
 // overriding the methods here that do nothing of their own.
 import { moveCursor } from './cursor.js';
@@ -136,6 +137,39 @@ export class ChartElement extends HTMLElement {
   point(event) {}
 
   /**
+   * The pointer left the picture: the crosshair is put away, unless the
+   * picture has the focus and the keyboard may be moving it.
+   *
+   * @protected
+   * @param {PointerEvent} event
+   */
+  left(event) {
+    if (!this.parts?.svg.matches(':focus')) {
+      this.move(null);
+    }
+  }
+
+  /**
+   * The position a crosshair that is away first goes to; undefined for the
+   * last.
+   *
+   * @protected
+   * @returns {number | undefined}
+   */
+  entry() {
+    return undefined;
+  }
+
+  /**
+   * A key moved the crosshair to a position, or put it away: a chart whose
+   * view moves brings the position into view.
+   *
+   * @protected
+   * @param {number | null} index
+   */
+  keyed(index) {}
+
+  /**
    * The table's column headings.
    *
    * @protected
@@ -192,15 +226,7 @@ export class ChartElement extends HTMLElement {
     parts.svg.addEventListener('keydown', (event) => this.#key(event), { signal });
     parts.svg.addEventListener('blur', () => this.move(null), { signal });
     parts.svg.addEventListener('pointermove', (event) => this.point(event), { signal });
-    parts.svg.addEventListener(
-      'pointerleave',
-      () => {
-        if (!parts.svg.matches(':focus')) {
-          this.move(null);
-        }
-      },
-      { signal },
-    );
+    parts.svg.addEventListener('pointerleave', (event) => this.left(event), { signal });
     this.data.listen(signal);
     this.#observer = new ResizeObserver(() => this.#resize());
     this.#observer.observe(parts.svg);
@@ -303,11 +329,12 @@ export class ChartElement extends HTMLElement {
 
   /** @param {KeyboardEvent} event */
   #key(event) {
-    const next = moveCursor(event.key, this.cursor, this.positionCount());
+    const next = moveCursor(event.key, this.cursor, this.positionCount(), this.entry());
     if (next === undefined) {
       return;
     }
     event.preventDefault();
     this.move(next);
+    this.keyed(next);
   }
 }

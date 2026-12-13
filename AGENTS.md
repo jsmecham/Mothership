@@ -147,7 +147,7 @@ is not installed globally. It never touches what ships.
   charts' pure modules under Node, with no page: the scales and their ticks, for
   numbers and for time in a zone, the paths and the markers, extents, limits,
   bins and quantiles, bands, the nearest position, the crosshair's keys,
-  downsampling, where the labels go, and the table and the CSV. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
+  downsampling, where the labels go, a view a person moves and the scroller that stands for it, and the table and the CSV. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security
   policy, so a test loads what a consumer would ship, and fails on any console error
   or policy violation. They cover the stylesheet's own rules (every rule in a
