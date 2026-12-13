@@ -47,7 +47,10 @@
 // start or the end of its extent. The page reads the view from `domainX` and
 // moves it by setting `domainX`, which is told to no one, and the chart never
 // moves it itself, not as points are appended and not as the extent changes
-// around it. Only what is in view is drawn, cut at the plot's edges; a vertical
+// around it. A page that sets the view while a move is under way takes it from
+// that move: what is left of the move, such as what carries on after a swipe,
+// is told to no one and moves nothing; a finger put on the scroller, or a
+// scroll that comes after a pause, is a move of its own. Only what is in view is drawn, cut at the plot's edges; a vertical
 // axis left to the data spans all of it, and the table and the CSV hold it all.
 //
 // The element holds no words of its own: the page gives the name, the

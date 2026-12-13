@@ -393,6 +393,12 @@ chart.addEventListener('view', (event) =&gt; {
             long as the last <code>view</code> event had <code>atEnd</code>.
           </li>
           <li>
+            A page that sets <code>domainX</code> while a move is under way, as a button that goes
+            back to the newest data does, takes the view from that move: what carries on after a
+            swipe moves nothing and raises no <code>view</code> event. A finger put on the chart, or
+            a scroll that comes after a pause, is a move of its own.
+          </li>
+          <li>
             Where the view moves, a finger dragged across the picture moves it, so the crosshair
             goes where a finger taps, and keeps its value as the view moves on. The Home and End
             keys take the view to its ends with the crosshair.
