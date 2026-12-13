@@ -1,5 +1,5 @@
 import { expect, test } from 'vite-plus/test';
-import { csv, rowsOf, withMarks } from '../../charts/table.js';
+import { addPoint, csv, csvRecord, rowsOf, withMarks } from '../../charts/table.js';
 
 test('one row per position, with each series point there', () => {
   const a = [
@@ -46,6 +46,77 @@ test('a CSV quotes what would break a record', () => {
     'at,"Index, close","Said ""ask"""\r\n2026-05-01T12:00:00.000Z,1.5,\r\n"two\nlines",-2,0\r\n',
   );
   expect(csv(['x'], [])).toBe('x\r\n');
+  // A CSV is its records, one after another.
+  expect(csvRecord(['x', 'Said "ask"']) + csvRecord([1, null])).toBe(
+    csv(['x', 'Said "ask"'], [[1, null]]),
+  );
+});
+
+test('a point appended at the end of the rows adds a row, or joins the last', () => {
+  const rows = rowsOf([{ points: [{ x: 1, y: 10 }] }, { points: [{ x: 2, y: 200 }] }]);
+  const [first, second] = rows;
+  // Beyond the last position: a row of its own, with no other series' point.
+  expect(addPoint(rows, { x: 3, y: 30 }, 0, 2, false)).toBe(2);
+  expect(rows[2]).toEqual({ x: 3, points: [{ x: 3, y: 30 }, null] });
+  // At the last position: the row is made anew with the point, and the later of two stands.
+  const third = rows[2];
+  expect(addPoint(rows, { x: 3, y: 300 }, 1, 2, false)).toBe(2);
+  expect(addPoint(rows, { x: 3, y: 31 }, 0, 2, false)).toBe(2);
+  expect(rows[2]).toEqual({
+    x: 3,
+    points: [
+      { x: 3, y: 31 },
+      { x: 3, y: 300 },
+    ],
+  });
+  expect(rows[2]).not.toBe(third);
+  expect(third).toEqual({ x: 3, points: [{ x: 3, y: 30 }, null] });
+  // Before the last position the rows are left as they are, to be made anew.
+  expect(addPoint(rows, { x: 2, y: 20 }, 0, 2, false)).toBe(-1);
+  expect(addPoint(rows, { x: Number.NaN, y: 20 }, 0, 2, false)).toBe(-1);
+  expect(rows).toHaveLength(3);
+  expect(rows[0]).toBe(first);
+  expect(rows[1]).toBe(second);
+  // What was added is what the rows of all the points are.
+  expect(rows).toEqual(
+    rowsOf([
+      {
+        points: [
+          { x: 1, y: 10 },
+          { x: 3, y: 31 },
+        ],
+      },
+      {
+        points: [
+          { x: 2, y: 200 },
+          { x: 3, y: 300 },
+        ],
+      },
+    ]),
+  );
+  // With no row yet the first point makes one.
+  /** @type {ReturnType<typeof rowsOf>} */
+  const none = [];
+  expect(addPoint(none, { x: 5, y: 1 }, 0, 1, false)).toBe(0);
+  expect(none).toEqual([{ x: 5, points: [{ x: 5, y: 1 }] }]);
+});
+
+test('on an axis that runs backwards a point is at the end where its position is lower', () => {
+  const rows = rowsOf([{ points: [{ x: 300, y: 1 }] }, { points: [{ x: 240, y: 2 }] }]).reverse();
+  expect(addPoint(rows, { x: 180, y: 3 }, 0, 2, true)).toBe(2);
+  expect(addPoint(rows, { x: 240, y: 4 }, 0, 2, true)).toBe(-1);
+  expect(rows.map((row) => row.x)).toEqual([300, 240, 180]);
+});
+
+test('a row of a mark alone takes the point appended at its position, and keeps its marks', () => {
+  const rows = withMarks(
+    rowsOf([{ points: [{ x: 1, y: 10 }] }]),
+    [{ x: 2, label: 'Sent' }],
+    1,
+    false,
+  );
+  expect(addPoint(rows, { x: 2, y: 20 }, 0, 1, false)).toBe(1);
+  expect(rows[1]).toEqual({ x: 2, points: [{ x: 2, y: 20 }], marks: ['Sent'] });
 });
 
 test('the marks are named in the row of their position, or in a row of their own', () => {

@@ -9,6 +9,8 @@
  * @property {number} x
  * @property {ReadonlyArray<Point | null>} points Each series' point at `x`, in
  *   the series' order; null where a series has none.
+ * @property {ReadonlyArray<string>} [marks] The labels of the marks at `x`,
+ *   among rows that name the marks.
  */
 
 /**
@@ -42,6 +44,38 @@ export function rowsOf(series) {
     }
   });
   return [...rows.entries()].toSorted(([a], [b]) => a - b).map(([x, points]) => ({ x, points }));
+}
+
+/**
+ * Puts a point appended to the series in column `column`, of `count`, into
+ * rows already made, where it comes at their end: a position beyond the last
+ * row's, in the rows' order, adds a row, and the last row's own position gives
+ * that row the point, as a row made in its place. The rows before the one
+ * returned are as they were.
+ *
+ * @param {Array<Row>} rows In their order: ascending, or with `descending`
+ *   the other way.
+ * @param {Point} point A point of a value, at a position.
+ * @param {number} column
+ * @param {number} count
+ * @param {boolean} descending
+ * @returns {number} The index of the row added or made anew; -1 where the
+ *   point comes before the last row, which leaves the rows as they are.
+ */
+export function addPoint(rows, point, column, count, descending) {
+  const last = rows.at(-1);
+  if (last && last.x === point.x) {
+    rows[rows.length - 1] = { ...last, points: last.points.with(column, point) };
+    return rows.length - 1;
+  }
+  if (last && !(descending ? point.x < last.x : point.x > last.x)) {
+    return -1;
+  }
+  rows.push({
+    x: point.x,
+    points: Array.from({ length: count }, (_, index) => (index === column ? point : null)),
+  });
+  return rows.length - 1;
 }
 
 /**
@@ -97,6 +131,15 @@ function field(value) {
 }
 
 /**
+ * One record of a CSV (RFC 4180), ended as each is.
+ *
+ * @param {ReadonlyArray<string | number | null>} record
+ */
+export function csvRecord(record) {
+  return `${record.map(field).join(',')}\r\n`;
+}
+
+/**
  * The records as CSV (RFC 4180): the header first, one record per line, each
  * line ended.
  *
@@ -104,5 +147,5 @@ function field(value) {
  * @param {ReadonlyArray<ReadonlyArray<string | number | null>>} records
  */
 export function csv(header, records) {
-  return [header, ...records].map((record) => `${record.map(field).join(',')}\r\n`).join('');
+  return [header, ...records].map(csvRecord).join('');
 }
