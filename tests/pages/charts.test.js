@@ -290,8 +290,9 @@ function standing(chart) {
 
 /**
  * Drags one finger from a point by a distance, through the browser's own
- * input pipeline, and holds it there. `release` lifts it, after a pause, so
- * nothing carries on once it has.
+ * input pipeline, and holds it there. `on` drags it further at once, to so
+ * many times the distance, and `release` lifts it, after a pause, so nothing
+ * carries on once it has.
  *
  * @param {Page} page
  * @param {{ x: number, y: number }} from
@@ -315,7 +316,11 @@ async function swipe(page, from, by) {
     await page.waitForTimeout(16);
   }
   await page.waitForTimeout(120);
-  return { release: () => touch('touchEnd') };
+  return {
+    /** @param {number} along */
+    on: (along) => touch('touchMove', along),
+    release: () => touch('touchEnd'),
+  };
 }
 
 /**
@@ -2083,6 +2088,40 @@ describe('a line chart whose view a person moves', () => {
     expect(after.view).toEqual(away.view);
     expect(after.length).toBe(away.length);
     expect(after.moves).toBe(away.moves);
+  });
+
+  it('tells nothing more of a move the page took its view from, and hears a finger put on it again', async () => {
+    const { page } = await hour({ ...phone, locale: 'en-US' });
+    const chart = page.locator('#chart');
+    const at = await middle(chart);
+    const start = await standing(chart);
+    const held = await swipe(page, at, { x: 100, y: 0 });
+    const away = await standing(chart);
+    expect(away.move?.atEnd).toBe(false);
+    // The page puts the view back at the end while the finger's move is under way.
+    await chart.evaluate(
+      async (element, [from, to]) => {
+        /** @type {LineChart} */ (element).domainX = [from, to];
+        await new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
+      },
+      /** @type {[number, number]} */ ([start.view[0] + START, start.view[1] + START]),
+    );
+    // What is left of the move, as what carries on after a swipe is, moves no view and is told to no one.
+    await held.on(1.6);
+    const during = await standing(chart);
+    expect(during.view).toEqual(start.view);
+    expect(during.moves).toBe(away.moves);
+    await held.release();
+    // At rest the scroller is where the view is, at its end.
+    await expect.poll(async () => (await standing(chart)).left).toBe(start.left);
+    expect((await standing(chart)).view).toEqual(start.view);
+    // A finger put on it again moves the view as before.
+    const again = await swipe(page, at, { x: 100, y: 0 });
+    await again.release();
+    await expect.poll(async () => (await standing(chart)).moves).toBeGreaterThan(away.moves);
+    expect((await standing(chart)).move?.atEnd).toBe(false);
   });
 
   it('counts its scroller from the left where the page’s text runs from the right', async () => {
