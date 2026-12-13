@@ -319,6 +319,12 @@
   :where(.chart-now-pulse) {
     transform-box: fill-box;
     transform-origin: center;
+  }
+
+  /* The pulse moves only while the present is shown. What is inside a group of
+     a picture that is not displayed is animated all the same, a pass over the
+     page's styles in every frame for nothing a person sees. */
+  :where(.chart-now:not([hidden])) > :where(.chart-now-pulse) {
     animation: chart-now-pulse 2s var(--ease) infinite;
   }
 

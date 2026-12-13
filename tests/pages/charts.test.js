@@ -1032,6 +1032,39 @@ describe('a line chart', () => {
     expect(await chart.locator('.chart-ahead').isHidden()).toBe(true);
   });
 
+  it('moves the pulse of the present only while the present is shown', async () => {
+    /** The animations running inside a chart's picture. */
+    const running = (/** @type {Locator} */ chart) =>
+      chart
+        .locator('svg.chart')
+        .evaluate(
+          (picture) =>
+            picture
+              .getAnimations({ subtree: true })
+              .filter((animation) => animation.playState === 'running').length,
+        );
+    // A tint is the present's shape: its line, its dot and its pulse are hidden, and nothing moves.
+    const { page } = await countdown({ 'now-shape': 'tint' });
+    const chart = page.locator('#countdown');
+    expect(await chart.locator('.chart-now').isHidden()).toBe(true);
+    expect(await running(chart)).toBe(0);
+    expect(await css(chart.locator('.chart-now-pulse'), 'animation-name')).toBe('none');
+    // The line is shown, and its pulse moves.
+    await chart.evaluate((element) => element.removeAttribute('now-shape'));
+    await expect.poll(() => chart.locator('.chart-now').isVisible()).toBe(true);
+    await expect.poll(() => running(chart)).toBe(1);
+    // A present outside the axis is not marked, and its pulse is still again.
+    await chart.evaluate((element) => {
+      /** @type {LineChart} */ (element).now = 400;
+    });
+    await expect.poll(() => chart.locator('.chart-now').isHidden()).toBe(true);
+    await expect.poll(() => running(chart)).toBe(0);
+    // Nor does anything move in the scroller of a view a person moves.
+    const moving = await hour();
+    expect(await moving.page.locator('#chart .chart-scroller .chart-now').isHidden()).toBe(true);
+    expect(await running(moving.page.locator('#chart'))).toBe(0);
+  });
+
   it('carries the emphasis of a range as a data attribute, and draws it in the same place with any', async () => {
     const { page } = await countdown();
     const chart = page.locator('#countdown');
