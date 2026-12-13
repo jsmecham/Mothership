@@ -30,6 +30,23 @@
 // whose `listed` is false is drawn and named nowhere else: not in the table,
 // the CSV, the legend or at the crosshair.
 //
+// With `extentX` the horizontal axis is a view a person moves between the ends
+// of that extent. The picture then sits in a scroller the browser scrolls
+// sideways, by a finger's swipe and what follows it, a wheel, a trackpad or the
+// scroll bar; it stays where it is inside the scroller and is drawn again for
+// where the scroller is, and a swipe up or down scrolls the page. From the
+// keyboard the view follows the crosshair: a position outside the view brings
+// the view to it, the first and the last take it to its start and its end, and
+// a crosshair that is away first goes to the last position in view. A finger's
+// drag moves the view, so its tap moves the crosshair, which keeps its position
+// as the view moves and is not drawn outside it. Each move a person makes is
+// told in a `view` event, with the axis' ends and whether the view is at the
+// start or the end of its extent. The page reads the view from `domainX` and
+// moves it by setting `domainX`, which is told to no one, and the chart never
+// moves it itself, not as points are appended and not as the extent changes
+// around it. Only what is in view is drawn, cut at the plot's edges; a vertical
+// axis left to the data spans all of it, and the table and the CSV hold it all.
+//
 // The element holds no words of its own: the page gives the name, the
 // description, the series' labels and the formats. Data is set through
 // properties; `appendPoints` adds points to a series already drawn, and every
@@ -61,10 +78,21 @@ import { nowShape, stillToCome } from './present.js';
 import { drawRanges } from './ranges.js';
 import { drawReferences, referenceValues } from './references.js';
 import { linearScale, timeScale } from './scale.js';
+import { Scroller } from './scroller.js';
 import { keyed, pool, set, show, svg, text } from './svg.js';
 import { csv, rowsOf, withMarks } from './table.js';
 import { niceDomain } from './ticks.js';
 import { timeInterval, timeTickFormat } from './time-ticks.js';
+import {
+  entryIndex,
+  offsetAt,
+  pointsInView,
+  revealed,
+  track,
+  travel,
+  viewAt,
+  viewEnds,
+} from './view.js';
 
 /** @import { Frame } from './chart-element.js' */
 /** @import { Box } from './labels.js' */
@@ -74,6 +102,7 @@ import { timeInterval, timeTickFormat } from './time-ticks.js';
 /** @import { AxisMark, Domain, Format, Mark, Point, Range, Reference, Series } from './series.js' */
 /** @import { MarkedRow, Row } from './table.js' */
 /** @import { LabelRequest } from './text-measure.js' */
+/** @import { Track } from './view.js' */
 
 /**
  * A series' point under the crosshair.
@@ -92,6 +121,16 @@ import { timeInterval, timeTickFormat } from './time-ticks.js';
  * @property {number} count How many positions there are.
  * @property {ReadonlyArray<CrosshairEntry>} entries The series that have a
  *   point here, in the chart's order.
+ */
+
+/**
+ * Where a person moved the view to: what the `view` event carries.
+ *
+ * @typedef {object} ViewMove
+ * @property {Domain} domainX The horizontal axis' ends as they now are.
+ * @property {boolean} atStart Whether the view is at the start of its extent:
+ *   the extent's end on the side of the axis' first end.
+ * @property {boolean} atEnd Whether the view is at the end of its extent.
  */
 
 /**
@@ -141,6 +180,11 @@ const GAP = 8;
 /** The gutters' widths where the page reserves none: these many figures. */
 const RESERVE_Y = '000000';
 const RESERVE_END = '000000000000';
+/**
+ * The farthest a scroller is trusted to move, in CSS pixels: an engine lays out
+ * no box wider than some tens of millions of them.
+ */
+const TRAVEL = 8_000_000;
 /** @type {MarkKind} */
 const MARK = { className: 'chart-mark', attribute: 'data-mark', label: 'mark' };
 /** @type {MarkKind} */
@@ -192,6 +236,21 @@ export class LineChart extends ChartElement {
   #domainX = null;
   /** @type {Domain | null} */
   #domainY = null;
+  /** @type {Domain | null} */
+  #extentX = null;
+  /** @type {Scroller | null} */
+  #scroller = null;
+  /**
+   * How the scroller's position stands for the view, as of the last time the
+   * chart put the scroller where the view is.
+   *
+   * @type {Track | null}
+   */
+  #track = null;
+  /** Whether the view was put where it is since the scroller was: by the page, or by a key. */
+  #placed = false;
+  /** The plot's width the track was made for. */
+  #plotWidth = 0;
   /** @type {Format | null} */
   #formatX = null;
   /** @type {Format} */
@@ -297,15 +356,46 @@ export class LineChart extends ChartElement {
 
   /**
    * The horizontal axis' ends, the highest first for an axis that runs
-   * backwards; null for what the series span.
+   * backwards; null for what the series span. With `extentX` they are the
+   * view: where a person moved them to, or where the page last put them.
    */
   get domainX() {
     return this.#domainX;
   }
 
   set domainX(value) {
+    const reversed = this.#reversed;
     this.#domainX = value;
-    this.#rows = null;
+    this.#placed = true;
+    // The positions are in the axis' order, and are the same until it turns round.
+    if (this.#reversed !== reversed) {
+      this.#rows = null;
+    }
+    this.frames.request();
+  }
+
+  /**
+   * The ends a person may move the horizontal axis between, in either order;
+   * null, as it is where none is given, for an axis that stays where the page
+   * puts it. With it `domainX` is a view of the extent: a person moves it by
+   * scrolling the picture sideways, and by moving the crosshair beyond it from
+   * the keyboard, and each move is told in a `view` event. The page moves it
+   * by setting `domainX`, which is told to no one, and the chart never moves
+   * it itself: not as points are appended, and not as the extent changes
+   * around it.
+   */
+  get extentX() {
+    return this.#extentX;
+  }
+
+  set extentX(value) {
+    this.#extentX = value;
+    if (value) {
+      this.#scroller?.attach();
+    } else {
+      this.#scroller?.detach();
+      this.#track = null;
+    }
     this.frames.request();
   }
 
@@ -404,6 +494,20 @@ export class LineChart extends ChartElement {
    */
   build() {
     const made = picture(this, 'line-chart');
+    this.#scroller = new Scroller(made.svg, {
+      scrolled: () => this.#scrolled(),
+      // The scroller is put where the view is once nobody is moving it.
+      settled: () => this.frames.request(),
+    });
+    if (this.#extentX) {
+      this.#scroller.attach();
+    }
+    // A finger's drag moves the view, so its tap is what moves the crosshair.
+    made.svg.addEventListener('click', (event) => {
+      if (this.#extentX) {
+        this.point(event);
+      }
+    });
     const clipPath = svg('clipPath');
     clipPath.id = `${made.id}-clip`;
     const clip = svg('rect');
@@ -475,6 +579,12 @@ export class LineChart extends ChartElement {
     return parts;
   }
 
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    // Out of the document a scroller loses its place: it is put where the view is once it is back.
+    this.#scroller?.rest();
+  }
+
   get #time() {
     return this.getAttribute('scale') === 'time';
   }
@@ -486,6 +596,140 @@ export class LineChart extends ChartElement {
   /** Whether the horizontal axis runs backwards: its domain was given highest first. */
   get #reversed() {
     return this.#domainX !== null && this.#domainX[0] > this.#domainX[1];
+  }
+
+  /**
+   * The view a person may move, and the extent they may move it in; null
+   * where the page gave no extent, or no axis to move in it.
+   *
+   * @returns {{ view: Domain, extent: Domain } | null}
+   */
+  get #movable() {
+    const view = this.#domainX;
+    const extent = this.#extentX;
+    if (!view || !extent || view[0] === view[1] || !Number.isFinite(view[1] - view[0])) {
+      return null;
+    }
+    return { view, extent };
+  }
+
+  /**
+   * Puts the scroller where the view is, the plot `plot` pixels wide. While a
+   * person is moving the scroller it stays where it is under their hand, and
+   * is only made as long as the extent now asks.
+   *
+   * @param {number} plot
+   */
+  #place(plot) {
+    const scroller = this.#scroller;
+    const movable = this.#movable;
+    if (!scroller || !movable) {
+      scroller?.lengthen(0);
+      this.#track = null;
+      return;
+    }
+    const along = travel(movable.view, movable.extent);
+    const held = scroller.moving && !this.#placed && plot === this.#plotWidth ? this.#track : null;
+    const on = held ?? track(movable.view, along, plot, TRAVEL);
+    this.#track = on;
+    this.#plotWidth = plot;
+    this.#placed = false;
+    scroller.lengthen(offsetAt(on, along.end));
+    if (!held) {
+      scroller.scrollTo(offsetAt(on, movable.view[0]));
+    }
+  }
+
+  /** A person moved the scroller: the view is where it stands for. */
+  #scrolled() {
+    const scroller = this.#scroller;
+    const movable = this.#movable;
+    if (!scroller || !movable || !this.#track) {
+      return;
+    }
+    this.#moveView(
+      viewAt(
+        movable.view,
+        travel(movable.view, movable.extent),
+        this.#track,
+        scroller.offset,
+        scroller.length,
+      ),
+    );
+  }
+
+  /**
+   * Moves the view as a person asked, and tells the page.
+   *
+   * @param {Domain} view
+   */
+  #moveView(view) {
+    const extent = this.#extentX;
+    if (!extent || !this.#domainX || view[0] === this.#domainX[0]) {
+      return;
+    }
+    this.#domainX = view;
+    this.frames.request();
+    /** @type {ViewMove} */
+    const detail = { domainX: view, ...viewEnds(view, extent) };
+    this.dispatchEvent(new CustomEvent('view', { bubbles: true, detail }));
+  }
+
+  /**
+   * A finger lifted from a view a person moves leaves the crosshair where its
+   * tap put it.
+   *
+   * @protected
+   * @param {PointerEvent} event
+   */
+  left(event) {
+    if (this.#extentX && event.pointerType !== 'mouse') {
+      return;
+    }
+    super.left(event);
+  }
+
+  /**
+   * A crosshair that is away first goes to the last position in view, where a
+   * person moves the view.
+   *
+   * @protected
+   */
+  entry() {
+    const movable = this.#movable;
+    if (!movable) {
+      return undefined;
+    }
+    return entryIndex(
+      this.#rowsNow().map((row) => row.x),
+      movable.view,
+    );
+  }
+
+  /**
+   * A key moved the crosshair: the view moves the least that shows it, and to
+   * its start or its end with the first or the last position.
+   *
+   * @protected
+   * @param {number | null} index
+   */
+  keyed(index) {
+    const movable = this.#movable;
+    if (!movable || index === null) {
+      return;
+    }
+    const rows = this.#rowsNow();
+    const row = rows[index];
+    if (!row) {
+      return;
+    }
+    // The positions run from the picture's left to its right, as the view does from its start.
+    const edge = index === rows.length - 1 ? 1 : index === 0 ? -1 : 0;
+    const view = revealed(movable.view, travel(movable.view, movable.extent), row.x, edge);
+    if (view[0] !== movable.view[0]) {
+      this.#placed = true;
+      this.#moveView(view);
+    }
   }
 
   /** The series the table, the CSV, the legend and the crosshair name, in the chart's order. */
@@ -586,6 +830,7 @@ export class LineChart extends ChartElement {
       : linearScale(domainX, [left, plotRight]);
     this.#x = x;
     this.#y = y;
+    this.#place(plotRight - left);
     const lowX = Math.min(domainX[0], domainX[1]);
     const highX = Math.max(domainX[0], domainX[1]);
     const countX = tickCountX(left, plotRight, font);
@@ -648,7 +893,9 @@ export class LineChart extends ChartElement {
         return;
       }
       const shape = held.series.shape ?? 'line';
-      const points = downsample(held.points, columns, domainX[0], domainX[1]);
+      // Of a view a person moves, only the points the view's line passes through.
+      const within = this.#extentX ? pointsInView(held.points, domainX) : held.points;
+      const points = downsample(within, columns, domainX[0], domainX[1]);
       const drawn = this.#drawn.get(held.series.id);
       const seriesKey = `${shape}|${key}`;
       let d;
@@ -878,8 +1125,14 @@ export class LineChart extends ChartElement {
       return;
     }
     const position = this.cursor === null ? null : this.position(this.cursor);
-    show(parts.crosshair, position !== null);
-    if (!position) {
+    // A view that moved away from the crosshair's position leaves it undrawn.
+    const [first, second] = x.domain;
+    const seen =
+      position !== null &&
+      (!this.#extentX ||
+        (position.x >= Math.min(first, second) && position.x <= Math.max(first, second)));
+    show(parts.crosshair, seen);
+    if (!position || !seen) {
       return;
     }
     const at = x.position(position.x).toFixed(1);
@@ -930,6 +1183,10 @@ export class LineChart extends ChartElement {
     const parts = this.parts;
     const x = this.#x;
     if (!parts || !x) {
+      return;
+    }
+    // Where a finger's drag moves the view, the crosshair goes where it taps.
+    if (this.#extentX && event.type === 'pointermove' && event.pointerType !== 'mouse') {
       return;
     }
     const rows = this.#rowsNow();

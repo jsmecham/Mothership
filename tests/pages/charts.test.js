@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { desktop, overflowing, startPages, violations } from '#support/pages.js';
+import { desktop, overflowing, phone, startPages, violations } from '#support/pages.js';
 
-/** @import { Locator, Page } from 'playwright' */
+/** @import { BrowserContextOptions, Locator, Page } from 'playwright' */
 /** @import { CategoryChart } from '../../charts/category-chart.js' */
 /** @import { DistributionChart } from '../../charts/distribution-chart.js' */
-/** @import { LineChart } from '../../charts/line-chart.js' */
+/** @import { LineChart, ViewMove } from '../../charts/line-chart.js' */
 /** @import { SparkLine } from '../../charts/spark-line.js' */
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
@@ -206,6 +206,130 @@ async function countdown(attributes = {}, width) {
     )
     .toMatch(/^M/);
   return opened;
+}
+
+/** An hour, the five minutes of it in view, and the minute still to come, in milliseconds. */
+const HOUR = 3_600_000;
+const VIEW = 300_000;
+const AHEAD = 60_000;
+
+/**
+ * The fixture, with its chart given an hour of an index, a point a second, and
+ * a view of its last four minutes and the minute still to come, which a person
+ * may move through the hour. Each move the page hears of is counted on the
+ * chart as `data-moves`, and the last is kept as `data-move`.
+ *
+ * @param {BrowserContextOptions} [given]
+ */
+async function hour(given = options) {
+  const opened = await pages.open('charts', given);
+  await opened.page.waitForFunction(() => customElements.get('line-chart'));
+  await opened.page.evaluate(
+    ({ start, hour, view, ahead }) => {
+      const chart = /** @type {LineChart} */ (document.querySelector('#chart'));
+      chart.addEventListener('view', (event) => {
+        const detail = /** @type {CustomEvent<ViewMove>} */ (event).detail;
+        chart.dataset.moves = String(Number(chart.dataset.moves ?? 0) + 1);
+        chart.dataset.move = JSON.stringify(detail);
+      });
+      chart.setAttribute('now-shape', 'tint');
+      chart.formatY = (value) => value.toFixed(1);
+      chart.domainY = [90, 120];
+      chart.series = [
+        {
+          id: 'index',
+          label: 'Index',
+          area: true,
+          points: Array.from({ length: hour / 1000 + 1 }, (_, i) => ({
+            x: start + i * 1000,
+            y: 105 + 10 * Math.sin(i / 40),
+          })),
+        },
+      ];
+      chart.extentX = [start, start + hour + ahead];
+      chart.domainX = [start + hour + ahead - view, start + hour + ahead];
+      chart.now = start + hour;
+    },
+    { start: START, hour: HOUR, view: VIEW, ahead: AHEAD },
+  );
+  await expect
+    .poll(() =>
+      opened.page
+        .locator('#chart .chart-series [data-series="index"] .chart-line')
+        .getAttribute('d'),
+    )
+    .toMatch(/^M/);
+  return opened;
+}
+
+/**
+ * A moving chart as it stands: its view, counted in milliseconds from the
+ * hour's start, how many moves the page heard of and the last of them, where
+ * its scroller is and how far it reaches, and the width of its plot.
+ *
+ * @param {Locator} chart
+ */
+function standing(chart) {
+  return chart.evaluate(async (element, start) => {
+    await new Promise((done) => {
+      requestAnimationFrame(() => requestAnimationFrame(done));
+    });
+    const host = /** @type {LineChart} */ (element);
+    const scroller = host.querySelector('.chart-scroller');
+    const move = /** @type {ViewMove | null} */ (JSON.parse(host.dataset.move ?? 'null'));
+    return {
+      view: (host.domainX ?? [0, 0]).map((value) => value - start),
+      moves: Number(host.dataset.moves ?? 0),
+      move: move && { ...move, domainX: move.domainX.map((value) => value - start) },
+      left: scroller?.scrollLeft ?? 0,
+      length: scroller ? scroller.scrollWidth - scroller.clientWidth : 0,
+      plot: Number(host.querySelector('clipPath rect')?.getAttribute('width')),
+    };
+  }, START);
+}
+
+/**
+ * Drags one finger from a point by a distance, through the browser's own
+ * input pipeline, and holds it there. `release` lifts it, after a pause, so
+ * nothing carries on once it has.
+ *
+ * @param {Page} page
+ * @param {{ x: number, y: number }} from
+ * @param {{ x: number, y: number }} by
+ */
+async function swipe(page, from, by) {
+  const client = await page.context().newCDPSession(page);
+  /**
+   * @param {'touchStart' | 'touchMove' | 'touchEnd'} type
+   * @param {number} [along]
+   */
+  const touch = (type, along) =>
+    client.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints:
+        along === undefined ? [] : [{ x: from.x + by.x * along, y: from.y + by.y * along }],
+    });
+  await touch('touchStart', 0);
+  for (let step = 1; step <= 12; step++) {
+    await touch('touchMove', step / 12);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForTimeout(120);
+  return { release: () => touch('touchEnd') };
+}
+
+/**
+ * The middle of a moving chart's plot, in the page.
+ *
+ * @param {Locator} chart
+ */
+async function middle(chart) {
+  const box = await chart.locator('.chart-grid line').first().boundingBox();
+  const picture = await chart.locator('svg.chart').boundingBox();
+  if (!box || !picture) {
+    throw new Error('the chart is not drawn');
+  }
+  return { x: box.x + box.width / 2, y: picture.y + picture.height / 2 };
 }
 
 /**
@@ -1339,6 +1463,377 @@ describe('a line chart', () => {
     await page.emulateMedia({ forcedColors: 'active' });
     await expect.poll(() => css(tint, 'fill')).toBe('none');
     expect(await css(edge, 'stroke')).not.toBe('none');
+  });
+});
+
+describe('a line chart whose view a person moves', () => {
+  it('holds its picture in a scroller while it has an extent, and nothing moves for it', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    expect(await chart.locator(':scope > svg.chart').count()).toBe(1);
+    const before = await chart.locator('svg.chart').boundingBox();
+    await chart.locator('svg.chart').focus();
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).extentX = [start - 600_000, start + 300_000];
+    }, START);
+    await expect.poll(() => chart.locator(':scope > .chart-scroller > svg.chart').count()).toBe(1);
+    await settle(page);
+    expect(await chart.locator('svg.chart').boundingBox()).toEqual(before);
+    // The picture kept the focus, and its ring is the scroller's, which would cut its own off.
+    expect(await chart.locator('svg.chart').evaluate((picture) => picture.matches(':focus'))).toBe(
+      true,
+    );
+    await page.keyboard.press('ArrowLeft');
+    expect(await css(chart.locator('.chart-scroller'), 'outline-style')).toBe('solid');
+    expect(await css(chart.locator('svg.chart'), 'outline-style')).toBe('none');
+    await chart.evaluate((element) => {
+      /** @type {LineChart} */ (element).extentX = null;
+    });
+    await expect.poll(() => chart.locator(':scope > svg.chart').count()).toBe(1);
+    expect(await chart.locator('.chart-scroller').count()).toBe(0);
+    await settle(page);
+    expect(await chart.locator('svg.chart').boundingBox()).toEqual(before);
+  });
+
+  it('draws what is in view, cut at the plot’s edges, and holds all the data in its table and its CSV', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const line = chart.locator('.chart-series [data-series="index"] .chart-line');
+    const marker = chart.locator('.chart-series [data-series="index"] .chart-marker');
+    const points = () => line.evaluate((path) => (path.getAttribute('d') ?? '').split('L').length);
+    // Four minutes of points a second, and no more than two beyond the view's start.
+    expect(await points()).toBe(243);
+    expect(await marker.isVisible()).toBe(true);
+    await chart.evaluate((element, start) => {
+      const host = /** @type {LineChart} */ (element);
+      host.ranges = [{ id: 'spell', label: 'Spell', from: start + 590_000, to: start + 700_000 }];
+      host.marks = [
+        { id: 'in', label: 'In', x: start + 700_000, y: 100 },
+        { id: 'out', label: 'Out', x: start + 100_000, y: 100 },
+      ];
+      host.domainX = [start + 600_000, start + 900_000];
+    }, START);
+    await expect.poll(points).toBe(305);
+    // The line's end, the present and what is still to come are outside the view.
+    expect(await marker.isHidden()).toBe(true);
+    expect(await chart.locator('.chart-ahead').isHidden()).toBe(true);
+    expect(await chart.locator('[data-mark="in"]').isVisible()).toBe(true);
+    expect(await chart.locator('[data-mark="out"]').isHidden()).toBe(true);
+    const clip = chart.locator('clipPath rect');
+    const range = chart.locator('[data-range="spell"] rect');
+    expect(await range.getAttribute('x')).toBe(Number(await clip.getAttribute('x')).toFixed(1));
+    await chart.locator('summary').click();
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(3601);
+    const { text } = await downloaded(page, chart.getByRole('link', { name: 'Download as CSV' }));
+    expect(text.split('\r\n')).toHaveLength(3603);
+  });
+
+  it('moves its view as a wheel scrolls the picture sideways, and tells the page', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const start = await standing(chart);
+    expect(start.view).toEqual([HOUR + AHEAD - VIEW, HOUR + AHEAD]);
+    expect(start.left).toBe(start.length);
+    expect(start.moves).toBe(0);
+    const picture = await chart.locator('svg.chart').boundingBox();
+    const at = await middle(chart);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.wheel(-200, 0);
+    await expect.poll(async () => (await standing(chart)).left).toBe(start.length - 200);
+    const moved = await standing(chart);
+    // The picture moved 200 pixels of the plot's width, which is five minutes,
+    // to within the pixel a scroller's position is counted in.
+    const pixel = VIEW / moved.plot;
+    expect(Math.abs(moved.view[0] - (start.view[0] - 200 * pixel))).toBeLessThan(pixel);
+    expect(moved.view[1] - moved.view[0]).toBeCloseTo(VIEW, 6);
+    expect(moved.moves).toBeGreaterThan(0);
+    expect(moved.move).toEqual({ domainX: moved.view, atStart: false, atEnd: false });
+    // The picture is where it was: only what it shows moved.
+    expect(await chart.locator('svg.chart').boundingBox()).toEqual(picture);
+    // Back at its end the view is the extent's end exactly, and the page is told so.
+    await page.mouse.wheel(100_000, 0);
+    await expect.poll(async () => (await standing(chart)).move?.atEnd).toBe(true);
+    expect((await standing(chart)).view).toEqual(start.view);
+    await page.mouse.wheel(-100_000, 0);
+    await expect.poll(async () => (await standing(chart)).move?.atStart).toBe(true);
+    expect((await standing(chart)).view).toEqual([0, VIEW]);
+    // A wheel turned up or down is the page's.
+    await page.evaluate(() => {
+      document.body.style.minBlockSize = '300vh';
+    });
+    await page.mouse.wheel(0, 200);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(200);
+    expect((await standing(chart)).view).toEqual([0, VIEW]);
+  });
+
+  it('moves its view under a finger dragged sideways, and leaves a swipe up or down to the page', async () => {
+    const { page } = await hour({ ...phone, locale: 'en-US' });
+    const chart = page.locator('#chart');
+    await page.evaluate(() => {
+      document.body.style.minBlockSize = '300vh';
+    });
+    const start = await standing(chart);
+    const at = await middle(chart);
+    // A finger dragged to the right draws what came before into view.
+    const sideways = await swipe(page, at, { x: 120, y: 0 });
+    await sideways.release();
+    await expect.poll(async () => (await standing(chart)).move?.atEnd).toBe(false);
+    const moved = await standing(chart);
+    expect(moved.view[0]).toBeLessThan(start.view[0] - (60 * VIEW) / moved.plot);
+    expect(moved.view[0]).toBeGreaterThan(start.view[0] - (121 * VIEW) / moved.plot);
+    expect(moved.move?.domainX).toEqual(moved.view);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const upward = await swipe(page, at, { x: 0, y: -120 });
+    await upward.release();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(60);
+    expect((await standing(chart)).view).toEqual(moved.view);
+    // The page is no wider for what the scroller holds.
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
+  });
+
+  it('puts the crosshair where a finger taps, and keeps it at its position as the view moves away', async () => {
+    const { page } = await hour({ ...phone, locale: 'en-US' });
+    const chart = page.locator('#chart');
+    const status = chart.getByRole('status');
+    const crosshair = chart.locator('.chart-crosshair');
+    const at = await middle(chart);
+    // As in a browser where a tap gives the picture no focus, which would keep the crosshair too.
+    await chart.locator('svg.chart').evaluate((picture) => {
+      picture.addEventListener('mousedown', (event) => event.preventDefault());
+    });
+    await page.touchscreen.tap(at.x, at.y);
+    await expect.poll(() => crosshair.isVisible()).toBe(true);
+    expect(await chart.locator('svg.chart').evaluate((picture) => picture.matches(':focus'))).toBe(
+      false,
+    );
+    const read = await status.textContent();
+    expect(read).toMatch(/^May 1, 2026, 12:5\d:\d\d PM, Index \d+\.\d$/);
+    // A drag moves the view and not the crosshair, which stays on its position.
+    const short = await swipe(page, at, { x: 60, y: 0 });
+    await short.release();
+    await expect.poll(async () => (await standing(chart)).moves).toBeGreaterThan(0);
+    expect(await status.textContent()).toBe(read);
+    expect(await crosshair.isVisible()).toBe(true);
+    const line = chart.locator('.chart-crosshair-line');
+    expect(Number(await line.getAttribute('x1'))).toBeGreaterThan(at.x);
+    // Out of view it is not drawn, and it is still where it was.
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).domainX = [start, start + 300_000];
+    }, START);
+    await expect.poll(() => crosshair.isHidden()).toBe(true);
+    expect(await status.textContent()).toBe(read);
+  });
+
+  it('brings the crosshair into view from the keyboard, and takes the view to its ends with the first and the last position', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const status = chart.getByRole('status');
+    await chart.locator('svg.chart').focus();
+    await page.keyboard.press('Home');
+    await expect.poll(() => status.textContent()).toBe('May 1, 2026, 12:00:00 PM, Index 105.0');
+    const first = await standing(chart);
+    expect(first.view).toEqual([0, VIEW]);
+    expect(first.move).toEqual({ domainX: [0, VIEW], atStart: true, atEnd: false });
+    expect(first.left).toBe(0);
+    expect(await chart.locator('.chart-crosshair').isVisible()).toBe(true);
+    // A tenth of the positions on, six minutes: the view moves the least that shows it.
+    await page.keyboard.press('PageUp');
+    await expect.poll(() => status.textContent()).toMatch(/^May 1, 2026, 12:06:00 PM/);
+    const tenth = await standing(chart);
+    expect(tenth.view).toEqual([360_000 - VIEW, 360_000]);
+    expect(tenth.moves).toBe(first.moves + 1);
+    // A position inside the view moves nothing.
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => status.textContent()).toMatch(/^May 1, 2026, 12:05:59 PM/);
+    expect((await standing(chart)).moves).toBe(tenth.moves);
+    // The last position is seen from the view's end, where the minute still to come is.
+    await page.keyboard.press('End');
+    await expect.poll(() => status.textContent()).toMatch(/^May 1, 2026, 1:00:00 PM/);
+    const last = await standing(chart);
+    expect(last.view).toEqual([HOUR + AHEAD - VIEW, HOUR + AHEAD]);
+    expect(last.move?.atEnd).toBe(true);
+    expect(last.left).toBe(last.length);
+  });
+
+  it('first puts a crosshair that is away at the last position in view, where the view stays', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).domainX = [start + 1_800_000, start + 2_100_000];
+    }, START);
+    await chart.locator('svg.chart').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect
+      .poll(() => chart.getByRole('status').textContent())
+      .toMatch(/^May 1, 2026, 12:35:00 PM/);
+    const there = await standing(chart);
+    expect(there.view).toEqual([1_800_000, 2_100_000]);
+    expect(there.moves).toBe(0);
+    expect(await chart.locator('.chart-crosshair').isVisible()).toBe(true);
+  });
+
+  it('puts its scroller where the view is once the chart is back in the document', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const before = await standing(chart);
+    await chart.evaluate((element) => {
+      const parent = element.parentElement;
+      const next = element.nextSibling;
+      element.remove();
+      parent?.insertBefore(element, next);
+    });
+    await expect.poll(async () => (await standing(chart)).left).toBe(before.left);
+    const back = await standing(chart);
+    expect(back.view).toEqual(before.view);
+    expect(back.moves).toBe(0);
+  });
+
+  it('leaves the view where the page puts it, told to no one, and follows the page at its end', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const edge = chart.locator('.chart-ahead-edge');
+    const present = await edge.getAttribute('x1');
+    // The page moves the hour on a second at a time, and its view with it.
+    for (let second = 1; second <= 5; second++) {
+      await chart.evaluate(
+        (element, { start, hour, view, ahead, second }) => {
+          const host = /** @type {LineChart} */ (element);
+          const now = start + hour + second * 1000;
+          host.appendPoints('index', { x: now, y: 105 });
+          host.now = now;
+          host.extentX = [now - hour, now + ahead];
+          host.domainX = [now + ahead - view, now + ahead];
+        },
+        { start: START, hour: HOUR, view: VIEW, ahead: AHEAD, second },
+      );
+    }
+    const followed = await standing(chart);
+    expect(followed.view).toEqual([HOUR + AHEAD - VIEW + 5000, HOUR + AHEAD + 5000]);
+    expect(followed.left).toBe(followed.length);
+    expect(followed.moves).toBe(0);
+    // The present is where it was, and the line has moved under it.
+    expect(await edge.getAttribute('x1')).toBe(present);
+    // Put elsewhere by the page, the view is there, and the scroller with it.
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).domainX = [start + 1_800_000, start + 2_100_000];
+    }, START);
+    const put = await standing(chart);
+    expect(put.view).toEqual([1_800_000, 2_100_000]);
+    expect(put.moves).toBe(0);
+    expect(put.left).toBeCloseTo(((1_800_000 - 5000) * put.plot) / VIEW, 0);
+  });
+
+  it('leaves a view a person took away where it is, as points are appended and the extent moves on', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    const line = chart.locator('.chart-series [data-series="index"] .chart-line');
+    const at = await middle(chart);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.wheel(-400, 0);
+    await expect
+      .poll(async () => {
+        const now = await standing(chart);
+        return now.length - now.left;
+      })
+      .toBe(400);
+    const away = await standing(chart);
+    expect(away.move?.atEnd).toBe(false);
+    const drawn = await line.getAttribute('d');
+    // A minute passes: a point a second, and the hour the page holds moves on.
+    await chart.evaluate(
+      (element, { start, hour, ahead }) => {
+        const host = /** @type {LineChart} */ (element);
+        for (let second = 1; second <= 60; second++) {
+          host.appendPoints('index', { x: start + hour + second * 1000, y: 105 });
+        }
+        const now = start + hour + 60_000;
+        host.now = now;
+        host.extentX = [now - hour, now + ahead];
+      },
+      { start: START, hour: HOUR, ahead: AHEAD },
+    );
+    const later = await standing(chart);
+    expect(later.view).toEqual(away.view);
+    expect(later.moves).toBe(away.moves);
+    expect(await line.getAttribute('d')).toBe(drawn);
+    // The scroller is where the view now is in the hour: a minute nearer its start, as far from its end again.
+    expect(later.length).toBe(away.length);
+    expect(later.left).toBeCloseTo(away.left - (60_000 * later.plot) / VIEW, 0);
+    // From there a person reaches the end the extent now has.
+    await page.mouse.wheel(100_000, 0);
+    await expect.poll(async () => (await standing(chart)).move?.atEnd).toBe(true);
+    expect((await standing(chart)).view).toEqual([
+      HOUR + AHEAD - VIEW + 60_000,
+      HOUR + AHEAD + 60_000,
+    ]);
+  });
+
+  it('leaves its scroller under a finger where the finger holds it, as the extent moves on', async () => {
+    const { page } = await hour({ ...phone, locale: 'en-US' });
+    const chart = page.locator('#chart');
+    const at = await middle(chart);
+    const held = await swipe(page, at, { x: 100, y: 0 });
+    const away = await standing(chart);
+    expect(away.moves).toBeGreaterThan(0);
+    await chart.evaluate(
+      (element, { start, hour, ahead }) => {
+        const now = start + hour + 60_000;
+        /** @type {LineChart} */ (element).extentX = [now - hour, now + ahead];
+      },
+      { start: START, hour: HOUR, ahead: AHEAD },
+    );
+    // Under the finger nothing is put anywhere: the scroller only grows to the end there now is.
+    const during = await standing(chart);
+    expect(during.view).toEqual(away.view);
+    expect(during.left).toBe(away.left);
+    const minute = (60_000 * during.plot) / VIEW;
+    expect(Math.abs(during.length - (away.length + minute))).toBeLessThanOrEqual(1);
+    await held.release();
+    // Let go, it is put where the view is in the hour as it now is.
+    await expect.poll(async () => (await standing(chart)).left).toBeCloseTo(away.left - minute, 0);
+    const after = await standing(chart);
+    expect(after.view).toEqual(away.view);
+    expect(after.length).toBe(away.length);
+    expect(after.moves).toBe(away.moves);
+  });
+
+  it('counts its scroller from the left where the page’s text runs from the right', async () => {
+    const { page } = await hour();
+    const chart = page.locator('#chart');
+    await page.evaluate(() => {
+      document.documentElement.dir = 'rtl';
+    });
+    await settle(page);
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).domainX = [start + 3_300_000, start + 3_600_000];
+    }, START);
+    const put = await standing(chart);
+    // A minute from the end, which is where a scroller of text from the right starts.
+    expect(put.left).toBeCloseTo((-60_000 * put.plot) / VIEW, 0);
+    const picture = await chart.locator('svg.chart').boundingBox();
+    const scroller = await chart.locator('.chart-scroller').boundingBox();
+    expect(picture?.x).toBe(scroller?.x);
+    const at = await middle(chart);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.wheel(-100, 0);
+    await expect.poll(async () => (await standing(chart)).moves).toBeGreaterThan(0);
+    const moved = await standing(chart);
+    const pixel = VIEW / moved.plot;
+    expect(Math.abs(moved.view[0] - (3_300_000 - 100 * pixel))).toBeLessThan(pixel);
+    await page.mouse.wheel(100_000, 0);
+    await expect.poll(async () => (await standing(chart)).move?.atEnd).toBe(true);
+    expect((await standing(chart)).left).toBe(0);
+  });
+
+  it('passes the accessibility checker in the light and the dark appearance', async () => {
+    const { page } = await hour();
+    expect(await violations(page, { part: true })).toEqual([]);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    expect(await violations(page, { part: true })).toEqual([]);
   });
 });
 
