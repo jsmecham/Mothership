@@ -1068,6 +1068,50 @@ describe('a line chart', () => {
     await whole();
   });
 
+  it('writes changed text into the node that holds it, changing no list of children', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    await chart.locator('svg.chart').focus();
+    await page.keyboard.press('End');
+    await expect.poll(() => chart.getByRole('status').textContent()).not.toBe('');
+    const written = await chart.evaluate((element) => {
+      const parts = ['title', 'desc', '[role="status"]'].map(
+        (selector) => /** @type {Element} */ (element.querySelector(selector)),
+      );
+      const nodes = parts.map((part) => part.firstChild);
+      const observer = new MutationObserver(() => {});
+      for (const part of parts) {
+        observer.observe(part, { childList: true });
+      }
+      element.setAttribute('label', 'Renamed');
+      element.setAttribute('description', 'Described again.');
+      element
+        .querySelector('svg.chart')
+        ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+      return {
+        lists: observer.takeRecords().length,
+        same: parts.every((part, index) => part.firstChild === nodes[index]),
+        text: parts.map((part) => part.textContent),
+      };
+    });
+    expect(written).toEqual({
+      lists: 0,
+      same: true,
+      text: [
+        'Renamed',
+        'Described again.',
+        'May 1, 2026, 12:00:00 PM, Index 100.0, Ask up 102.0, Ask down 99.0',
+      ],
+    });
+    // Text put away leaves nothing behind, and text that comes back is whole.
+    await page.keyboard.press('Escape');
+    expect(await chart.getByRole('status').evaluate((status) => status.childNodes.length)).toBe(0);
+    await page.keyboard.press('End');
+    await expect
+      .poll(() => chart.getByRole('status').textContent())
+      .toBe('May 1, 2026, 12:04:30 PM, Index 111.0');
+  });
+
   it('moves nothing because data arrived: the box and the gutters stay as they are', async () => {
     const { page } = await draw();
     // A chart of its own, measured before it has any data.
@@ -2183,6 +2227,27 @@ describe('a spark line', () => {
     });
     await expect.poll(() => spark.locator('.chart-line').getAttribute('d')).toMatch(/^M/);
     expect(await box()).toBe(drawn);
+  });
+
+  it('writes a changed label into the text its title holds', async () => {
+    const { page } = await draw();
+    const spark = page.locator('#spark');
+    const written = await spark.evaluate(async (element) => {
+      const title = /** @type {Element} */ (element.querySelector('title'));
+      const node = title.firstChild;
+      const observer = new MutationObserver(() => {});
+      observer.observe(title, { childList: true });
+      element.setAttribute('label', 'Rising still');
+      await new Promise((done) => {
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      });
+      return {
+        lists: observer.takeRecords().length,
+        same: title.firstChild === node,
+        text: title.textContent,
+      };
+    });
+    expect(written).toEqual({ lists: 0, same: true, text: 'Rising still' });
   });
 
   it('draws a line across at its reference, and has room for it', async () => {

@@ -85,6 +85,27 @@ function drawn(name, part, attributes = {}) {
 }
 
 /**
+ * Set an element's text, only where it changed. Text the element already holds
+ * as its one node is written into that node, which changes no list of children
+ * and so leaves the page's styles as they are.
+ *
+ * @param {Element} element
+ * @param {string} value
+ */
+function textOf(element, value) {
+  const node = element.firstChild;
+  if (node instanceof Text && node === element.lastChild && value !== '') {
+    if (node.data !== value) {
+      node.data = value;
+    }
+    return;
+  }
+  if (element.textContent !== value) {
+    element.textContent = value;
+  }
+}
+
+/**
  * A ring gauge. `<segment-gauge>` draws a ring in SVG with a word at its center
  * and a note beneath it, in one of two modes. In segments, the ring is cut into
  * equal arcs from its top clockwise with a gap between each two, each arc a
@@ -180,11 +201,11 @@ export class SegmentGauge extends HTMLElement {
   }
 
   #words() {
-    if (this.#centerText && this.#centerText.textContent !== this.#center) {
-      this.#centerText.textContent = this.#center;
+    if (this.#centerText) {
+      textOf(this.#centerText, this.#center);
     }
-    if (this.#noteText && this.#noteText.textContent !== this.#note) {
-      this.#noteText.textContent = this.#note;
+    if (this.#noteText) {
+      textOf(this.#noteText, this.#note);
     }
   }
 

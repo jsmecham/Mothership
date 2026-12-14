@@ -123,6 +123,27 @@ describe('a timeline list', () => {
     });
   });
 
+  it('writes an entry’s changed words into the text that holds them', async () => {
+    const { page } = await open();
+    const written = await page.evaluate(() => {
+      const timeline = /** @type {any} */ (document.getElementById('timeline'));
+      const row = timeline.querySelector('li[data-key="late"]');
+      const parts = [row.firstElementChild, row.lastElementChild];
+      const nodes = parts.map((part) => part.firstChild);
+      const observer = new MutationObserver(() => {});
+      observer.observe(row, { childList: true, subtree: true });
+      timeline.entries = timeline.entries.map((/** @type {{ key: string }} */ entry) =>
+        entry.key === 'late' ? { ...entry, time: '11:20', text: 'The van is nearly here.' } : entry,
+      );
+      return {
+        lists: observer.takeRecords().length,
+        same: parts.every((part, index) => part.firstChild === nodes[index]),
+        text: row.textContent,
+      };
+    });
+    expect(written).toEqual({ lists: 0, same: true, text: '11:20The van is nearly here.' });
+  });
+
   it('follows its label', async () => {
     const { page } = await open();
     const named = () => page.locator('#timeline ol').getAttribute('aria-label');
