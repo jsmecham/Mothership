@@ -163,24 +163,27 @@
 
     /* A row that opens with an icon: the icon is in the accent, its text
        follows it, and whatever closes the row keeps the trailing edge. The
-       separator above the row starts at its text. */
+       separator above the row starts at its text. The row is asked what it
+       holds for its own layout alone; the icon and what closes the row are
+       told by their own places in it. */
     & > :where(*):has(> svg:first-child),
     & > :where(*) > :where(a, label):only-child:has(> svg:first-child) {
       justify-content: flex-start;
+    }
 
-      & > :where(svg:first-child) {
-        --icon-size: 1.4em;
+    & > :where(*) > svg:first-child,
+    & > :where(*) > :where(a, label):only-child > svg:first-child {
+      --icon-size: 1.4em;
 
-        color: var(--accent);
+      color: var(--accent);
 
-        /* An icon keeps the color it is given under forced colors, so it is
-           given the color of the row's text. */
-        @media (forced-colors: active) {
-          color: inherit;
-        }
+      /* An icon keeps the color it is given under forced colors, so it is
+         given the color of the row's text. */
+      @media (forced-colors: active) {
+        color: inherit;
       }
 
-      & > :where(input, select, button, progress, meter, .badge):where(:last-child) {
+      & ~ :where(input, select, button, progress, meter, .badge):where(:last-child) {
         margin-inline-start: auto;
       }
     }

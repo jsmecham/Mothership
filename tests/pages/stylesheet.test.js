@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { startPages } from '#support/pages.js';
+import { desktop, phone, startPages } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -9,6 +9,39 @@ beforeAll(async () => {
 });
 
 afterAll(() => pages.stop());
+
+/**
+ * How many elements the browser matches against the stylesheet again because
+ * of one change to a page, read from its own account of the work.
+ *
+ * @param {import('playwright').BrowserContext} context
+ * @param {import('playwright').Page} page
+ * @param {() => void} change
+ */
+async function restyled(context, page, change) {
+  const client = await context.newCDPSession(page);
+  /** @type {Array<{ name?: string, args?: { elementCount?: number } }>} */
+  const events = [];
+  client.on('Tracing.dataCollected', (collected) => {
+    events.push(.../** @type {typeof events} */ (/** @type {unknown} */ (collected.value)));
+  });
+  // The page is at rest before the change, so the work counted is the change's.
+  await page.evaluate(() => document.body.offsetWidth);
+  await client.send('Tracing.start', {
+    transferMode: 'ReportEvents',
+    traceConfig: { includedCategories: ['devtools.timeline'] },
+  });
+  await page.evaluate(change);
+  await page.evaluate(() => document.body.offsetWidth);
+  await new Promise((done) => {
+    client.once('Tracing.tracingComplete', done);
+    void client.send('Tracing.end');
+  });
+  await client.detach();
+  return events
+    .filter((event) => event.name === 'UpdateLayoutTree')
+    .reduce((count, event) => count + (event.args?.elementCount ?? 0), 0);
+}
 
 describe('the stylesheet', () => {
   it('keeps to the rules that let a page override it', async () => {
@@ -83,6 +116,76 @@ describe('the stylesheet', () => {
     expect(report.faults).toEqual([]);
     expect(problems).toEqual([]);
   });
+
+  for (const [window, options, shown] of /** @type {const} */ ([
+    ['a narrow window', phone, false],
+    ['a wide window', desktop, false],
+    ['a wide window with its sidebar in view', desktop, true],
+  ])) {
+    it(`matches little of a page again when something is put into it, in ${window}`, async () => {
+      const { context, page } = await pages.open('sidebar-with-tab-bar', options);
+      // A page of some size under the sidebar, the tab bar and the toolbar: a
+      // list of rows that open with an icon and close with a value or a
+      // switch, and a word deep in the page.
+      const elements = await page.evaluate((shown) => {
+        const list = document.createElement('ul');
+        list.className = 'list';
+        for (let index = 0; index < 40; index += 1) {
+          const row = document.createElement('li');
+          const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          const name = document.createElement('span');
+          name.textContent = `Row ${index}`;
+          const end = document.createElement(index % 2 ? 'input' : 'span');
+          if (end instanceof HTMLInputElement) {
+            end.type = 'checkbox';
+            end.setAttribute('switch', '');
+            end.setAttribute('role', 'switch');
+            end.setAttribute('aria-label', `Row ${index}`);
+          } else {
+            end.className = 'detail';
+            end.textContent = 'Value';
+          }
+          row.append(icon, name, end);
+          list.append(row);
+        }
+        const word = document.createElement('span');
+        word.id = 'word';
+        word.textContent = 'One';
+        const sentence = document.createElement('p');
+        sentence.append('A word: ', word);
+        const section = document.createElement('section');
+        section.append(list, sentence);
+        document.querySelector('main')?.append(section);
+        if (shown) {
+          for (const button of document.querySelectorAll('.sidebar-toggle')) {
+            button.setAttribute('aria-expanded', 'true');
+          }
+        }
+        return document.querySelectorAll('*').length;
+      }, shown);
+      expect(elements).toBeGreaterThan(200);
+      // The root, the body, the toolbar and a sidebar in view ask what the
+      // page holds, and a few parts of the last two follow from the answer.
+      // Nothing else on the page is matched again, however large the page.
+      const few = shown ? 16 : 8;
+      const inserted = await restyled(context, page, () => {
+        document.getElementById('word')?.after(document.createElement('i'));
+      });
+      expect(inserted).toBeGreaterThan(0);
+      expect(inserted).toBeLessThanOrEqual(few);
+      const replaced = await restyled(context, page, () => {
+        const word = document.getElementById('word');
+        if (word) {
+          word.textContent = 'Another';
+        }
+      });
+      expect(replaced).toBeLessThanOrEqual(few);
+      const emptied = await restyled(context, page, () => {
+        document.querySelector('main > section > p')?.replaceChildren();
+      });
+      expect(emptied).toBeLessThanOrEqual(few);
+    });
+  }
 
   it('declares its layers in the order a page relies on', async () => {
     const { page } = await pages.open('stylesheet');

@@ -77,6 +77,11 @@ artwork or code.
   one another and nothing outside the folder.
 - **One home per component.** A component's rules are one contiguous, named section
   of one stylesheet.
+- **`:has()` is asked of what it styles.** A rule that asks what an element holds
+  styles that element, or, for a toolbar and a sidebar, a part or a sibling of it.
+  The root and the body are asked only for their own styles: a rule that styled
+  something inside them by what they hold would have the browser match much of
+  the page again each time anything is put into it.
 - **Siblings share a name.** An element or behavior has a test, a fixture and a docs
   section of the same name.
 - **No catch-alls.** No `utils`, `helpers`, `shared` or `misc`, and no barrel files
@@ -153,7 +158,7 @@ is not installed globally. It never touches what ships.
   or policy violation. They cover the stylesheet's own rules (every rule in a
   `mothership` layer, no `!important`, no id selectors, no asset URLs, and no
   `background` shorthand holding a custom property, which reads back from the
-  CSSOM as empty longhands and hides the token from a page's own checks), the tokens,
+  CSSOM as empty longhands and hides the token from a page's own checks), how little of a page is matched against the stylesheet again when something is put into it, the tokens,
   the document base, the utilities, the skip link, the icon, layout, the list, the box, the
   disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
