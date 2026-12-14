@@ -241,26 +241,29 @@
   }
 
   /* Large title. A page that opens with its own title keeps the bar's title back
-     until that title has scrolled beneath the bar. */
+     until that title has scrolled beneath the bar. The toolbar, which comes
+     before the page's main content, is what asks whether that content has a
+     title: the body asks only for a toolbar among its children, so nothing put
+     into the page is a question about the whole of it. */
   @supports (animation-timeline: view()) and (timeline-scope: --toolbar-title) {
     :where(body:has(> .toolbar)) {
       timeline-scope: --toolbar-title;
+    }
 
-      & > :where(main) :where(h1) {
-        view-timeline: --toolbar-title block;
-        /* The bar covers the top of the page, so the title is gone once beneath it. */
-        view-timeline-inset: 3.5rem 0;
-      }
+    :where(body) > :where(.toolbar) ~ :where(main) :where(h1) {
+      view-timeline: --toolbar-title block;
+      /* The bar covers the top of the page, so the title is gone once beneath it. */
+      view-timeline-inset: 3.5rem 0;
+    }
 
-      &:where(:has(> main h1)) > :where(.toolbar) > :where(h1, h2, h3, .title) {
-        /* Hidden until the timeline says otherwise, so the title cannot show for
-           the moment before the browser has measured the page. */
-        opacity: 0;
-        animation: toolbar-title-appear linear both;
-        animation-timeline: --toolbar-title;
-        /* From the title half gone to the title wholly gone. */
-        animation-range: exit 50% exit 100%;
-      }
+    :where(body) > :where(.toolbar:has(~ main h1)) > :where(h1, h2, h3, .title) {
+      /* Hidden until the timeline says otherwise, so the title cannot show for
+         the moment before the browser has measured the page. */
+      opacity: 0;
+      animation: toolbar-title-appear linear both;
+      animation-timeline: --toolbar-title;
+      /* From the title half gone to the title wholly gone. */
+      animation-range: exit 50% exit 100%;
     }
   }
 
@@ -855,14 +858,25 @@
   /* Where the window is wide a sidebar stays in view: a panel of glass that
      floats at the leading side, with the page beside it. A button that says the
      sidebar is put away, with `aria-expanded="false"`, puts it away: it is then
-     the popover it is in a narrow window. */
+     the popover it is in a narrow window. The sidebar, which comes first in the
+     body, is what asks for such a button, in itself and in what follows it; the
+     body asks once, for the room it gives. */
   @media (min-width: 48em) {
     :where(body:has(> .sidebar):not(:has(.sidebar-toggle[aria-expanded='false']))) {
       --sidebar-size: min(17.5rem, 40vw);
       padding-inline-start: var(--sidebar-size);
     }
 
-    :where(body:not(:has(.sidebar-toggle[aria-expanded='false']))) > :where(.sidebar) {
+    :where(body)
+      > :where(
+        .sidebar:not(
+          :has(
+            .sidebar-toggle[aria-expanded='false'],
+            ~ .sidebar-toggle[aria-expanded='false'],
+            ~ * .sidebar-toggle[aria-expanded='false']
+          )
+        )
+      ) {
       position: fixed;
       inset-block: calc(var(--space-2) + env(safe-area-inset-top))
         calc(var(--space-2) + env(safe-area-inset-bottom));
@@ -885,25 +899,26 @@
       -webkit-backdrop-filter: var(--glass-backdrop);
       backdrop-filter: var(--glass-backdrop);
       translate: none;
+
+      /* A page with a tab bar and a sidebar shows one of them: while the sidebar
+         is in view it leads to every section, so the tab bar gives way to it and
+         a toolbar has the top edge to itself. */
+      & ~ :where(.tab-bar) {
+        display: none;
+
+        & ~ :where(.toolbar) {
+          --tab-bar-size: 0px;
+          padding-block-start: calc(var(--space-2) + env(safe-area-inset-top));
+        }
+      }
     }
 
     /* A button that only brings the sidebar in has nothing to do while it is in
        view. One that also puts it away says which with `aria-expanded`, and stays. */
-    :where(body:has(> .sidebar)) :where(.sidebar-toggle:not([aria-expanded])) {
+    :where(body) > :where(.sidebar) :where(.sidebar-toggle:not([aria-expanded])),
+    :where(body) > :where(.sidebar) ~ :where(.sidebar-toggle:not([aria-expanded])),
+    :where(body) > :where(.sidebar) ~ :where(*) :where(.sidebar-toggle:not([aria-expanded])) {
       display: none;
-    }
-
-    /* A page with a tab bar and a sidebar shows one of them: while the sidebar is
-       in view it leads to every section, so the tab bar gives way to it and a
-       toolbar has the top edge to itself. */
-    :where(body:has(> .sidebar):not(:has(.sidebar-toggle[aria-expanded='false'])))
-      > :where(.tab-bar) {
-      display: none;
-
-      & ~ :where(.toolbar) {
-        --tab-bar-size: 0px;
-        padding-block-start: calc(var(--space-2) + env(safe-area-inset-top));
-      }
     }
   }
 

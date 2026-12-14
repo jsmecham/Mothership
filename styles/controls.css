@@ -955,10 +955,19 @@
     > input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])
   ) {
     justify-content: flex-end;
+  }
 
-    & > :where(span:first-child) {
-      margin-inline-end: auto;
-    }
+  :where(.list > *)
+    > :where(span:first-child):has(
+      ~ input:is(
+        [type='date'],
+        [type='time'],
+        [type='datetime-local'],
+        [type='month'],
+        [type='week']
+      )
+    ) {
+    margin-inline-end: auto;
   }
 
   /* Color well. The native color input, drawn as a disc of its color inside a
