@@ -3,12 +3,20 @@
 // instant in epoch milliseconds. The module holds types alone.
 
 /**
- * One value at one position. A `y` that is not finite is a gap: the line
- * breaks there.
+ * One value at one position, or a gap there: a point whose `y` is null, as
+ * JSON writes a value that is missing, or a number that is not finite. A
+ * series' line and its area break at a gap, and the table, the CSV and the
+ * crosshair have the gap's position with no value of the series.
  *
  * @typedef {object} Point
  * @property {number} x
- * @property {number} y
+ * @property {number | null} y
+ */
+
+/**
+ * A point that has a value: one that is no gap.
+ *
+ * @typedef {Point & { y: number }} ValuedPoint
  */
 
 /**

@@ -54,6 +54,15 @@ test('a gap is kept, and splits its column', () => {
     { x: 3, y: 4 },
     { x: 5, y: 6 },
   ]);
+  // A gap whose value is null is kept the same way, and is neither a column's lowest nor its highest.
+  const missing = points.map((point) => (Number.isNaN(point.y) ? { ...point, y: null } : point));
+  expect(downsample(missing, 1, 0, 6)).toEqual([
+    { x: 0, y: 1 },
+    { x: 1, y: 2 },
+    { x: 2, y: null },
+    { x: 3, y: 4 },
+    { x: 5, y: 6 },
+  ]);
 });
 
 test('a domain and points that run backwards are reduced the same way', () => {

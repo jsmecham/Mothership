@@ -1,6 +1,7 @@
 // The chart's data as a table: one row per position, one column per series,
 // which is what the table beside a chart shows, what its CSV holds and what the
-// crosshair steps through.
+// crosshair steps through. A gap has its row as a value has, so the table says
+// where a series was interrupted.
 
 /** @import { Point } from './series.js' */
 
@@ -8,7 +9,8 @@
  * @typedef {object} Row
  * @property {number} x
  * @property {ReadonlyArray<Point | null>} points Each series' point at `x`, in
- *   the series' order; null where a series has none.
+ *   the series' order, a gap as much as a value; null where a series has
+ *   none.
  * @property {ReadonlyArray<string>} [marks] The labels of the marks at `x`,
  *   among rows that name the marks.
  */
@@ -20,9 +22,10 @@
  */
 
 /**
- * The rows of the series: every position any of them has a value at,
- * ascending, with each series' point there. A gap is no value; of two points of
- * one series at one position, the later stands.
+ * The rows of the series: every position any of them has a point at, a value
+ * or a gap, ascending, with each series' point there. Of two points of one
+ * series at one position, the later stands. A point at a position that is not
+ * finite is left out.
  *
  * @param {ReadonlyArray<{ points: ReadonlyArray<Point> }>} series
  * @returns {Array<Row>}
@@ -32,7 +35,7 @@ export function rowsOf(series) {
   const rows = new Map();
   series.forEach((one, column) => {
     for (const point of one.points) {
-      if (!Number.isFinite(point.y) || !Number.isFinite(point.x)) {
+      if (!Number.isFinite(point.x)) {
         continue;
       }
       let row = rows.get(point.x);
@@ -55,7 +58,7 @@ export function rowsOf(series) {
  *
  * @param {Array<Row>} rows In their order: ascending, or with `descending`
  *   the other way.
- * @param {Point} point A point of a value, at a position.
+ * @param {Point} point A value or a gap, at a position.
  * @param {number} column
  * @param {number} count
  * @param {boolean} descending

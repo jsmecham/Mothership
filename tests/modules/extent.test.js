@@ -7,4 +7,7 @@ test('the extent is the lowest and the highest finite value', () => {
   expect(extent([Number.NaN, 7, Number.POSITIVE_INFINITY, 2])).toEqual([2, 7]);
   expect(extent([])).toBeNull();
   expect(extent([Number.NaN])).toBeNull();
+  // A value that is null is none, and not the zero a comparison would take it for.
+  expect(extent([null, 7, 2])).toEqual([2, 7]);
+  expect(extent([null])).toBeNull();
 });

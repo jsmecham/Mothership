@@ -4,7 +4,7 @@ import { desktop, overflowing, phone, startPages, violations } from '#support/pa
 /** @import { BrowserContextOptions, Locator, Page } from 'playwright' */
 /** @import { CategoryChart } from '../../charts/category-chart.js' */
 /** @import { DistributionChart } from '../../charts/distribution-chart.js' */
-/** @import { LineChart, ViewMove } from '../../charts/line-chart.js' */
+/** @import { CrosshairPosition, LineChart, ViewMove } from '../../charts/line-chart.js' */
 /** @import { SparkLine } from '../../charts/spark-line.js' */
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
@@ -575,6 +575,32 @@ const apart = (a, b) =>
   a.bottom <= b.top + 0.5 ||
   b.bottom <= a.top + 0.5;
 
+/**
+ * Gives the fixture's index two gaps, one written as null and one as a number
+ * that is not finite, with one value alone between them: of its ten values the
+ * third and the fifth are missing.
+ *
+ * @param {Locator} chart
+ */
+const gapped = (chart) =>
+  chart.evaluate((element) => {
+    const one = /** @type {LineChart} */ (element);
+    one.series = one.series.map((series) =>
+      series.id === 'index'
+        ? {
+            ...series,
+            points: series.points.map((point, index) =>
+              index === 2
+                ? { ...point, y: null }
+                : index === 4
+                  ? { ...point, y: Number.NaN }
+                  : point,
+            ),
+          }
+        : series,
+    );
+  });
+
 describe('a line chart', () => {
   it('draws a smooth series as a curve through every point', async () => {
     const { page, problems } = await draw();
@@ -867,6 +893,184 @@ describe('a line chart', () => {
       '2026-05-01T12:00:30.000Z,101,,',
     ]);
     expect(lines).toHaveLength(12);
+  });
+
+  it('breaks a line and its area at a gap, and draws a value alone between two gaps as a dash', async () => {
+    const { page, problems } = await draw();
+    const chart = page.locator('#chart');
+    await gapped(chart);
+    const line = chart.locator('.chart-series [data-series="index"] .chart-line');
+    const area = chart.locator('.chart-series [data-series="index"] .chart-area');
+    // Two values, a gap, a value alone, a gap, and five values: three runs, the middle one a dash.
+    await expect
+      .poll(() => line.getAttribute('d'))
+      .toMatch(/^M[\d.,]+L[\d.,]+M[\d.,]+m-1,0h2M[\d.,]+(L[\d.,]+){4}$/);
+    expect(await area.getAttribute('d')).toMatch(
+      /^M[\d.,]+L[\d.,]+V[\d.]+H[\d.]+ZM[\d.,]+V[\d.]+H[\d.]+ZM[\d.,]+(L[\d.,]+){4}V[\d.]+H[\d.]+Z$/,
+    );
+    // What is painted: the positions are evenly apart, and each run starts at one of them, the
+    // first, the fourth and the sixth, so each is found from the first two runs' starts.
+    const painted = () =>
+      chart.evaluate((element) => {
+        const group = element.querySelector('.chart-series [data-series="index"]');
+        const stroke = /** @type {SVGPathElement} */ (group?.querySelector('.chart-line'));
+        const fill = /** @type {SVGPathElement} */ (group?.querySelector('.chart-area'));
+        const picture = /** @type {SVGSVGElement} */ (element.querySelector('svg.chart'));
+        const d = stroke.getAttribute('d') ?? '';
+        const [first, alone] = [...d.matchAll(/M(-?[\d.]+),(-?[\d.]+)/g)].map((match) => [
+          Number(match[1]),
+          Number(match[2]),
+        ]);
+        const step = ((alone?.[0] ?? 0) - (first?.[0] ?? 0)) / 3;
+        const height = picture.getBoundingClientRect().height;
+        /**
+         * Whether any of a column of the picture, a pixel apart, is in a
+         * path's stroke or fill; the fill half a pixel on, where a region
+         * with no width has nothing.
+         */
+        const column = (/** @type {number} */ position, /** @type {boolean} */ filled) => {
+          const x = (first?.[0] ?? 0) + position * step + (filled ? 0.5 : 0);
+          for (let y = 0; y <= height; y += 1) {
+            const point = new DOMPoint(x, y);
+            if (filled ? fill.isPointInFill(point) : stroke.isPointInStroke(point)) {
+              return true;
+            }
+          }
+          return false;
+        };
+        return {
+          stroke: getComputedStyle(stroke).stroke,
+          // Halfway into the first run, at each gap, at the value alone, and inside the last run.
+          line: [0.5, 2, 3, 4, 6.5].map((position) => column(position, false)),
+          area: [0.5, 2, 3, 4, 6.5].map((position) => column(position, true)),
+          alone: alone ? stroke.isPointInStroke(new DOMPoint(alone[0], alone[1])) : false,
+        };
+      });
+    const drawn = await painted();
+    expect(drawn.line).toEqual([true, false, true, false, true]);
+    expect(drawn.area).toEqual([true, false, false, false, true]);
+    expect(drawn.alone).toBe(true);
+    // A gap is no value: the axis is left to the values there are, and does not reach to zero.
+    expect(
+      Number(await chart.locator('.chart-axis-y text').first().textContent()),
+    ).toBeGreaterThanOrEqual(95);
+    // The end label reads the last value, and a line that ends at a gap is marked at its last value.
+    await chart.evaluate((element, start) => {
+      /** @type {LineChart} */ (element).appendPoints('index', { x: start + 300_000, y: null });
+    }, START);
+    await settle(page);
+    expect(await chart.locator('.chart-end-label:not(.chart-measure)').first().textContent()).toBe(
+      'Index 111.0',
+    );
+    expect(await line.getAttribute('d')).toMatch(/M[\d.,]+(L[\d.,]+){4}$/);
+    // A curve breaks at the same places, and the dash is the same under forced colors.
+    await chart.evaluate((element) => {
+      const one = /** @type {LineChart} */ (element);
+      one.series = one.series.map((s) => (s.id === 'index' ? { ...s, shape: 'smooth' } : s));
+    });
+    await expect
+      .poll(() => line.getAttribute('d'))
+      .toMatch(/^M[\d.,]+C[\d.,]+M[\d.,]+m-1,0h2M[\d.,]+(C[\d.,]+){4}$/);
+    const curved = await painted();
+    expect(curved.line).toEqual([true, false, true, false, true]);
+    expect(curved.area).toEqual([true, false, false, false, true]);
+    await page.emulateMedia({ forcedColors: 'active' });
+    const forced = await painted();
+    expect(forced.stroke).not.toBe(drawn.stroke);
+    expect(forced.line).toEqual([true, false, true, false, true]);
+    expect(forced.alone).toBe(true);
+    expect(problems).toEqual([]);
+  });
+
+  it('has a gap in its table and its CSV as a position with no value, and the crosshair stops at it', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    await gapped(chart);
+    await chart.locator('summary').click();
+    // A position every series has a gap or nothing at keeps its row, and so there are ten.
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(10);
+    const filled = await tableOf(chart);
+    expect(filled.rows.slice(1, 5)).toEqual([
+      ['May 1, 2026, 12:00:30 PM', '101.0', '', ''],
+      ['May 1, 2026, 12:01:00 PM', '', '', ''],
+      ['May 1, 2026, 12:01:30 PM', '102.0', '', ''],
+      ['May 1, 2026, 12:02:00 PM', '', '105.0', ''],
+    ]);
+    const link = chart.getByRole('link', { name: 'Download as CSV' });
+    expect((await downloaded(page, link)).text.split('\r\n').slice(2, 6)).toEqual([
+      '2026-05-01T12:00:30.000Z,101,,',
+      '2026-05-01T12:01:00.000Z,,,',
+      '2026-05-01T12:01:30.000Z,102,,',
+      '2026-05-01T12:02:00.000Z,,105,',
+    ]);
+    // The crosshair stops at a gap, reads the series that have a value there, and tells the page of the gap.
+    await chart.evaluate((element) => {
+      element.addEventListener('crosshair', (event) => {
+        const detail = /** @type {CustomEvent<CrosshairPosition | null>} */ (event).detail;
+        element.setAttribute(
+          'data-gaps',
+          detail ? detail.gaps.map((series) => series.id).join() : 'none',
+        );
+        element.setAttribute(
+          'data-values',
+          detail ? detail.entries.map((entry) => entry.series.id).join() : 'none',
+        );
+      });
+    });
+    const status = chart.getByRole('status');
+    await chart.locator('svg.chart').focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => status.textContent()).toBe('May 1, 2026, 12:00:30 PM, Index 101.0');
+    expect(await chart.getAttribute('data-gaps')).toBe('');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => status.textContent()).toBe('May 1, 2026, 12:01:00 PM');
+    expect(await chart.getAttribute('data-gaps')).toBe('index');
+    expect(await chart.getAttribute('data-values')).toBe('');
+    // Its line is drawn there, with no marker on it.
+    expect(await chart.locator('.chart-crosshair').getAttribute('hidden')).toBeNull();
+    expect(await chart.locator('.chart-crosshair .chart-marker').count()).toBe(0);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => status.textContent()).toBe('May 1, 2026, 12:02:00 PM, Ask up 105.0');
+    expect(await chart.getAttribute('data-gaps')).toBe('index');
+    expect(await chart.getAttribute('data-values')).toBe('ask-up');
+    expect(await chart.locator('.chart-crosshair .chart-marker').count()).toBe(1);
+    // A page reads a gap out in its own words.
+    await chart.evaluate((element) => {
+      /** @type {LineChart} */ (element).announce = (position) =>
+        position.gaps.map((series) => `${series.label} has no value`).join(', ');
+    });
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => status.textContent()).toBe('Index has no value');
+    await page.keyboard.press('Escape');
+    // A gap appended adds its row and its record, and the rows before it stay the elements they were.
+    await markRows(chart);
+    await chart.evaluate((element, start) => {
+      const one = /** @type {LineChart} */ (element);
+      one.appendPoints('index', { x: start + 300_000, y: null });
+      one.appendPoints('index', { x: start + 330_000, y: 110 });
+    }, START);
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(12);
+    const appended = await tableOf(chart);
+    expect(appended.kept).toBe(10);
+    expect(appended.rows.slice(-2)).toEqual([
+      ['May 1, 2026, 12:05:00 PM', '', '', ''],
+      ['May 1, 2026, 12:05:30 PM', '110.0', '', ''],
+    ]);
+    const file = (await downloaded(page, link)).text;
+    expect(file).toBe(await chart.evaluate((element) => /** @type {LineChart} */ (element).csv));
+    expect(file.split('\r\n').slice(-3)).toEqual([
+      '2026-05-01T12:05:00.000Z,,,',
+      '2026-05-01T12:05:30.000Z,110,,',
+      '',
+    ]);
+    // Filled whole, the table reads the same.
+    await refill(chart);
+    const whole = await tableOf(chart);
+    expect(whole.kept).toBe(0);
+    expect(whole.rows).toEqual(appended.rows);
   });
 
   it("refreshes its open table's heading when its x-label changes", async () => {
@@ -2351,6 +2555,40 @@ describe('a spark line', () => {
     // Without a name it is decoration.
     await spark.evaluate((element) => element.removeAttribute('label'));
     await expect.poll(() => spark.locator('svg.chart').getAttribute('aria-hidden')).toBe('true');
+  });
+  it('breaks its line and its area at a gap', async () => {
+    const { page } = await draw();
+    // A value that is no number is a gap.
+    await page.evaluate(() => {
+      const element = document.createElement('spark-line');
+      element.id = 'broken';
+      element.setAttribute('values', '3 5 - 8 6 9');
+      element.setAttribute('area', '');
+      document.querySelector('#spark')?.after(element);
+    });
+    const spark = page.locator('#broken');
+    const broken = /^M[\d.,]+L[\d.,]+M[\d.,]+(L[\d.,]+){2}$/;
+    await expect.poll(() => spark.locator('.chart-line').getAttribute('d')).toMatch(broken);
+    expect((await spark.locator('.chart-area').getAttribute('d'))?.match(/Z/g)).toHaveLength(2);
+    // And a point whose value is null, where the points are given; the dot is at the last value.
+    await spark.evaluate((element) => {
+      /** @type {SparkLine} */ (element).points = [3, 5, null, 8, 6, 9, null].map((y, x) => ({
+        x,
+        y,
+      }));
+    });
+    await settle(page);
+    expect(await spark.locator('.chart-line').getAttribute('d')).toMatch(broken);
+    const end = await spark.evaluate((element) => {
+      const d = element.querySelector('.chart-line')?.getAttribute('d') ?? '';
+      const last = [...d.matchAll(/L(-?[\d.]+),(-?[\d.]+)/g)].at(-1);
+      const dot = element.querySelector('.chart-marker');
+      return {
+        line: [Number(last?.[1]), Number(last?.[2])],
+        dot: [Number(dot?.getAttribute('cx')), Number(dot?.getAttribute('cy'))],
+      };
+    });
+    expect(end.dot).toEqual(end.line);
   });
 });
 

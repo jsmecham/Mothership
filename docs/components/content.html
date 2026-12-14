@@ -347,6 +347,13 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             are the page's, set with <code>formatX</code> and <code>formatY</code>.
           </li>
           <li>
+            Where a series has no value, give its point <code>y: null</code>. The line and its area
+            stop at the value before that gap and start again at the value after it, and a value
+            alone between two gaps is a dash. The table, the CSV and the crosshair keep the gap's
+            position, with no value there. In a spark line's <code>values</code>, anything that is
+            not a number is a gap.
+          </li>
+          <li>
             Nothing on the page moves as data arrives. Reserve the widths of the axis' labels and
             the lines' end labels with <code>reserve-y</code> and <code>reserve-end</code>, and mark
             a chart that is loading with <code>aria-busy="true"</code>.
