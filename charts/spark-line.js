@@ -106,8 +106,18 @@ export class SparkLine extends HTMLElement {
     this.#frames.cancel();
   }
 
-  attributeChangedCallback() {
-    this.#frames.request();
+  /**
+   * An attribute was written: the line is drawn again, unless it was written
+   * as it was.
+   *
+   * @param {string} name
+   * @param {string | null} before
+   * @param {string | null} value
+   */
+  attributeChangedCallback(name, before, value) {
+    if (value !== before) {
+      this.#frames.request();
+    }
   }
 
   #draw() {
