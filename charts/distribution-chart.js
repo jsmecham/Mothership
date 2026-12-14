@@ -7,8 +7,8 @@
 //
 // Like the other charts it has a name and a description, a crosshair moved by
 // the pointer or the keyboard from bin to bin and read into a status element,
-// and the same data in the page's `<table>` and `<a download>` inside the
-// element; it holds no words of its own, but for the CSV's `from`, `to` and
+// a `draw` event after each drawing, and the same data in the page's `<table>`
+// and `<a download>` inside the element; it holds no words of its own, but for the CSV's `from`, `to` and
 // `count` column names, which `from-label`, `to-label` and `count-label`
 // replace. Nothing moves because data arrived: the picture's box is the
 // stylesheet's and the gutter of the vertical axis' labels is as wide as the

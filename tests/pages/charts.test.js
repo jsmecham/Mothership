@@ -795,6 +795,44 @@ describe('a line chart', () => {
     await expect.poll(() => chart.getAttribute('data-heard')).toBe('9');
   });
 
+  it('tells the page of each drawing, once the picture is as that frame leaves it', async () => {
+    const { page } = await draw();
+    const heard = await page.locator('#chart').evaluate(async (element, start) => {
+      const chart = /** @type {LineChart} */ (element);
+      const line = /** @type {Element} */ (
+        element.querySelector('.chart-series [data-series="index"] .chart-line')
+      );
+      const frames = () =>
+        new Promise((done) => {
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        });
+      /** @type {Array<string | null>} */
+      const drawn = [];
+      // The event reaches the page from the chart it tells of.
+      document.body.addEventListener('draw', (event) => {
+        if (event.target === element) {
+          drawn.push(line.getAttribute('d'));
+        }
+      });
+      await frames();
+      const idle = drawn.length;
+      const before = line.getAttribute('d');
+      // Two changes are one drawing, in the next frame and not before it.
+      chart.appendPoints('index', { x: start + 285_000, y: 112 });
+      chart.now = start + 285_000;
+      const pending = drawn.length;
+      await frames();
+      return {
+        idle,
+        pending,
+        drawings: drawn.length,
+        changed: drawn[0] !== before,
+        current: drawn[0] === line.getAttribute('d'),
+      };
+    }, START);
+    expect(heard).toEqual({ idle: 0, pending: 0, drawings: 1, changed: true, current: true });
+  });
+
   it('holds the same data in its table and its CSV', async () => {
     const { page } = await draw();
     const chart = page.locator('#chart');
@@ -2693,6 +2731,28 @@ describe('the charts', () => {
     { name: 'category', id: '#buckets', rows: 4, show: () => buckets() },
     { name: 'distribution', id: '#delays', rows: 5, show: () => delays() },
   ]) {
+    it(`hear a ${chart.name} chart tell of a drawing, once for the changes of a frame`, async () => {
+      const { page } = await chart.show();
+      const heard = await page.locator(chart.id).evaluate(async (element) => {
+        const frames = () =>
+          new Promise((done) => {
+            requestAnimationFrame(() => requestAnimationFrame(done));
+          });
+        let drawings = 0;
+        document.body.addEventListener('draw', (event) => {
+          drawings += event.target === element ? 1 : 0;
+        });
+        await frames();
+        const idle = drawings;
+        element.setAttribute('reserve-y', '0,000,000');
+        element.setAttribute('x-label', 'Another');
+        const pending = drawings;
+        await frames();
+        return { idle, pending, drawings };
+      });
+      expect(heard).toEqual({ idle: 0, pending: 0, drawings: 1 });
+    });
+
     it(`fill a ${chart.name} chart's table in a disclosure that opens over a moment as it opens`, async () => {
       const { page } = await chart.show();
       // A disclosure as a design system animates it: what it discloses is not

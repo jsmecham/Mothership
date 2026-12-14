@@ -351,6 +351,11 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             the lines' end labels with <code>reserve-y</code> and <code>reserve-end</code>, and mark
             a chart that is loading with <code>aria-busy="true"</code>.
           </li>
+          <li>
+            A line chart, a category chart and a distribution chart tell of each drawing in a
+            <code>draw</code> event, in the animation frame they drew in, so a page that draws over
+            a chart, or reads where its parts are, does so then.
+          </li>
         </ul>
         <p>
           A line chart that holds more than it shows is given the ends of all of it as

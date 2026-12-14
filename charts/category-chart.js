@@ -10,8 +10,8 @@
 //
 // Like `<line-chart>` it has a name and a description, a crosshair moved by
 // the pointer or the keyboard from category to category and read into a status
-// element, and the same data in the page's `<table>` and `<a download>` inside
-// the element; it holds no words of its own, but for the CSV's `low` and `high`
+// element, a `draw` event after each drawing, and the same data in the page's
+// `<table>` and `<a download>` inside the element; it holds no words of its own, but for the CSV's `low` and `high`
 // column names, which `low-label` and `high-label` replace. Nothing moves
 // because data arrived: the picture's box is the stylesheet's and the gutter of
 // the vertical axis' labels is as wide as the text of `reserve-y`. A value

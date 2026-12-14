@@ -56,7 +56,9 @@
 // The element holds no words of its own: the page gives the name, the
 // description, the series' labels and the formats. Data is set through
 // properties; `appendPoints` adds points to a series already drawn, and every
-// change is drawn once, in the next animation frame.
+// change is drawn once, in the next animation frame. Each drawing is told in a
+// `draw` event, once the picture, the table and the legend are as that frame
+// leaves them.
 //
 // Nothing moves because data arrived. The picture's box is the stylesheet's,
 // whatever is in it, and the plot's edges inside it do not depend on the data:
