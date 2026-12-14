@@ -4,7 +4,8 @@
 // frame in that size; the page's table and CSV of the data; and the crosshair,
 // moved by the pointer or the keyboard (the arrow keys by one position, Page Up
 // and Page Down by a tenth, Home and End; Escape puts it away), read into the
-// status element and told to the page. A chart says where a crosshair that is
+// status element and told to the page; and a `draw` event after each drawing,
+// in the frame it was drawn in. A chart says where a crosshair that is
 // away first goes, and hears of each position a key moved it to. A chart gives its picture's parts, its
 // drawing, its positions, how each reads, and its data's table and CSV, by
 // overriding the methods here that do nothing of their own. A chart whose data
@@ -316,7 +317,7 @@ export class ChartElement extends HTMLElement {
   /**
    * Draws the picture at its size, the plot's top three quarters of the font's
    * size below the picture's and its bottom twice the font's size above the
-   * picture's.
+   * picture's, and tells the page it is drawn.
    */
   #draw() {
     const parts = this.parts;
@@ -333,6 +334,10 @@ export class ChartElement extends HTMLElement {
     const top = Math.ceil(font * 0.75);
     const bottom = height - Math.ceil(font * 2);
     this.render(parts, { width, height, font, top, bottom });
+    // The picture and what the chart fills beside it are as this frame leaves
+    // them: a page that draws over the chart, or reads where its parts are,
+    // does so now.
+    this.dispatchEvent(new CustomEvent('draw', { bubbles: true }));
   }
 
   /**
