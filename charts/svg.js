@@ -1,6 +1,6 @@
 // What the charts share in drawing: SVG nodes made and reused rather than
-// rebuilt, attributes written only when they change, and one drawing per
-// animation frame.
+// rebuilt, attributes and text written only when they change, text into the
+// node that holds it, and one drawing per animation frame.
 
 const NAMESPACE = 'http://www.w3.org/2000/svg';
 
@@ -41,12 +41,21 @@ export function set(element, name, value) {
 }
 
 /**
- * Sets an element's text, only when it changed.
+ * Sets an element's text, only when it changed. Text an element already holds
+ * as its one node is written into that node, which changes no list of children
+ * and so leaves the page's styles as they are.
  *
  * @param {Element} element
  * @param {string} value
  */
 export function text(element, value) {
+  const node = element.firstChild;
+  if (node instanceof Text && node === element.lastChild && value !== '') {
+    if (node.data !== value) {
+      node.data = value;
+    }
+    return;
+  }
   if (element.textContent !== value) {
     element.textContent = value;
   }

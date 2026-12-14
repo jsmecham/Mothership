@@ -14,6 +14,7 @@
 // and the CSV is the file it was up to there with the records after it. So
 // the chart writes what arrived, however much it holds. A table that is no
 // longer as it was left, such as one a page replaced, is filled whole.
+import { text } from './svg.js';
 
 /**
  * What a chart's table and CSV are made of, read when they are filled.
@@ -80,9 +81,7 @@ function fillRow(row, record) {
       }
       row.append(cell);
     }
-    if (cell.textContent !== value) {
-      cell.textContent = value;
-    }
+    text(cell, value);
   });
   while (row.cells.length > record.length) {
     row.lastElementChild?.remove();

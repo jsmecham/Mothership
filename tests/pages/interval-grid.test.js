@@ -373,6 +373,26 @@ describe('an interval grid', () => {
     expect(await items.count()).toBe(0);
   });
 
+  it('writes a level’s changed words into the text that holds them', async () => {
+    const { page } = await open();
+    const written = await page.evaluate(() => {
+      const grid = /** @type {any} */ (document.getElementById('trades'));
+      const words = grid.querySelector('.interval-grid-legend > li > :last-child');
+      const node = words.firstChild;
+      const observer = new MutationObserver(() => {});
+      observer.observe(words, { childList: true });
+      grid.legend = grid.legend.map((/** @type {{ level: string }} */ entry) =>
+        entry.level === 'win' ? { ...entry, label: 'Won' } : entry,
+      );
+      return {
+        lists: observer.takeRecords().length,
+        same: words.firstChild === node,
+        text: words.textContent,
+      };
+    });
+    expect(written).toEqual({ lists: 0, same: true, text: 'Won' });
+  });
+
   it('takes a color for a level from a part of the page, a default level’s among them', async () => {
     const { page } = await open();
     await page.evaluate(() => {

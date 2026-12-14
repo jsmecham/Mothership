@@ -17,6 +17,27 @@
  */
 
 /**
+ * Set an element's text, only where it changed. Text the element already holds
+ * as its one node is written into that node, which changes no list of children
+ * and so leaves the page's styles as they are.
+ *
+ * @param {Element} element
+ * @param {string} value
+ */
+function textOf(element, value) {
+  const node = element.firstChild;
+  if (node instanceof Text && node === element.lastChild && value !== '') {
+    if (node.data !== value) {
+      node.data = value;
+    }
+    return;
+  }
+  if (element.textContent !== value) {
+    element.textContent = value;
+  }
+}
+
+/**
  * A list of what happened, in order. `<timeline-list>` draws its `entries` as an
  * ordered list of grouped rows, each its time, a dot in its entry's tone and its
  * words, the tone carried as the row's `data-tone`; an entry still to come is
@@ -107,12 +128,8 @@ export class TimelineList extends HTMLElement {
         );
       }
       const [time, , text] = row.children;
-      if (time.textContent !== entry.time) {
-        time.textContent = entry.time;
-      }
-      if (text.textContent !== entry.text) {
-        text.textContent = entry.text;
-      }
+      textOf(time, entry.time);
+      textOf(text, entry.text);
       return row;
     });
     for (const row of kept.values()) {

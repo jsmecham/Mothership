@@ -73,12 +73,21 @@ const STEPS = {
 };
 
 /**
- * Set an element's text, only where it changed.
+ * Set an element's text, only where it changed. Text the element already holds
+ * as its one node is written into that node, which changes no list of children
+ * and so leaves the page's styles as they are.
  *
  * @param {Element} element
  * @param {string} value
  */
 function textOf(element, value) {
+  const node = element.firstChild;
+  if (node instanceof Text && node === element.lastChild && value !== '') {
+    if (node.data !== value) {
+      node.data = value;
+    }
+    return;
+  }
   if (element.textContent !== value) {
     element.textContent = value;
   }

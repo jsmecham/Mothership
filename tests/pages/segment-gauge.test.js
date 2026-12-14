@@ -191,6 +191,36 @@ describe('a segment gauge', () => {
     );
   });
 
+  it('writes changed words into the text that holds them, changing no list of children', async () => {
+    const { page } = await open();
+    const written = await page.evaluate(() => {
+      const gauge = /** @type {any} */ (document.getElementById('up'));
+      const parts = ['.segment-gauge-center', '.segment-gauge-note'].map((selector) =>
+        gauge.querySelector(selector),
+      );
+      const nodes = parts.map((part) => part.firstChild);
+      const observer = new MutationObserver(() => {});
+      observer.observe(gauge, { childList: true, subtree: true });
+      gauge.center = '81%';
+      gauge.note = 'of 60%';
+      const lists = observer.takeRecords().length;
+      const same = parts.every((part, index) => part.firstChild === nodes[index]);
+      const text = parts.map((part) => part.textContent);
+      // Words taken away leave nothing behind, and words given again are whole.
+      gauge.note = '';
+      const emptied = parts[1].childNodes.length;
+      gauge.note = 'of 70%';
+      return { lists, same, text, emptied, again: parts[1].textContent };
+    });
+    expect(written).toEqual({
+      lists: 0,
+      same: true,
+      text: ['81%', 'of 60%'],
+      emptied: 0,
+      again: 'of 70%',
+    });
+  });
+
   it('says its words at its center and beneath it, and is a picture assistive technology skips', async () => {
     const { page } = await open();
     expect(await page.locator('#segments .segment-gauge-center').textContent()).toBe('0:52');
