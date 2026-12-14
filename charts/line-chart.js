@@ -31,7 +31,13 @@
 // last position and an axis turned round fill them whole. A mark whose
 // `drawLabel` is false is drawn without its label, which the table alone
 // gives. A series whose `listed` is false is drawn and named nowhere else: not
-// in the table, the CSV, the legend or at the crosshair.
+// in the table, the CSV, the legend or at the crosshair. A point whose `y` is
+// null, or a number that is not finite, is a gap: the series' line and its
+// area stop at the value before it and start again at the value after it, a
+// value alone between two gaps is a dash, and the gap's position has a row of
+// the table, a record of the CSV and a place the crosshair stops at, each with
+// no value of the series; the crosshair's position names the series that have
+// a gap there, for a page that says so in its own words.
 //
 // With `extentX` the horizontal axis is a view a person moves between the ends
 // of that extent. The picture then sits in a scroller the browser scrolls
@@ -75,6 +81,7 @@ import { clipPlot, drawAxisX, drawAxisY, gutter, tickCountX, tickCountY } from '
 import { ChartElement } from './chart-element.js';
 import { downsample } from './downsample.js';
 import { extent } from './extent.js';
+import { valued } from './gap.js';
 import { fillLegend } from './legend.js';
 import { clampToDomain, limitedDomain } from './limit.js';
 import { markerPath, markerShape } from './marker.js';
@@ -107,7 +114,19 @@ import {
 /** @import { MarkKind } from './marks.js' */
 /** @import { Picture } from './picture.js' */
 /** @import { Scale } from './scale.js' */
-/** @import { AxisMark, Domain, Format, Mark, Point, Range, Reference, Series } from './series.js' */
+/**
+ * @import {
+ *   AxisMark,
+ *   Domain,
+ *   Format,
+ *   Mark,
+ *   Point,
+ *   Range,
+ *   Reference,
+ *   Series,
+ *   ValuedPoint,
+ * } from './series.js'
+ */
 /** @import { Row } from './table.js' */
 /** @import { LabelRequest } from './text-measure.js' */
 /** @import { Track } from './view.js' */
@@ -117,18 +136,21 @@ import {
  *
  * @typedef {object} CrosshairEntry
  * @property {Series} series
- * @property {Point} point
+ * @property {ValuedPoint} point
  */
 
 /**
- * Where the crosshair is: one of the positions the series have values at.
+ * Where the crosshair is: one of the positions the series have a value or a
+ * gap at.
  *
  * @typedef {object} CrosshairPosition
  * @property {number} x
  * @property {number} index The position's place among all of them, from zero.
  * @property {number} count How many positions there are.
  * @property {ReadonlyArray<CrosshairEntry>} entries The series that have a
- *   point here, in the chart's order.
+ *   value here, in the chart's order.
+ * @property {ReadonlyArray<Series>} gaps The series that have a gap here, in
+ *   the chart's order.
  */
 
 /**
@@ -491,8 +513,8 @@ export class LineChart extends ChartElement {
     }
     for (const point of points) {
       held.appended.push(point);
-      // A series the table does not name adds no row, and a gap is no value.
-      if (column >= 0 && Number.isFinite(point.y) && Number.isFinite(point.x)) {
+      // A series the table does not name adds no row; a gap adds one as a value does.
+      if (column >= 0 && Number.isFinite(point.x)) {
         this.#appended(point, column, listed.length);
       }
     }
@@ -793,7 +815,10 @@ export class LineChart extends ChartElement {
     return this.#held.filter((held) => held.series.listed !== false);
   }
 
-  /** The positions the listed series have values at, from the picture's left to its right. */
+  /**
+   * The positions the listed series have a value or a gap at, from the
+   * picture's left to its right.
+   */
   #rowsNow() {
     if (!this.#rows) {
       const rows = rowsOf(this.#listed);
@@ -866,7 +891,7 @@ export class LineChart extends ChartElement {
     const ends = this.#held.map((held, index) => {
       const group = groups[index];
       const label = group?.querySelector('text');
-      const last = held.points.findLast((point) => Number.isFinite(point.y));
+      const last = held.points.findLast(valued);
       if (!group || !label) {
         return null;
       }
@@ -1157,14 +1182,21 @@ export class LineChart extends ChartElement {
     }
     /** @type {Array<CrosshairEntry>} */
     const entries = [];
+    /** @type {Array<Series>} */
+    const gaps = [];
     const listed = this.#listed;
     row.points.forEach((point, column) => {
       const held = listed[column];
-      if (point && held) {
+      if (!point || !held) {
+        return;
+      }
+      if (valued(point)) {
         entries.push({ series: held.series, point });
+      } else {
+        gaps.push(held.series);
       }
     });
-    return { x: row.x, index, count: rows.length, entries };
+    return { x: row.x, index, count: rows.length, entries, gaps };
   }
 
   /** @protected */
@@ -1302,7 +1334,7 @@ export class LineChart extends ChartElement {
       .slice(from)
       .map((row) => [
         this.#readX(row.x),
-        ...row.points.map((point) => (point ? this.#formatY(point.y) : '')),
+        ...row.points.map((point) => (valued(point) ? this.#formatY(point.y) : '')),
         ...(marked ? [row.marks?.join(', ') ?? ''] : []),
       ]);
   }
@@ -1330,7 +1362,7 @@ export class LineChart extends ChartElement {
       .slice(from)
       .map((row) => [
         time ? new Date(row.x).toISOString() : row.x,
-        ...row.points.map((point) => point?.y ?? null),
+        ...row.points.map((point) => (valued(point) ? point.y : null)),
         ...(marked ? [row.marks?.join(', ') ?? ''] : []),
       ]);
   }

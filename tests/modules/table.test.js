@@ -24,13 +24,38 @@ test('one row per position, with each series point there', () => {
   expect(rowsOf([])).toEqual([]);
 });
 
-test('a gap is no value, and the later of two points at one position stands', () => {
+test('a gap has its row, and the later of two points at one position stands', () => {
   const points = [
     { x: 1, y: Number.NaN },
     { x: 2, y: 5 },
     { x: 2, y: 6 },
+    { x: 3, y: 7 },
+    { x: 3, y: null },
+    { x: Number.NaN, y: 8 },
   ];
-  expect(rowsOf([{ points }])).toEqual([{ x: 2, points: [{ x: 2, y: 6 }] }]);
+  expect(rowsOf([{ points }, { points: [{ x: 3, y: 30 }] }])).toEqual([
+    { x: 1, points: [{ x: 1, y: Number.NaN }, null] },
+    { x: 2, points: [{ x: 2, y: 6 }, null] },
+    {
+      x: 3,
+      points: [
+        { x: 3, y: null },
+        { x: 3, y: 30 },
+      ],
+    },
+  ]);
+});
+
+test('a gap appended at the end of the rows adds its row, or takes the value of the last', () => {
+  const points = [{ x: 1, y: 10 }];
+  const rows = rowsOf([{ points }]);
+  expect(addPoint(rows, { x: 2, y: null }, 0, 1, false)).toBe(1);
+  expect(addPoint(rows, { x: 3, y: 30 }, 0, 1, false)).toBe(2);
+  expect(addPoint(rows, { x: 3, y: null }, 0, 1, false)).toBe(2);
+  expect(rows).toEqual(
+    rowsOf([{ points: [...points, { x: 2, y: null }, { x: 3, y: 30 }, { x: 3, y: null }] }]),
+  );
+  expect(rows.map((row) => row.points[0]?.y)).toEqual([10, null, null]);
 });
 
 test('a CSV quotes what would break a record', () => {

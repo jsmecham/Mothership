@@ -145,7 +145,7 @@ is not installed globally. It never touches what ships.
   again whenever a stylesheet, a behavior, an element, a chart, a fixture or a docs page
   changes. A script's tests sit beside it. Module tests, in `tests/modules`, run the
   charts' pure modules under Node, with no page: the scales and their ticks, for
-  numbers and for time in a zone, the paths and the markers, extents, limits,
+  numbers and for time in a zone, the paths and the markers, gaps, extents, limits,
   bins and quantiles, bands, the nearest position, the crosshair's keys,
   downsampling, where the labels go, a view a person moves and the scroller that stands for it, and the table and the CSV. Page tests, in `tests/pages`, drive Chromium against `scripts/serve.js`, which serves
   the repository's files exactly as they are on disk under a strict content security

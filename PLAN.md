@@ -26,9 +26,9 @@ charts/
   chart-element.js  picture.js  data-table.js  legend.js  axis.js  marks.js
   ranges.js  references.js  scroller.js  text-measure.js  svg.js
                           what the elements share in drawing
-  series.js  scale.js  ticks.js  time-ticks.js  band.js  extent.js  limit.js
-  path.js  marker.js  downsample.js  labels.js  nearest.js  cursor.js
-  present.js  view.js  distribution.js  table.js
+  series.js  gap.js  scale.js  ticks.js  time-ticks.js  band.js  extent.js
+  limit.js  path.js  marker.js  downsample.js  labels.js  nearest.js
+  cursor.js  present.js  view.js  distribution.js  table.js
                           the pure modules: types, scales, paths and data
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js

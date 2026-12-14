@@ -4,15 +4,16 @@
 
 /**
  * The lowest and the highest of the finite values; null where there is none.
+ * A value that is null, as a gap's is, is none.
  *
- * @param {Iterable<number>} values
+ * @param {Iterable<number | null>} values
  * @returns {Domain | null}
  */
 export function extent(values) {
   let low = Number.POSITIVE_INFINITY;
   let high = Number.NEGATIVE_INFINITY;
   for (const value of values) {
-    if (!Number.isFinite(value)) {
+    if (value === null || !Number.isFinite(value)) {
       continue;
     }
     if (value < low) {

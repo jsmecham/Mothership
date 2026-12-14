@@ -1,6 +1,7 @@
 // Downsampling for a long series: a line drawn through more points than it has
 // pixel columns shows, in each column, only the span of the values there, so
 // that span is all that is kept.
+import { valued } from './gap.js';
 
 /** @import { Point } from './series.js' */
 
@@ -47,7 +48,7 @@ export function downsample(points, columns, from, to) {
     if (!point) {
       continue;
     }
-    if (!Number.isFinite(point.y)) {
+    if (!valued(point)) {
       flush();
       out.push(point);
       column = Number.NaN;

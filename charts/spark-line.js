@@ -3,13 +3,16 @@
 // `styles/charts.css`; its `label` attribute names it for a person who cannot
 // see it, and without one it is hidden from them as decoration. The values come
 // from the `values` attribute (numbers apart by spaces or commas, at equal
-// steps) or the `points` property; `shape` is `step` or `smooth` for steps or a
-// smooth curve in place of straight segments; `area` fills the region beneath
-// the line; `reference` is a value a line is drawn across at, such as zero,
-// which the line's height then always has room for; `appendPoints` adds
-// points, and every change is drawn once, in the next animation frame.
+// steps, with a gap where one of them is no number) or the `points` property;
+// the line and the area break at a gap, as a line chart's do. `shape` is `step`
+// or `smooth` for steps or a smooth curve in place of straight segments; `area`
+// fills the region beneath the line; `reference` is a value a line is drawn
+// across at, such as zero, which the line's height then always has room for;
+// `appendPoints` adds points, and every change is drawn once, in the next
+// animation frame.
 import { downsample } from './downsample.js';
 import { extent } from './extent.js';
+import { valued } from './gap.js';
 import { areaPath, shapePath } from './path.js';
 import { linearScale } from './scale.js';
 import { frames, set, show, svg, text } from './svg.js';
@@ -176,7 +179,7 @@ export class SparkLine extends HTMLElement {
         ? areaPath(sampled, x.position, y.position, Math.min(domainY[0], domainY[1]), shape)
         : null,
     );
-    const last = points.findLast((point) => Number.isFinite(point.y));
+    const last = points.findLast(valued);
     show(dot, last !== undefined);
     if (!last) {
       return;

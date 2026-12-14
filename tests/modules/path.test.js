@@ -39,6 +39,43 @@ test('a gap lifts the pen', () => {
   ];
   expect(shapePath('line', gapped, x, y)).toBe('M0,100L10,50M30,50L40,0');
   expect(shapePath('step', gapped, x, y)).toBe('M0,100H10V50M30,50H40V0');
+  // A value that is null, as JSON writes a missing one, is a gap as one that is not finite is.
+  const missing = gapped.map((point) => (Number.isNaN(point.y) ? { x: point.x, y: null } : point));
+  expect(shapePath('line', missing, x, y)).toBe('M0,100L10,50M30,50L40,0');
+  expect(smoothPath(missing, x, y)).toBe(smoothPath(gapped, x, y));
+  expect(areaPath(missing, x, y, 0)).toBe(areaPath(gapped, x, y, 0));
+});
+
+test('gaps at the ends draw nothing, and a line of gaps alone is no line', () => {
+  const ended = [{ x: 0, y: null }, ...points.slice(1, 3), { x: 4, y: null }];
+  expect(shapePath('line', ended, x, y)).toBe('M10,50L20,75');
+  expect(shapePath('step', ended, x, y)).toBe('M10,50H20V75');
+  expect(smoothPath(ended, x, y)).toBe(smoothPath(points.slice(1, 3), x, y));
+  expect(areaPath(ended, x, y, 0)).toBe('M10,50L20,75V100H10Z');
+  const none = [
+    { x: 0, y: null },
+    { x: 1, y: Number.NaN },
+  ];
+  for (const shape of /** @type {const} */ (['line', 'step', 'smooth'])) {
+    expect(shapePath(shape, none, x, y)).toBe('');
+  }
+  expect(areaPath(none, x, y, 0)).toBe('');
+});
+
+test('a value alone between two gaps is a dash across it', () => {
+  const alone = [
+    { x: 0, y: 0 },
+    { x: 1, y: null },
+    { x: 2, y: 2.5 },
+    { x: 3, y: null },
+    { x: 4, y: 10 },
+  ];
+  // The first and the middle value each end at a gap; the last is the line's end, where its marker is.
+  expect(shapePath('line', alone, x, y)).toBe('M0,100m-1,0h2M20,75m-1,0h2M40,0');
+  expect(shapePath('step', alone, x, y)).toBe('M0,100m-1,0h2M20,75m-1,0h2M40,0');
+  expect(smoothPath(alone, x, y)).toBe('M0,100m-1,0h2M20,75m-1,0h2M40,0');
+  // A value alone has no region beneath it.
+  expect(areaPath(alone, x, y, 0)).toBe('M0,100V100H0ZM20,75V100H20ZM40,0V100H40Z');
 });
 
 test('a path is continued from the point before the start', () => {
@@ -52,6 +89,15 @@ test('a path is continued from the point before the start', () => {
   const gapped = [{ x: 0, y: Number.NaN }, ...points.slice(1)];
   expect(shapePath('line', gapped, x, y, 1)).toBe('M10,50L20,75L40,0');
   expect(shapePath('line', points, x, y, 4)).toBe('');
+  // A gap appended after one value alone gives it its dash, and one after a line gives nothing.
+  const broken = [{ x: 0, y: null }, { x: 1, y: 5 }, { x: 2, y: null }, ...points.slice(3)];
+  for (const cut of [1, 2, 3, 4]) {
+    expect(
+      shapePath('line', broken.slice(0, cut), x, y) + shapePath('line', broken, x, y, cut),
+    ).toBe(shapePath('line', broken, x, y));
+  }
+  expect(shapePath('line', broken, x, y, 2)).toBe('m-1,0h2M40,0');
+  expect(shapePath('line', [...points, { x: 5, y: null }], x, y, 4)).toBe('');
 });
 
 test('an area closes each run of points down to the baseline', () => {

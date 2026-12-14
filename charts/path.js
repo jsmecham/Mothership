@@ -1,9 +1,12 @@
 // The SVG path data of a series: straight segments, steps, a smooth curve, and
-// the area under any of them. Positions are rounded to a tenth of a unit. A
-// point whose `y` is not finite is a gap: the pen lifts there and comes down at
-// the next point. The line and the steps can continue a path already drawn, so
-// a point appended to a series costs its own segment and not the path again; a
-// curve is drawn whole, since a point appended bends the segment before it.
+// the area under any of them. Positions are rounded to a tenth of a unit. At a
+// gap, a point with no value, the pen lifts, and comes down at the next point
+// that has one; a point alone between two gaps, which a line through it would
+// not show, is drawn as a dash two units long across it. The line and the steps
+// can continue a path already drawn, so a point appended to a series costs its
+// own segment and not the path again; a curve is drawn whole, since a point
+// appended bends the segment before it.
+import { valued } from './gap.js';
 
 /** @import { Point, Shape } from './series.js' */
 
@@ -27,6 +30,14 @@ export function coordinate(position) {
 }
 
 /**
+ * What follows the move to a value that a gap comes straight after: a dash
+ * across the value, two units long, so a value alone between two gaps is
+ * seen. It is written as the pen lifts at the gap, so a path already drawn as
+ * far as the value is continued by it.
+ */
+const ALONE = 'm-1,0h2';
+
+/**
  * @param {ReadonlyArray<Point>} points
  * @param {Position} x
  * @param {Position} y
@@ -35,26 +46,28 @@ export function coordinate(position) {
  */
 function build(points, x, y, start, step) {
   let d = '';
-  let down = start > 0 && Number.isFinite(points[start - 1]?.y);
-  for (let index = Math.max(0, start); index < points.length; index += 1) {
+  const from = Math.max(0, start);
+  // How many points the pen has been down for: none, one, or more.
+  let run = valued(points[from - 1]) ? (valued(points[from - 2]) ? 2 : 1) : 0;
+  for (let index = from; index < points.length; index += 1) {
     const point = points[index];
-    if (!point) {
-      continue;
-    }
-    if (!Number.isFinite(point.y)) {
-      down = false;
+    if (!valued(point)) {
+      if (run === 1) {
+        d += ALONE;
+      }
+      run = 0;
       continue;
     }
     const px = coordinate(x(point.x));
     const py = coordinate(y(point.y));
-    if (!down) {
+    if (run === 0) {
       d += `M${px},${py}`;
     } else if (step) {
       d += `H${px}V${py}`;
     } else {
       d += `L${px},${py}`;
     }
-    down = true;
+    run = Math.min(2, run + 1);
   }
   return d;
 }
@@ -155,10 +168,10 @@ export function smoothPath(points, x, y) {
   /** @type {Array<At>} */
   let run = [];
   for (const point of points) {
-    if (Number.isFinite(point.y)) {
+    if (valued(point)) {
       run.push({ x: x(point.x), y: y(point.y) });
     } else {
-      d += curve(run);
+      d += curve(run) + (run.length === 1 ? ALONE : '');
       run = [];
     }
   }
@@ -204,7 +217,7 @@ export function areaPath(points, x, y, baseline, shape = 'line') {
     run = [];
   };
   for (const point of points) {
-    if (Number.isFinite(point.y)) {
+    if (valued(point)) {
       run.push(point);
     } else {
       close();
