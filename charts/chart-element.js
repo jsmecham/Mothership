@@ -263,8 +263,23 @@ export class ChartElement extends HTMLElement {
     this.data.release();
   }
 
-  attributeChangedCallback() {
-    this.#name();
+  /**
+   * An attribute was written. One written as it was changes nothing; the
+   * name and the description are given to the picture, and are no part of the
+   * data or of how it reads, so the table and the CSV stay as they are.
+   *
+   * @param {string} name
+   * @param {string | null} before
+   * @param {string | null} value
+   */
+  attributeChangedCallback(name, before, value) {
+    if (value === before) {
+      return;
+    }
+    if (name === 'label' || name === 'description') {
+      this.#name();
+      return;
+    }
     this.changed();
   }
 

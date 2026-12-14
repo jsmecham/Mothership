@@ -860,6 +860,35 @@ describe('a line chart', () => {
     expect(await chart.locator('tbody tr').count()).toBe(11);
   });
 
+  it('leaves its table and its CSV as they are when it is renamed, or an attribute is written as it was', async () => {
+    const { page } = await draw();
+    const chart = page.locator('#chart');
+    const link = chart.getByRole('link', { name: 'Download as CSV' });
+    await chart.locator('summary').click();
+    await expect.poll(() => chart.locator('tbody tr').count()).toBe(10);
+    await markRows(chart);
+    const address = await link.getAttribute('href');
+    await chart.evaluate((element) => {
+      element.setAttribute('label', 'Renamed');
+      element.setAttribute('description', 'Described again.');
+      element.setAttribute('x-label', element.getAttribute('x-label') ?? '');
+      element.toggleAttribute('end-labels', true);
+    });
+    const renamed = await tableOf(chart);
+    expect(renamed.kept).toBe(10);
+    expect(await link.getAttribute('href')).toBe(address);
+    expect(await chart.locator('svg title').textContent()).toBe('Renamed');
+    expect(await chart.locator('svg desc').textContent()).toBe('Described again.');
+    expect(await chart.getByRole('img', { name: 'Renamed' }).count()).toBe(1);
+    // An attribute the data is read by, written anew, fills them whole.
+    await chart.evaluate((element) => element.setAttribute('x-label', 'Moment'));
+    const read = await tableOf(chart);
+    expect(read.kept).toBe(0);
+    expect(read.rows).toEqual(renamed.rows);
+    expect(await chart.locator('thead th').first().textContent()).toBe('Moment');
+    expect(await link.getAttribute('href')).not.toBe(address);
+  });
+
   it('adds the row of a point appended to a long table, and leaves the other rows the elements they were', async () => {
     const { page } = await hour();
     const chart = page.locator('#chart');
