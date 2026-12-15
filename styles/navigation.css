@@ -22,14 +22,20 @@
     }
 
     /* Scroll edge effect, in the hard style: an even blur across the toolbar with a
-       defined edge beneath it, so a title that sits outside glass stays legible. */
+       defined edge beneath it, so a title that sits outside glass stays legible.
+       Its top third fades from the opaque page color to that translucency, so the
+       status bar above a full-screen page reads on a solid surface. */
     &::before {
       content: '';
       position: absolute;
       inset: 0;
       z-index: -1;
       border-block-end: var(--separator-width) solid var(--separator);
-      background-color: color-mix(in srgb, var(--scroll-edge) 72%, transparent);
+      background-image: linear-gradient(
+        to bottom,
+        var(--scroll-edge),
+        color-mix(in srgb, var(--scroll-edge) 72%, transparent) 33%
+      );
       -webkit-backdrop-filter: var(--material-backdrop);
       backdrop-filter: var(--material-backdrop);
       pointer-events: none;
@@ -39,6 +45,7 @@
         (forced-colors: active) {
         border-block-end-width: 1px;
         background-color: var(--scroll-edge);
+        background-image: none;
       }
     }
 
@@ -55,14 +62,16 @@
     }
 
     /* The soft style, for a toolbar that holds glass controls and no title:
-       content blurs and fades away toward the toolbar's lower edge. */
+       content blurs and fades away toward the toolbar's lower edge, beneath a top
+       third that fades from the opaque page color as the hard style's does. */
     &:where(.soft)::before {
       inset-block-end: calc(-1 * var(--space-4));
       border: 0;
       background-color: transparent;
       background-image: linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--scroll-edge) 85%, transparent) 40%,
+        var(--scroll-edge),
+        color-mix(in srgb, var(--scroll-edge) 85%, transparent) 33% 40%,
         transparent
       );
       -webkit-backdrop-filter: blur(12px);
@@ -76,6 +85,7 @@
         inset-block-end: 0;
         border-block-end: 1px solid var(--separator);
         background-color: var(--scroll-edge);
+        background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         -webkit-mask-image: none;
