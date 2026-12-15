@@ -1253,3 +1253,12 @@ body:has(.hero) > .site-header {
 ::highlight(code-number) {
   color: light-dark(#1c35c2, #d0bf69);
 }
+
+/* The sample refresh control's content scrolls within a box of its own, which
+   hides the control above it until the content is pulled, and leaves room
+   below the content for it to rest lower. */
+.refresh-sample {
+  block-size: 15rem;
+  overflow-y: auto;
+  border-radius: var(--radius-large);
+}

@@ -18,8 +18,8 @@ styles/
   tokens.css  base.css  layout.css  controls.css  navigation.css
   presentation.css  status.css  charts.css  transitions.css  utilities.css
 elements/
-  anchored-popover.js  copy-button.js  interval-grid.js  segment-gauge.js
-  timeline-list.js
+  anchored-popover.js  copy-button.js  interval-grid.js  refresh-control.js
+  segment-gauge.js  timeline-list.js
 charts/
   line-chart.js  category-chart.js  distribution-chart.js  spark-line.js
                           the chart elements
@@ -173,6 +173,8 @@ switches.
 - Whether Safari reveals a page without its transition while the page's module
   script is still loading its imports, as Chromium sometimes does. Checked on a
   device.
+- Whether the spokes of a refresh control appear over a pull as the system's do.
+  Measured from a recording of a device.
 - Whether the root text style follows the system Dynamic Type setting in Safari as
   intended. Confirmed on a device.
 - Whether the spacing rhythm reads correctly with Apple's fonts. Settled on a
@@ -189,5 +191,10 @@ The docs state these where they apply.
 - The web exposes no signal for Bold Text, Differentiate Without Color or the
   accessibility text sizes outside iOS, and system colors cannot follow OS releases.
 - Toolbar overflow, system menus and pointer effects are built by hand or absent.
+- A page cannot take over a scroll the browser has begun, so a refresh control is
+  pulled by a touch that starts with its content at the top. One that scrolls
+  there first refreshes only through Safari's own bounce, and only where the
+  content is the first thing in its scroller. No haptic tap marks a refresh, which
+  the web cannot ask of an iPhone.
 - Outside Apple platforms, fonts, pickers and scrollbars are the host's.
 - A page's stylesheet does not reach into a consumer's shadow roots.

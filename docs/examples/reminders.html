@@ -34,10 +34,10 @@
         <h1>Reminders</h1>
         <p class="secondary">
           A small app across three pages: a page of lists, and a page for each list. Opening a list
-          pushes, its back button pops, and a sheet adds a reminder. Tooltips say what the toolbar's
-          buttons do, a menu holds a list's commands, an alert asks before the completed reminders
-          are cleared, and an action sheet asks before a named reminder is thrown away. The overview
-          runs its Today list.
+          pushes, its back button pops, a list pulled down from its top refreshes, and a sheet adds
+          a reminder. Tooltips say what the toolbar's buttons do, a menu holds a list's commands, an
+          alert asks before the completed reminders are cleared, and an action sheet asks before a
+          named reminder is thrown away. The overview runs its Today list.
         </p>
         <div class="row">
           <a class="button prominent" href="reminders/index.html">Open Reminders</a>
@@ -113,6 +113,7 @@
 &lt;/header&gt;
 
 &lt;main class="stack" id="content"&gt;
+  &lt;refresh-control id="reminders-refresh" aria-label="Checking for reminders"&gt;&lt;/refresh-control&gt;
   &lt;h1&gt;Today&lt;/h1&gt;
   &lt;section class="stack"&gt;
     &lt;p class="secondary" id="reminders-status" role="status"&gt;2 of 4 done&lt;/p&gt;
@@ -166,6 +167,14 @@
 &lt;/main&gt;
 
 &lt;div class="menu" id="list-actions" popover role="menu" aria-label="More"&gt;
+  &lt;button
+    role="menuitem"
+    id="refresh-reminders"
+    popovertarget="list-actions"
+    popovertargetaction="hide"
+  &gt;
+    Refresh
+  &lt;/button&gt;
   &lt;button
     role="menuitem"
     id="complete-all"
@@ -329,8 +338,8 @@
         </copy-button>
         <pre
           tabindex="0"
-        ><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, searches
-// them, adds the one named in the sheet where its priority puts it, completes
+        ><code id="reminders-javascript">// The Reminders example's own JavaScript: it counts the reminders, refreshes
+// them, searches them, adds the one named in the sheet where its priority puts it, completes
 // them all, hides or clears the completed ones, and asks before it throws
 // anything away. The library does the rest.
 
@@ -347,6 +356,10 @@ const sheet = document.getElementById('new-reminder');
 const title = /** @type {HTMLInputElement | null} */ (document.getElementById('reminder-name'));
 const discard = document.getElementById('discard-reminder');
 const completeAll = document.getElementById('complete-all');
+const refreshControl =
+  /** @type {import('../../../elements/refresh-control.js').RefreshControl | null} */ (
+    document.getElementById('reminders-refresh')
+  );
 const confirmClear = /** @type {HTMLDialogElement | null} */ (
   document.getElementById('confirm-clear')
 );
@@ -379,6 +392,21 @@ function refresh() {
 
 document.addEventListener('change', refresh);
 search?.addEventListener('input', refresh);
+
+// The reminders live in the page, so a refresh has nothing to fetch: it counts
+// them again after a moment that stands in for a trip to a server. The More
+// menu refreshes too, for a pointer or a keyboard.
+document.addEventListener('refresh', (event) =&gt; {
+  if (event instanceof CustomEvent) {
+    const moment = new Promise((done) =&gt; {
+      setTimeout(done, 1000);
+    });
+    event.detail.waitUntil(moment.then(refresh));
+  }
+});
+document
+  .getElementById('refresh-reminders')
+  ?.addEventListener('click', () =&gt; void refreshControl?.refresh());
 
 /** Delete the completed reminders. */
 function clearCompleted() {

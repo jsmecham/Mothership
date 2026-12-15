@@ -1,5 +1,6 @@
-// The data the docs site's samples of elements that draw data are given. Each
-// sample is found by its id, on the page that shows it.
+// The data the docs site's samples of elements that draw data are given, and
+// the work the sample refresh control waits on. Each sample is found by its id,
+// on the page that shows it.
 
 /** @import { CategoryChart } from '../charts/category-chart.js' */
 /** @import { LineChart } from '../charts/line-chart.js' */
@@ -13,6 +14,25 @@ const opener = document.getElementById('sample-anchored-popover-opener');
 if (popover && opener) {
   /** @type {import('../elements/anchored-popover.js').AnchoredPopover} */ (popover).anchor =
     opener;
+}
+
+const refreshControl = document.getElementById('sample-refresh-control');
+if (refreshControl) {
+  const control = /** @type {import('../elements/refresh-control.js').RefreshControl} */ (
+    refreshControl
+  );
+  // There is nothing to fetch, so a refresh lasts a moment that stands in for one.
+  control.addEventListener('refresh', (event) => {
+    if (event instanceof CustomEvent) {
+      const moment = new Promise((done) => {
+        setTimeout(done, 1000);
+      });
+      event.detail.waitUntil(moment);
+    }
+  });
+  document
+    .getElementById('sample-refresh-control-button')
+    ?.addEventListener('click', () => void control.refresh());
 }
 
 const gauge = document.getElementById('sample-segment-gauge');
