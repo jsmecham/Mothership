@@ -42,6 +42,7 @@
     </header>
 
     <main class="stack" id="content">
+      <refresh-control id="reminders-refresh" aria-label="Checking for reminders"></refresh-control>
       <h1>Today</h1>
       <section class="stack">
         <p class="secondary" id="reminders-status" role="status">2 of 4 done</p>
@@ -95,6 +96,14 @@
     </main>
 
     <div class="menu" id="list-actions" popover role="menu" aria-label="More">
+      <button
+        role="menuitem"
+        id="refresh-reminders"
+        popovertarget="list-actions"
+        popovertargetaction="hide"
+      >
+        Refresh
+      </button>
       <button
         role="menuitem"
         id="complete-all"

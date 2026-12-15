@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Badges, empty states, gauges, interval grids, metrics, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
+      content="Badges, empty states, gauges, interval grids, metrics, notices, progress indicators, refresh controls, segment gauges and status labels: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -33,7 +33,8 @@
         <h1>Status</h1>
         <p class="secondary">
           Badges, empty states, gauges, interval grids, metrics, notices, progress indicators,
-          segment gauges and status labels: what an app has to tell a person about its state.
+          refresh controls, segment gauges and status labels: what an app has to tell a person about
+          its state.
         </p>
       </section>
 
@@ -47,6 +48,7 @@
           <li><a href="#metrics">Metrics</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
+          <li><a href="#refresh-controls">Refresh controls</a></li>
           <li><a href="#segment-gauges">Segment gauges</a></li>
           <li><a href="#status-labels">Status labels</a></li>
         </ul>
@@ -473,6 +475,80 @@ grid.rows = [
           </li>
           <li>Keep an indicator in one place, and do not turn a spinner into a bar.</li>
           <li>Offer a way to stop the work where stopping does no harm.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a
+            href="https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+            >progress indicators</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="refresh-controls">
+        <h2>Refresh controls</h2>
+        <p>
+          A refresh control heads content a person can bring up to date at once. Pulled down from
+          its top, the content follows the finger with growing resistance, and the control's
+          activity indicator appears a spoke at a time. Pulled far enough, before the finger lifts,
+          the indicator turns and the control sends a <code>refresh</code> event; let go, the
+          content rests below the control until the work the page hands to
+          <code>waitUntil()</code> is done. Without JavaScript there is nothing to pull.
+        </p>
+        <p>
+          A pull begins with the content already at its top, since a page cannot take over a scroll
+          the browser has begun, and no haptic tap marks the refresh, which the web cannot ask of an
+          iPhone.
+        </p>
+        <div class="refresh-sample">
+          <div>
+            <refresh-control id="sample-refresh-control" aria-label="Checking for new reminders">
+            </refresh-control>
+            <ul class="list">
+              <li>Record the walkthrough</li>
+              <li>Draft the announcement</li>
+              <li>Brief the support team</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <button id="sample-refresh-control-button">Refresh</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;main&gt;
+  &lt;refresh-control aria-label="Checking for new reminders"&gt;&lt;/refresh-control&gt;
+  &lt;ul class="list"&gt;…&lt;/ul&gt;
+&lt;/main&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const control = document.querySelector('refresh-control');
+control.addEventListener('refresh', (event) =&gt; {
+  event.detail.waitUntil(checkForReminders());
+});
+refreshButton.addEventListener('click', () =&gt; control.refresh());</code></pre>
+        <ul>
+          <li>
+            Make the control the first child of the content that scrolls, and let nothing clip that
+            content's top edge but its scroller.
+          </li>
+          <li>
+            Keep content up to date by itself as well. A refresh control is for a person who wants
+            it sooner.
+          </li>
+          <li>
+            Offer the same refresh as a button or a menu item, for a pointer, a keyboard and
+            VoiceOver; <code>refresh()</code> shows the control as a pull would.
+          </li>
+          <li>
+            Give the control words of its own only where they tell a person something about the
+            content, such as when it was last brought up to date, and never how to refresh. They sit
+            beneath its indicator.
+          </li>
         </ul>
         <p class="list-footer">
           Guided by the Human Interface Guidelines on

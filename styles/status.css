@@ -252,6 +252,237 @@
     }
   }
 
+  /* Refresh control. An activity indicator hidden above the content it heads,
+     revealed a spoke at a time as the content is pulled down, and turning once
+     it refreshes. The control stands just above the content and moves with it,
+     so it shows only while the content stands below its place; anything inside
+     it, such as when the content was last brought up to date, sits beneath its
+     indicator. */
+
+  @property --refresh-control-turn {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --refresh-control-spokes {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  :where(refresh-control, .refresh-control) {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-block-size: calc(1.25rem + 2 * var(--space-5));
+    padding-block: var(--space-2);
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    line-height: var(--text-footnote-line);
+    text-align: center;
+    visibility: hidden;
+    pointer-events: none;
+
+    /* The spokes a pull has revealed are drawn alike; the turning indicator
+       fades around its ring, as the activity indicator does. */
+    &::before {
+      content: '';
+      flex: none;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      background-image: conic-gradient(
+        from -22.5deg,
+        currentColor calc(var(--refresh-control-spokes) * 45deg),
+        transparent 0
+      );
+      clip-path: shape(
+        from 55.65% 24.03%,
+        line to 55.65% 5.65%,
+        arc to 44.35% 5.65% of 5.65% 5.65% ccw,
+        line to 44.35% 24.03%,
+        arc to 55.65% 24.03% of 5.65% 5.65% ccw,
+        close,
+        move to 72.35% 35.63%,
+        line to 85.36% 22.63%,
+        arc to 77.37% 14.64% of 5.65% 5.65% ccw,
+        line to 64.37% 27.65%,
+        arc to 72.35% 35.63% of 5.65% 5.65% ccw,
+        close,
+        move to 75.97% 55.65%,
+        line to 94.35% 55.65%,
+        arc to 94.35% 44.35% of 5.65% 5.65% ccw,
+        line to 75.97% 44.35%,
+        arc to 75.97% 55.65% of 5.65% 5.65% ccw,
+        close,
+        move to 64.37% 72.35%,
+        line to 77.37% 85.36%,
+        arc to 85.36% 77.37% of 5.65% 5.65% ccw,
+        line to 72.35% 64.37%,
+        arc to 64.37% 72.35% of 5.65% 5.65% ccw,
+        close,
+        move to 44.35% 75.97%,
+        line to 44.35% 94.35%,
+        arc to 55.65% 94.35% of 5.65% 5.65% ccw,
+        line to 55.65% 75.97%,
+        arc to 44.35% 75.97% of 5.65% 5.65% ccw,
+        close,
+        move to 27.65% 64.37%,
+        line to 14.64% 77.37%,
+        arc to 22.63% 85.36% of 5.65% 5.65% ccw,
+        line to 35.63% 72.35%,
+        arc to 27.65% 64.37% of 5.65% 5.65% ccw,
+        close,
+        move to 24.03% 44.35%,
+        line to 5.65% 44.35%,
+        arc to 5.65% 55.65% of 5.65% 5.65% ccw,
+        line to 24.03% 55.65%,
+        arc to 24.03% 44.35% of 5.65% 5.65% ccw,
+        close,
+        move to 35.63% 27.65%,
+        line to 22.63% 14.64%,
+        arc to 14.64% 22.63% of 5.65% 5.65% ccw,
+        line to 27.65% 35.63%,
+        arc to 35.63% 27.65% of 5.65% 5.65% ccw,
+        close
+      );
+    }
+
+    &:state(pulled),
+    &:state(refreshing) {
+      visibility: visible;
+    }
+
+    &:state(refreshing)::before {
+      background-image: conic-gradient(
+        from -22.5deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - var(--refresh-control-turn) * 0.9943,
+                    0.13 + (var(--refresh-control-turn) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 45deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.125, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.125, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 90deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.25, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.25, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 135deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.375, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.375, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 180deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.5, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.5, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 225deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.625, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.625, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 270deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.75, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.75, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 315deg,
+        color-mix(
+            in srgb,
+            currentColor
+              calc(
+                max(
+                    1 - mod(var(--refresh-control-turn) - 0.875, 1) * 0.9943,
+                    0.13 + (mod(var(--refresh-control-turn) - 0.875, 1) - 0.875) * 6.96
+                  ) *
+                  100%
+              ),
+            transparent
+          )
+          0 0
+      );
+      animation: refresh-control-turn 0.8s linear infinite;
+    }
+
+    /* A gradient is not drawn under forced colors unless its element says its
+       colors are its own. */
+    @media (forced-colors: active) {
+      color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  @keyframes refresh-control-turn {
+    to {
+      --refresh-control-turn: 1;
+    }
+  }
+
   /* Gauge. The native meter element: a track filled as far as its value, for a
      level that is read, not a task that advances. The fill is green in the part
      of the range the meter is told is best, yellow beside it and red beyond,

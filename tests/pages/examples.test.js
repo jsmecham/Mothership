@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { desktop, overflowing, startPages, style } from '#support/pages.js';
+import { desktop, drag, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -167,6 +167,24 @@ describe('the Reminders example', () => {
     expect(await page.locator('#reminders-empty').isVisible()).toBe(false);
     await page.getByRole('searchbox', { name: 'Search' }).fill('');
     await expect.poll(async () => (await showing()).length).toBe(4);
+  });
+
+  it('refreshes a list pulled down from its top, or from its More menu', async () => {
+    const { page, problems } = await pages.open('docs/examples/reminders/today.html');
+    const refreshing = () =>
+      page
+        .locator('#reminders-refresh')
+        .evaluate((control) => control.matches(':state(refreshing)'));
+    const pull = await drag(page, { x: 195, y: 300 }, 400);
+    expect(await refreshing()).toBe(true);
+    await pull.release();
+    await expect.poll(refreshing, { timeout: 5000 }).toBe(false);
+
+    await page.getByRole('button', { name: 'More' }).click();
+    await page.getByRole('menuitem', { name: 'Refresh' }).click();
+    expect(await refreshing()).toBe(true);
+    await expect.poll(refreshing, { timeout: 5000 }).toBe(false);
+    expect(problems).toEqual([]);
   });
 
   it.each(['index.html', 'today.html', 'groceries.html'])(

@@ -1,5 +1,5 @@
-// The Reminders example's own JavaScript: it counts the reminders, searches
-// them, adds the one named in the sheet where its priority puts it, completes
+// The Reminders example's own JavaScript: it counts the reminders, refreshes
+// them, searches them, adds the one named in the sheet where its priority puts it, completes
 // them all, hides or clears the completed ones, and asks before it throws
 // anything away. The library does the rest.
 
@@ -16,6 +16,10 @@ const sheet = document.getElementById('new-reminder');
 const title = /** @type {HTMLInputElement | null} */ (document.getElementById('reminder-name'));
 const discard = document.getElementById('discard-reminder');
 const completeAll = document.getElementById('complete-all');
+const refreshControl =
+  /** @type {import('../../../elements/refresh-control.js').RefreshControl | null} */ (
+    document.getElementById('reminders-refresh')
+  );
 const confirmClear = /** @type {HTMLDialogElement | null} */ (
   document.getElementById('confirm-clear')
 );
@@ -48,6 +52,21 @@ function refresh() {
 
 document.addEventListener('change', refresh);
 search?.addEventListener('input', refresh);
+
+// The reminders live in the page, so a refresh has nothing to fetch: it counts
+// them again after a moment that stands in for a trip to a server. The More
+// menu refreshes too, for a pointer or a keyboard.
+document.addEventListener('refresh', (event) => {
+  if (event instanceof CustomEvent) {
+    const moment = new Promise((done) => {
+      setTimeout(done, 1000);
+    });
+    event.detail.waitUntil(moment.then(refresh));
+  }
+});
+document
+  .getElementById('refresh-reminders')
+  ?.addEventListener('click', () => void refreshControl?.refresh());
 
 /** Delete the completed reminders. */
 function clearCompleted() {
