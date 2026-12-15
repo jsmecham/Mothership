@@ -22,12 +22,18 @@
       <a class="button back" href="index.html">Lists</a>
       <span class="title">Groceries</span>
       <div>
-        <button class="more" popovertarget="list-actions" aria-label="More"></button>
+        <button
+          class="more"
+          popovertarget="list-actions"
+          aria-label="More"
+          aria-describedby="more-tooltip"
+        ></button>
         <button
           class="prominent"
           commandfor="new-reminder"
           command="show-modal"
           aria-label="New Reminder"
+          aria-describedby="new-reminder-tooltip"
         ></button>
       </div>
     </header>
@@ -102,6 +108,11 @@
         Clear Completed…
       </button>
     </div>
+
+    <div class="tooltip" id="more-tooltip" popover="hint">
+      Complete every reminder, or clear those done
+    </div>
+    <div class="tooltip" id="new-reminder-tooltip" popover="hint">Add a reminder to this list</div>
 
     <dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title">
       <header class="toolbar">

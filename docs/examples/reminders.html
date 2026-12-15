@@ -34,9 +34,10 @@
         <h1>Reminders</h1>
         <p class="secondary">
           A small app across three pages: a page of lists, and a page for each list. Opening a list
-          pushes, its back button pops, and a sheet adds a reminder. A menu holds a list's commands,
-          an alert asks before the completed reminders are cleared, and an action sheet asks before
-          a named reminder is thrown away. The overview runs its Today list.
+          pushes, its back button pops, and a sheet adds a reminder. Tooltips say what the toolbar's
+          buttons do, a menu holds a list's commands, an alert asks before the completed reminders
+          are cleared, and an action sheet asks before a named reminder is thrown away. The overview
+          runs its Today list.
         </p>
         <div class="row">
           <a class="button prominent" href="reminders/index.html">Open Reminders</a>
@@ -83,8 +84,9 @@
       <section class="stack" id="markup">
         <h2>Markup</h2>
         <p>
-          The Today list, whole: a toolbar, a search field, a list of checkboxes, a switch, a
-          button, a list of links, and a sheet that a button opens by its command.
+          The Today list, whole: a toolbar whose buttons have tooltips, a search field, a list of
+          checkboxes, a switch, a button, a list of links, and a sheet that a button opens by its
+          command.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -94,12 +96,18 @@
   &lt;a class="button back" href="index.html"&gt;Lists&lt;/a&gt;
   &lt;span class="title"&gt;Today&lt;/span&gt;
   &lt;div&gt;
-    &lt;button class="more" popovertarget="list-actions" aria-label="More"&gt;&lt;/button&gt;
+    &lt;button
+      class="more"
+      popovertarget="list-actions"
+      aria-label="More"
+      aria-describedby="more-tooltip"
+    &gt;&lt;/button&gt;
     &lt;button
       class="prominent"
       commandfor="new-reminder"
       command="show-modal"
       aria-label="New Reminder"
+      aria-describedby="new-reminder-tooltip"
     &gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/header&gt;
@@ -177,6 +185,11 @@
     Clear Completed…
   &lt;/button&gt;
 &lt;/div&gt;
+
+&lt;div class="tooltip" id="more-tooltip" popover="hint"&gt;
+  Complete every reminder, or clear those done
+&lt;/div&gt;
+&lt;div class="tooltip" id="new-reminder-tooltip" popover="hint"&gt;Add a reminder to this list&lt;/div&gt;
 
 &lt;dialog class="sheet" id="new-reminder" closedby="any" aria-labelledby="new-reminder-title"&gt;
   &lt;header class="toolbar"&gt;
