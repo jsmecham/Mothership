@@ -16,8 +16,8 @@ each project. Mothership is that work done once, generically.
 ## Design target
 
 An app-like site on a phone, tablet or desktop, touch first, built against the
-browser versions [AGENTS.md](AGENTS.md) names. Everywhere else it is functional and
-unbroken, with that platform's own fonts and native controls.
+current release of Safari, Chrome and Firefox. Everywhere else it is functional
+and unbroken, with that platform's own fonts and native controls.
 
 Not in scope: marketing pages, framework wrappers, and application behavior such as
 routing, data and autosave.

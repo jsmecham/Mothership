@@ -52,13 +52,11 @@
     /* The edge is for content beneath the toolbar: at the top of the page there is
        none, and the toolbar sits on the page with nothing drawn. It is hidden
        until the page has scrolled, so a page too short to scroll never shows it. */
-    @supports (animation-timeline: scroll()) {
-      &::before {
-        opacity: 0;
-        animation: toolbar-edge-appear linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 1.5rem;
-      }
+    &::before {
+      opacity: 0;
+      animation: toolbar-edge-appear linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 1.5rem;
     }
 
     /* The soft style, for a toolbar that holds glass controls and no title:
@@ -255,26 +253,24 @@
      before the page's main content, is what asks whether that content has a
      title: the body asks only for a toolbar among its children, so nothing put
      into the page is a question about the whole of it. */
-  @supports (animation-timeline: view()) and (timeline-scope: --toolbar-title) {
-    :where(body:has(> .toolbar)) {
-      timeline-scope: --toolbar-title;
-    }
+  :where(body:has(> .toolbar)) {
+    timeline-scope: --toolbar-title;
+  }
 
-    :where(body) > :where(.toolbar) ~ :where(main) :where(h1) {
-      view-timeline: --toolbar-title block;
-      /* The bar covers the top of the page, so the title is gone once beneath it. */
-      view-timeline-inset: 3.5rem 0;
-    }
+  :where(body) > :where(.toolbar) ~ :where(main) :where(h1) {
+    view-timeline: --toolbar-title block;
+    /* The bar covers the top of the page, so the title is gone once beneath it. */
+    view-timeline-inset: 3.5rem 0;
+  }
 
-    :where(body) > :where(.toolbar:has(~ main h1)) > :where(h1, h2, h3, .title) {
-      /* Hidden until the timeline says otherwise, so the title cannot show for
-         the moment before the browser has measured the page. */
-      opacity: 0;
-      animation: toolbar-title-appear linear both;
-      animation-timeline: --toolbar-title;
-      /* From the title half gone to the title wholly gone. */
-      animation-range: exit 50% exit 100%;
-    }
+  :where(body) > :where(.toolbar:has(~ main h1)) > :where(h1, h2, h3, .title) {
+    /* Hidden until the timeline says otherwise, so the title cannot show for
+       the moment before the browser has measured the page. */
+    opacity: 0;
+    animation: toolbar-title-appear linear both;
+    animation-timeline: --toolbar-title;
+    /* From the title half gone to the title wholly gone. */
+    animation-range: exit 50% exit 100%;
   }
 
   /* Site header. The name of a site and the way to its sections, at the top of

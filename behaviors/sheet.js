@@ -11,15 +11,13 @@ const openedAt = new WeakMap();
 /**
  * Enhance every `dialog.sheet` under `target`: leave with the motion it arrived
  * with, dismiss by swipe when presented from the bottom edge, resize between
- * its detents when it carries a grabber, close on a tap outside where
- * `closedby` is not built in, and stay above the on-screen keyboard. Listeners are delegated, so sheets added or replaced later behave
- * the same.
+ * its detents when it carries a grabber, and stay above the on-screen keyboard.
+ * Listeners are delegated, so sheets added or replaced later behave the same.
  *
  * @param {Document} [target]
  */
 export function enhanceSheets(target = document) {
   target.addEventListener('touchstart', (event) => beginDrag(event), { passive: true });
-  target.addEventListener('click', (event) => closeFromBackdrop(event));
   target.addEventListener('click', (event) => cycleDetent(event));
   target.defaultView?.visualViewport?.addEventListener('resize', () => avoidKeyboard(target));
 
@@ -156,11 +154,7 @@ function leaveOnCancel(event) {
  * @returns {boolean}
  */
 function dismiss(sheet) {
-  if (typeof sheet.requestClose === 'function') {
-    sheet.requestClose();
-  } else if (sheet.dispatchEvent(new Event('cancel', { cancelable: true }))) {
-    void leave(sheet);
-  }
+  sheet.requestClose();
   return leaving.has(sheet) || !sheet.open;
 }
 
@@ -299,34 +293,6 @@ function measureDetents(sheet) {
   const large = sheet.getBoundingClientRect().height;
   sheet.dataset.detent = detent;
   return { startHeight, medium, large };
-}
-
-/**
- * Stand in for `closedby="any"` where the attribute is not built in.
- *
- * @param {Event} event
- */
-function closeFromBackdrop(event) {
-  const sheet = event.target;
-  if (!(sheet instanceof HTMLDialogElement) || !(event instanceof MouseEvent)) {
-    return;
-  }
-  if (
-    !sheet.matches('dialog.sheet:modal[closedby="any"]') ||
-    'closedBy' in HTMLDialogElement.prototype
-  ) {
-    return;
-  }
-
-  const box = sheet.getBoundingClientRect();
-  const inside =
-    event.clientX >= box.left &&
-    event.clientX <= box.right &&
-    event.clientY >= box.top &&
-    event.clientY <= box.bottom;
-  if (!inside) {
-    dismiss(sheet);
-  }
 }
 
 /** @param {Document} root */

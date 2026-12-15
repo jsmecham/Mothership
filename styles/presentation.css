@@ -301,14 +301,6 @@
         }
       }
     }
-
-    /* Where a browser cannot place it beside its button it rests at the bottom
-       edge, in the middle. */
-    @supports not (position-area: block-end) {
-      inset-block-end: max(var(--space-2), env(safe-area-inset-bottom));
-      inset-inline: 0;
-      margin-inline: auto;
-    }
   }
 
   /* Action sheet. The few choices an action a person has just taken leaves open:
