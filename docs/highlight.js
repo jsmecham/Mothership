@@ -89,15 +89,11 @@ export function tokensOf(text, language) {
 }
 
 /**
- * Color every code sample under `target`. A browser without custom highlights
- * shows the samples in one color.
+ * Color every code sample under `target`.
  *
  * @param {Document} [target]
  */
 export function highlightCode(target = document) {
-  if (!('highlights' in CSS)) {
-    return;
-  }
   for (const code of target.querySelectorAll('pre > code')) {
     const node = code.firstChild;
     // A sample is one run of text; anything else is left as it is.

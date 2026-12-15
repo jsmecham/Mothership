@@ -51,17 +51,15 @@ export function directionOf(from, to) {
   return null;
 }
 
-const LEFT = 'mothership-navigation-left';
-
 /**
- * The address of the page this one replaced. The browser states it where it can;
- * elsewhere each page notes its own address on the way out. Storage may be
- * unavailable, and then no direction is named.
+ * The address of the page this one replaced, as the browser states it. It states
+ * none for a page that came from another site or opened first in its tab, and
+ * then no direction is named.
  *
  * @param {Window} target
  */
 function pageLeft(target) {
-  return target.navigation?.activation?.from?.url ?? recall(target, LEFT);
+  return target.navigation.activation?.from?.url;
 }
 
 const TITLES = 'mothership-navigation-titles';
@@ -203,7 +201,6 @@ export function enhanceNavigation(target = window) {
   });
 
   target.addEventListener('pagehide', () => {
-    note(target, LEFT, target.location.href);
     /** @type {Record<string, string>} */
     const titles = JSON.parse(recall(target, TITLES) ?? '{}');
     titles[target.location.pathname] = nameOf(document);
@@ -215,7 +212,7 @@ export function enhanceNavigation(target = window) {
     // A back button's move began moments ago, and goes back wherever it leads.
     const wentBack =
       Date.now() - Number(recall(target, BACK) ?? 0) < 3000 ||
-      target.navigation?.activation?.navigationType === 'traverse';
+      target.navigation.activation?.navigationType === 'traverse';
     note(target, BACK, '0');
     const from = pageLeft(target);
     const here = new URL(target.location.href);

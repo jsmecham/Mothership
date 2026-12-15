@@ -12,11 +12,12 @@ says what Mothership is; [PLAN.md](PLAN.md) says what remains to be built.
    classes. Variants are opt-in classes and inherited custom properties. Script
    exists only where the platform has no primitive, enhances server-rendered light
    DOM, and every pattern works in reduced form without it.
-3. **Safari first, progressively.** Anything Safari ships is used, provided other
-   engines degrade gracefully. Mothership is built for Safari 27 and everything
-   essential works from Safari 26.2. Each fallback is isolated, named for the
-   feature it covers, and deleted once the minimum Safari version includes that
-   feature.
+3. **Safari first, on current engines.** Mothership is built for the current
+   release of Safari, Chrome and Firefox, and nothing older. Anything all three
+   ship is used outright. Anything Safari ships is used, provided the engines
+   without it degrade gracefully. Each fallback is isolated, named for the
+   feature it covers, and deleted with the release that brings that feature to
+   the last of the three.
 4. **The environment is inheritance.** Inherited custom properties act as SwiftUI
    environment values: an accent recolors a subtree, a control size resizes the
    controls inside it, and an appearance can be forced on it.
@@ -308,8 +309,8 @@ the major, `feat` the minor, and `fix` and `perf` the patch.
 
 A change is breaking when a documented name (token, class, element, attribute,
 event, layer or export) is removed or renamed, required markup changes, the root
-font size changes, or the minimum Safari version rises. Refining a value is not
-breaking.
+font size changes, or a fallback is deleted, which ends support for the engine
+releases it served. Refining a value is not breaking.
 
 `node scripts/next-version.js` prints the version the commits since the last
 `v<version>` tag call for. Before any release it prints 0.1.0.

@@ -402,54 +402,52 @@
    whatever the height of its window. Nothing moves on its own; where there is
    no scrolling to follow, and under reduced motion, the sheet is simply up. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .point .phone::before,
-    .point .window .page,
-    .point .window .page:first-child::after,
-    .point .window .page:first-child li:first-child a,
-    .point .phone [aria-label='New Reminder'],
-    .point .phone .sample {
-      animation: linear both;
-      animation-timeline: scroll(root block);
-      /* These lengths are the phone's own, which is drawn at a reduced scale:
-         from the first of the page's scrolling to about 17rem of it. */
-      animation-range: 2rem 28rem;
-    }
+  .point .phone::before,
+  .point .window .page,
+  .point .window .page:first-child::after,
+  .point .window .page:first-child li:first-child a,
+  .point .phone [aria-label='New Reminder'],
+  .point .phone .sample {
+    animation: linear both;
+    animation-timeline: scroll(root block);
+    /* These lengths are the phone's own, which is drawn at a reduced scale:
+       from the first of the page's scrolling to about 17rem of it. */
+    animation-range: 2rem 28rem;
+  }
 
-    .point .phone [aria-label='New Reminder'] {
-      animation-name: points-press;
-    }
+  .point .phone [aria-label='New Reminder'] {
+    animation-name: points-press;
+  }
 
-    /* In the window a row is pressed, and its page pushes in over the lists as
-       the library's own move between pages does: the page beneath travels a
-       third as far as the page above. */
-    .point .window .page:first-child li:first-child a {
-      animation-name: points-choose;
-    }
+  /* In the window a row is pressed, and its page pushes in over the lists as
+     the library's own move between pages does: the page beneath travels a
+     third as far as the page above. */
+  .point .window .page:first-child li:first-child a {
+    animation-name: points-choose;
+  }
 
-    .point .window .page:first-child {
-      animation-name: points-recede;
-    }
+  .point .window .page:first-child {
+    animation-name: points-recede;
+  }
 
-    .point .window .page + .page {
-      animation-name: points-push;
-    }
+  .point .window .page + .page {
+    animation-name: points-push;
+  }
 
-    .point .window .page:first-child::after {
-      animation-name: points-shade;
-    }
+  .point .window .page:first-child::after {
+    animation-name: points-shade;
+  }
 
-    .point .phone::before {
-      opacity: 0;
-      animation-name: points-dim;
-    }
+  .point .phone::before {
+    opacity: 0;
+    animation-name: points-dim;
+  }
 
-    /* Down, just out of the scene, until the scrolling says otherwise, so the
-       sheet cannot show for the moment before the browser has measured the page. */
-    .point .phone .sample {
-      translate: 0 32rem;
-      animation-name: points-rise;
-    }
+  /* Down, just out of the scene, until the scrolling says otherwise, so the
+     sheet cannot show for the moment before the browser has measured the page. */
+  .point .phone .sample {
+    translate: 0 32rem;
+    animation-name: points-rise;
   }
 }
 
@@ -602,15 +600,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .point.standards .scene p {
-      animation: points-drift linear both;
-      animation-timeline: view(block);
-    }
+  .point.standards .scene p {
+    animation: points-drift linear both;
+    animation-timeline: view(block);
+  }
 
-    .point.standards .scene p:nth-child(even) {
-      animation-direction: reverse;
-    }
+  .point.standards .scene p:nth-child(even) {
+    animation-direction: reverse;
   }
 }
 
@@ -672,26 +668,24 @@
    turning as the line passes it, and each size of text grows into place in
    turn. Nothing moves on its own, and under reduced motion nothing moves. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .point.accessibility .scene {
-      animation: points-sweep linear both;
-      animation-timeline: view(block);
-    }
+  .point.accessibility .scene {
+    animation: points-sweep linear both;
+    animation-timeline: view(block);
+  }
 
-    .point.accessibility .scene span {
-      transform-origin: 50% 85%;
-      animation: points-grow linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% cover 35%;
-    }
+  .point.accessibility .scene span {
+    transform-origin: 50% 85%;
+    animation: points-grow linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% cover 35%;
+  }
 
-    .point.accessibility .scene span:nth-child(2) {
-      animation-range: entry 0% cover 50%;
-    }
+  .point.accessibility .scene span:nth-child(2) {
+    animation-range: entry 0% cover 50%;
+  }
 
-    .point.accessibility .scene span:nth-child(3) {
-      animation-range: entry 0% cover 65%;
-    }
+  .point.accessibility .scene span:nth-child(3) {
+    animation-range: entry 0% cover 65%;
   }
 }
 
@@ -961,26 +955,24 @@ section[id] {
 
 /* The overview opens with the logotype, so its header waits until the logotype
    has scrolled away. It takes no room of its own while it waits. */
-@supports (animation-timeline: view()) and (timeline-scope: --hero) {
-  body:has(.hero) {
-    timeline-scope: --hero;
-  }
+body:has(.hero) {
+  timeline-scope: --hero;
+}
 
-  .hero {
-    view-timeline: --hero block;
-  }
+.hero {
+  view-timeline: --hero block;
+}
 
-  /* Hidden until the scrolling says otherwise, so the header cannot show for
-     the moment before the browser has measured the page. */
-  body:has(.hero) > .site-header {
-    position: fixed;
-    inset-inline: 0;
-    visibility: hidden;
-    opacity: 0;
-    animation: site-header-appear linear both;
-    animation-timeline: --hero;
-    animation-range: exit 70% exit 100%;
-  }
+/* Hidden until the scrolling says otherwise, so the header cannot show for
+   the moment before the browser has measured the page. */
+body:has(.hero) > .site-header {
+  position: fixed;
+  inset-inline: 0;
+  visibility: hidden;
+  opacity: 0;
+  animation: site-header-appear linear both;
+  animation-timeline: --hero;
+  animation-range: exit 70% exit 100%;
 }
 
 @keyframes site-header-appear {
