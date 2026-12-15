@@ -73,7 +73,7 @@ everything a browser loads and everything the package publishes.
   follow the system text size.
 - Forced colors on the docs site's own pieces, such as the overview's scenes and
   the color swatches; the library's components are done.
-- Continuous corners where an engine supports them.
+- Continuous corners through `corner-shape`, which Firefox draws round.
 
 ### Components
 
@@ -114,6 +114,21 @@ everything a browser loads and everything the package publishes.
   They render without Apple's fonts, so device checks are the authority on the
   real look.
 
+### Current engines
+
+What the current releases of Safari, Chrome and Firefox bring, taken up in turn:
+
+- Dates and times in the charts from Temporal, in place of the zone arithmetic
+  built on Intl. The module tests run under Node, which then needs Temporal too.
+- Tooltips and tips, on `popover="hint"`, so one opens without closing a menu.
+- The anchored popover placed by its invoker as its implicit anchor and hidden
+  with `position-visibility` when its control scrolls away, in place of the
+  anchor names it sets from JavaScript.
+- Announcements through `ariaNotify()` where a status child exists only to be
+  spoken.
+- `interactive-widget=resizes-content` in the examples' viewport, so a sheet
+  clears the on-screen keyboard by its layout where Safari resizes it.
+
 ### Distribution
 
 - The public npm registry, after GitHub Packages, which also puts the files on the
@@ -130,14 +145,14 @@ selected, disabled, invalid, busy), every adaptation the adaptive-by-default
 principle names, a working form without script, tests for the checkable guidance,
 and a place in an example.
 
-Candidates for later, added to the plan when we take them up: tab views, tooltips
-and tips, combo boxes, token fields, steppers, context menus, submenus, path
-controls, outline and column views, rating indicators, sortable tables,
-wide-gamut system colors, print styles, declaration files beside each module, a
-toolbar that moves the items that do not fit into its More menu by itself, a
-toolbar that is the draggable title bar of an app installed on a desktop, a recipe
-for starting an installed app offline, and transitions within a page for a list
-that changes or an appearance that switches.
+Candidates for later, added to the plan when we take them up: tab views, combo
+boxes, token fields, steppers, context menus, submenus, path controls, outline and
+column views, rating indicators, sortable tables, wide-gamut system colors, print
+styles, declaration files beside each module, a toolbar that moves the items that
+do not fit into its More menu by itself, a toolbar that is the draggable title bar
+of an app installed on a desktop, a recipe for starting an installed app offline,
+and transitions within a page for a list that changes or an appearance that
+switches.
 
 ## Open questions
 
