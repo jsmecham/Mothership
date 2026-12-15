@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readFileSync } from 'node:fs';
-import { overflowing, startPages, style } from '#support/pages.js';
+import { desktop, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -217,6 +217,24 @@ describe('the Reminders example', () => {
       expect(color).toBe(await style(page, 'body', 'background-color'));
     },
   );
+
+  it("says what its toolbar's buttons do in tooltips, which give way to its menu", async () => {
+    const { page, problems } = await pages.open('docs/examples/reminders/today.html', desktop);
+    /** @param {string} id */
+    const open = (id) =>
+      page.locator(`#${id}`).evaluate((tooltip) => tooltip.matches(':popover-open'));
+    await page.getByRole('button', { name: 'New Reminder' }).hover();
+    await expect.poll(() => open('new-reminder-tooltip')).toBe(true);
+    await page.getByRole('button', { name: 'More' }).hover();
+    await expect.poll(() => open('more-tooltip')).toBe(true);
+    expect(await open('new-reminder-tooltip')).toBe(false);
+    await page.getByRole('button', { name: 'More' }).click();
+    expect(await open('more-tooltip')).toBe(false);
+    expect(
+      await page.locator('#list-actions').evaluate((menu) => menu.matches(':popover-open')),
+    ).toBe(true);
+    expect(problems).toEqual([]);
+  });
 
   it('leads back to the examples from its first page', async () => {
     const { page } = await pages.open(home);

@@ -77,7 +77,7 @@ everything a browser loads and everything the package publishes.
 
 ### Components
 
-- A place for tips and tooltips in an example.
+- A place for tips in an example.
 - A place for the charts in an example: the Storage example's use over time,
   as a line chart beside its gauges.
 - An app shell under one app element as well as under the body. The tab bar,
