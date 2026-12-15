@@ -7,6 +7,14 @@ const DISMISS_VELOCITY = 0.5;
 const leaving = new WeakSet();
 /** The detent each resized sheet opened at, which it returns to once closed. */
 const openedAt = new WeakMap();
+/**
+ * What each sheet does with a finger's moves while a drag may be under way.
+ *
+ * @type {WeakMap<HTMLDialogElement, (move: TouchEvent) => void>}
+ */
+const moves = new WeakMap();
+/** Sheets that listen for moves they may prevent. */
+const listening = new WeakSet();
 
 /**
  * Enhance every `dialog.sheet` under `target`: leave with the motion it arrived
@@ -18,6 +26,22 @@ const openedAt = new WeakMap();
  */
 export function enhanceSheets(target = document) {
   target.addEventListener('touchstart', (event) => beginDrag(event), { passive: true });
+  // Safari decides whether a touch's moves can be prevented by the listeners in
+  // place when the finger lands; one added on `touchstart` arrives too late, and
+  // the browser scrolls instead. So each sheet is given the listener as it
+  // opens, and it does nothing unless a drag may be under way.
+  new MutationObserver((records) => {
+    for (const { target: sheet } of records) {
+      listenForMoves(sheet);
+    }
+  }).observe(target.documentElement, {
+    attributes: true,
+    attributeFilter: ['open'],
+    subtree: true,
+  });
+  for (const sheet of target.querySelectorAll('dialog.sheet[open]')) {
+    listenForMoves(sheet);
+  }
   target.addEventListener('click', (event) => cycleDetent(event));
   target.defaultView?.visualViewport?.addEventListener('resize', () => avoidKeyboard(target));
 
@@ -178,6 +202,15 @@ function leaveOnSubmit(event) {
   void leave(sheet, event.submitter?.getAttribute('value') ?? undefined);
 }
 
+/** @param {Node} sheet */
+function listenForMoves(sheet) {
+  if (!(sheet instanceof HTMLDialogElement) || !sheet.matches('.sheet') || listening.has(sheet)) {
+    return;
+  }
+  listening.add(sheet);
+  sheet.addEventListener('touchmove', (move) => moves.get(sheet)?.(move), { passive: false });
+}
+
 /** @param {TouchEvent} event */
 function beginDrag(event) {
   const sheet = sheetFor(event.target);
@@ -206,49 +239,46 @@ function beginDrag(event) {
   let large = 0;
   const controller = new AbortController();
 
-  sheet.addEventListener(
-    'touchmove',
-    (move) => {
-      const y = move.touches[0].clientY;
-      const offset = y - startY;
+  moves.set(sheet, (move) => {
+    const y = move.touches[0].clientY;
+    const offset = y - startY;
 
-      if (!dragging) {
-        // A medium sheet grows only when its handle is dragged upward. Content
-        // pulled down from its top lowers the sheet; any other drag over content
-        // is a scroll.
-        const grows = resizable && handle && sheet.dataset.detent === 'medium' && offset < 0;
-        const atTop = startScroll === 0 && sheet.scrollTop === 0;
-        const lowers = offset > 0 && (handle || atTop);
-        if (!grows && !lowers) {
-          return;
-        }
-
-        dragging = true;
-        sheet.toggleAttribute('data-dragging', true);
-        if (resizable) {
-          ({ startHeight, medium, large } = measureDetents(sheet));
-        }
+    if (!dragging) {
+      // A medium sheet grows only when its handle is dragged upward. Content
+      // pulled down from its top lowers the sheet; any other drag over content
+      // is a scroll.
+      const grows = resizable && handle && sheet.dataset.detent === 'medium' && offset < 0;
+      const atTop = startScroll === 0 && sheet.scrollTop === 0;
+      const lowers = offset > 0 && (handle || atTop);
+      if (!grows && !lowers) {
+        return;
       }
 
-      move.preventDefault();
-      velocity = (y - lastY) / Math.max(1, move.timeStamp - lastTime);
-      lastY = y;
-      lastTime = move.timeStamp;
-
+      dragging = true;
+      sheet.toggleAttribute('data-dragging', true);
       if (resizable) {
-        // The sheet shrinks as far as medium; past that it slides away.
-        const height = startHeight - offset;
-        sheet.style.setProperty('--sheet-size', `${Math.min(large, Math.max(medium, height))}px`);
-        sheet.style.setProperty('--sheet-offset', `${Math.max(0, medium - height)}px`);
-      } else {
-        sheet.style.setProperty('--sheet-offset', `${Math.max(0, offset)}px`);
+        ({ startHeight, medium, large } = measureDetents(sheet));
       }
-    },
-    { passive: false, signal: controller.signal },
-  );
+    }
+
+    move.preventDefault();
+    velocity = (y - lastY) / Math.max(1, move.timeStamp - lastTime);
+    lastY = y;
+    lastTime = move.timeStamp;
+
+    if (resizable) {
+      // The sheet shrinks as far as medium; past that it slides away.
+      const height = startHeight - offset;
+      sheet.style.setProperty('--sheet-size', `${Math.min(large, Math.max(medium, height))}px`);
+      sheet.style.setProperty('--sheet-offset', `${Math.max(0, medium - height)}px`);
+    } else {
+      sheet.style.setProperty('--sheet-offset', `${Math.max(0, offset)}px`);
+    }
+  });
 
   const end = () => {
     controller.abort();
+    moves.delete(sheet);
     if (!dragging) {
       return;
     }
