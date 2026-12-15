@@ -151,7 +151,8 @@ export async function overflowing(pages, fixture) {
 
 /**
  * Drag one finger vertically from a point, through the browser's own input
- * pipeline, and hold it there. `release` lifts the finger.
+ * pipeline, and hold it there. `move` takes the held finger to another distance
+ * from the point, and `release` lifts it.
  *
  * @param {import('playwright').Page} page
  * @param {{ x: number, y: number }} from
@@ -176,7 +177,10 @@ export async function drag(page, from, by) {
   }
   // A pause before lifting, so the release is a drag and not a flick.
   await page.waitForTimeout(120);
-  return { release: () => touch('touchEnd') };
+  return {
+    move: (/** @type {number} */ to) => touch('touchMove', from.y + to),
+    release: () => touch('touchEnd'),
+  };
 }
 
 /**

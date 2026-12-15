@@ -46,7 +46,7 @@ state it.
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | HIG                       | Component vocabulary, roles and behavior rules; the layering of controls above content; capitalization; the system colors and grays in light, dark and increased contrast; the text-style and Dynamic Type tables; hit-target sizes and spacing; right-to-left mirroring |
 | Apple's web CSS, measured | What the HIG does not state: label, fill, background and separator values; the 17px root; the blur behind glass; pill buttons; focus rings; popover and item radii; web curves and durations; global and local navigation                                                |
-| Apple's native frameworks | Spring presets, by their published duration and bounce                                                                                                                                                                                                                   |
+| Apple's native frameworks | Spring presets, by their published duration and bounce; how a refresh control is pulled, refreshes and settles, measured                                                                                                                                                 |
 | WCAG 2.2 AA               | The contrast gate for text. Non-text 3:1 is guaranteed under increased contrast; at default contrast, control surfaces follow Apple's values                                                                                                                             |
 | The web platform          | Everything else: native elements, URLs, the back button, selection, zoom                                                                                                                                                                                                 |
 
@@ -110,7 +110,7 @@ artwork or code.
   hold one page per topic, grouped and named as the Human Interface Guidelines group
   them. It is a site to read, not an app: each page opens with the site header, and
   it links the stylesheet and, through `docs/site.js`, only the behaviors and elements it uses, so
-  its pages dissolve into one another. `docs/docs.css`, `docs/docs.js`, `docs/highlight.js`, which colors the code samples, and `docs/samples.js`, which gives the samples of elements that draw data their data, are the
+  its pages dissolve into one another. `docs/docs.css`, `docs/docs.js`, `docs/highlight.js`, which colors the code samples, and `docs/samples.js`, which gives the samples of elements that draw data their data and the sample refresh control the work it waits on, are the
   site's own and sit outside the library's layers. The site shows one list of
   reminders throughout: the same reminders, in the same states, with the same words,
   in the overview's first scene and in the Reminders example, whose own styles and
@@ -164,7 +164,7 @@ is not installed globally. It never touches what ships.
   dashboard, the disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the metrics, the notice, the empty state,
-  the copy button, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
+  the copy button, the refresh control, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test
@@ -179,7 +179,7 @@ is not installed globally. It never touches what ships.
   the same way at an address no file has, where it answers with a 404 status. The
   overview's playground runs the Reminders example's own styles and JavaScript. The
   Reminders example is walked through: into a list and back by its back button, a
-  reminder added from its sheet, a named one kept until an action sheet is answered, its reminders searched, completed from its More menu and cleared once an alert is answered, its toolbar's buttons explained by their tooltips, and out to the list of examples; its manifest is held to the example it installs, and the color its pages give the window's frame to their background; its page in the
+  list refreshed by a pull and from its More menu, a reminder added from its sheet, a named one kept until an action sheet is answered, its reminders searched, completed from its More menu and cleared once an alert is answered, its toolbar's buttons explained by their tooltips, and out to the list of examples; its manifest is held to the example it installs, and the color its pages give the window's frame to their background; its page in the
   docs is held to the markup, styles and JavaScript it shows. The Settings example
   is held to its page in the same way, and each of its settings is changed and seen
   to take effect. The Storage example is held to its page too, and is seen to show

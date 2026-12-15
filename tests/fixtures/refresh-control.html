@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Refresh Control</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+    <script type="module" src="refresh-control.js"></script>
+  </head>
+  <body class="grouped">
+    <main class="stack">
+      <refresh-control aria-label="Checking for new reminders"></refresh-control>
+      <h1>Today</h1>
+      <ul class="list" id="reminders">
+        <li>Record the walkthrough</li>
+        <li>Book the venue</li>
+        <li>Send the invitations</li>
+      </ul>
+      <button id="refresh" type="button">Refresh</button>
+    </main>
+  </body>
+</html>

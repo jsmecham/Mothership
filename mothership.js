@@ -16,6 +16,7 @@ import { SparkLine } from './charts/spark-line.js';
 import { AnchoredPopover } from './elements/anchored-popover.js';
 import { CopyButton } from './elements/copy-button.js';
 import { IntervalGrid } from './elements/interval-grid.js';
+import { RefreshControl } from './elements/refresh-control.js';
 import { SegmentGauge } from './elements/segment-gauge.js';
 import { TimelineList } from './elements/timeline-list.js';
 
@@ -34,6 +35,7 @@ enhanceTooltips();
 AnchoredPopover.define();
 CopyButton.define();
 IntervalGrid.define();
+RefreshControl.define();
 SegmentGauge.define();
 TimelineList.define();
 
