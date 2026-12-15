@@ -1,7 +1,7 @@
 // Ticks for time, on the boundaries a person reading a clock or a calendar
 // expects (the minute, the quarter hour, midnight, the first of the month) in a
-// given time zone. The zone's rules come from Intl, so a day of 23 or 25 hours
-// has its ticks where its wall clock has them.
+// given time zone. The zone's rules come from Temporal, so a day of 23 or 25
+// hours has its ticks where its wall clock has them.
 
 /** @typedef {'second' | 'minute' | 'hour' | 'day' | 'month' | 'year'} TimeUnit */
 
@@ -77,134 +77,59 @@ export function timeInterval(from, to, count) {
   return { unit: 'year', step: (error > 5 ? 10 : error > 2 ? 5 : error > 1 ? 2 : 1) * power };
 }
 
-/** @type {Map<string, Intl.DateTimeFormat>} */
-const formats = new Map();
+/** The first day of 1970, from which days of a longer step are counted. */
+const EPOCH = Temporal.PlainDate.from('1970-01-01');
 
 /**
- * The zone's clock reader; an undefined zone is the browser's own.
- *
- * @param {string | undefined} timeZone
- */
-function clock(timeZone) {
-  const key = timeZone ?? '';
-  let format = formats.get(key);
-  if (!format) {
-    format = new Intl.DateTimeFormat('en-US', {
-      ...(timeZone === undefined ? {} : { timeZone }),
-      calendar: 'gregory',
-      numberingSystem: 'latn',
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-    });
-    formats.set(key, format);
-  }
-  return format;
-}
-
-/**
- * What the zone's wall clock and calendar show at `instant`, as the epoch
- * milliseconds of the same reading in UTC: arithmetic on it is arithmetic on
- * the wall clock.
+ * The zone's reading of `instant`, at its whole millisecond or the next; an
+ * undefined zone is the browser's own.
  *
  * @param {number} instant
  * @param {string | undefined} timeZone
  */
-export function wallTime(instant, timeZone) {
-  /** @type {Partial<Record<Intl.DateTimeFormatPartTypes, number>>} */
-  const fields = {};
-  for (const part of clock(timeZone).formatToParts(instant)) {
-    fields[part.type] = Number(part.value);
-  }
-  return Date.UTC(
-    fields.year ?? 1970,
-    (fields.month ?? 1) - 1,
-    fields.day ?? 1,
-    fields.hour ?? 0,
-    fields.minute ?? 0,
-    fields.second ?? 0,
+function zoned(instant, timeZone) {
+  return Temporal.Instant.fromEpochMilliseconds(Math.ceil(instant)).toZonedDateTimeISO(
+    timeZone ?? Temporal.Now.timeZoneId(),
   );
 }
 
 /**
- * The zone's offset from UTC at `instant`, in milliseconds, east positive.
- *
- * @param {number} instant
- * @param {string | undefined} timeZone
- */
-function offset(instant, timeZone) {
-  return wallTime(instant, timeZone) - Math.floor(instant / SECOND) * SECOND;
-}
-
-/**
- * The instant at which the zone's wall clock shows `wall`: the first, where a
- * clock set back shows it twice, and the instant the clock jumps to, where a
- * clock set forward skips it.
- *
- * @param {number} wall
- * @param {string | undefined} timeZone
- */
-export function instantOf(wall, timeZone) {
-  const guess = wall - offset(wall, timeZone);
-  const corrected = wall - offset(guess, timeZone);
-  if (corrected === guess) {
-    return guess;
-  }
-  // The two offsets differ, so a change of the clock lies between: the earlier
-  // reading that shows `wall` is the first of two, and where neither shows it
-  // the clock skipped it.
-  const earlier = Math.min(guess, corrected);
-  const later = Math.max(guess, corrected);
-  if (wallTime(earlier, timeZone) === wall) {
-    return earlier;
-  }
-  return later;
-}
-
-/**
- * The ticks of a unit that is a fixed length of the clock: seconds, minutes
- * and hours.
+ * The ticks of a unit of the clock: seconds, minutes and hours. Each is a step
+ * of elapsed time after the one before it, so an hour shown twice is two ticks;
+ * where the clock changed by less than a step, it moves on to the next reading
+ * the step divides.
  *
  * @param {number} from
  * @param {number} to
- * @param {number} length
+ * @param {'second' | 'minute' | 'hour'} unit
+ * @param {number} step
  * @param {string | undefined} timeZone
  */
-function clockTicks(from, to, length, timeZone) {
+function clockTicks(from, to, unit, step, timeZone) {
   /** @type {Array<number>} */
   const out = [];
-  /** @param {number} wall */
-  const aligned = (wall) => Math.ceil(wall / length) * length;
-  let instant = instantOf(aligned(wallTime(from, timeZone)), timeZone);
-  // A sub-second `from` reads as its whole second, so the first aligned instant may precede it.
-  while (instant < from) {
-    instant += length;
-  }
-  while (instant <= to) {
-    out.push(instant);
-    // Step by elapsed time, so an hour shown twice is two ticks; where the
-    // clock changed by less than a step, move on to the next reading the step
-    // divides.
-    let next = instant + length;
-    const wall = wallTime(next, timeZone);
-    if (wall % length !== 0) {
-      next = instantOf(aligned(wall), timeZone);
-    }
-    if (next <= instant) {
+  /** @type {Temporal.RoundingOptions<Temporal.TimeUnit>} */
+  const options = {
+    smallestUnit: unit,
+    roundingIncrement: step,
+    roundingMode: 'ceil',
+  };
+  let tick = zoned(from, timeZone).round(options);
+  while (tick.epochMilliseconds <= to) {
+    out.push(tick.epochMilliseconds);
+    const next = tick.add({ [`${unit}s`]: step }).round(options);
+    if (Temporal.ZonedDateTime.compare(next, tick) <= 0) {
       break;
     }
-    instant = next;
+    tick = next;
   }
   return out;
 }
 
 /**
- * The ticks of a unit of the calendar: midnights, firsts of the month, firsts
- * of the year.
+ * The ticks of a unit of the calendar: the start of a day, of a month, of a
+ * year. A day starts at midnight, or where the clock skips midnight, when the
+ * clock starts it.
  *
  * @param {number} from
  * @param {number} to
@@ -214,27 +139,28 @@ function clockTicks(from, to, length, timeZone) {
 function calendarTicks(from, to, interval, timeZone) {
   /** @type {Array<number>} */
   const out = [];
-  const start = new Date(wallTime(from, timeZone));
-  const year = start.getUTCFullYear();
-  const month = start.getUTCMonth();
+  const start = zoned(from, timeZone);
+  const zone = start.timeZoneId;
+  const date = start.toPlainDate();
   const { unit, step } = interval;
   // The first candidate is at or before `from`; the candidates after it are a step apart.
-  /** @type {(index: number) => number} */
-  let wallOf;
+  /** @type {Temporal.PlainDate} */
+  let first;
   if (unit === 'year') {
-    const first = Math.floor(year / step) * step;
-    wallOf = (index) => Date.UTC(first + index * step, 0, 1);
+    first = date.with({ year: Math.floor(date.year / step) * step, month: 1, day: 1 });
   } else if (unit === 'month') {
-    const first = Math.floor(month / step) * step;
-    wallOf = (index) => Date.UTC(year, first + index * step, 1);
+    first = date.with({ month: Math.floor((date.month - 1) / step) * step + 1, day: 1 });
+  } else if (step === 7) {
+    // Weeks start on a Monday.
+    first = date.subtract({ days: date.dayOfWeek - 1 });
   } else {
-    const day = Math.floor(start.getTime() / DAY);
-    // Weeks start on a Monday: day 4 of the epoch, a Thursday, is the first one.
-    const first = step === 7 ? day - ((((day - 4) % 7) + 7) % 7) : Math.floor(day / step) * step;
-    wallOf = (index) => (first + index * step) * DAY;
+    const days = EPOCH.until(date).days;
+    first = date.subtract({ days: days - Math.floor(days / step) * step });
   }
   for (let index = 0; ; index += 1) {
-    const instant = instantOf(wallOf(index), timeZone);
+    const instant = first
+      .add({ [`${unit}s`]: index * step })
+      .toZonedDateTime(zone).epochMilliseconds;
     if (instant > to) {
       break;
     }
@@ -263,7 +189,7 @@ export function timeTicksOf(from, to, interval, timeZone) {
   }
   const { unit, step } = interval;
   if (unit === 'second' || unit === 'minute' || unit === 'hour') {
-    return clockTicks(from, to, LENGTH[unit] * step, timeZone);
+    return clockTicks(from, to, unit, step, timeZone);
   }
   return calendarTicks(from, to, interval, timeZone);
 }

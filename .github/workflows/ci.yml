@@ -29,7 +29,7 @@ jobs:
         with:
           # With no version given, the action installs the exact Vite+ the
           # project's package.json names, so setup changes only with it.
-          node-version: '24'
+          node-version: '26'
           cache: true
           # Fail where package.json and the lockfile disagree, rather than rewrite the lockfile.
           run-install: |
