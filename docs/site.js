@@ -10,6 +10,7 @@ import { enhanceScrolling } from '../behaviors/scrolling.js';
 import { enhanceSheets } from '../behaviors/sheet.js';
 import { enhanceSliders } from '../behaviors/slider.js';
 import { enhanceTextFields } from '../behaviors/text-field.js';
+import { enhanceTooltips } from '../behaviors/tooltip.js';
 import { CategoryChart } from '../charts/category-chart.js';
 import { LineChart } from '../charts/line-chart.js';
 import { SparkLine } from '../charts/spark-line.js';
@@ -28,6 +29,7 @@ enhanceScrolling();
 enhanceSheets();
 enhanceSliders();
 enhanceTextFields();
+enhanceTooltips();
 
 AnchoredPopover.define();
 CopyButton.define();

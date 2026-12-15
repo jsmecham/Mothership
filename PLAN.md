@@ -32,7 +32,7 @@ charts/
                           the pure modules: types, scales, paths and data
 behaviors/
   button.js  checkbox.js  menu.js  navigation.js  page-control.js  scrolling.js
-  sheet.js  sidebar.js  slider.js  text-field.js
+  sheet.js  sidebar.js  slider.js  text-field.js  tooltip.js
 glyphs/
   check-circle.svg  exclamation-circle.svg  xmark-circle.svg
 
@@ -77,6 +77,7 @@ everything a browser loads and everything the package publishes.
 
 ### Components
 
+- A place for tips and tooltips in an example.
 - A place for the charts in an example: the Storage example's use over time,
   as a line chart beside its gauges.
 - An app shell under one app element as well as under the body. The tab bar,
@@ -118,7 +119,6 @@ everything a browser loads and everything the package publishes.
 
 What the current releases of Safari, Chrome and Firefox bring, taken up in turn:
 
-- Tooltips and tips, on `popover="hint"`, so one opens without closing a menu.
 - The anchored popover placed by its invoker as its implicit anchor and hidden
   with `position-visibility` when its control scrolls away, in place of the
   anchor names it sets from JavaScript.

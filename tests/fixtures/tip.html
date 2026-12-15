@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tip</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body class="grouped">
+    <header class="toolbar">
+      <span class="title">Groceries</span>
+      <button id="more" popovertarget="more-menu">More</button>
+    </header>
+    <main class="stack">
+      <h1>Groceries</h1>
+      <div class="tip" id="inline">
+        <svg class="icon" aria-hidden="true">
+          <use href="../../glyphs/check-circle.svg#glyph" />
+        </svg>
+        <strong id="inline-title">Complete a reminder</strong>
+        <p id="inline-words">Mark a reminder done with the circle beside it.</p>
+        <button class="plain" id="inline-close" aria-label="Close">
+          <svg class="icon" aria-hidden="true">
+            <use href="../../glyphs/xmark-circle.svg#glyph" />
+          </svg>
+        </button>
+      </div>
+      <div class="tip" id="plain-tip">
+        <strong>Share this list</strong>
+        <p>Anyone you share it with can add reminders too.</p>
+      </div>
+      <div class="row">
+        <button id="sort">Sort</button>
+      </div>
+    </main>
+
+    <div class="menu" id="more-menu" popover role="menu" aria-label="More">
+      <button role="menuitem">Show Completed</button>
+      <button role="menuitem">Print</button>
+    </div>
+
+    <div class="tip" id="sort-tip" popover="hint">
+      <strong>Sort by due date</strong>
+      <p>Choose Sort to put the soonest reminders first.</p>
+      <div class="row">
+        <button class="plain" id="sort-tip-settings">Sort Settings</button>
+      </div>
+      <button
+        class="plain"
+        id="sort-tip-close"
+        commandfor="sort-tip"
+        command="hide-popover"
+        aria-label="Close"
+      >
+        <svg class="icon" aria-hidden="true">
+          <use href="../../glyphs/xmark-circle.svg#glyph" />
+        </svg>
+      </button>
+    </div>
+  </body>
+</html>

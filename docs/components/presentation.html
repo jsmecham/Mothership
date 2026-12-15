@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Action sheets, alerts, anchored popovers, page controls, popovers and sheets: content presented over the page, and an ordered few pages to swipe between."
+      content="Action sheets, alerts, anchored popovers, page controls, popovers, sheets, tips and tooltips: content presented over the page, an ordered few pages to swipe between, and help where it is needed."
     />
     <title>Presentation · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,9 @@
       <section class="stack">
         <h1>Presentation</h1>
         <p class="secondary">
-          Action sheets, alerts, anchored popovers, page controls, popovers and sheets: content
-          presented over the page, and an ordered few pages to swipe between.
+          Action sheets, alerts, anchored popovers, page controls, popovers, sheets, tips and
+          tooltips: content presented over the page, an ordered few pages to swipe between, and help
+          where it is needed.
         </p>
       </section>
 
@@ -46,6 +47,8 @@
           <li><a href="#page-controls">Page controls</a></li>
           <li><a href="#popovers">Popovers</a></li>
           <li><a href="#sheets">Sheets</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#tooltips">Tooltips</a></li>
         </ul>
       </nav>
 
@@ -456,6 +459,120 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
         </p>
       </section>
 
+      <section class="stack" id="tips">
+        <h2>Tips</h2>
+        <p>
+          A tip teaches a feature a person has not used yet, in a sentence or two, with the
+          feature's symbol before the words and a button that puts it away. Inline, it sits among
+          the content it is about. As a hint popover it stands beside the control it is about and
+          leaves an open menu or popover as it is.
+        </p>
+        <div class="tip">
+          <svg class="icon" aria-hidden="true">
+            <use href="../../glyphs/check-circle.svg#glyph" />
+          </svg>
+          <strong>Complete a reminder</strong>
+          <p>Mark a reminder done with the circle beside it.</p>
+        </div>
+        <div class="row">
+          <button popovertarget="sort-tip">Show Tip</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;div class="tip"&gt;
+  &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="glyphs/check-circle.svg#glyph" /&gt;&lt;/svg&gt;
+  &lt;strong&gt;Complete a reminder&lt;/strong&gt;
+  &lt;p&gt;Mark a reminder done with the circle beside it.&lt;/p&gt;
+  &lt;button class="plain" aria-label="Close"&gt;…&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="tip" id="sort-tip" popover="hint"&gt;
+  &lt;strong&gt;Sort by due date&lt;/strong&gt;
+  &lt;p&gt;Choose Sort to put the soonest reminders first.&lt;/p&gt;
+  &lt;button class="plain" commandfor="sort-tip" command="hide-popover" aria-label="Close"&gt;…&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>const tip = document.querySelector('#sort-tip');
+tip.showPopover({ source: document.querySelector('#sort') });</code></pre>
+        <ul>
+          <li>
+            Teach one simple feature, in one or two sentences that say what it does and how to use
+            it. A feature that takes more than three steps is too much for a tip.
+          </li>
+          <li>
+            Show a tip only to a person it would help, and not again once it is put away. Which tips
+            to show, and when, is the page's to decide.
+          </li>
+          <li>
+            Where the feature has a symbol, put its filled form before the words, unless the tip
+            points at a control that already shows it.
+          </li>
+          <li>
+            Open a popover tip with <code>showPopover()</code>, naming the control it is about as
+            its <code>source</code>, or from a button with <code>popovertarget</code>: it stands
+            beneath that control, or above where there is no room. Its Close button puts it away
+            with <code>command="hide-popover"</code>, without JavaScript, as Escape and a tap
+            outside it do. An inline tip's Close button is the page's to answer.
+          </li>
+          <li>
+            A row of buttons beneath the words can take a person to the feature's settings, or to
+            more about it.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/offering-help"
+            >offering help</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack" id="tooltips">
+        <h2>Tooltips</h2>
+        <p>
+          A tooltip says in a few words what a control does. It shows beneath the control while a
+          pointer rests on it or the keyboard moves to it, and never under a finger. It is the
+          control's description, so it is read out with the control whether it shows or not.
+        </p>
+        <div class="row">
+          <button aria-describedby="sort-tooltip">Sort</button>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;button aria-describedby="sort-tooltip"&gt;Sort&lt;/button&gt;
+
+&lt;div class="tooltip" id="sort-tooltip" popover="hint"&gt;Order reminders by due date&lt;/div&gt;</code></pre>
+        <ul>
+          <li>
+            Say what the control does, beginning with a verb and without repeating its name, in
+            sentence case with no closing period. Keep it to about 60 to 75 characters.
+          </li>
+          <li>
+            A finger never sees a tooltip, so put nothing in one that a person must know. Describe
+            only the control it belongs to, and let it change with the control's state.
+          </li>
+          <li>
+            The tooltip behavior shows it, after a moment for a pointer and at once for the
+            keyboard, and Escape or a press puts it away. Without JavaScript it is not seen, and it
+            is read out all the same.
+          </li>
+          <li>For a sentence or two that teaches a feature, use a <a href="#tips">tip</a>.</li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/offering-help"
+            >offering help</a
+          >.
+        </p>
+      </section>
+
       <nav class="pager" aria-label="Previous and next">
         <a class="previous" href="navigation-and-search.html" rel="prev">
           <small class="secondary">Previous</small>
@@ -599,5 +716,15 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
         </li>
       </ul>
     </div>
+    <div class="tip" id="sort-tip" popover="hint">
+      <strong>Sort by due date</strong>
+      <p>Choose Sort to put the soonest reminders first.</p>
+      <button class="plain" commandfor="sort-tip" command="hide-popover" aria-label="Close">
+        <svg class="icon" aria-hidden="true">
+          <use href="../../glyphs/xmark-circle.svg#glyph" />
+        </svg>
+      </button>
+    </div>
+    <div class="tooltip" id="sort-tooltip" popover="hint">Order reminders by due date</div>
   </body>
 </html>
