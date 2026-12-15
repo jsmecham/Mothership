@@ -8,6 +8,7 @@ import { enhanceSheets } from './behaviors/sheet.js';
 import { enhanceSidebars } from './behaviors/sidebar.js';
 import { enhanceSliders } from './behaviors/slider.js';
 import { enhanceTextFields } from './behaviors/text-field.js';
+import { enhanceTooltips } from './behaviors/tooltip.js';
 import { CategoryChart } from './charts/category-chart.js';
 import { DistributionChart } from './charts/distribution-chart.js';
 import { LineChart } from './charts/line-chart.js';
@@ -28,6 +29,7 @@ enhanceSheets();
 enhanceSidebars();
 enhanceSliders();
 enhanceTextFields();
+enhanceTooltips();
 
 AnchoredPopover.define();
 CopyButton.define();

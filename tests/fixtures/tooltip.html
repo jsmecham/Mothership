@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tooltip</title>
+    <link rel="stylesheet" href="../../mothership.css" />
+    <script type="module" src="../../mothership.js"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="title">Groceries</span>
+      <button id="share" aria-describedby="share-tooltip">Share</button>
+    </header>
+    <main class="stack">
+      <h1>Groceries</h1>
+      <div class="row">
+        <button id="sort" aria-describedby="sort-tooltip">Sort</button>
+        <button id="print" aria-describedby="print-tooltip" disabled>Print</button>
+        <button id="rename">Rename</button>
+      </div>
+      <p>Paragraph 1.</p>
+      <p>Paragraph 2.</p>
+      <p>Paragraph 3.</p>
+      <p>Paragraph 4.</p>
+      <p>Paragraph 5.</p>
+      <p>Paragraph 6.</p>
+      <p>Paragraph 7.</p>
+      <p>Paragraph 8.</p>
+      <p>Paragraph 9.</p>
+      <p>Paragraph 10.</p>
+      <p>Paragraph 11.</p>
+      <p>Paragraph 12.</p>
+      <div class="row">
+        <button id="clear" aria-describedby="clear-tooltip">Clear Completed</button>
+      </div>
+    </main>
+
+    <div class="tooltip" id="share-tooltip" popover="hint">Send a copy of the list to someone</div>
+    <div class="tooltip" id="sort-tooltip" popover="hint">Order reminders by due date</div>
+    <div class="tooltip" id="print-tooltip" popover="hint">Print the list</div>
+    <div class="tooltip" id="clear-tooltip" popover="hint">
+      Remove every completed reminder from the list, keeping those still to do
+    </div>
+  </body>
+</html>
