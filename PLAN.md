@@ -118,8 +118,6 @@ everything a browser loads and everything the package publishes.
 
 What the current releases of Safari, Chrome and Firefox bring, taken up in turn:
 
-- Dates and times in the charts from Temporal, in place of the zone arithmetic
-  built on Intl. The module tests run under Node, which then needs Temporal too.
 - Tooltips and tips, on `popover="hint"`, so one opens without closing a menu.
 - The anchored popover placed by its invoker as its implicit anchor and hidden
   with `position-visibility` when its control scrolls away, in place of the

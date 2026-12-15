@@ -1,12 +1,5 @@
 import { expect, test } from 'vite-plus/test';
-import {
-  instantOf,
-  timeInterval,
-  timeTickFormat,
-  timeTicks,
-  timeTicksOf,
-  wallTime,
-} from '../../charts/time-ticks.js';
+import { timeInterval, timeTickFormat, timeTicks, timeTicksOf } from '../../charts/time-ticks.js';
 
 const at = (/** @type {string} */ iso) => Date.parse(iso);
 const iso = (/** @type {ReadonlyArray<number>} */ instants) =>
@@ -28,18 +21,6 @@ test('the interval is the shortest that makes no more parts than asked', () => {
   expect(timeInterval(0, 30 * 86_400_000, 5)).toEqual({ unit: 'day', step: 7 });
   // A hundred years in 5 parts: 20 a part, a step of 2 × 10.
   expect(timeInterval(0, 100 * 365 * 86_400_000, 5)).toEqual({ unit: 'year', step: 20 });
-});
-
-test('the wall clock of a zone, and the instant it shows a reading at', () => {
-  // New York is five hours behind UTC in January and four in July.
-  expect(wallTime(at('2026-01-15T12:00:00Z'), NEW_YORK)).toBe(at('2026-01-15T07:00:00Z'));
-  expect(wallTime(at('2026-07-15T12:00:00Z'), NEW_YORK)).toBe(at('2026-07-15T08:00:00Z'));
-  expect(instantOf(at('2026-01-15T07:00:00Z'), NEW_YORK)).toBe(at('2026-01-15T12:00:00Z'));
-  expect(instantOf(at('2026-07-15T08:00:00Z'), NEW_YORK)).toBe(at('2026-07-15T12:00:00Z'));
-  // 2026-11-01 01:30 is shown twice, at 05:30Z (daylight time) and 06:30Z: the first.
-  expect(instantOf(at('2026-11-01T01:30:00Z'), NEW_YORK)).toBe(at('2026-11-01T05:30:00Z'));
-  // 05:00 on the day the clock went forward, after the change: four hours behind.
-  expect(instantOf(at('2026-03-08T05:00:00Z'), NEW_YORK)).toBe(at('2026-03-08T09:00:00Z'));
 });
 
 test('ticks of the clock fall on its minutes', () => {
@@ -83,6 +64,28 @@ test('midnights follow the zone through a day of 23 hours', () => {
       ),
     ),
   ).toEqual(['2026-03-07T05:00:00.000Z', '2026-03-08T05:00:00.000Z', '2026-03-09T04:00:00.000Z']);
+});
+
+test('a day whose midnight the clock skips starts when its clock does', () => {
+  // Havana's clock goes forward from 00:00 to 01:00 on 2026-03-08, so that day starts at 01:00.
+  expect(
+    iso(
+      timeTicksOf(
+        at('2026-03-07T00:00:00Z'),
+        at('2026-03-10T00:00:00Z'),
+        { unit: 'day', step: 1 },
+        'America/Havana',
+      ),
+    ),
+  ).toEqual(['2026-03-07T05:00:00.000Z', '2026-03-08T05:00:00.000Z', '2026-03-09T04:00:00.000Z']);
+});
+
+test('a span of the clock may start and end between whole milliseconds', () => {
+  expect(iso(timeTicksOf(999.5, 3000.5, { unit: 'second', step: 1 }, 'UTC'))).toEqual([
+    '1970-01-01T00:00:01.000Z',
+    '1970-01-01T00:00:02.000Z',
+    '1970-01-01T00:00:03.000Z',
+  ]);
 });
 
 test('an hour the clock shows twice is two ticks', () => {
