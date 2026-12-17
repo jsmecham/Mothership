@@ -596,6 +596,10 @@
       var(--shadow-popover);
     -webkit-backdrop-filter: var(--glass-backdrop);
     backdrop-filter: var(--glass-backdrop);
+    /* Placed by the control that opened it, its invoker, and hidden while that
+       control is out of view. */
+    position-anchor: auto;
+    position-visibility: anchor-visible;
     position-area: block-end span-all;
     justify-self: anchor-center;
     position-try-fallbacks: flip-block;

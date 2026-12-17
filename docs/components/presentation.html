@@ -189,7 +189,9 @@
           width, with an arrow pointing at that control, as a popover on iPad does. It opens on the
           side of the control its <code>side</code> attribute names, centered on the control and
           kept a margin inside the window, and its body scrolls where the room on that side is too
-          short for it. As the page scrolls it moves with its control, on the side it opened on.
+          short for it. As the page scrolls it moves with its control, on the side it opened on, and
+          where its control scrolls out of view inside a box of its own, the popover is hidden until
+          the control is seen again.
         </p>
         <div class="row">
           <button id="sample-anchored-popover-opener" popovertarget="sample-anchored-popover">
@@ -230,7 +232,9 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
           <li>
             Give it its control as <code>anchor</code>. The control then opens it, and says that it
             does and whether it is open with <code>aria-haspopup</code>,
-            <code>aria-controls</code> and <code>aria-expanded</code>.
+            <code>aria-controls</code> and <code>aria-expanded</code>. Opened from JavaScript, by
+            <code>showPopover()</code> or <code>togglePopover()</code>, it stands beside the same
+            control unless the call names another as its <code>source</code>.
           </li>
           <li>
             Opening it moves the focus to the element inside it marked <code>data-autofocus</code>,

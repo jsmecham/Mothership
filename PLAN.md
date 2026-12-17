@@ -119,9 +119,6 @@ everything a browser loads and everything the package publishes.
 
 What the current releases of Safari, Chrome and Firefox bring, taken up in turn:
 
-- The anchored popover placed by its invoker as its implicit anchor and hidden
-  with `position-visibility` when its control scrolls away, in place of the
-  anchor names it sets from JavaScript.
 - Announcements through `ariaNotify()` where a status child exists only to be
   spoken.
 - `interactive-widget=resizes-content` in the examples' viewport, so a sheet
