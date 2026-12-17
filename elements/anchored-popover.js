@@ -9,8 +9,12 @@
  * the window, in the room the window leaves on that side.
  *
  * Its `anchor` is the control that opens it: the element makes it the popover's
- * invoker and gives it `aria-haspopup`, `aria-controls` and an `aria-expanded`
- * that follows the popover. Opening it moves the focus to its descendant marked
+ * invoker, which the browser takes as the popover's anchor, and gives it
+ * `aria-haspopup`, `aria-controls` and an `aria-expanded` that follows the
+ * popover. Opened from JavaScript, by `showPopover()` or `togglePopover()`, the
+ * popover takes the control as its source unless one is given, so it is placed
+ * by the control however it opens. While the control is scrolled out of view
+ * inside a box of its own, the browser hides the popover. Opening it moves the focus to its descendant marked
  * `autofocus` or `data-autofocus`, which unlike `autofocus` the page does not act
  * on as it loads, or else to the popover; closing it while the focus is inside or
  * nowhere gives the focus back to the control. Its one child is its body, which
@@ -41,13 +45,12 @@ export class AnchoredPopover extends HTMLElement {
     }
   }
 
-  /** How many popovers have been named, so each takes a name of its own. */
+  /** How many popovers have been given an id, so each takes one of its own. */
   static #named = 0;
 
   #internals = this.attachInternals();
   /** @type {HTMLElement | null} */
   #anchor = null;
-  #name = '';
   /** @type {number | null} */
   #frame = null;
   /** @type {AbortController | null} */
@@ -83,7 +86,6 @@ export class AnchoredPopover extends HTMLElement {
   set anchor(control) {
     const before = this.#anchor;
     if (before && before !== control) {
-      before.style.removeProperty('anchor-name');
       before.removeAttribute('aria-controls');
       before.removeAttribute('aria-expanded');
       if (before instanceof HTMLButtonElement) {
@@ -96,12 +98,9 @@ export class AnchoredPopover extends HTMLElement {
   }
 
   connectedCallback() {
-    if (!this.#name) {
+    if (!this.id) {
       AnchoredPopover.#named += 1;
-      this.#name = `--anchored-popover-${AnchoredPopover.#named}`;
-      if (!this.id) {
-        this.id = `anchored-popover-${AnchoredPopover.#named}`;
-      }
+      this.id = `anchored-popover-${AnchoredPopover.#named}`;
     }
     if (!this.hasAttribute('popover')) {
       this.setAttribute('popover', 'auto');
@@ -112,7 +111,6 @@ export class AnchoredPopover extends HTMLElement {
     if (!this.hasAttribute('tabindex')) {
       this.tabIndex = -1;
     }
-    this.style.setProperty('position-anchor', this.#name);
     this.#connect();
     this.#controller = new AbortController();
     const { signal } = this.#controller;
@@ -139,13 +137,48 @@ export class AnchoredPopover extends HTMLElement {
     }
   }
 
-  /** The control named as the popover's anchor and invoker, saying what it opens. */
+  /**
+   * Show the popover, from its control unless a source is given.
+   *
+   * @param {ShowPopoverOptions} [options]
+   */
+  showPopover(options) {
+    super.showPopover(this.#from(options));
+  }
+
+  /**
+   * Show the popover where it is hidden and hide it where it shows, from its
+   * control unless a source is given.
+   *
+   * @param {TogglePopoverOptions | boolean} [options]
+   * @returns {boolean}
+   */
+  togglePopover(options) {
+    return super.togglePopover(
+      this.#from(typeof options === 'boolean' ? { force: options } : options),
+    );
+  }
+
+  /**
+   * The options a popover is shown with, its control their source unless they name one.
+   *
+   * @template {ShowPopoverOptions} Options
+   * @param {Options} [options]
+   * @returns {Options | ShowPopoverOptions}
+   */
+  #from(options) {
+    if (options?.source || !this.#anchor) {
+      return options ?? {};
+    }
+    return { ...options, source: this.#anchor };
+  }
+
+  /** The control made the popover's invoker, saying what it opens. */
   #connect() {
     const control = this.#anchor;
     if (!control || !this.isConnected) {
       return;
     }
-    control.style.setProperty('anchor-name', this.#name);
     control.setAttribute('aria-controls', this.id);
     if (!control.hasAttribute('aria-haspopup')) {
       control.setAttribute('aria-haspopup', 'dialog');

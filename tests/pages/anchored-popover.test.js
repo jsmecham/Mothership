@@ -312,6 +312,76 @@ describe('an anchored popover', () => {
     ).toBe(true);
   });
 
+  it('is placed by its control as its invoker, with no anchor named on either', async () => {
+    const { page, problems } = await open(phone);
+    await page.locator('#end').tap();
+    await expectPlaced(page, 'details', '#end');
+    expect(await style(page, '#end', 'anchor-name')).toBe('none');
+    expect(await page.locator('#end').getAttribute('style')).toBeNull();
+    expect(
+      await page
+        .locator('#details')
+        .evaluate((popover) => popover.style.getPropertyValue('position-anchor')),
+    ).toBe('');
+    expect(problems).toEqual([]);
+  });
+
+  for (const [name, show] of /** @type {const} */ ([
+    ['showPopover()', 'show'],
+    ['togglePopover(true)', 'toggle'],
+  ])) {
+    it(`opens beside its control when JavaScript calls ${name} without a source`, async () => {
+      const { page } = await open(phone);
+      await page.locator('#details').evaluate((element, show) => {
+        const popover = /** @type {HTMLElement} */ (element);
+        if (show === 'show') {
+          popover.showPopover();
+        } else {
+          popover.togglePopover(true);
+        }
+      }, show);
+      expect(await showing(page, 'details')).toBe(true);
+      await expectPlaced(page, 'details', '#end');
+    });
+  }
+
+  it('is hidden while its control is scrolled out of a box, and seen again when it returns', async () => {
+    const { page, problems } = await open(phone);
+    // The control that opens the details moved into a box of its own that scrolls.
+    await page.evaluate(() => {
+      const box = Object.assign(document.createElement('div'), { id: 'box' });
+      box.style.setProperty('block-size', '200px');
+      box.style.setProperty('overflow', 'auto');
+      const inside = document.createElement('div');
+      inside.style.setProperty('block-size', '800px');
+      inside.append(/** @type {HTMLElement} */ (document.getElementById('end')));
+      box.append(inside);
+      document.querySelector('main')?.prepend(box);
+    });
+    await page.locator('#end').tap();
+    await expectPlaced(page, 'details', '#end');
+    /** Whether the popover is what is seen at its middle. */
+    const seen = () =>
+      page.locator('#details').evaluate((popover) => {
+        const own = popover.getBoundingClientRect();
+        const hit = document.elementFromPoint(own.left + own.width / 2, own.top + own.height / 2);
+        return popover.contains(hit);
+      });
+    expect(await seen()).toBe(true);
+    const scrollBox = (/** @type {number} */ to) =>
+      page.locator('#box').evaluate((box, to) => {
+        box.scrollTop = to;
+      }, to);
+    await scrollBox(150);
+    expect((await box(page, '#end')).bottom).toBeLessThan((await box(page, '#box')).top);
+    await expect.poll(seen).toBe(false);
+    expect(await showing(page, 'details')).toBe(true);
+    await scrollBox(0);
+    await expect.poll(seen).toBe(true);
+    await expectPlaced(page, 'details', '#end');
+    expect(problems).toEqual([]);
+  });
+
   it('is laid out afresh when the window changes size', async () => {
     const { page } = await open(phone);
     await page.locator('#end').tap();
