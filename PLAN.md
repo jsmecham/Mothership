@@ -145,6 +145,11 @@ that changes or an appearance that switches.
   system's in the light and the dark appearance, and whether a sheet let go
   mid-swipe should carry on at the finger's speed as the system's does. Measured
   from a recording of a device.
+- How far a floating sheet is set in from the screen's edges, and whether its
+  corners follow the screen's; where a full-height sheet's top stops below the
+  status bar; and whether the page behind a full-height sheet recedes, as it
+  appears to on a device. Apple's documentation states none of them. Measured
+  from a device.
 - Whether the thin glass of toolbar items, menus and action sheets keeps its words
   legible over any page beneath it. Over a black page in the light appearance a
   destructive menu item falls near 2.6:1, and over a white page in the dark near
