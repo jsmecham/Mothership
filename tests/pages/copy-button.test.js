@@ -36,7 +36,8 @@ describe('a copy button', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       'https://example.com/lists/today',
     );
-    expect(await page.locator('#said').isVisible()).toBe(true);
+    // The words are announced, not shown.
+    expect(await page.locator('#said').isVisible()).toBe(false);
     // The moment passes, and the button is as it was.
     await expect.poll(() => copied(page, 'for'), { timeout: 5000 }).toBe(false);
     expect(await page.locator('#said').isVisible()).toBe(false);
@@ -83,13 +84,28 @@ describe('a copy button', () => {
     );
   });
 
-  it('keeps the words that say so out of sight, for a screen reader alone', async () => {
+  it('announces the words that say so to a screen reader, and keeps them hidden', async () => {
     const { page } = await open();
+    await page.evaluate(() => {
+      /** @type {string[]} */
+      const announced = [];
+      Object.assign(window, { announced });
+      const notify = Reflect.get(Element.prototype, 'ariaNotify');
+      Reflect.set(
+        Element.prototype,
+        'ariaNotify',
+        /** @this {Element} @param {string} words @param {unknown[]} rest */
+        function heard(words, ...rest) {
+          announced.push(`${this.localName}: ${words}`);
+          return Reflect.apply(notify, this, [words, ...rest]);
+        },
+      );
+    });
     await page.getByRole('button', { name: 'Copy Link' }).click();
-    await expect.poll(() => page.locator('#said').getAttribute('hidden')).toBeNull();
-    const said = await box(page, '#said');
-    expect(said.width).toBeLessThanOrEqual(1);
-    expect(said.height).toBeLessThanOrEqual(1);
+    await expect
+      .poll(() => page.evaluate(() => /** @type {any} */ (window).announced))
+      .toEqual(['copy-button: Copied']);
+    expect(await page.locator('#said').getAttribute('hidden')).toBe('');
   });
 
   it('is not shown until it can copy', async () => {

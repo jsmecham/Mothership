@@ -110,9 +110,9 @@
         <h2>Copy buttons</h2>
         <p>
           A copy button is an element that wraps a button and copies what it is pointed at. For a
-          moment after a copy the button carries a check, and the words the element holds for that
-          moment are read out. Before a block of code it copies the code, from the block's corner,
-          as it does on every sample on this site.
+          moment after a copy the button carries a check, and the words the element holds for it are
+          read out. Before a block of code it copies the code, from the block's corner, as it does
+          on every sample on this site.
         </p>
         <div class="field">
           <label for="share-link">Link to this list</label>
@@ -150,8 +150,9 @@
             The button inside is any button, with whatever class and label it would have anywhere.
           </li>
           <li>
-            Say that the copy happened in a child with <code>role="status"</code>, in the page's own
-            words. The check shows it; the words are for a screen reader.
+            Say that the copy happened in a hidden child with <code>role="status"</code>, in the
+            page's own words. The check shows it; the element announces the words to a screen reader
+            with <code>ariaNotify()</code>, and the child stays hidden.
           </li>
           <li>The element is shown once the library's JavaScript has defined it.</li>
         </ul>

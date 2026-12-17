@@ -687,22 +687,12 @@
   /* Copy button. An element that wraps a button of the page's own and copies
      what it is pointed at. For a moment after a copy it is in the state
      `copied`: its button is marked with a check, and the words it holds for
-     that moment are read out, though not seen. Until the element is defined
-     its button would do nothing, so it is not shown. */
+     the copy are announced, from a child that stays hidden. Until the element
+     is defined its button would do nothing, so it is not shown. */
 
   :where(copy-button, .copy-button) {
     display: inline-flex;
     align-items: center;
-
-    /* The check says it to the eye; the words are for a screen reader. */
-    & > :where([role='status']) {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
   }
 
   :where(copy-button, .copy-button):where(:not(:defined)) {
