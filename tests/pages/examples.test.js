@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { desktop, overflowing, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
@@ -710,6 +710,21 @@ describe.each([
   ['Settings', 'docs/examples/settings/index.html', 'settings/index.html'],
   ['Storage', 'docs/examples/storage/index.html', 'storage/index.html'],
 ])('the %s example, installed', (name, path, start) => {
+  it('asks on every page to be resized for the on-screen keyboard', () => {
+    const folder = `docs/examples/${name.toLowerCase()}`;
+    const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) =>
+      file.endsWith('.html'),
+    );
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const [, viewport = ''] =
+        readFileSync(`${folder}/${file}`, 'utf8').match(
+          /<meta\s+name="viewport"\s+content="([^"]*)"/,
+        ) ?? [];
+      expect(viewport.split(/,\s*/), file).toContain('interactive-widget=resizes-content');
+    }
+  });
+
   it('opens standing alone at its first page, under its own name', async () => {
     const { page } = await pages.open(path);
     const url = await page

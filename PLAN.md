@@ -115,13 +115,6 @@ everything a browser loads and everything the package publishes.
   They render without Apple's fonts, so device checks are the authority on the
   real look.
 
-### Current engines
-
-What the current releases of Safari, Chrome and Firefox bring, taken up in turn:
-
-- `interactive-widget=resizes-content` in the examples' viewport, so a sheet
-  clears the on-screen keyboard by its layout where Safari resizes it.
-
 ### Distribution
 
 - The public npm registry, after GitHub Packages, which also puts the files on the

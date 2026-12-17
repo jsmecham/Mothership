@@ -303,6 +303,8 @@ function avoidKeyboard(root) {
     return;
   }
 
+  // Where the page itself is made shorter for the keyboard, as a viewport with
+  // `interactive-widget=resizes-content` asks, nothing is covered.
   const covered = Math.max(0, view.innerHeight - viewport.height - viewport.offsetTop);
   for (const sheet of root.querySelectorAll('dialog.sheet:modal')) {
     if (sheet instanceof HTMLElement) {

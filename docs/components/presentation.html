@@ -453,6 +453,12 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
           </li>
           <li>A sheet's content scrolls in place; only its handle resizes it.</li>
           <li>
+            A sheet stays above the on-screen keyboard. A page whose viewport asks for
+            <code>interactive-widget=resizes-content</code>, as the examples do, is made shorter for
+            the keyboard where the browser offers it, and the sheet clears the keyboard by its own
+            layout.
+          </li>
+          <li>
             Opening a sheet focuses its title, so no control is ringed and no keyboard rises until
             one is chosen.
           </li>
