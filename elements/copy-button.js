@@ -3,8 +3,9 @@
  * press copies the text of the element its `for` attribute names, or its own
  * `value`, or the block of code it comes directly before, and for a moment
  * the element is in the state `copied`, which the stylesheet marks with a
- * check. A child with `role="status"` is unhidden for that moment too, so the
- * copy is read out in the page's own words.
+ * check. The words of a child with `role="status"` are announced with
+ * `ariaNotify()`, so the copy is read out in the page's own words; the child
+ * itself stays hidden.
  */
 export class CopyButton extends HTMLElement {
   /** How long the copy is acknowledged for, in milliseconds. */
@@ -61,6 +62,7 @@ export class CopyButton extends HTMLElement {
       return;
     }
     this.#acknowledge(true);
+    this.#announce();
     clearTimeout(this.#timer);
     this.#timer = setTimeout(() => this.#acknowledge(false), CopyButton.acknowledged);
     this.dispatchEvent(new Event('copied', { bubbles: true }));
@@ -73,9 +75,14 @@ export class CopyButton extends HTMLElement {
     } else {
       this.#internals.states.delete('copied');
     }
-    // Children are found at the time, so a page may replace them.
-    for (const status of this.querySelectorAll(':scope > [role="status"]')) {
-      /** @type {HTMLElement} */ (status).hidden = !copied;
+  }
+
+  /** Read out the words the page gave for a copy, found at the time, so a page may replace them. */
+  #announce() {
+    const words = this.querySelector(':scope > [role="status"]')?.textContent?.trim();
+    if (words) {
+      // `ariaNotify()` is not yet in the DOM's own types.
+      /** @type {this & { ariaNotify(announcement: string): void }} */ (this).ariaNotify(words);
     }
   }
 }
