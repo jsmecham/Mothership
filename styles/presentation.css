@@ -36,6 +36,10 @@
       scale var(--duration-presentation) var(--ease-presentation),
       translate var(--duration-presentation) var(--ease-presentation),
       block-size var(--duration-presentation) var(--ease-presentation),
+      inline-size var(--duration-presentation) var(--ease-presentation),
+      margin-block-end var(--duration-presentation) var(--ease-presentation),
+      border-radius var(--duration-presentation) var(--ease-presentation),
+      background-color var(--duration-presentation) var(--ease-presentation),
       display var(--duration-presentation) allow-discrete,
       overlay var(--duration-presentation) allow-discrete;
 
@@ -163,8 +167,12 @@
       transition: none;
     }
 
-    /* Compact widths present the sheet from the bottom edge, floating clear of the
-       screen's edges and its corners. */
+    /* Compact widths present the sheet from the bottom edge. Below its full
+       height it floats, set in from the screen's sides and bottom by the inset so
+       the page shows around it, with every corner rounded; its content clears the
+       home indicator it sits over. At its tallest its top stops at the top of the
+       safe area, or the inset where there is none, so it covers the page's
+       toolbar instead of cutting across it. */
     @media (max-width: 37.5em) {
       --sheet-edge: bottom;
       --sheet-inset: var(--space-2);
@@ -172,10 +180,14 @@
       inline-size: calc(100% - 2 * var(--sheet-inset));
       max-inline-size: none;
       max-block-size: calc(
-        100dvh - var(--space-7) - env(safe-area-inset-top) - var(--sheet-keyboard)
+        100dvh - max(var(--space-2), env(safe-area-inset-top)) - var(--sheet-inset) -
+          var(--sheet-keyboard)
       );
-      margin-block: auto
-        calc(max(var(--sheet-inset), env(safe-area-inset-bottom)) + var(--sheet-keyboard));
+      margin-block: auto calc(var(--sheet-inset) + var(--sheet-keyboard));
+      padding-block-end: max(
+        0px,
+        env(safe-area-inset-bottom) - var(--sheet-inset) - var(--sheet-keyboard)
+      );
       opacity: 1;
       scale: 1;
       translate: 0 calc(100% + 100px);
@@ -197,7 +209,9 @@
       }
 
       /* Detents. A sheet rests at medium, about half the screen, or at large,
-         its full height. One that carries a grabber moves between the two. */
+         its full height. One that carries a grabber moves between the two. At
+         large it meets the screen's sides and bottom, whose own corners round
+         its lower ones, and turns opaque to hold attention on its task. */
       &:where([data-detent]) {
         block-size: var(--sheet-size);
       }
@@ -208,6 +222,13 @@
 
       &:where([data-detent='large']) {
         --sheet-size: 100dvh;
+        --sheet-inset: 0px;
+
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        background-color: var(--background-grouped);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
 
       @media (scripting: enabled) {

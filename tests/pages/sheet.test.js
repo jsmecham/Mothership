@@ -49,6 +49,34 @@ function read(page, id) {
 }
 
 /**
+ * Where a sheet's sides and bottom sit, how its corners are rounded, and
+ * whether its surface hides the page beneath it.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} id
+ */
+function frame(page, id) {
+  return page.evaluate((id) => {
+    const sheet = /** @type {HTMLDialogElement} */ (document.getElementById(id));
+    const box = sheet.getBoundingClientRect();
+    const style = getComputedStyle(sheet);
+    const alpha = style.backgroundColor.match(/\/\s*([\d.]+)\)$|rgba\(.*,\s*([\d.]+)\)$/);
+    return {
+      left: Math.round(box.left),
+      right: Math.round(box.right),
+      bottom: Math.round(box.bottom),
+      corners: [
+        style.borderStartStartRadius,
+        style.borderStartEndRadius,
+        style.borderEndStartRadius,
+        style.borderEndEndRadius,
+      ],
+      opaque: alpha === null && style.backdropFilter === 'none',
+    };
+  }, id);
+}
+
+/**
  * Wait until a sheet has stopped moving.
  *
  * @param {import('playwright').Page} page
@@ -185,6 +213,82 @@ describe('a sheet', () => {
       height: medium.height,
     });
     expect(problems).toEqual([]);
+  });
+
+  it('floats clear of the screen below full height and meets its sides and bottom at full height', async () => {
+    const { page, problems } = await pages.open('sheet', still);
+    await present(page, 'resizable', 'Open Resizable');
+    const { width, height } = phone.viewport;
+
+    expect(await frame(page, 'resizable')).toEqual({
+      left: 8,
+      right: width - 8,
+      bottom: height - 8,
+      corners: ['32px', '32px', '32px', '32px'],
+      opaque: false,
+    });
+
+    await page.getByRole('button', { name: 'Resize' }).click();
+    await settle(page, 'resizable');
+    expect(await frame(page, 'resizable')).toEqual({
+      left: 0,
+      right: width,
+      bottom: height,
+      corners: ['32px', '32px', '0px', '0px'],
+      opaque: true,
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it.each([
+    ['without a safe area', { top: 0, bottom: 0 }, 8],
+    ['beneath a safe area', { top: 59, bottom: 34 }, 59],
+  ])('stops at its full height over the page toolbar, %s', async (_name, insets, top) => {
+    const { page } = await pages.open('sheet', still);
+    const devtools = await page.context().newCDPSession(page);
+    await devtools.send('Emulation.setSafeAreaInsetsOverride', { insets });
+    await present(page, 'resizable', 'Open Resizable');
+    await page.getByRole('button', { name: 'Resize' }).click();
+    await settle(page, 'resizable');
+
+    expect((await read(page, 'resizable')).top).toBe(top);
+    // Not one point of the page's toolbar controls shows above the sheet.
+    const covered = await page.evaluate(() => {
+      const edit = /** @type {HTMLElement} */ (document.getElementById('edit'));
+      const box = edit.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + 1);
+      return hit?.closest('dialog')?.id ?? null;
+    });
+    expect(covered).toBe('resizable');
+  });
+
+  it('rests its floating bottom over the home indicator and lifts above a keyboard', async () => {
+    const { page } = await pages.open('sheet', still);
+    const devtools = await page.context().newCDPSession(page);
+    await devtools.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
+    await present(page, 'resizable', 'Open Resizable');
+    const { height } = phone.viewport;
+
+    // Inset from the screen's edge, its content clears the indicator it sits over.
+    expect(await frame(page, 'resizable')).toMatchObject({ bottom: height - 8 });
+    const clearance = () =>
+      page
+        .locator('#resizable')
+        .evaluate((sheet) =>
+          Math.round(Number.parseFloat(getComputedStyle(sheet).paddingBlockEnd)),
+        );
+    expect(await clearance()).toBe(26);
+
+    await page.locator('#resizable').evaluate((sheet) => {
+      sheet.style.setProperty('--sheet-keyboard', '300px');
+    });
+    await settle(page, 'resizable');
+    expect(await frame(page, 'resizable')).toMatchObject({ bottom: height - 300 - 8 });
+    expect(await clearance()).toBe(0);
+
+    await page.getByRole('button', { name: 'Resize' }).click();
+    await settle(page, 'resizable');
+    expect(await frame(page, 'resizable')).toMatchObject({ bottom: height - 300 });
   });
 
   it('resizes under a drag, leaves when dragged past medium, and reopens at medium', async () => {
