@@ -368,6 +368,11 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             the values. A reference at zero keeps zero in view.
           </li>
           <li>
+            The halos around a chart's labels and the rings around its markers are the surface it
+            sits on, <code>--surface</code>, so they match a box, a list or a grouped page without a
+            color of the chart's own.
+          </li>
+          <li>
             A line chart, a category chart and a distribution chart tell of each drawing in a
             <code>draw</code> event, in the animation frame they drew in, so a page that draws over
             a chart, or reads where its parts are, does so then.

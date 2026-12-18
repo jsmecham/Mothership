@@ -16,6 +16,10 @@
     --background-grouped-secondary: light-dark(#fff, #1d1d1f);
     --background-grouped-tertiary: light-dark(#f5f5f7, #333336);
     --background-elevated: light-dark(#fff, #1d1d1f);
+    /* The surface beneath, inherited as an environment value: the page, then a
+       grouped page, a box or a list sets it for what is inside, so a part drawn
+       in it, such as a chart's halo, stands clear of what it covers. */
+    --surface: var(--background);
 
     --fill: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
     --fill-secondary: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06));
