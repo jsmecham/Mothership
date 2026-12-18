@@ -273,9 +273,17 @@ export class AnchoredPopover extends HTMLElement {
     this.#size = `${width} ${this.offsetHeight}`;
     const middle = target.left + target.width / 2 - (own.left + own.width / 2 - width / 2);
     const clearance = AnchoredPopover.clearance;
-    const at = `${Math.min(width - clearance, Math.max(clearance, middle)).toFixed(1)}px`;
-    if (this.style.getPropertyValue('--anchored-popover-arrow-at') !== at) {
-      this.style.setProperty('--anchored-popover-arrow-at', at);
+    const x = Math.min(width - clearance, Math.max(clearance, middle));
+    // Where the arrow stands from either side, so the stylesheet narrows the
+    // corner it stands near.
+    for (const [name, value] of /** @type {const} */ ([
+      ['--anchored-popover-arrow-at', x],
+      ['--anchored-popover-arrow-from-right', width - x],
+    ])) {
+      const length = `${value.toFixed(1)}px`;
+      if (this.style.getPropertyValue(name) !== length) {
+        this.style.setProperty(name, length);
+      }
     }
   }
 }

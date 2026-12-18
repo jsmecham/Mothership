@@ -186,12 +186,15 @@
         <h2>Anchored popovers</h2>
         <p>
           An anchored popover is a popover that stays beside the control it belongs to at every
-          width, with an arrow pointing at that control, as a popover on iPad does. It opens on the
-          side of the control its <code>side</code> attribute names, centered on the control and
-          kept a margin inside the window, and its body scrolls where the room on that side is too
-          short for it. As the page scrolls it moves with its control, on the side it opened on, and
-          where its control scrolls out of view inside a box of its own, the popover is hidden until
-          the control is seen again.
+          width, with an arrow pointing at that control, as a popover on iPad does. The arrow is
+          part of the popover's outline, its glass and edge running unbroken around it, and where it
+          stands near a corner that corner narrows into it; a browser that cannot cut a shape with
+          CSS shows the popover without it. It opens on the side of the control its
+          <code>side</code> attribute names, centered on the control and kept a margin inside the
+          window, and its body scrolls where the room on that side is too short for it. As the page
+          scrolls it moves with its control, on the side it opened on, and where its control scrolls
+          out of view inside a box of its own, the popover is hidden until the control is seen
+          again.
         </p>
         <div class="row">
           <button id="sample-anchored-popover-opener" popovertarget="sample-anchored-popover">
