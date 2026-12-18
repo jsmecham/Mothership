@@ -618,6 +618,177 @@
     }
   }
 
+  /* Metrics. A few key figures at a glance, each on a tile of its own: its
+     label small above, its value large in numbers of one width, and a line or
+     two of detail beneath. A tile is anything with the class `metric`, and a
+     link or a button when it opens more, which then responds across the tile
+     and shows a chevron after its label. A native progress or meter in a tile
+     spans it. The value's tone, `positive`, `caution` or `destructive` in its
+     `data-tone`, colors it and an icon inside it, which says the direction the
+     color alone must not. `metrics` lays tiles out as many equal columns as
+     fit, two across a phone, each row as tall as its tallest tile. The tile's
+     surface and the narrowest it is laid out at are the properties `--surface`
+     and `--metrics-min-width`. */
+
+  :where(.metrics) {
+    --metrics-min-width: 10rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--metrics-min-width)), 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    /* A list item holding a tile lets the tile fill its cell. */
+    & > :where(li) {
+      display: grid;
+      margin: 0;
+    }
+  }
+
+  :where(.metric) {
+    --surface: var(--background-grouped-secondary);
+    --metric-tone: var(--label);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-large);
+    background-color: var(--surface);
+    color: var(--label);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    text-align: start;
+    text-decoration: none;
+    /* A figure too long for its tile breaks, rather than leaving it. */
+    overflow-wrap: anywhere;
+
+    & > :where(progress, meter) {
+      inline-size: 100%;
+      margin-block-start: var(--space-1);
+    }
+
+    @media (prefers-contrast: more), (forced-colors: active) {
+      border: 1px solid var(--separator);
+    }
+  }
+
+  :where(.box, fieldset) :where(.metric) {
+    --surface: var(--background-grouped-tertiary);
+  }
+
+  :where(.metric-label) {
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    font-weight: 600;
+    line-height: var(--text-footnote-line);
+  }
+
+  :where(.metric-value) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2em;
+    color: var(--metric-tone);
+    font-size: var(--text-title-2-size);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--text-title-2-line);
+
+    & > :where(svg) {
+      flex: none;
+      inline-size: 0.7em;
+      block-size: 0.7em;
+      fill: currentColor;
+    }
+  }
+
+  :where(.metric-value[data-tone='positive']) {
+    --metric-tone: light-dark(color-mix(in srgb, rgb(0 137 50) 85%, black), rgb(74 217 104));
+  }
+
+  :where(.metric-value[data-tone='caution']) {
+    --metric-tone: light-dark(color-mix(in srgb, rgb(197 83 0) 85%, black), rgb(255 160 86));
+  }
+
+  :where(.metric-value[data-tone='destructive']) {
+    --metric-tone: var(--destructive);
+  }
+
+  :where(.metric-detail) {
+    color: var(--label-secondary);
+    font-size: var(--text-footnote-size);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--text-footnote-line);
+  }
+
+  /* A tile that opens more: the whole tile responds, its label leaves room for
+     the chevron at the trailing edge, and pressing it shades it as a list row
+     is shaded. Under forced colors it keeps the edge every tile has. */
+  :where(a.metric, button.metric) {
+    min-block-size: auto;
+    cursor: default;
+    user-select: none;
+    touch-action: manipulation;
+    transition: background-color var(--duration-hover) linear;
+
+    & > :where(.metric-label) {
+      padding-inline-end: 1.25em;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      /* In line with the label's first line, at the tile's trailing padding. */
+      inset-block-start: calc(
+        var(--space-3) + 0.5 * var(--text-footnote-line) * var(--text-footnote-size)
+      );
+      inset-inline-end: calc(var(--space-4) + 0.15em);
+      inline-size: 0.45em;
+      block-size: 0.45em;
+      border: solid var(--label-tertiary);
+      border-width: 1.5px 1.5px 0 0;
+      border-start-end-radius: 1px;
+      translate: 0 -50%;
+      rotate: 45deg;
+    }
+
+    &:dir(rtl)::after {
+      rotate: -135deg;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in srgb, var(--surface), var(--label) 4%);
+        text-decoration: none;
+      }
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, var(--surface), var(--label) 8%);
+      scale: none;
+    }
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (forced-colors: active) {
+      border-color: ButtonBorder;
+    }
+  }
+
   /* Notice. Something a person should know, said in place, where it applies: a
      tinted surface with a few words on it, in the accent by default. The
      `destructive` role is for what has gone wrong. */
