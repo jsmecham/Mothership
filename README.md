@@ -26,7 +26,7 @@ routing, data and autosave.
 
 The foundations: tokens, Dynamic Type, plain HTML, icons, utilities and layout. The
 components: controls, from buttons and toggles to text fields, sliders and pickers;
-lists, timeline lists, tables, disclosure controls and glass strips; a toolbar, a
+lists, timeline lists, tables, disclosure controls, glass strips and dashboards; a toolbar, a
 tab bar, a sidebar, a site header and a local bar; sheets, popovers, anchored
 popovers, menus, action sheets and alerts; tips and tooltips; progress indicators, gauges, segment
 gauges, interval grids, badges, status labels, notices and metrics; line, category and

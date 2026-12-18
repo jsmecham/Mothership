@@ -80,8 +80,9 @@ everything a browser loads and everything the package publishes.
 - A place for tips in an example.
 - A place for the charts in an example: the Storage example's use over time,
   as a line chart beside its gauges.
-- A place for metrics in an example: the Storage example's figures at a glance,
-  as a row of metrics above its lists.
+- A place for metrics and a dashboard in an example: the Storage example's
+  figures at a glance, as a row of metrics beside its use over time in a
+  dashboard, above its lists.
 - An app shell under one app element as well as under the body. The tab bar,
   sidebar and toolbar are laid out from the body's direct children, so an app
   whose root is a custom element renders them beside itself rather than inside.

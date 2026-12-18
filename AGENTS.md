@@ -161,7 +161,7 @@ is not installed globally. It never touches what ships.
   `background` shorthand holding a custom property, which reads back from the
   CSSOM as empty longhands and hides the token from a page's own checks), how little of a page is matched against the stylesheet again when something is put into it, the tokens,
   the document base, the utilities, the skip link, the icon, layout, the list, the box, the
-  disclosure control, the table, the button, the text field, the toggle, the segmented
+  dashboard, the disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the metrics, the notice, the empty state,
   the copy button, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
