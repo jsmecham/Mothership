@@ -1509,6 +1509,37 @@ describe('a line chart', () => {
     await settle(page);
   });
 
+  it('sets the value of an end label under its name where the chart is narrow, and keeps its words whole', async () => {
+    for (const width of [320, 393]) {
+      const { page, chart } = await performance(width);
+      const ends = chart.locator('.chart-series .chart-end-label');
+      await expect.poll(() => ends.allTextContents()).toEqual(['Live -52.40', 'Simulated 41.80']);
+      const lines = await ends.evaluateAll((labels) =>
+        labels.map((label) =>
+          [...label.querySelectorAll('tspan')].map((line) => line.getAttribute('y')),
+        ),
+      );
+      for (const [name, value] of lines) {
+        expect(name).not.toBeNull();
+        expect(value).not.toBeNull();
+        expect(Number(value)).toBeGreaterThan(Number(name));
+      }
+      const [live, simulated] = await ends.evaluateAll((labels) =>
+        labels.map((label) => {
+          const rect = label.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+        }),
+      );
+      expect(live && simulated && apart(live, simulated)).toBe(true);
+      await page.close();
+    }
+    // A wide chart has room for each on one line.
+    const { chart } = await performance(900);
+    const ends = chart.locator('.chart-series .chart-end-label');
+    await expect.poll(() => ends.allTextContents()).toEqual(['Live -52.40', 'Simulated 41.80']);
+    expect(await chart.locator('.chart-end-label tspan[y]').count()).toBe(0);
+  });
+
   it('moves, resizes and clips nothing on the page as points are appended', async () => {
     const { page } = await draw();
     await settle(page);

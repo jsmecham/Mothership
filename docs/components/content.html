@@ -356,7 +356,11 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
           <li>
             Nothing on the page moves as data arrives. Reserve the widths of the axis' labels and
             the lines' end labels with <code>reserve-y</code> and <code>reserve-end</code>, and mark
-            a chart that is loading with <code>aria-busy="true"</code>.
+            a chart that is loading with <code>aria-busy="true"</code>. Write
+            <code>reserve-end</code> as a name and a value, such as
+            <code>reserve-end="Simulated -$000.00"</code>: where the chart is too narrow for both on
+            one line, each end label's value is set under its name, and the gutter keeps room for
+            the longer of the two.
           </li>
           <li>
             A vertical axis left to the data fits its values and references in steps of 1, 2, 2.5 or
