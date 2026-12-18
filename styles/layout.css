@@ -60,6 +60,8 @@
   /* List */
 
   :where(.list) {
+    --surface: var(--background-grouped-secondary);
+
     display: grid;
     /* A row is as wide as the list, whatever is in it. */
     grid-template-columns: minmax(0, 1fr);
@@ -67,7 +69,7 @@
     padding: 0;
     overflow: clip;
     border-radius: var(--radius-large);
-    background-color: var(--background-grouped-secondary);
+    background-color: var(--surface);
     line-height: var(--text-body-line);
     list-style: none;
 
@@ -325,9 +327,12 @@
   /* Box. A surface that sets a few related things apart from what is around
      them: a fieldset, or anything with the class. Its title is a legend or a
      heading at its top. A box inside a box takes the next surface, so the two
-     are told apart without a border. */
+     are told apart without a border. The box's surface is `--surface`, which
+     what is inside it inherits. */
 
   :where(.box, fieldset) {
+    --surface: var(--background-grouped-secondary);
+
     display: grid;
     align-content: start;
     gap: var(--space-3);
@@ -336,7 +341,7 @@
     padding: var(--space-4) var(--margin);
     border: 0;
     border-radius: var(--radius-large);
-    background-color: var(--background-grouped-secondary);
+    background-color: var(--surface);
 
     & > :where(legend, h2, h3, h4, h5, h6):first-child {
       /* A legend is set on its fieldset's edge unless it is floated into it. */
@@ -355,7 +360,7 @@
     }
 
     & :where(.box, fieldset) {
-      background-color: var(--background-grouped-tertiary);
+      --surface: var(--background-grouped-tertiary);
     }
 
     @media (prefers-contrast: more), (forced-colors: active) {

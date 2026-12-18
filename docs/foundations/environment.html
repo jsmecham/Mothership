@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="What a page or any part of it can set for everything inside: accent, control size and appearance."
+      content="What a page or any part of it can set for everything inside: accent, control size, appearance and surface."
     />
     <title>Environment · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,16 +32,16 @@
       <section class="stack">
         <h1>Environment</h1>
         <p class="secondary">
-          What a page or any part of it can set for everything inside: accent, control size and
-          appearance.
+          What a page or any part of it can set for everything inside: accent, control size,
+          appearance and surface.
         </p>
       </section>
 
       <section class="stack" id="environment">
         <h2>Environment</h2>
         <p>
-          An accent, a control size or an appearance set on any element reaches everything inside
-          it.
+          An accent, a control size, an appearance or a surface set on any element reaches
+          everything inside it.
         </p>
         <p class="list-header">Accent</p>
         <div class="row">
@@ -84,6 +84,14 @@
         <p class="list-footer">
           Forcing an appearance is for a region that must stay light or dark, not a setting to offer
           people: the system already has one.
+        </p>
+        <p class="list-header">Surface</p>
+        <p>
+          <code>--surface</code> is the color of the surface beneath, for what is drawn over it to
+          stand clear in, such as the halo around a chart's label. The page, a grouped page, a box
+          and a list each set it for what is inside them, and a box inside a box sets the next
+          level. A part of a page that draws a surface of its own sets <code>--surface</code> to
+          that color with it.
         </p>
       </section>
 

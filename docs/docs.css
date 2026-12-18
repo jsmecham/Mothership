@@ -169,9 +169,11 @@
 }
 
 .sample {
+  --surface: var(--background-grouped-secondary);
+
   padding: var(--margin);
   border-radius: var(--radius-large);
-  background: var(--background-grouped-secondary);
+  background: var(--surface);
 }
 
 .sample.glass {

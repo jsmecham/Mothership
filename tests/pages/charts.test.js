@@ -1540,6 +1540,49 @@ describe('a line chart', () => {
     expect(await chart.locator('.chart-end-label tspan[y]').count()).toBe(0);
   });
 
+  it('draws its halos and the rings of its markers in the surface of the box it sits in', async () => {
+    const { page, chart } = await performance();
+    const surfaces = () =>
+      page.evaluate(() => {
+        const read = (/** @type {string} */ selector, /** @type {string} */ name) => {
+          const element = document.querySelector(selector);
+          return element ? getComputedStyle(element).getPropertyValue(name) : null;
+        };
+        return {
+          chart: read('#performance', '--chart-surface'),
+          box: read('#panel', '--surface'),
+          root: read(':root', '--surface'),
+          page: read('#chart', '--chart-surface'),
+        };
+      });
+    const outside = await surfaces();
+    expect(outside.chart).toBe(outside.box);
+    expect(outside.chart).not.toBe(outside.root);
+    // A chart on the page itself takes the page's.
+    expect(outside.page).toBe(outside.root);
+    // In a box inside a box, the inner box's.
+    await chart.evaluate((element) => {
+      const inner = document.createElement('div');
+      inner.className = 'box';
+      inner.id = 'inner';
+      element.before(inner);
+      inner.append(element);
+    });
+    const nested = await page.evaluate(() => ({
+      chart: getComputedStyle(
+        /** @type {Element} */ (document.querySelector('#performance')),
+      ).getPropertyValue('--chart-surface'),
+      inner: getComputedStyle(
+        /** @type {Element} */ (document.querySelector('#inner')),
+      ).getPropertyValue('--surface'),
+      outer: getComputedStyle(
+        /** @type {Element} */ (document.querySelector('#panel')),
+      ).getPropertyValue('--surface'),
+    }));
+    expect(nested.chart).toBe(nested.inner);
+    expect(nested.chart).not.toBe(nested.outer);
+  });
+
   it('moves, resizes and clips nothing on the page as points are appended', async () => {
     const { page } = await draw();
     await settle(page);

@@ -2,7 +2,9 @@
   /* Charts. Pictures of data a page gives: a line chart, a category chart, a
      distribution chart and a spark line. Each color, size, font and curve is a
      token, read through a property of the chart's own, so a page restyles a
-     chart by setting those properties or the tokens on it. A series is told
+     chart by setting those properties or the tokens on it. The halos and the
+     rings that keep a label or a marker clear are of `--surface`, the surface
+     the chart sits on, which a box, a list and a grouped page set. A series is told
      from the others by its dash and its marker's shape as well as its color,
      so the charts read under forced colors and without color. */
 
@@ -10,7 +12,7 @@
     --chart-label: var(--label);
     --chart-label-secondary: var(--label-secondary);
     --chart-separator: var(--separator);
-    --chart-surface: var(--background);
+    --chart-surface: var(--surface);
     --chart-fill: var(--fill);
     --chart-now: var(--red);
     /* The tint over the part of the plot still to come, where the present is drawn so. */
