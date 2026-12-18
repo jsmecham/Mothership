@@ -57,6 +57,47 @@
     gap: var(--space-3);
   }
 
+  /* Dashboard. A view of several related parts at once: a grid of six
+     columns in which every part spans the whole width until there is room for
+     two side by side, at 48rem, from where a part with the class `half`,
+     `third` or `two-thirds` takes that share of a row, and the rest still take
+     a row of their own. What comes first is the most important, at the top
+     and the leading edge. Parts in a row are as tall as the tallest of them.
+     The width it is measured by is its own, as the container `dashboard`, so
+     it splits beside a sidebar as it would in a window of the same width. */
+
+  :where(.dashboard) {
+    container: dashboard / inline-size;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-group);
+
+    & > :where(*) {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+  }
+
+  @container dashboard (inline-size >= 48rem) {
+    :where(.dashboard > .half) {
+      grid-column: span 3;
+    }
+
+    :where(.dashboard > .third) {
+      grid-column: span 2;
+    }
+
+    :where(.dashboard > .two-thirds) {
+      grid-column: span 4;
+    }
+  }
+
+  /* A page that holds a dashboard is let wider than a column of text, so the
+     dashboard has the room to split. */
+  :where(main):has(> .dashboard) {
+    max-inline-size: 80rem;
+  }
+
   /* List */
 
   :where(.list) {

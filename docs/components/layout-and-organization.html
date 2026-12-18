@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Boxes, disclosure controls, glass strips, lists, tables and timeline lists: how a view groups what belongs together, and keeps back what is not yet needed."
+      content="Boxes, dashboards, disclosure controls, glass strips, lists, tables and timeline lists: how a view groups what belongs together, and keeps back what is not yet needed."
     />
     <title>Layout and Organization · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Layout and Organization</h1>
         <p class="secondary">
-          Boxes, disclosure controls, glass strips, lists, tables and timeline lists: how a view
-          groups what belongs together, and keeps back what is not yet needed.
+          Boxes, dashboards, disclosure controls, glass strips, lists, tables and timeline lists:
+          how a view groups what belongs together, and keeps back what is not yet needed.
         </p>
       </section>
 
@@ -41,6 +41,7 @@
         <p class="list-header">On this page</p>
         <ul class="list">
           <li><a href="#boxes">Boxes</a></li>
+          <li><a href="#dashboards">Dashboards</a></li>
           <li><a href="#disclosure-controls">Disclosure controls</a></li>
           <li><a href="#glass-strips">Glass strips</a></li>
           <li><a href="#lists">Lists</a></li>
@@ -92,6 +93,61 @@
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/boxes">boxes</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="dashboards">
+        <h2>Dashboards</h2>
+        <p>
+          A dashboard shows several related parts of a view at once: a grid in which every part
+          takes a row of its own until the dashboard is 48rem wide, and from there a part with the
+          class <code>half</code>, <code>third</code> or <code>two-thirds</code> takes that share of
+          a row. Parts side by side are as tall as the tallest of them. A page that holds a
+          dashboard is let wider than a column of text.
+        </p>
+        <div class="dashboard">
+          <div class="box two-thirds">
+            <h3>Storage</h3>
+            <p>1.2 TB of 2 TB used.</p>
+          </div>
+          <div class="box third">
+            <h3>Backups</h3>
+            <p>Last backed up today.</p>
+          </div>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;main&gt;
+  &lt;div class="dashboard"&gt;
+    &lt;div class="box two-thirds"&gt;
+      &lt;h3&gt;Storage&lt;/h3&gt;
+      &lt;p&gt;1.2 TB of 2 TB used.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="box third"&gt;
+      &lt;h3&gt;Backups&lt;/h3&gt;
+      &lt;p&gt;Last backed up today.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <ul>
+          <li>
+            Put the most important part first, so it leads at the top and the leading edge, and
+            stays first when the parts stack.
+          </li>
+          <li>
+            It splits by its own width, not the window's, so it splits beside a sidebar as it would
+            in a window as wide, and stacks again at the largest text sizes.
+          </li>
+          <li>
+            Its parts are a box, a list under its header or a chart; a row of metrics in a third of
+            the row lays its tiles out to fit.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/layout">layout</a>.
         </p>
       </section>
 
