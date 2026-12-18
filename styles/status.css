@@ -1,8 +1,18 @@
 @layer mothership.components {
   /* Progress indicator. The native progress element. Given a value it is a bar:
      a thin track filled with the accent as far as the work has got. Given none
-     it is an activity indicator: eight spokes that fade around a ring, turning
-     a spoke at a time, for work whose length is not known. */
+     it is an activity indicator, for work whose length is not known: eight
+     round-ended spokes around a ring, each brightening as the light comes to it
+     and fading as it passes on, so the light glides round once every 0.8
+     seconds, as the Mac's does. The spokes are the Mac's, measured from its
+     spinner: from two fifths of the way out to the edge, and a ninth of the
+     indicator wide. */
+
+  @property --progress-indicator-turn {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
 
   :where(progress[value]) {
     appearance: none;
@@ -58,19 +68,166 @@
     inline-size: 1.25rem;
     block-size: 1.25rem;
     border: 0;
-    border-radius: var(--radius-full);
-    background: conic-gradient(transparent 12%, currentColor);
+    background-image: conic-gradient(
+      from -22.5deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - var(--progress-indicator-turn) * 0.9943,
+                  0.13 + (var(--progress-indicator-turn) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 45deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.125, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.125, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 90deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.25, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.25, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 135deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.375, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.375, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 180deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.5, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.5, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 225deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.625, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.625, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 270deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.75, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.75, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 315deg,
+      color-mix(
+          in srgb,
+          currentColor
+            calc(
+              max(
+                  1 - mod(var(--progress-indicator-turn) - 0.875, 1) * 0.9943,
+                  0.13 + (mod(var(--progress-indicator-turn) - 0.875, 1) - 0.875) * 6.96
+                ) *
+                100%
+            ),
+          transparent
+        )
+        0 0
+    );
     color: var(--label-secondary);
     vertical-align: middle;
-    -webkit-mask:
-      repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
-      radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
-    -webkit-mask-composite: source-in;
-    mask:
-      repeating-conic-gradient(from -9deg, #000 0 18deg, transparent 0 45deg),
-      radial-gradient(closest-side, transparent 44%, #000 46% 98%, transparent);
-    mask-composite: intersect;
-    animation: progress-indicator-turn 0.8s steps(8) infinite;
+    clip-path: shape(
+      from 55.65% 24.03%,
+      line to 55.65% 5.65%,
+      arc to 44.35% 5.65% of 5.65% 5.65% ccw,
+      line to 44.35% 24.03%,
+      arc to 55.65% 24.03% of 5.65% 5.65% ccw,
+      close,
+      move to 72.35% 35.63%,
+      line to 85.36% 22.63%,
+      arc to 77.37% 14.64% of 5.65% 5.65% ccw,
+      line to 64.37% 27.65%,
+      arc to 72.35% 35.63% of 5.65% 5.65% ccw,
+      close,
+      move to 75.97% 55.65%,
+      line to 94.35% 55.65%,
+      arc to 94.35% 44.35% of 5.65% 5.65% ccw,
+      line to 75.97% 44.35%,
+      arc to 75.97% 55.65% of 5.65% 5.65% ccw,
+      close,
+      move to 64.37% 72.35%,
+      line to 77.37% 85.36%,
+      arc to 85.36% 77.37% of 5.65% 5.65% ccw,
+      line to 72.35% 64.37%,
+      arc to 64.37% 72.35% of 5.65% 5.65% ccw,
+      close,
+      move to 44.35% 75.97%,
+      line to 44.35% 94.35%,
+      arc to 55.65% 94.35% of 5.65% 5.65% ccw,
+      line to 55.65% 75.97%,
+      arc to 44.35% 75.97% of 5.65% 5.65% ccw,
+      close,
+      move to 27.65% 64.37%,
+      line to 14.64% 77.37%,
+      arc to 22.63% 85.36% of 5.65% 5.65% ccw,
+      line to 35.63% 72.35%,
+      arc to 27.65% 64.37% of 5.65% 5.65% ccw,
+      close,
+      move to 24.03% 44.35%,
+      line to 5.65% 44.35%,
+      arc to 5.65% 55.65% of 5.65% 5.65% ccw,
+      line to 24.03% 55.65%,
+      arc to 24.03% 44.35% of 5.65% 5.65% ccw,
+      close,
+      move to 35.63% 27.65%,
+      line to 22.63% 14.64%,
+      arc to 14.64% 22.63% of 5.65% 5.65% ccw,
+      line to 27.65% 35.63%,
+      arc to 35.63% 27.65% of 5.65% 5.65% ccw,
+      close
+    );
+    animation: progress-indicator-turn 0.8s linear infinite;
 
     /* What a browser draws inside an indeterminate bar is not shown. */
     &::-webkit-progress-bar {
@@ -91,7 +248,7 @@
 
   @keyframes progress-indicator-turn {
     to {
-      rotate: 1turn;
+      --progress-indicator-turn: 1;
     }
   }
 

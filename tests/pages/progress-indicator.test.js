@@ -63,6 +63,20 @@ describe('a progress indicator', () => {
       Math.abs(indicator.top + indicator.height / 2 - (beside.top + beside.height / 2)),
     ).toBeLessThan(2);
 
+    // Its spokes are round-ended, and the light glides round them: the spokes'
+    // brightness changes within the time the light takes from one to the next.
+    expect(await style(page, '#activity', 'clip-path')).toMatch(/^shape\(.* arc to /);
+    const fadeAt = (/** @type {number} */ time) =>
+      page.locator('#activity').evaluate((indicator, time) => {
+        for (const animation of indicator.getAnimations()) {
+          animation.pause();
+          animation.currentTime = time;
+        }
+        return getComputedStyle(indicator).backgroundImage;
+      }, time);
+    expect(await fadeAt(0)).not.toBe(await fadeAt(40));
+    expect(await fadeAt(0)).toBe(await fadeAt(800));
+
     const reduced = await pages.open('progress-indicator', { reducedMotion: 'reduce' });
     expect(await style(reduced.page, '#activity', 'animation-name')).toBe(
       'progress-indicator-turn',
