@@ -74,8 +74,12 @@
 // the gutter of the vertical axis' labels is as wide as the text of
 // `reserve-y`, and the gutter of the end labels as wide as the text of
 // `reserve-end`, each a sample of the longest label the page expects (a default
-// of a few figures stands in for either). A label longer than its gutter
-// overflows it and moves nothing. With `domainX` and `domainY` given the axes
+// of a few figures stands in for either). An end label is its series' name and
+// its value, on one line; where a gutter as wide as `reserve-end` would take
+// more than a quarter of the picture's width, the value is set under the name,
+// and the gutter is as wide as the longer part of `reserve-end`, before its
+// last space or after it, so a narrow chart keeps its plot. A label longer than
+// its gutter overflows it and moves nothing. With `domainX` and `domainY` given the axes
 // stand still as points are appended; left to the data they change inside the
 // same plot. Before any data the picture is the same box, with no axis of a
 // domain it was not given, and `aria-busy="true"` on the element marks it as
@@ -210,9 +214,17 @@ import {
 /** The side of a marker, and the gap between an end marker and its label, in CSS pixels. */
 const MARKER = 8;
 const GAP = 8;
-/** The gutters' widths where the page reserves none: these many figures. */
+/**
+ * The gutters' widths where the page reserves none: these many figures, and
+ * for an end label as many again for its name.
+ */
 const RESERVE_Y = '000000';
-const RESERVE_END = '000000000000';
+const RESERVE_END = '000000 000000';
+/**
+ * The most of the picture's width the end labels' gutter takes with each label
+ * on one line; past it, a label's value is set under its name.
+ */
+const BESIDE = 0.25;
 /**
  * The farthest a scroller is trusted to move, in CSS pixels: an engine lays out
  * no box wider than some tens of millions of them.
@@ -877,32 +889,68 @@ export class LineChart extends ChartElement {
       this.#held.map((held) => held.series.id),
       () => {
         const group = svg('g');
+        // The end label: the series' name and its last value, with a space between.
+        const label = svg('text', 'chart-end-label');
+        label.append(
+          svg('tspan', 'chart-end-name'),
+          document.createTextNode(''),
+          svg('tspan', 'chart-end-value'),
+        );
         group.append(
           svg('path', 'chart-area'),
           svg('path', 'chart-line'),
           svg('path', 'chart-marker'),
-          svg('text', 'chart-end-label'),
+          label,
         );
         return group;
       },
     );
+    // An end label is its series' name and its value on one line, in a gutter
+    // as wide as `reserve-end`. Where that gutter would take more than its
+    // share of the picture, the value is set under the name, and the gutter is
+    // as wide as the longer of the reserve's two parts, before its last space
+    // and after it.
     const reserveEnd = this.getAttribute('reserve-end') ?? RESERVE_END;
-    text(parts.measureEnd, endLabels ? reserveEnd : '');
-    const right = endLabels
-      ? Math.ceil(this.measure.widthOf(parts.measureEnd, `end:${reserveEnd}`)) + MARKER + GAP
-      : MARKER;
+    const reserved = (/** @type {string} */ sample) => {
+      text(parts.measureEnd, sample);
+      return Math.ceil(this.measure.widthOf(parts.measureEnd, `end:${sample}`)) + MARKER + GAP;
+    };
+    const split = reserveEnd.lastIndexOf(' ');
+    const beside = endLabels ? reserved(reserveEnd) : MARKER;
+    const stacked = endLabels && split > 0 && beside > width * BESIDE;
+    const right = stacked
+      ? Math.max(reserved(reserveEnd.slice(0, split)), reserved(reserveEnd.slice(split + 1)))
+      : beside;
     const ends = this.#held.map((held, index) => {
       const group = groups[index];
       const label = group?.querySelector('text');
+      const name = label?.querySelector('.chart-end-name');
+      const space = name?.nextSibling;
+      const value = label?.querySelector('.chart-end-value');
       const last = held.points.findLast(valued);
-      if (!group || !label) {
+      if (
+        !group ||
+        !label ||
+        !(name instanceof SVGTSpanElement) ||
+        !(value instanceof SVGTSpanElement) ||
+        !(space instanceof Text)
+      ) {
         return null;
       }
       set(group, 'data-series', held.series.id);
       set(group, 'data-ordinal', index + 1);
-      const value = endLabels && last ? `${held.series.label} ${this.#formatY(last.y)}` : '';
-      text(label, value);
-      return { group, label, last, ordinal: index + 1 };
+      const shown = endLabels && last !== undefined;
+      text(name, shown ? held.series.label : '');
+      space.data = shown ? ' ' : '';
+      text(value, shown && last ? this.#formatY(last.y) : '');
+      // On one line the value follows the name; stacked, each line is placed.
+      if (!stacked) {
+        for (const line of [name, value]) {
+          set(line, 'x', null);
+          set(line, 'y', null);
+        }
+      }
+      return { group, label, lines: stacked ? [name, value] : [], last, ordinal: index + 1 };
     });
     const plotRight = Math.max(left + 1, width - right);
 
@@ -1015,16 +1063,18 @@ export class LineChart extends ChartElement {
       taken.push(square(px, py, MARKER));
       // Beside the marker, in the gutter kept for it; else above or below it, or before it.
       const after = px + MARKER / 2 + GAP / 2;
+      const high = tall * Math.max(1, end.lines.length);
       const request = this.measure.request(
         end.label,
         'end',
         { x: left, y: 0, width: width - left, height: bottom },
         (wide) => [
-          { x: after, y: py - tall / 2 },
-          { x: after, y: py - tall - 2 },
+          { x: after, y: py - high / 2 },
+          { x: after, y: py - high - 2 },
           { x: after, y: py + 2 },
-          { x: px - MARKER / 2 - GAP / 2 - wide, y: py - tall / 2 },
+          { x: px - MARKER / 2 - GAP / 2 - wide, y: py - high / 2 },
         ],
+        end.lines,
       );
       if (request) {
         endLabelled.push(request);
