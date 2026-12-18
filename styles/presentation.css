@@ -587,15 +587,10 @@
     overflow: visible;
     border: 0;
     border-radius: var(--radius-sheet);
-    background-color: var(--anchored-popover-surface);
+    background-color: transparent;
     color: var(--label);
     text-align: start;
-    box-shadow:
-      inset 0 1px 0 var(--glass-edge),
-      inset 0 0 0 var(--separator-width) var(--glass-edge),
-      var(--shadow-popover);
-    -webkit-backdrop-filter: var(--glass-backdrop);
-    backdrop-filter: var(--glass-backdrop);
+    box-shadow: var(--shadow-popover);
     /* Placed by the control that opened it, its invoker, and hidden while that
        control is out of view. */
     position-anchor: auto;
@@ -645,34 +640,265 @@
       border-radius: inherit;
     }
 
-    /* The arrow stands outside the edge that faces the control: above the
-       popover where it is beneath its control, as it is unless its `side` or
-       the room in the window puts it above, and beneath it there. Until the
-       element has found the control's middle, the arrow is at the popover's,
-       where the control's is unless the window's edge is near. */
-    &::before {
+    /* The surface and its edge are one outline with the arrow: the glass is
+       drawn beneath the body and the edge over it, both cut to a path that
+       runs along the popover's rounded edge and out around the arrow, so the
+       arrow's glass, blur and edge are the popover's own. The arrow stands
+       outside the edge that faces the control: above the popover where it is
+       beneath its control, as it is unless its `side` or the room in the window
+       puts it above, and beneath it there. Until the element has found the
+       control's middle, the arrow is at the popover's, where the control's is
+       unless the window's edge is near; there the corner beside it narrows, so
+       the arrow flows out of the curve as it does on iPad. */
+    --anchored-popover-arrow-top: 1;
+    --anchored-popover-arrow-bottom: 0;
+
+    &:where([side='top']),
+    &:state(above) {
+      --anchored-popover-arrow-top: 0;
+      --anchored-popover-arrow-bottom: 1;
+    }
+
+    &:state(below) {
+      --anchored-popover-arrow-top: 1;
+      --anchored-popover-arrow-bottom: 0;
+    }
+
+    &::before,
+    &::after {
+      /* Where the arrow stands across the popover, how far it reaches either
+         side of that, and where the popover's edges are within the outline,
+         which reaches the arrow's length past the edge that faces the control. */
+      --anchored-popover-arrow-x: var(--anchored-popover-arrow-at, 50%);
+      --anchored-popover-arrow-reach: calc(1.5 * var(--anchored-popover-gap));
+      --anchored-popover-edge-top: calc(
+        var(--anchored-popover-arrow-top) * var(--anchored-popover-gap)
+      );
+      --anchored-popover-edge-bottom: calc(
+        100% - var(--anchored-popover-arrow-bottom) * var(--anchored-popover-gap)
+      );
+      --anchored-popover-tip-top: calc(
+        var(--anchored-popover-edge-top) - var(--anchored-popover-arrow-top) *
+          var(--anchored-popover-gap)
+      );
+      --anchored-popover-tip-bottom: calc(
+        var(--anchored-popover-edge-bottom) + var(--anchored-popover-arrow-bottom) *
+          var(--anchored-popover-gap)
+      );
+      /* Each corner's radius, narrowed on the arrow's edge to leave the arrow
+         its reach where it stands near that corner. */
+      --anchored-popover-corner-start: clamp(
+        0px,
+        var(--anchored-popover-arrow-at, 100vw) - var(--anchored-popover-arrow-reach),
+        var(--radius-sheet)
+      );
+      --anchored-popover-corner-end: clamp(
+        0px,
+        var(--anchored-popover-arrow-from-right, 100vw) - var(--anchored-popover-arrow-reach),
+        var(--radius-sheet)
+      );
+      --anchored-popover-corner-top-left: calc(
+        var(--radius-sheet) - var(--anchored-popover-arrow-top) *
+          (var(--radius-sheet) - var(--anchored-popover-corner-start))
+      );
+      --anchored-popover-corner-top-right: calc(
+        var(--radius-sheet) - var(--anchored-popover-arrow-top) *
+          (var(--radius-sheet) - var(--anchored-popover-corner-end))
+      );
+      --anchored-popover-corner-bottom-right: calc(
+        var(--radius-sheet) - var(--anchored-popover-arrow-bottom) *
+          (var(--radius-sheet) - var(--anchored-popover-corner-end))
+      );
+      --anchored-popover-corner-bottom-left: calc(
+        var(--radius-sheet) - var(--anchored-popover-arrow-bottom) *
+          (var(--radius-sheet) - var(--anchored-popover-corner-start))
+      );
+      /* The outline, clockwise from the top left. Each arrow leaves its edge
+         level and meets its tip level, so it swells out of the edge and comes
+         to a point rounded only slightly, as on iPad; on the edge without the
+         arrow, its tip is on the edge and the arrow is flat. */
+      --anchored-popover-outline:
+        from var(--anchored-popover-corner-top-left) var(--anchored-popover-edge-top),
+        hline to calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach)),
+        curve to var(--anchored-popover-arrow-x) var(--anchored-popover-tip-top) with
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 2)
+          var(--anchored-popover-edge-top) /
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 12)
+          var(--anchored-popover-tip-top),
+        curve to calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach))
+          var(--anchored-popover-edge-top) with
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 12)
+          var(--anchored-popover-tip-top) /
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 2)
+          var(--anchored-popover-edge-top),
+        hline to calc(100% - var(--anchored-popover-corner-top-right)),
+        arc to 100%
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-corner-top-right)) of
+          var(--anchored-popover-corner-top-right) cw,
+        vline to
+          calc(var(--anchored-popover-edge-bottom) - var(--anchored-popover-corner-bottom-right)),
+        arc to calc(100% - var(--anchored-popover-corner-bottom-right))
+          var(--anchored-popover-edge-bottom) of var(--anchored-popover-corner-bottom-right) cw,
+        hline to calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach)),
+        curve to var(--anchored-popover-arrow-x) var(--anchored-popover-tip-bottom) with
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 2)
+          var(--anchored-popover-edge-bottom) /
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 12)
+          var(--anchored-popover-tip-bottom),
+        curve to calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach))
+          var(--anchored-popover-edge-bottom) with
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 12)
+          var(--anchored-popover-tip-bottom) /
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 2)
+          var(--anchored-popover-edge-bottom),
+        hline to var(--anchored-popover-corner-bottom-left),
+        arc to 0
+          calc(var(--anchored-popover-edge-bottom) - var(--anchored-popover-corner-bottom-left)) of
+          var(--anchored-popover-corner-bottom-left) cw,
+        vline to calc(var(--anchored-popover-edge-top) + var(--anchored-popover-corner-top-left)),
+        arc to var(--anchored-popover-corner-top-left) var(--anchored-popover-edge-top) of
+          var(--anchored-popover-corner-top-left) cw,
+        close;
+
       content: '';
       position: absolute;
-      inset-block-end: 100%;
-      inset-inline-start: calc(var(--anchored-popover-arrow-at, 50%) - var(--anchored-popover-gap));
-      inline-size: calc(2 * var(--anchored-popover-gap));
-      block-size: var(--anchored-popover-gap);
-      background-color: var(--anchored-popover-surface);
-      -webkit-backdrop-filter: var(--glass-backdrop);
-      backdrop-filter: var(--glass-backdrop);
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      inset: calc(-1 * var(--anchored-popover-arrow-top) * var(--anchored-popover-gap)) 0
+        calc(-1 * var(--anchored-popover-arrow-bottom) * var(--anchored-popover-gap));
+      z-index: -1;
       pointer-events: none;
     }
 
-    &:where([side='top'])::before,
-    &:state(above)::before {
-      inset-block: 100% auto;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    &::before {
+      background-color: var(--anchored-popover-surface);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      backdrop-filter: var(--glass-backdrop);
+      clip-path: shape(var(--anchored-popover-outline));
     }
 
-    &:state(below)::before {
-      inset-block: auto 100%;
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    /* The edge is the band between the outline and the same path drawn a
+       hairline inside it, a point thicker along the top, where the light
+       falls on the glass. */
+    &::after {
+      --anchored-popover-light: 1px;
+
+      background-color: var(--glass-edge);
+      clip-path: shape(
+        evenodd var(--anchored-popover-outline),
+        move to
+          calc(
+            var(--separator-width) +
+              max(0px, var(--anchored-popover-corner-top-left) - var(--separator-width))
+          )
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-light)),
+        hline to calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach)),
+        curve to var(--anchored-popover-arrow-x)
+          calc(
+            var(--anchored-popover-tip-top) + var(--anchored-popover-light) *
+              (1 + var(--anchored-popover-arrow-top) / 2)
+          )
+          with calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 2)
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-light)) /
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 12)
+          calc(
+            var(--anchored-popover-tip-top) + var(--anchored-popover-light) *
+              (1 + var(--anchored-popover-arrow-top) / 2)
+          ),
+        curve to calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach))
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-light)) with
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 12)
+          calc(
+            var(--anchored-popover-tip-top) + var(--anchored-popover-light) *
+              (1 + var(--anchored-popover-arrow-top) / 2)
+          ) /
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 2)
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-light)),
+        hline to
+          calc(
+            100% - var(--separator-width) -
+              max(0px, var(--anchored-popover-corner-top-right) - var(--separator-width))
+          ),
+        arc to calc(100% - var(--separator-width))
+          calc(
+            var(--anchored-popover-edge-top) + var(--anchored-popover-light) +
+              max(0px, var(--anchored-popover-corner-top-right) - var(--separator-width))
+          )
+          of max(0px, var(--anchored-popover-corner-top-right) - var(--separator-width)) cw,
+        vline to
+          calc(
+            var(--anchored-popover-edge-bottom) - var(--separator-width) -
+              max(0px, var(--anchored-popover-corner-bottom-right) - var(--separator-width))
+          ),
+        arc to
+          calc(
+            100% - var(--separator-width) -
+              max(0px, var(--anchored-popover-corner-bottom-right) - var(--separator-width))
+          )
+          calc(var(--anchored-popover-edge-bottom) - var(--separator-width)) of
+          max(0px, var(--anchored-popover-corner-bottom-right) - var(--separator-width)) cw,
+        hline to calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach)),
+        curve to var(--anchored-popover-arrow-x)
+          calc(
+            var(--anchored-popover-tip-bottom) - var(--separator-width) *
+              (1 + var(--anchored-popover-arrow-bottom) / 2)
+          )
+          with calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 2)
+          calc(var(--anchored-popover-edge-bottom) - var(--separator-width)) /
+          calc(var(--anchored-popover-arrow-x) + var(--anchored-popover-arrow-reach) / 12)
+          calc(
+            var(--anchored-popover-tip-bottom) - var(--separator-width) *
+              (1 + var(--anchored-popover-arrow-bottom) / 2)
+          ),
+        curve to calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach))
+          calc(var(--anchored-popover-edge-bottom) - var(--separator-width)) with
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 12)
+          calc(
+            var(--anchored-popover-tip-bottom) - var(--separator-width) *
+              (1 + var(--anchored-popover-arrow-bottom) / 2)
+          ) /
+          calc(var(--anchored-popover-arrow-x) - var(--anchored-popover-arrow-reach) / 2)
+          calc(var(--anchored-popover-edge-bottom) - var(--separator-width)),
+        hline to
+          calc(
+            var(--separator-width) +
+              max(0px, var(--anchored-popover-corner-bottom-left) - var(--separator-width))
+          ),
+        arc to var(--separator-width)
+          calc(
+            var(--anchored-popover-edge-bottom) - var(--separator-width) -
+              max(0px, var(--anchored-popover-corner-bottom-left) - var(--separator-width))
+          )
+          of max(0px, var(--anchored-popover-corner-bottom-left) - var(--separator-width)) cw,
+        vline to
+          calc(
+            var(--anchored-popover-edge-top) + var(--anchored-popover-light) +
+              max(0px, var(--anchored-popover-corner-top-left) - var(--separator-width))
+          ),
+        arc to
+          calc(
+            var(--separator-width) +
+              max(0px, var(--anchored-popover-corner-top-left) - var(--separator-width))
+          )
+          calc(var(--anchored-popover-edge-top) + var(--anchored-popover-light)) of
+          max(0px, var(--anchored-popover-corner-top-left) - var(--separator-width)) cw,
+        close
+      );
+    }
+
+    /* Without paths for clip-path, the popover is its own surface and edge,
+       with no arrow. */
+    @supports not (clip-path: shape(from 0 0, line to 0 0)) {
+      background-color: var(--anchored-popover-surface);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        inset 0 0 0 var(--separator-width) var(--glass-edge),
+        var(--shadow-popover);
+      -webkit-backdrop-filter: var(--glass-backdrop);
+      backdrop-filter: var(--glass-backdrop);
+
+      &::before,
+      &::after {
+        content: none;
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -688,12 +914,22 @@
       }
     }
 
+    /* Under forced colors the outline keeps its shape: the surface is the
+       window's and the edge is its text color. */
     @media (forced-colors: active) {
-      border: 1px solid CanvasText;
-      background-color: Canvas;
-
       &::before {
+        forced-color-adjust: none;
+        background-color: Canvas;
+      }
+
+      &::after {
+        forced-color-adjust: none;
         background-color: CanvasText;
+      }
+
+      @supports not (clip-path: shape(from 0 0, line to 0 0)) {
+        border: 1px solid CanvasText;
+        background-color: Canvas;
       }
     }
   }

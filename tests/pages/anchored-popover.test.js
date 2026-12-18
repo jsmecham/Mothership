@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import {
   box,
+  colorAt,
   desktop,
   forced,
   overflowing,
@@ -62,7 +63,8 @@ const below = (page, id) =>
   page.locator(`#${id}`).evaluate((popover) => popover.matches(':state(below)'));
 
 /**
- * The box of a popover's arrow, which is drawn before its body.
+ * The box of a popover's arrow: its reach either side of where it stands, and
+ * the band between the popover's edge and the end of the outline drawn with it.
  *
  * @param {import('playwright').Page} page
  * @param {string} id
@@ -71,11 +73,28 @@ const arrow = (page, id) =>
   page.locator(`#${id}`).evaluate((popover) => {
     const own = popover.getBoundingClientRect();
     const drawn = getComputedStyle(popover, '::before');
-    const left = own.left + Number.parseFloat(drawn.left);
-    const top = own.top + Number.parseFloat(drawn.top);
-    const width = Number.parseFloat(drawn.width);
-    const height = Number.parseFloat(drawn.height);
-    return { left, top, width, height, middle: left + width / 2, bottom: top + height };
+    const at = Number.parseFloat(drawn.getPropertyValue('--anchored-popover-arrow-x'));
+    // The reach is a length the stylesheet works out from the gap, so a probe
+    // measures it.
+    const probe = document.createElement('div');
+    probe.style.inlineSize = drawn.getPropertyValue('--anchored-popover-arrow-reach');
+    document.body.append(probe);
+    const reach = probe.getBoundingClientRect().width;
+    probe.remove();
+    // Before the element has placed it, the arrow stands at the popover's middle.
+    const middle =
+      own.left +
+      (drawn.getPropertyValue('--anchored-popover-arrow-x').trim().endsWith('%')
+        ? (own.width * at) / 100
+        : at);
+    const outline = {
+      top: own.top + Number.parseFloat(drawn.top),
+      height: Number.parseFloat(drawn.height),
+    };
+    const above = outline.top < own.top - 0.5;
+    const top = above ? outline.top : own.bottom;
+    const bottom = above ? own.top : outline.top + outline.height;
+    return { left: middle - reach, width: 2 * reach, top, height: bottom - top, middle, bottom };
   });
 
 /**
@@ -486,21 +505,53 @@ describe('an anchored popover', () => {
       );
     });
     await page.locator('#end').tap();
-    expect(await style(page, '#details', 'background-color')).toBe('rgb(1, 2, 3)');
+    // The surface and the arrow are one outline, drawn beneath the body.
     const drawn = await page
       .locator('#details')
       .evaluate((popover) => getComputedStyle(popover, '::before').backgroundColor);
     expect(drawn).toBe('rgb(1, 2, 3)');
+    expect(await style(page, '#details', 'background-color')).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('draws its edge along the outline of its surface and its arrow', async () => {
+    const { page } = await open(phone);
+    await page.locator('#end').tap();
+    await expect.poll(() => below(page, 'details')).toBe(true);
+    const [surface, edge] = await page.locator('#details').evaluate((popover) =>
+      ['::before', '::after'].map((part) => {
+        const drawn = getComputedStyle(popover, part);
+        return { top: drawn.top, height: drawn.height, clip: drawn.clipPath };
+      }),
+    );
+    expect(edge.top).toBe(surface.top);
+    expect(edge.height).toBe(surface.height);
+    // The edge is the band between the surface's outline and that path drawn inside it.
+    expect(
+      edge.clip.startsWith(surface.clip.replace(/\)$/, '').replace('shape(', 'shape(evenodd ')),
+    ).toBe(true);
+    // The glass fills the arrow, out past the popover's edge, and not beside it.
+    const tip = await arrow(page, 'details');
+    const y = Math.round(tip.bottom - 3);
+    await expect
+      .poll(
+        async () =>
+          String(await colorAt(page, Math.round(tip.middle), y)) ===
+          String(await colorAt(page, Math.round(tip.middle + tip.width / 2 + 8), y)),
+      )
+      .toBe(false);
   });
 
   it('keeps an edge and its arrow under forced colors', async () => {
     const { page } = await open(forced);
     await page.locator('#end').tap();
-    expect(await style(page, '#details', 'border-top-style')).toBe('solid');
-    const drawn = await page
+    const [surface, edge] = await page
       .locator('#details')
-      .evaluate((popover) => getComputedStyle(popover, '::before').backgroundColor);
-    expect(drawn).not.toBe('rgba(0, 0, 0, 0)');
+      .evaluate((popover) =>
+        ['::before', '::after'].map((part) => getComputedStyle(popover, part).backgroundColor),
+      );
+    expect(surface).not.toBe('rgba(0, 0, 0, 0)');
+    expect(edge).not.toBe('rgba(0, 0, 0, 0)');
+    expect(edge).not.toBe(surface);
   });
 
   it('fits narrow and wide viewports, and the largest text sizes', async () => {
