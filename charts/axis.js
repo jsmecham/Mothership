@@ -13,19 +13,20 @@ import { pool, set, show, svg, text } from './svg.js';
 const GAP = 8;
 
 /**
- * How many ticks a vertical axis from `top` to `bottom` has room for: two to
- * eight.
+ * How many parts a vertical axis from `top` to `bottom` has room for, with two
+ * and a half times the font's size between its labels, so each stands a
+ * label's height clear of the next: two to eight.
  *
  * @param {number} top
  * @param {number} bottom
  * @param {number} font
  */
 export function tickCountY(top, bottom, font) {
-  return Math.min(8, Math.max(2, Math.floor((bottom - top) / (font * 4))));
+  return Math.min(8, Math.max(2, Math.floor((bottom - top) / (font * 2.5))));
 }
 
 /**
- * How many ticks a horizontal axis from `left` to `right` has room for: two to
+ * How many parts a horizontal axis from `left` to `right` has room for: two to
  * ten.
  *
  * @param {number} left

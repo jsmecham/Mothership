@@ -27,7 +27,7 @@ test('a domain of one value sits in the middle of the range', () => {
 });
 
 test('a linear scale ticks on nice numbers and a time scale on the clock', () => {
-  expect(linearScale([0, 100], [0, 1]).ticks(4)).toEqual([0, 20, 40, 60, 80, 100]);
+  expect(linearScale([0, 100], [0, 1]).ticks(5)).toEqual([0, 20, 40, 60, 80, 100]);
   const from = Date.parse('2026-05-01T12:00:00Z');
   const scale = timeScale([from, from + 900_000], [0, 300], 'UTC');
   // Fifteen minutes in three parts: every five minutes.

@@ -14,8 +14,9 @@ import { timeTicks } from './time-ticks.js';
  * @property {(value: number) => number} position The position of a value;
  *   values outside the domain map outside the range.
  * @property {(position: number) => number} value The value at a position.
- * @property {(count: number) => Array<number>} ticks About `count` + 1 values
- *   inside the domain a person expects an axis to name.
+ * @property {(count: number) => Array<number>} ticks The values inside the
+ *   domain a person expects an axis to name, in at most `count` parts for
+ *   numbers and about as many for time.
  */
 
 /**

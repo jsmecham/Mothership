@@ -359,6 +359,11 @@ chart.references = [{ id: 'goal', label: 'Goal', y: 8 }];</code></pre>
             a chart that is loading with <code>aria-busy="true"</code>.
           </li>
           <li>
+            A vertical axis left to the data fits its values and references in steps of 1, 2, 2.5 or
+            5 times a power of ten, as many as the chart's height has room for, so it ends close to
+            the values. A reference at zero keeps zero in view.
+          </li>
+          <li>
             A line chart, a category chart and a distribution chart tell of each drawing in a
             <code>draw</code> event, in the animation frame they drew in, so a page that draws over
             a chart, or reads where its parts are, does so then.

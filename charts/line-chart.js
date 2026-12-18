@@ -14,9 +14,12 @@
 // its domain is given highest first. A value outside a vertical domain that was
 // given is cut off at the plot's edge, or with `clamp` drawn on the edge; the
 // table, the CSV, the end label and the crosshair read the value itself either
-// way. `limitY` keeps a vertical axis left to the data inside two values, so
-// one far value does not flatten the rest. `axisMarks` marks positions on the
-// horizontal axis itself, each with its label. The page's
+// way. A vertical axis left to the data spans the values and the references,
+// widened to the nice steps of `ticks.js` in as many parts as the picture's
+// height has room for, so a reference at zero keeps zero in view. `limitY`
+// keeps a vertical axis left to the data inside two values, so one far value
+// does not flatten the rest. `axisMarks` marks positions on the horizontal
+// axis itself, each with its label. The page's
 // `<ul class="chart-legend">` inside the element is filled with an entry for
 // each series, drawn as its line is. The picture has a name and a description,
 // a crosshair moved by the pointer or the keyboard (the arrow keys by one
