@@ -1,7 +1,10 @@
-// Nice ticks for numbers: steps of 1, 2 or 5 times a power of ten, the values a
-// person expects on an axis. A step below one is held as its inverse, so a tick
-// is an integer divided by an integer and prints as 0.3, not
-// 0.30000000000000004.
+// Nice ticks for numbers: steps of 1, 2, 2.5 or 5 times a power of ten, the
+// values a person expects on an axis. An axis has room for so many parts, and
+// its step is the one of these that fits the values into that many parts with
+// the least room to spare, so a domain hugs its values: values just past −50
+// take an axis from −75 or −60, not from −100. A step below one is held as its
+// inverse, so a tick is an integer divided by an integer and prints as 0.3,
+// not 0.30000000000000004.
 
 /**
  * @typedef {object} Step
@@ -12,21 +15,36 @@
 /** Tolerance of the rounding at the ends of a domain, in steps. */
 const EPSILON = 1e-9;
 
+/** The nice steps within a power of ten, smallest first. */
+const FACTORS = [1, 2, 2.5, 5];
+
+/** How many powers of ten above the first are tried for a step that fits. */
+const DECADES = 4;
+
 /**
+ * The nice steps for `from`..`to` in `count` parts, smallest first: from the
+ * power of ten below the even step up, far enough that the last fits.
+ *
  * @param {number} from
  * @param {number} to
  * @param {number} count
- * @returns {Step}
+ * @returns {Array<Step>}
  */
-function step(from, to, count) {
-  const raw = (to - from) / Math.max(1, count);
-  const exponent = Math.floor(Math.log10(raw));
-  const error = raw / 10 ** exponent;
-  // The thresholds are the geometric means of the neighboring factors (√50, √10, √2).
-  const factor = error >= 7.071 ? 10 : error >= 3.162 ? 5 : error >= Math.SQRT2 ? 2 : 1;
-  return exponent < 0
-    ? { size: 10 ** -exponent / factor, inverted: true }
-    : { size: factor * 10 ** exponent, inverted: false };
+function steps(from, to, count) {
+  const first = Math.floor(Math.log10((to - from) / Math.max(1, count))) - 1;
+  /** @type {Array<Step>} */
+  const out = [];
+  for (let exponent = first; exponent <= first + DECADES; exponent += 1) {
+    for (const factor of FACTORS) {
+      // Every factor divides a power of ten, so an inverted step is an integer.
+      out.push(
+        exponent < 0
+          ? { size: 10 ** -exponent / factor, inverted: true }
+          : { size: factor * 10 ** exponent, inverted: false },
+      );
+    }
+  }
+  return out;
 }
 
 /**
@@ -47,8 +65,21 @@ function indexOf(value, s) {
 }
 
 /**
- * The multiples of the nice step inside `from`..`to`, ascending: about
- * `count` + 1 of them.
+ * Whether a value is a multiple of the step.
+ *
+ * @param {number} value
+ * @param {Step} s
+ */
+function on(value, s) {
+  const index = indexOf(value, s);
+  return Math.abs(index - Math.round(index)) < EPSILON;
+}
+
+/**
+ * The multiples of a nice step inside `from`..`to`, ascending, in at most
+ * `count` parts: those of the smallest step that starts and ends on the
+ * domain's ends, where one does, so a domain `niceDomain` made is named from
+ * end to end; else those of the smallest step that fits.
  *
  * @param {number} from
  * @param {number} to
@@ -65,22 +96,33 @@ export function niceTicks(from, to, count) {
   if (to === from) {
     return [from];
   }
-  const s = step(from, to, count);
-  const first = Math.ceil(indexOf(from, s) - EPSILON);
-  const last = Math.floor(indexOf(to, s) + EPSILON);
+  const candidates = steps(from, to, count);
+  /** @param {Step} s */
+  const first = (s) => Math.ceil(indexOf(from, s) - EPSILON);
+  /** @param {Step} s */
+  const last = (s) => Math.floor(indexOf(to, s) + EPSILON);
+  /** @param {Step} s */
+  const fits = (s) => last(s) - first(s) <= count;
+  const s =
+    candidates.find((candidate) => fits(candidate) && on(from, candidate) && on(to, candidate)) ??
+    candidates.find(fits) ??
+    candidates.at(-1);
+  if (!s) {
+    return [];
+  }
   const out = [];
-  for (let index = first; index <= last; index += 1) {
+  for (let index = first(s); index <= last(s); index += 1) {
     out.push(multiple(index, s));
   }
   return out;
 }
 
 /**
- * `from`..`to` widened to the nice ticks around it, so an axis of about
- * `count` parts starts and ends on a tick. Widening can make the step coarser,
- * so it is repeated until the ends stand on the ticks of the domain they make.
- * A domain of one value is widened by a tenth of it either way, or by one
- * around zero.
+ * `from`..`to` widened to the multiples of a nice step around it, in at most
+ * `count` parts: of the steps that fit, the one whose domain is narrowest, and
+ * of those as narrow, the smallest, so an axis starts and ends on a tick and
+ * names as many as it has room for. A domain of one value is widened by a
+ * tenth of it either way, or by one around zero.
  *
  * @param {number} from
  * @param {number} to
@@ -95,18 +137,24 @@ export function niceDomain(from, to, count) {
     const pad = from === 0 ? 1 : Math.abs(from) / 10;
     return [from - pad, to + pad];
   }
-  let low = from;
-  let high = to;
-  // A coarser step is at least twice the one before, so this settles in a few rounds.
-  for (let round = 0; round < 8; round += 1) {
-    const s = step(low, high, count);
-    const nextLow = multiple(Math.floor(indexOf(low, s) + EPSILON), s);
-    const nextHigh = multiple(Math.ceil(indexOf(high, s) - EPSILON), s);
-    if (nextLow === low && nextHigh === high) {
-      break;
+  /** @type {[number, number]} */
+  let best = [from, to];
+  let narrowest = Number.POSITIVE_INFINITY;
+  for (const s of steps(from, to, count)) {
+    const low = Math.floor(indexOf(from, s) + EPSILON);
+    const high = Math.ceil(indexOf(to, s) - EPSILON);
+    const span = multiple(high, s) - multiple(low, s);
+    // Failing every step, the largest stands.
+    const fits = high - low <= count;
+    if (
+      (fits && span < narrowest * (1 - EPSILON)) ||
+      (narrowest === Number.POSITIVE_INFINITY && !fits)
+    ) {
+      best = [multiple(low, s), multiple(high, s)];
+      if (fits) {
+        narrowest = span;
+      }
     }
-    low = nextLow;
-    high = nextHigh;
   }
-  return [low, high];
+  return best;
 }

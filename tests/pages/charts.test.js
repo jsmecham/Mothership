@@ -576,6 +576,44 @@ const apart = (a, b) =>
   b.bottom <= a.top + 0.5;
 
 /**
+ * A line chart in a box, as a panel of performance shows one: a live run's
+ * profit and loss falling to just below -50 and its simulated twin rising to
+ * near 40, trade by trade, against a reference at zero, with end labels.
+ *
+ * @param {number} [width]
+ */
+async function performance(width) {
+  const opened = await open(width);
+  await opened.page.evaluate(() => {
+    const box = document.createElement('section');
+    box.className = 'box';
+    box.id = 'panel';
+    const chart = /** @type {LineChart} */ (document.createElement('line-chart'));
+    chart.id = 'performance';
+    chart.setAttribute('label', 'Profit and loss by trade');
+    chart.setAttribute('x-label', 'Trade');
+    chart.setAttribute('end-labels', '');
+    chart.setAttribute('reserve-y', '-000.00');
+    chart.setAttribute('reserve-end', 'Simulated -000.00');
+    box.append(chart);
+    document.querySelector('main')?.append(box);
+    const live = [
+      0, 6.2, -4.5, -12.8, -9.1, -21.4, -18.7, -30.2, -27.5, -38.9, -44.6, -41.2, -52.4,
+    ];
+    const simulated = [0, 8.1, 3.4, 12.6, 9.8, 18.2, 24.5, 21.3, 29.7, 35.2, 31.8, 38.6, 41.8];
+    chart.formatY = (value) => value.toFixed(2);
+    chart.series = [
+      { id: 'live', label: 'Live', points: live.map((y, x) => ({ x, y })) },
+      { id: 'simulated', label: 'Simulated', points: simulated.map((y, x) => ({ x, y })) },
+    ];
+    chart.references = [{ id: 'zero', label: 'Break-even', y: 0 }];
+  });
+  const chart = opened.page.locator('#performance');
+  await expect.poll(() => chart.locator('.chart-axis-y text').count()).toBeGreaterThan(1);
+  return { ...opened, chart };
+}
+
+/**
  * Gives the fixture's index two gaps, one written as null and one as a number
  * that is not finite, with one value alone between them: of its ten values the
  * third and the fifth are missing.
@@ -1436,6 +1474,39 @@ describe('a line chart', () => {
     expect(await measure()).toBe(before);
     // The table is shown by a person's act alone.
     expect(await page.locator('#chart details').getAttribute('open')).toBeNull();
+  });
+
+  it('hugs values just past a round number, with as many ticks as its height has room for', async () => {
+    const { page, chart } = await performance();
+    const ticks = () => chart.locator('.chart-axis-y text').allTextContents();
+    // In steps of 20, not of 50 out to -100, with the reference at zero among them.
+    expect(await ticks()).toEqual([
+      '-60.00',
+      '-40.00',
+      '-20.00',
+      '0.00',
+      '20.00',
+      '40.00',
+      '60.00',
+    ]);
+    // A shorter picture has room for fewer ticks, still around every value and zero.
+    await chart.evaluate((element) => {
+      element.querySelector('svg')?.style.setProperty('block-size', '8rem');
+    });
+    await expect.poll(async () => (await ticks()).length).toBeLessThan(7);
+    const short = (await ticks()).map(Number);
+    expect(short).toContain(0);
+    expect(short[0]).toBeLessThanOrEqual(-52.4);
+    expect(short.at(-1)).toBeGreaterThanOrEqual(41.8);
+    // Values all below zero keep a reference at zero in view, at the axis' end.
+    await chart.evaluate((element) => {
+      /** @type {LineChart} */ (element).series = [
+        { id: 'live', label: 'Live', points: [-12.5, -30.2, -52.4].map((y, x) => ({ x, y })) },
+      ];
+    });
+    await expect.poll(async () => (await ticks()).at(-1)).toBe('0.00');
+    expect(Number((await ticks())[0])).toBeLessThanOrEqual(-52.4);
+    await settle(page);
   });
 
   it('moves, resizes and clips nothing on the page as points are appended', async () => {
