@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Badges, empty states, gauges, interval grids, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
+      content="Badges, empty states, gauges, interval grids, metrics, notices, progress indicators, segment gauges and status labels: what an app has to tell a person about its state."
     />
     <title>Status · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Status</h1>
         <p class="secondary">
-          Badges, empty states, gauges, interval grids, notices, progress indicators, segment gauges
-          and status labels: what an app has to tell a person about its state.
+          Badges, empty states, gauges, interval grids, metrics, notices, progress indicators,
+          segment gauges and status labels: what an app has to tell a person about its state.
         </p>
       </section>
 
@@ -44,6 +44,7 @@
           <li><a href="#empty-states">Empty states</a></li>
           <li><a href="#gauges">Gauges</a></li>
           <li><a href="#interval-grids">Interval grids</a></li>
+          <li><a href="#metrics">Metrics</a></li>
           <li><a href="#notices">Notices</a></li>
           <li><a href="#progress-indicators">Progress indicators</a></li>
           <li><a href="#segment-gauges">Segment gauges</a></li>
@@ -306,6 +307,92 @@ grid.rows = [
         <p class="list-footer">
           Guided by the Human Interface Guidelines on
           <a href="https://developer.apple.com/design/human-interface-guidelines/charts">charts</a>.
+        </p>
+      </section>
+
+      <section class="stack" id="metrics">
+        <h2>Metrics</h2>
+        <p>
+          A metric is one key figure at a glance, on a tile of its own: its label small above, its
+          value large in numbers of one width, and a line or two of detail beneath. A row of them
+          lays out as many equal columns as fit, two across a phone, each row as tall as its tallest
+          tile.
+        </p>
+        <ul class="metrics">
+          <li>
+            <div class="metric">
+              <span class="metric-label">Steps</span>
+              <span class="metric-value">8,412</span>
+              <span class="metric-detail">6.1 km</span>
+            </div>
+          </li>
+          <li>
+            <div class="metric">
+              <span class="metric-label">Resting heart rate</span>
+              <span class="metric-value" data-tone="positive">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
+                  <path d="M10 15 3 4h14Z" />
+                </svg>
+                <span>3 bpm</span>
+              </span>
+              <span class="metric-detail">Lower than last week</span>
+            </div>
+          </li>
+          <li>
+            <a class="metric" href="#metrics">
+              <span class="metric-label">Move goal</span>
+              <span class="metric-value">412 of 600</span>
+              <progress max="600" value="412">412 of 600</progress>
+            </a>
+          </li>
+        </ul>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;ul class="metrics"&gt;
+  &lt;li&gt;
+    &lt;div class="metric"&gt;
+      &lt;span class="metric-label"&gt;Steps&lt;/span&gt;
+      &lt;span class="metric-value"&gt;8,412&lt;/span&gt;
+      &lt;span class="metric-detail"&gt;6.1 km&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;a class="metric" href="goal.html"&gt;
+      &lt;span class="metric-label"&gt;Move goal&lt;/span&gt;
+      &lt;span class="metric-value"&gt;412 of 600&lt;/span&gt;
+      &lt;progress max="600" value="412"&gt;412 of 600&lt;/progress&gt;
+    &lt;/a&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        <ul>
+          <li>
+            Keep a row to the few figures a person checks first, and leave the rest to a list or a
+            chart beneath it.
+          </li>
+          <li>
+            Make a tile a link or a button when it opens more about its figure. It then responds
+            across the whole tile and shows a chevron after its label.
+          </li>
+          <li>
+            Give a value <code>data-tone</code> with <code>positive</code>, <code>caution</code> or
+            <code>destructive</code> to color it, and an icon inside it takes the same color. Say
+            the direction in the icon and the words, never by the color alone.
+          </li>
+          <li>
+            A progress bar or a gauge in a tile spans it, for a figure that is part of a whole.
+          </li>
+          <li>
+            The narrowest a tile is laid out at is the property <code>--metrics-min-width</code>,
+            and its surface is <code>--surface</code>; inside a box a tile takes the next surface.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/charting-data"
+            >charting data</a
+          >.
         </p>
       </section>
 
