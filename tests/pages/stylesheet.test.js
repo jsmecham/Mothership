@@ -25,8 +25,15 @@ async function restyled(context, page, change) {
   client.on('Tracing.dataCollected', (collected) => {
     events.push(.../** @type {typeof events} */ (/** @type {unknown} */ (collected.value)));
   });
-  // The page is at rest before the change, so the work counted is the change's.
-  await page.evaluate(() => document.body.offsetWidth);
+  // The page is at rest before the change, so the work counted is the change's:
+  // laid out, and past the frame that follows, where the browser restyles what
+  // a scroll timeline drives once the page's scroll range has changed.
+  await page.evaluate(
+    () =>
+      new Promise((done) => {
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      }),
+  );
   await client.send('Tracing.start', {
     transferMode: 'ReportEvents',
     traceConfig: { includedCategories: ['devtools.timeline'] },
