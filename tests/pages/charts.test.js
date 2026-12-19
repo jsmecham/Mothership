@@ -3125,6 +3125,13 @@ describe('the charts', () => {
         document.body.addEventListener('draw', (event) => {
           drawings += event.target === element ? 1 : 0;
         });
+        // The chart may still be drawn again as the page around it settles to
+        // its size; it is idle once a pair of frames passes without a drawing.
+        for (let settled = -1; settled !== drawings;) {
+          settled = drawings;
+          await frames();
+        }
+        drawings = 0;
         await frames();
         const idle = drawings;
         element.setAttribute('reserve-y', '0,000,000');
