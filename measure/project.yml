@@ -1,0 +1,8 @@
+name: Measure
+options: { bundleIdPrefix: design.measure }
+settings: { SWIFT_VERSION: "5.0", CODE_SIGNING_ALLOWED: "NO", GENERATE_INFOPLIST_FILE: "YES", INFOPLIST_KEY_UILaunchScreen_Generation: "YES" }
+targets:
+  Measure: { type: application, platform: iOS, deploymentTarget: "18.0", sources: [App] }
+  MeasureUITests: { type: bundle.ui-testing, platform: iOS, deploymentTarget: "18.0", sources: [UITests], dependencies: [{ target: Measure }] }
+schemes:
+  Measure: { build: { targets: { Measure: all, MeasureUITests: [test] } }, test: { targets: [MeasureUITests] } }
