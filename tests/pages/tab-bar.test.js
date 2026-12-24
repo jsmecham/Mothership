@@ -126,27 +126,28 @@ describe('a tab bar', () => {
   });
 
   it('holds its place while the page changes beneath it, moving from page to page', async () => {
-    const { context, page } = await pages.open('docs/examples/photos/library/index.html');
+    const { page } = await pages.open('docs/examples/photos/library/index.html');
     expect(await style(page, '.tab-bar', 'view-transition-name')).toBe('tab-bar-held');
     // What the browser animates as the next page is shown: each part by its name.
-    await context.addInitScript(() => {
-      addEventListener('pagereveal', (event) => {
-        const transition = event.viewTransition;
+    // The example's pages are one navigation stack, which sets the next page in
+    // this document and says so.
+    await page.evaluate(() => {
+      document.addEventListener('arrive', () => {
+        const transition = document.activeViewTransition;
         if (!transition) {
           return Object.assign(window, { parts: null });
         }
-        void transition.ready.then(() => {
-          const parts = document
-            .getAnimations()
-            .map((animation) => /** @type {KeyframeEffect} */ (animation.effect).pseudoElement);
-          Object.assign(window, { parts });
-        });
+        void transition.ready.then(
+          () => {
+            const parts = document
+              .getAnimations()
+              .map((animation) => /** @type {KeyframeEffect} */ (animation.effect).pseudoElement);
+            Object.assign(window, { parts });
+          },
+          () => Object.assign(window, { parts: null }),
+        );
       });
     });
-    // A browser transitions only from a page it has already shown.
-    await page.reload();
-    await page.waitForFunction(() => 'parts' in window);
-    await page.evaluate(() => Reflect.deleteProperty(window, 'parts'));
     await page.getByRole('link', { name: 'Albums' }).click();
     await page.waitForURL('**/albums/index.html');
     await page.waitForFunction(() => 'parts' in window);

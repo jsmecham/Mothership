@@ -17,11 +17,13 @@ const TYPES = {
 /**
  * The policy every page is served under. It allows nothing inline and nothing
  * from elsewhere, which is the strictest a page built with the library can ask
- * for.
+ * for. A navigation stack loads its pages from the site's own address, which
+ * is what `connect-src` allows.
  */
 export const POLICY = [
   "default-src 'none'",
   "script-src 'self'",
+  "connect-src 'self'",
   "style-src 'self'",
   "img-src 'self'",
   "manifest-src 'self'",

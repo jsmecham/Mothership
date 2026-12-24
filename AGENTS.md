@@ -164,7 +164,7 @@ is not installed globally. It never touches what ships.
   dashboard, the disclosure control, the table, the button, the text field, the toggle, the segmented
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the metrics, the notice, the empty state,
-  the copy button, the refresh control, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
+  the copy button, the refresh control, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the navigation stack, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
   pages, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test
@@ -185,7 +185,7 @@ is not installed globally. It never touches what ships.
   to take effect. The Storage example is held to its page too, and is seen to show
   each of the status components and to open its popover of options. The Account example is held to its page as well: it is signed in to and out of, refused with an error beneath the password, and an account is created and deleted once an alert is answered. The Photos example is held to its page as well: its
   sections are moved between by its tab bar, which a wide window turns into its sidebar, an album is opened and left, a picture is opened among those of the library or its album, at the
-  one chosen, and the next is scrolled to, each picture is seen to load, and its manifest is held to the app it installs. Each example is
+  one chosen, and the next is scrolled to, its pages are seen to be one navigation stack, which sets the library down again where it was scrolled to, each picture is seen to load, and its manifest is held to the app it installs. Each example is
   held to a manifest and an icon of its own, the same on its pages as in its manifest. A page test loads the
   fixture of its own name in `tests/fixtures`, or a docs page by its path. A fixture of an element that draws data gives it that data from a module of the same name beside it, since the policy refuses a script written in the page.
 - **`node scripts/serve.js`** serves the repository the same way, for looking at
@@ -229,8 +229,8 @@ is not a dependency.
   entry files, `styles/`, `elements/`, `charts/`, `behaviors/`, `glyphs/`,
   `brand/`, `docs/` and `404.html`. A new shipped folder is added there.
 - **`_headers`** carries the content security policy of `scripts/serve.js` to every
-  response, with two allowances for Cloudflare Web Analytics: its script, and the
-  report it sends to the site's own address. Cloudflare adds that script to each
+  response, with one allowance for Cloudflare Web Analytics: its script, whose
+  report goes to the site's own address. Cloudflare adds that script to each
   page as it is served; no file in the repository names it. The test of
   `scripts/serve.js` holds the rest of the policy equal.
 - **`_redirects`** sends the root to `docs/index.html`, so every page keeps the

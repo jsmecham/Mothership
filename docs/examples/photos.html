@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="A library of pictures behind a tab bar, built with Mothership, and how it is made."
+      content="A library of pictures behind a tab bar, in one navigation stack, built with Mothership, and how it is made."
     />
     <title>Photos · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -35,7 +35,8 @@
         <p class="secondary">
           A library of pictures in three sections, with a tab bar to move between them: at the
           bottom edge of a phone, and at the top of a wider window, where a sidebar can take its
-          place. It can be installed as an app. It has a few styles of its own and no JavaScript.
+          place. Its pages are one navigation stack, so each is as it was left on the way back. It
+          can be installed as an app. It has a few styles of its own and no JavaScript.
         </p>
         <div class="row">
           <a class="button prominent" href="photos/library/index.html">Open Photos</a>
@@ -60,6 +61,14 @@
           pops. A picture opens the pictures of the library or of its album one at a time, on a page
           they have to themselves, at the picture that was chosen. A swipe to either side moves to
           the next or the one before.
+        </p>
+        <p>
+          Every page names the example's folder as a
+          <a href="../components/navigation-and-search.html#navigation-stacks">navigation stack</a>,
+          with <code>&lt;meta name="navigation-stack" content="../{*}"&gt;</code> in a section and
+          <code>content="../../{*}"</code> in an album. The pages are then kept in one document: the
+          library is where it was scrolled to on the way back from a picture, and no page loads
+          twice. Without JavaScript each page loads as a document, and moves the same ways.
         </p>
         <ul class="list">
           <li><a href="photos/library/index.html">Library</a></li>

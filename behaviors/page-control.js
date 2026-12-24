@@ -99,10 +99,13 @@ export function enhancePageControls(target = window) {
     });
   });
 
-  // A page opened at one of its pages starts with that page's dot marked.
-  target.addEventListener('pageshow', () => {
+  // A page opened at one of its pages starts with that page's dot marked,
+  // whether the browser shows it or a navigation stack sets it in the document.
+  const markAll = () => {
     for (const pages of document.querySelectorAll('.pages')) {
       mark(document, pages);
     }
-  });
+  };
+  target.addEventListener('pageshow', markAll);
+  document.addEventListener('arrive', markAll);
 }

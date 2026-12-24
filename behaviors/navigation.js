@@ -157,6 +157,138 @@ function pointBack(target) {
 }
 
 /**
+ * What the link that began this move said of the way it travels, if one did so
+ * moments ago. It is read once.
+ *
+ * @param {Window} target
+ * @returns {string | null}
+ */
+function declaredBy(target) {
+  const { type = null, at = 0 } = JSON.parse(recall(target, DECLARED) ?? '{}');
+  note(target, DECLARED, '{}');
+  return Date.now() - at < 3000 ? type : null;
+}
+
+/**
+ * The addresses whose pages this document keeps as one stack, as the page says
+ * them: `<meta name="navigation-stack" content="*">` holds a URL pattern,
+ * read against the page's own address as `URLPattern` reads it, so `*` is
+ * every page in the page's folder and beneath it, and `../{*}` every page in
+ * the folder above. A page that says none keeps no stack, and every move from
+ * it loads a document.
+ *
+ * @param {Window} target
+ * @returns {URLPattern | null}
+ */
+function stackOf(target) {
+  const said = target.document.querySelector('meta[name="navigation-stack"]');
+  const pattern = said?.getAttribute('content');
+  if (!pattern) {
+    return null;
+  }
+  try {
+    return new URLPattern(pattern, target.document.baseURI);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A page out of the document: what the body held, the attributes it had, the
+ * title the document went by and, for a page a person has left, how far they
+ * had scrolled it.
+ *
+ * @typedef {{
+ *   nodes: DocumentFragment,
+ *   attributes: [string, string][],
+ *   title: string,
+ *   scrolled?: [number, number],
+ * }} Page
+ */
+
+/**
+ * Lift a page out of a document, whole. The nodes are moved, not copied, so
+ * what a person typed, checked and opened in them stays as it was.
+ *
+ * @param {Document} from The document the page is in.
+ * @param {Document} to The document that keeps it.
+ * @returns {Page}
+ */
+function lift(from, to) {
+  const nodes = to.createDocumentFragment();
+  nodes.append(...from.body.childNodes);
+  return {
+    nodes,
+    // A style written on the body is not carried: a policy may refuse it.
+    attributes: [...from.body.attributes]
+      .filter(({ name }) => name !== 'style')
+      .map(({ name, value }) => [name, value]),
+    title: from.title,
+  };
+}
+
+/**
+ * Set a page in the document, whose body is empty.
+ *
+ * @param {Document} document
+ * @param {Page} page
+ */
+function set(document, page) {
+  const { body } = document;
+  for (const name of body.getAttributeNames()) {
+    if (name !== 'style') {
+      body.removeAttribute(name);
+    }
+  }
+  for (const [name, value] of page.attributes) {
+    body.setAttribute(name, value);
+  }
+  body.append(page.nodes);
+  document.title = page.title;
+}
+
+/**
+ * Load the document at an address, parsed and inert: its JavaScript has not
+ * run and never will. The browser parses the response itself, so no markup
+ * passes through a string and a policy of trusted types has nothing to refuse.
+ * An answer that is not a page at that address, such as an error, a redirect
+ * or a file, is refused.
+ *
+ * @param {string} url
+ * @param {AbortSignal} signal
+ * @returns {Promise<Document>}
+ */
+function load(url, signal) {
+  return new Promise((loaded, refused) => {
+    const request = new XMLHttpRequest();
+    request.open('GET', url);
+    request.responseType = 'document';
+    request.setRequestHeader('Accept', 'text/html');
+    request.addEventListener('load', () => {
+      const page = request.responseXML;
+      const [asked, answered] = [new URL(url), new URL(request.responseURL || url)];
+      if (
+        page?.contentType === 'text/html' &&
+        request.status >= 200 &&
+        request.status < 300 &&
+        asked.pathname === answered.pathname &&
+        asked.search === answered.search
+      ) {
+        loaded(page);
+      } else {
+        refused(new Error(`No page at ${url}`));
+      }
+    });
+    request.addEventListener('error', () => refused(new Error(`No answer from ${url}`)));
+    signal.addEventListener('abort', () => {
+      request.abort();
+      refused(signal.reason);
+    });
+    request.send();
+  });
+}
+
+/**
  * Tell each transition between pages which way it travels, so going deeper and
  * coming back slide while a move between neighbors dissolves. A link says so
  * itself with `data-transition`, and going back from the page it led to
@@ -165,6 +297,14 @@ function pointBack(target) {
  *
  * A bar's back button returns to the page before this one, as a stack does,
  * and that move pops.
+ *
+ * A page that names a navigation stack keeps the pages of that stack in one
+ * document. A move to an address in the stack loads that page and sets it in
+ * place of this one, which is kept, whole, for as long as the tab's history
+ * holds its entry: going back to it sets it down again as it was left. The
+ * tab's history is the stack, so `navigation.navigate()` pushes a page and
+ * `navigation.back()` pops one, and a move travels the way it would between
+ * documents. The document hears `arrive` once a page is set in it.
  *
  * @param {Window} [target]
  */
@@ -217,10 +357,7 @@ export function enhanceNavigation(target = window) {
     const from = pageLeft(target);
     const here = new URL(target.location.href);
 
-    // What the link that led here said, if one did so moments ago.
-    const { type: said = null, at = 0 } = JSON.parse(recall(target, DECLARED) ?? '{}');
-    note(target, DECLARED, '{}');
-    const declared = Date.now() - at < 3000 ? said : null;
+    const declared = declaredBy(target);
 
     /** How each page was arrived at, so that going back from it retraces the way. */
     /** @type {Record<string, string>} */
@@ -246,4 +383,162 @@ export function enhanceNavigation(target = window) {
       event.viewTransition?.types.add(direction);
     }
   });
+
+  /** The pages of the stack that are out of the document, by their history entry. */
+  /** @type {Map<string, Page>} */
+  const kept = new Map();
+  /** The way each entry's page arrived, so that a traversal retraces it. */
+  /** @type {Map<string, string | null>} */
+  const ways = new Map();
+  /** The entry whose page is in the document. */
+  let shown = target.navigation.currentEntry?.key;
+  /**
+   * The stack the page a person arrived at names. It is read once, against
+   * that page's address: the pages that follow it are set in its document,
+   * under its head.
+   *
+   * @type {URLPattern | null}
+   */
+  let stack = null;
+
+  target.navigation.addEventListener('navigate', (event) => {
+    stack ??= stackOf(target);
+    const { destination, navigationType: type } = event;
+    const from = target.navigation.currentEntry;
+    if (!stack || !from || !event.canIntercept || !stack.test(destination.url)) {
+      return;
+    }
+    // A move within the page, a reload, a download and a form's answer are the
+    // browser's, and so is a move the page has already made itself.
+    if (event.hashChange || event.downloadRequest !== null || event.formData) {
+      return;
+    }
+    if (type === 'reload' || (type !== 'traverse' && destination.sameDocument)) {
+      return;
+    }
+
+    /** @type {string | null} */
+    let direction;
+    if (type === 'traverse') {
+      direction =
+        destination.index < from.index
+          ? (WAY_BACK[/** @type {keyof typeof WAY_BACK} */ (ways.get(from.key))] ?? 'pop')
+          : (ways.get(destination.key) ?? 'push');
+    } else {
+      const declared = declaredBy(target);
+      direction =
+        declared ??
+        directionOf(new URL(from.url ?? target.location.href), new URL(destination.url));
+      direction = direction === 'dissolve' ? null : direction;
+    }
+
+    // The page is still the one being left, and is named for the back button
+    // of the page that follows it.
+    /** @type {Record<string, string>} */
+    const titles = JSON.parse(recall(target, TITLES) ?? '{}');
+    titles[target.location.pathname] = nameOf(document);
+    note(target, TITLES, JSON.stringify(titles));
+
+    /** @type {[number, number]} */
+    const scrolled = [target.scrollX, target.scrollY];
+
+    event.intercept({
+      // The page scrolls as it is set down, so the transition shows it in place.
+      scroll: 'manual',
+      async handler() {
+        let page = kept.get(destination.key);
+        const restored = Boolean(page);
+        if (!page) {
+          try {
+            page = lift(await load(destination.url, event.signal), document);
+          } catch {
+            // What cannot be set in this document is the browser's to load, or
+            // to explain. A move that gave way to another is left to that one.
+            if (!event.signal.aborted) {
+              target.location.reload();
+            }
+            return;
+          }
+        }
+        const arriving = page;
+
+        const exchange = () => {
+          if (event.signal.aborted) {
+            return;
+          }
+          // What is open over the page closes with it.
+          for (const dialog of document.querySelectorAll('dialog[open]')) {
+            /** @type {HTMLDialogElement} */ (dialog).close();
+          }
+          for (const popover of document.querySelectorAll(':popover-open')) {
+            /** @type {HTMLElement} */ (popover).hidePopover();
+          }
+          const leaving = lift(document, document);
+          leaving.scrolled = scrolled;
+          // A page that is replaced has no entry left to go back to.
+          if (shown && type !== 'replace') {
+            keep(shown, leaving);
+          }
+          const entry = target.navigation.currentEntry;
+          if (entry) {
+            kept.delete(entry.key);
+            shown = entry.key;
+            if (type !== 'traverse') {
+              ways.set(entry.key, direction);
+            }
+          }
+          set(document, arriving);
+          // The page is simply there, where it was left or at its top: it does
+          // not travel there, however a link within a page scrolls.
+          if (arriving.scrolled) {
+            const [left, top] = arriving.scrolled;
+            target.scrollTo({ left, top, behavior: 'instant' });
+          } else {
+            const { style } = document.documentElement;
+            const scrolling = style.scrollBehavior;
+            style.scrollBehavior = 'auto';
+            // Read back, so that the browser scrolls by this value and not the last.
+            void target.getComputedStyle(document.documentElement).scrollBehavior;
+            event.scroll();
+            style.scrollBehavior = scrolling;
+          }
+          pointBack(target);
+          document.dispatchEvent(new CustomEvent('arrive', { detail: { direction, restored } }));
+        };
+
+        // A browser that has shown the move itself, as a swipe back does, is
+        // not followed by another.
+        if (event.hasUAVisualTransition) {
+          exchange();
+          return;
+        }
+        const transition = document.startViewTransition({
+          update: exchange,
+          types: direction ? [direction] : [],
+        });
+        // A transition the browser skips, as in a hidden tab, still exchanges.
+        transition.ready.catch(() => {});
+        await transition.updateCallbackDone;
+      },
+    });
+  });
+
+  /**
+   * Keep a page for as long as the tab's history holds its entry.
+   *
+   * @param {string} key
+   * @param {Page} page
+   */
+  function keep(key, page) {
+    kept.set(key, page);
+    const entry = target.navigation.entries().find((entry) => entry.key === key);
+    entry?.addEventListener(
+      'dispose',
+      () => {
+        kept.delete(key);
+        ways.delete(key);
+      },
+      { once: true },
+    );
+  }
 }

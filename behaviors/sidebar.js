@@ -55,6 +55,8 @@ export function enhanceSidebars(target = window) {
   restore();
   document.addEventListener('DOMContentLoaded', restore);
   target.addEventListener('pagereveal', restore);
+  // And on a page a navigation stack sets in the document.
+  document.addEventListener('arrive', restore);
 
   document.addEventListener('click', (event) => {
     const button = /** @type {Element} */ (event.target).closest?.(

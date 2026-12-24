@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Site headers, local bars, tab bars, sidebars and search fields: how a person finds their way around a site or an app, and finds a thing in it."
+      content="Site headers, local bars, navigation stacks, tab bars, sidebars and search fields: how a person finds their way around a site or an app, and finds a thing in it."
     />
     <title>Navigation and Search · Mothership</title>
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg" />
@@ -32,8 +32,8 @@
       <section class="stack">
         <h1>Navigation and Search</h1>
         <p class="secondary">
-          Site headers, local bars, tab bars, sidebars and search fields: how a person finds their
-          way around a site or an app, and finds a thing in it.
+          Site headers, local bars, navigation stacks, tab bars, sidebars and search fields: how a
+          person finds their way around a site or an app, and finds a thing in it.
         </p>
       </section>
 
@@ -42,6 +42,7 @@
         <ul class="list">
           <li><a href="#site-headers">Site headers</a></li>
           <li><a href="#local-bars">Local bars</a></li>
+          <li><a href="#navigation-stacks">Navigation stacks</a></li>
           <li><a href="#tab-bars">Tab bars</a></li>
           <li><a href="#sidebars">Sidebars</a></li>
           <li><a href="#search-fields">Search fields</a></li>
@@ -140,6 +141,100 @@
           <li>Where the pages do not fit beside the name they scroll sideways.</li>
           <li>Its text stops growing before the largest text sizes.</li>
         </ul>
+      </section>
+
+      <section class="stack" id="navigation-stacks">
+        <h2>Navigation stacks</h2>
+        <p>
+          A navigation stack keeps the pages a person has come through, so the way back is as they
+          left it. Every page is still a document of its own, at an address of its own, and its
+          links are plain links. A page that names a stack has the library's JavaScript keep the
+          pages of that stack in one document: a link into the stack loads its page and sets it in
+          place of the page a person is on, and going back sets that page down again with what they
+          typed, chose and scrolled to.
+        </p>
+        <div class="row">
+          <a class="button" href="../examples/photos/albums/index.html">Open the Example</a>
+        </div>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre tabindex="0"><code>&lt;!-- On every page of the stack, in its head: --&gt;
+&lt;meta name="navigation-stack" content="*"&gt;
+
+&lt;header class="toolbar"&gt;
+  &lt;a class="button back" href="index.html"&gt;Albums&lt;/a&gt;
+  &lt;span class="title"&gt;Coast&lt;/span&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;a href="pictures.html"&gt;Pictures&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+        <copy-button>
+          <button aria-label="Copy"></button>
+          <span role="status" hidden>Copied</span>
+        </copy-button>
+        <pre
+          tabindex="0"
+        ><code>// The tab's history is the stack, so the browser's own navigation moves through it.
+navigation.navigate('/albums/coast/'); // Push a page.
+navigation.back(); // Pop the page on top.
+navigation.traverseTo(navigation.entries()[0].key); // Pop to the first page.
+
+// A page has been set in the document: one loaded just now, or one kept from before.
+document.addEventListener('arrive', (event) =&gt; {
+  const { direction, restored } = event.detail;
+});</code></pre>
+        <ul>
+          <li>
+            The <code>content</code> is a URL pattern, read against the page's own address as
+            <code>URLPattern</code> reads it: <code>*</code> is every page in the page's folder and
+            the folders beneath it, <code>/albums/*</code> every page under that path, and
+            <code>../{*}</code> every page in the folder above. A pattern is not a path, and
+            <code>../*</code> matches nothing. A link to any other address loads a document, as a
+            link does.
+          </li>
+          <li>
+            The tab's history is the stack. The browser's back and forward buttons, a swipe from the
+            edge of the screen and the toolbar's back button all move through it, and a page is kept
+            for as long as the history holds its place.
+          </li>
+          <li>
+            A move travels as it does between documents: going deeper pushes, coming back pops, a
+            link's <code>data-transition</code> says otherwise, and under reduced motion every move
+            dissolves. <a href="../foundations/motion.html#page-transitions">Page transitions</a>
+            describes each.
+          </li>
+          <li>
+            A page that is set in the document brings its <code>body</code> and its title. The
+            <code>head</code> stays that of the page a person arrived at, so the pages of a stack
+            link the same stylesheets and JavaScript, and that JavaScript runs once. JavaScript that
+            prepares a page listens for <code>arrive</code> on the document, whose
+            <code>detail</code> gives the <code>direction</code> of the move and whether the page
+            was <code>restored</code> from the stack.
+          </li>
+          <li>
+            A reload, a download, a form that is sent, a link to a place on the same page and an
+            address that answers with anything but a page are left to the browser. So is every move
+            where the page names no stack, or without JavaScript: the pages then load one document
+            at a time, and still push and pop.
+          </li>
+          <li>
+            A sheet, a menu or a popover that is open closes when its page leaves the document.
+          </li>
+          <li>
+            The site answers the request for a page as it answers a browser that opens it, with
+            <code>text/html</code>. An answer of any other type is not set in the document, and the
+            move loads a document. Under a content security policy the request takes
+            <code>connect-src 'self'</code>.
+          </li>
+        </ul>
+        <p class="list-footer">
+          Guided by the Human Interface Guidelines on
+          <a href="https://developer.apple.com/design/human-interface-guidelines/toolbars"
+            >toolbars</a
+          >.
+        </p>
       </section>
 
       <section class="stack" id="tab-bars">

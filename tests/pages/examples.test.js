@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { desktop, drag, overflowing, startPages, style } from '#support/pages.js';
+import { desktop, drag, overflowing, phone, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -565,10 +565,11 @@ describe('the Photos example', () => {
     expect((await current())?.trim()).toBe('Library');
     await page.getByRole('link', { name: 'Albums' }).click();
     await page.waitForURL('**/albums/index.html');
-    expect((await current())?.trim()).toBe('Albums');
+    // The address changes first, and the page is set in the document once it has loaded.
+    await expect.poll(async () => (await current())?.trim()).toBe('Albums');
     await page.getByRole('link', { name: 'Favorites' }).click();
     await page.waitForURL('**/favorites/index.html');
-    expect((await current())?.trim()).toBe('Favorites');
+    await expect.poll(async () => (await current())?.trim()).toBe('Favorites');
     // Favorites has nothing to show, says so, and leads back to the pictures.
     await page.getByRole('link', { name: 'Open Library' }).click();
     await page.waitForURL('**/library/index.html');
@@ -587,16 +588,18 @@ describe('the Photos example', () => {
     // An album is a place of its own in the sidebar, and the sidebar is there on arriving.
     await page.locator('.sidebar').getByRole('link', { name: 'Coast' }).click();
     await page.waitForURL('**/albums/coast/index.html');
-    await expect.poll(() => display('.sidebar')).toBe('block');
-    expect((await page.locator('.sidebar [aria-current]').textContent())?.trim()).toBe('Coast');
+    await expect
+      .poll(async () => (await page.locator('.sidebar [aria-current]').textContent())?.trim())
+      .toBe('Coast');
+    expect(await display('.sidebar')).toBe('block');
   });
 
   it('opens an album beneath Albums, which stays marked, and returns by the back button', async () => {
     const { page } = await pages.open(albums);
     await page.getByRole('link', { name: 'Coast' }).click();
     await page.waitForURL('**/albums/coast/index.html');
+    await expect.poll(() => page.locator('.photos a img').count()).toBe(4);
     expect((await page.locator('.tab-bar [aria-current]').textContent())?.trim()).toBe('Albums');
-    expect(await page.locator('.photos a img').count()).toBe(4);
     await page.locator('.toolbar .back').click();
     await page.waitForURL('**/albums/index.html');
   });
@@ -613,7 +616,7 @@ describe('the Photos example', () => {
     const { page, problems } = await pages.open(library);
     await page.getByRole('link', { name: 'A sailboat in the harbor at dusk' }).click();
     await page.waitForURL('**/library/pictures.html#harbor');
-    expect(await page.locator('.tab-bar').count()).toBe(0);
+    await expect.poll(() => page.locator('.tab-bar').count()).toBe(0);
     await expect.poll(() => inView(page)).toBe('harbor');
     expect(await page.locator('.pages > .picture').count()).toBe(12);
     // The pictures are swiped through, with no dots to count them by.
@@ -671,6 +674,43 @@ describe('the Photos example', () => {
     await expect.poll(() => back.textContent()).toBe('Coast');
     await back.click();
     await page.waitForURL('**/albums/coast/index.html');
+  });
+
+  it('keeps its pages in one navigation stack, and sets a page down as it was left', async () => {
+    const { page, problems } = await pages.open(library, {
+      ...phone,
+      viewport: { width: 390, height: 400 },
+    });
+    await page.evaluate(() => Object.assign(window, { marked: true }));
+    const marked = () => page.evaluate(() => 'marked' in window);
+    const title = () => page.locator('main h1, .toolbar .title').first().textContent();
+
+    // Down the library to a picture, into it, and back to where the library was.
+    await page.evaluate(() => scrollTo({ top: 150, behavior: 'instant' }));
+    await page.evaluate(() => void navigation.navigate('pictures.html#market'));
+    await page.waitForURL('**/library/pictures.html#market');
+    await expect.poll(() => inView(page)).toBe('market');
+    await page.locator('.toolbar .back').click();
+    await page.waitForURL('**/library/index.html');
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(150);
+
+    // Across to another section and into an album, two folders down.
+    await page.getByRole('link', { name: 'Albums' }).click();
+    await page.waitForURL('**/albums/index.html');
+    await expect.poll(title).toBe('Albums');
+    expect(await page.title()).toBe('Albums · Photos · Mothership');
+    await page.getByRole('link', { name: 'Coast' }).click();
+    await page.waitForURL('**/albums/coast/index.html');
+    await expect.poll(title).toBe('Coast');
+    await page.getByRole('link', { name: 'Library' }).click();
+    await page.waitForURL('**/library/index.html');
+    expect(await marked()).toBe(true);
+
+    // The way out of the example is out of the stack.
+    await page.getByRole('link', { name: 'Examples' }).click();
+    await page.waitForURL('**/docs/examples/index.html');
+    expect(await marked()).toBe(false);
+    expect(problems.filter((problem) => !problem.includes('Transition was aborted'))).toEqual([]);
   });
 
   it('shows every picture, each square and described', async () => {
