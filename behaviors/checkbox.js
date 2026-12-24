@@ -50,5 +50,7 @@ export function enhanceCheckboxes(target = document) {
   // A browser may put a page's checkboxes back as a person left them, after
   // the page has loaded.
   target.defaultView?.addEventListener('pageshow', reflectAll);
+  // A navigation stack sets a page in the document that is already shown.
+  target.addEventListener('arrive', reflectAll);
   reflectAll();
 }

@@ -173,6 +173,13 @@ switches.
 - Whether Safari reveals a page without its transition while the page's module
   script is still loading its imports, as Chromium sometimes does. Checked on a
   device.
+- Whether a swipe back through a navigation stack in Safari shows the page kept
+  beneath as the swipe is made, and is followed by no second transition. Checked on
+  a device.
+- Whether a navigation stack keeps the tab bar and the sidebar themselves from
+  page to page, with what a person scrolled and opened in them, rather than
+  setting down each page's own.
+- Whether a navigation stack loads a page ahead of the tap that asks for it.
 - Whether the spokes of a refresh control appear over a pull as the system's do.
   Measured from a recording of a device.
 - Whether the root text style follows the system Dynamic Type setting in Safari as

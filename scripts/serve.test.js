@@ -62,10 +62,11 @@ describe('serve', () => {
   });
 
   it('serves under the policy the deployed site declares, less its analytics', () => {
-    // The deployed site also loads the analytics script and lets it report home.
+    // The deployed site also loads the analytics script, which reports to the
+    // site's own address, as the policy already allows.
     const deployed = POLICY.replace(
       "script-src 'self'",
-      "script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'",
+      "script-src 'self' https://static.cloudflareinsights.com",
     );
     expect(deployed).not.toBe(POLICY);
     expect(readFileSync('_headers', 'utf8')).toContain(`  Content-Security-Policy: ${deployed}\n`);

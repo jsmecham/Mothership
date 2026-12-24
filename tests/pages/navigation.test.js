@@ -174,3 +174,156 @@ describe("a bar's back button", busy, () => {
     expect(types).toEqual(['pop']);
   });
 });
+
+describe('a navigation stack', () => {
+  const STACK = 'tests/fixtures/navigation/stack';
+
+  /**
+   * Open a page of the stack, mark its document, and note each page set in it:
+   * the way the move said it travels, the way its transition does, and whether
+   * the page was one kept from before.
+   *
+   * @param {string} start
+   */
+  async function openStack(start) {
+    const opened = await pages.open(`${STACK}/${start}`, desktop);
+    await opened.page.evaluate(() => {
+      /** @type {unknown[]} */
+      const arrivals = [];
+      Object.assign(window, { marked: true, arrivals });
+      document.addEventListener('arrive', (event) => {
+        const { direction, restored } = /** @type {CustomEvent} */ (event).detail;
+        const travels = ['push', 'pop', 'present', 'dismiss'].filter((type) =>
+          document.documentElement.matches(`:active-view-transition-type(${type})`),
+        );
+        arrivals.push({
+          page: document.querySelector('h1')?.textContent,
+          direction,
+          restored,
+          travels,
+        });
+      });
+    });
+    return opened;
+  }
+
+  /**
+   * Make a move and wait until a page has been set down for it.
+   *
+   * @param {import('playwright').Page} page
+   * @param {() => Promise<unknown>} move
+   */
+  async function arrive(page, move) {
+    const count = () => page.evaluate(() => /** @type {any} */ (window).arrivals.length);
+    const before = await count();
+    await move();
+    await expect.poll(count).toBe(before + 1);
+    return page.evaluate(() => /** @type {any} */ (window).arrivals.at(-1));
+  }
+
+  /** @param {import('playwright').Page} page */
+  const marked = (page) => page.evaluate(() => 'marked' in window);
+
+  it('sets a page of the stack in the document a person is in', async () => {
+    const { page, problems } = await openStack('index.html');
+    const arrival = await arrive(page, () => page.click('#to-detail'));
+    expect(arrival).toEqual({
+      page: 'detail',
+      direction: 'push',
+      restored: false,
+      travels: ['push'],
+    });
+    expect(await marked(page)).toBe(true);
+    expect(page.url()).toMatch(/stack\/detail\.html$/);
+    expect(await page.title()).toBe('Navigation stack: detail');
+    expect(await page.getAttribute('body', 'class')).toBe('page-detail');
+    expect(await page.locator('h1').count()).toBe(1);
+    expect(problems).toEqual([]);
+  });
+
+  it('sets a page down again as it was left', async () => {
+    const { page, problems } = await openStack('index.html');
+    await page.fill('#note', 'as it was');
+    await page.evaluate(() => scrollTo(0, 240));
+    await arrive(page, () => page.evaluate(() => void navigation.navigate('detail.html')));
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect(await page.inputValue('#note')).toBe('');
+
+    const back = await arrive(page, () => page.goBack());
+    expect(back).toEqual({ page: 'index', direction: 'pop', restored: true, travels: ['pop'] });
+    expect(await page.inputValue('#note')).toBe('as it was');
+    expect(await page.evaluate(() => scrollY)).toBe(240);
+
+    // The page left by going back is kept too, for the way forward.
+    const forward = await arrive(page, () => page.evaluate(() => void navigation.forward()));
+    expect(forward).toEqual({
+      page: 'detail',
+      direction: 'push',
+      restored: true,
+      travels: ['push'],
+    });
+    expect(await marked(page)).toBe(true);
+    expect(problems).toEqual([]);
+  });
+
+  it('travels the way a link says, and retraces it', async () => {
+    const { page } = await openStack('detail.html');
+    const there = await arrive(page, () => page.click('#present-other'));
+    expect(there).toMatchObject({ page: 'other', direction: 'present', travels: ['present'] });
+    const back = await arrive(page, () => page.goBack());
+    expect(back).toMatchObject({ page: 'detail', direction: 'dismiss', travels: ['dismiss'] });
+    const again = await arrive(page, () => page.goForward());
+    expect(again).toMatchObject({ page: 'other', direction: 'present', travels: ['present'] });
+  });
+
+  it('dissolves between neighbors', async () => {
+    const { page } = await openStack('detail.html');
+    const arrival = await arrive(page, () => page.click('#to-other'));
+    expect(arrival).toMatchObject({ page: 'other', direction: null, travels: [] });
+  });
+
+  it("points a bar's back button at the page before, which it pops to", async () => {
+    const { page } = await openStack('detail.html');
+    await arrive(page, () => page.click('#to-other'));
+    const back = page.locator('.toolbar .back');
+    expect(await back.textContent()).toBe('detail');
+
+    const entries = () => page.evaluate(() => [navigation.currentEntry?.index, history.length]);
+    const [index, length] = await entries();
+    const arrival = await arrive(page, () => back.click());
+    expect(arrival).toMatchObject({ page: 'detail', direction: 'pop', restored: true });
+    expect(await entries()).toEqual([Number(index) - 1, length]);
+    expect(await marked(page)).toBe(true);
+  });
+
+  it('leaves a move within the page to the browser', async () => {
+    const { page } = await openStack('index.html');
+    await page.click('#to-place');
+    await page.waitForURL('**/index.html#place');
+    expect(await page.evaluate(() => /** @type {any} */ (window).arrivals)).toEqual([]);
+    expect(await page.locator('h1').textContent()).toBe('index');
+  });
+
+  it('loads a document for an address outside the stack', async () => {
+    const { page } = await openStack('index.html');
+    await page.click('#to-outside');
+    await page.waitForURL('**/navigation/index.html');
+    await expect.poll(() => marked(page)).toBe(false);
+  });
+
+  it('loads a document for an address that has no page', async () => {
+    const { page } = await openStack('index.html');
+    await page.click('#to-nowhere');
+    await expect.poll(() => page.title()).toBe('Page Not Found · Mothership');
+    expect(page.url()).toMatch(/stack\/nowhere\.html$/);
+    expect(await marked(page)).toBe(false);
+  });
+
+  it('loads a document where a page names no stack', async () => {
+    const { page } = await pages.open('tests/fixtures/navigation/index.html', desktop);
+    await page.evaluate(() => Object.assign(window, { marked: true }));
+    await page.click('#to-detail');
+    await page.waitForURL('**/navigation/detail.html');
+    await expect.poll(() => marked(page)).toBe(false);
+  });
+});
