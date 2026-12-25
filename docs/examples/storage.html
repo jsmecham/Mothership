@@ -38,8 +38,8 @@
           a glance, one of them with a gauge. Beneath them are spark lines beside each kind of file,
           a box with an anchored popover of plans, a table and a distribution chart of file sizes, a
           glass strip, a progress bar, an activity indicator and a timeline of the backup, a segment
-          gauge, a badge, status labels and an interval grid for the devices, and an empty state
-          with a copy button, among lists, and a popover of options.
+          gauge, a badge, status labels and an interval grid with its legend for the devices, and an
+          empty state with a copy button, among lists, and a popover of options.
         </p>
         <div class="row">
           <a class="button prominent" href="storage/index.html">Open Storage</a>
@@ -308,7 +308,9 @@
         A badge counts the backups a device has missed, and a status label says where each
         device stands.
       &lt;/p&gt;
-      &lt;interval-grid id="backups-week" label="Backups this week, by device"&gt;&lt;/interval-grid&gt;
+      &lt;interval-grid id="backups-week" label="Backups this week, by device"&gt;
+        &lt;ul class="interval-grid-legend"&gt;&lt;/ul&gt;
+      &lt;/interval-grid&gt;
     &lt;/section&gt;
 
     &lt;section class="stack"&gt;
@@ -486,9 +488,14 @@ const WEEK = {
   iPad: ['normal', 'normal', 'normal', 'normal', 'normal', 'normal', 'normal'],
   Mac: ['normal', 'normal', 'normal', 'none', 'none', 'none', 'none'],
 };
-const WORDS = { normal: 'backed up', caution: 'missed', none: 'paused' };
+const WORDS = { normal: 'Backed up', caution: 'Missed', none: 'Paused' };
 
 const week = /** @type {IntervalGrid} */ (document.getElementById('backups-week'));
+week.legend = [
+  { level: 'normal', label: WORDS.normal },
+  { level: 'caution', label: WORDS.caution },
+  { level: 'none', label: WORDS.none },
+];
 week.columns = DAYS.map((day) =&gt; ({ label: day, tick: day.slice(0, 1) }));
 week.rows = Object.entries(WEEK).map(([device, levels]) =&gt; ({
   label: device,
@@ -497,7 +504,7 @@ week.rows = Object.entries(WEEK).map(([device, levels]) =&gt; ({
     from: day,
     to: day + 1,
     level,
-    label: `${device}, ${DAYS[day]}: ${WORDS[level]}`,
+    label: `${device}, ${DAYS[day]}: ${WORDS[level].toLowerCase()}`,
   })),
 }));
 
