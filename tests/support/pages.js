@@ -274,12 +274,16 @@ export async function violations(page, { part = false } = {}) {
  * @returns {Promise<string[]>}
  */
 export async function illegibleOverAnyPage(page, selector) {
-  // Wait for the presentation's own arrival, and nothing that never ends.
+  // Wait for the presentation's own arrival, and nothing that never ends or that
+  // follows scrolling.
   await page.locator(selector).evaluate((presentation) =>
     Promise.all(
       presentation
         .getAnimations({ subtree: true })
-        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .filter(
+          ({ effect, timeline }) =>
+            timeline === document.timeline && effect?.getComputedTiming().endTime !== Infinity,
+        )
         .map(({ finished }) => finished),
     ),
   );

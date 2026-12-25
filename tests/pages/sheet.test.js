@@ -100,6 +100,75 @@ async function present(page, id, button) {
   await settle(page, id);
 }
 
+/**
+ * How the scroll edge effect of a sheet's toolbar is drawn.
+ *
+ * @param {import('playwright').Page} page
+ * @param {string} id
+ */
+function edge(page, id) {
+  return page.evaluate((id) => {
+    const toolbar = /** @type {Element} */ (document.querySelector(`#${id} > .toolbar`));
+    const style = getComputedStyle(toolbar, '::before');
+    return {
+      opacity: Number(style.opacity),
+      blurred: style.backdropFilter !== 'none',
+      faded: style.maskImage !== 'none',
+      line: Number.parseFloat(style.borderBlockEndWidth),
+    };
+  }, id);
+}
+
+/**
+ * @param {import('playwright').Page} page
+ * @param {string} id
+ */
+async function scrollSheet(page, id) {
+  await page.evaluate((id) => {
+    document.getElementById(id)?.scrollTo({ top: 100, behavior: 'instant' });
+  }, id);
+  await page.waitForTimeout(100);
+}
+
+describe("a sheet's toolbar", () => {
+  it('blurs and fades content only once it has scrolled beneath it', async () => {
+    const { page } = await pages.open('sheet', still);
+    await present(page, 'resizable', 'Open Resizable');
+    expect((await edge(page, 'resizable')).opacity).toBe(0);
+
+    await scrollSheet(page, 'resizable');
+    expect(await edge(page, 'resizable')).toEqual({
+      opacity: 1,
+      blurred: true,
+      faded: true,
+      line: 0,
+    });
+  });
+
+  it('draws nothing over a sheet too short to scroll, though the page has scrolled', async () => {
+    const { page } = await pages.open('sheet', still);
+    await page.evaluate(() => {
+      document.body.style.minBlockSize = '300vh';
+      scrollTo({ top: 200, behavior: 'instant' });
+      /** @type {HTMLDialogElement} */ (document.getElementById('fixed')).showModal();
+    });
+    await settle(page, 'fixed');
+    expect((await edge(page, 'fixed')).opacity).toBe(0);
+  });
+
+  it('is solid with a line beneath it under increased contrast', async () => {
+    const { page } = await pages.open('sheet', { ...still, contrast: 'more' });
+    await present(page, 'resizable', 'Open Resizable');
+    await scrollSheet(page, 'resizable');
+    expect(await edge(page, 'resizable')).toEqual({
+      opacity: 1,
+      blurred: false,
+      faded: false,
+      line: 1,
+    });
+  });
+});
+
 describe('a sheet', () => {
   it('opens from an invoker command and focuses its title', async () => {
     const { page, problems } = await pages.open('sheet', still);

@@ -91,16 +91,33 @@
     /* The sheet's bar floats over the sheet's own content, which is what it
        fades to. It is taller and further in than a page bar, to clear the corners. */
     & > :where(.toolbar) {
-      --scroll-edge: transparent;
+      --scroll-edge: var(--background-grouped);
 
       padding-block: var(--space-3) var(--space-2);
       padding-inline: var(--space-3);
       touch-action: none;
     }
 
-    /* A sheet's toolbar is part of the sheet's own surface, with no edge of its own. */
+    /* A sheet's toolbar is part of the sheet's own surface, so its scroll edge
+       effect has no line beneath it. It is as dense as the hard style as far down
+       as the toolbar's items, so the title stays legible, and fades away below
+       them. It appears as the sheet itself scrolls, not the page. */
     & > :where(.toolbar)::before {
-      content: none;
+      inset-block-end: calc(-1 * var(--space-4));
+      border: 0;
+      background-color: color-mix(in srgb, var(--scroll-edge) 72%, transparent);
+      background-image: none;
+      mask-image: linear-gradient(to top, transparent, black calc(var(--space-4) + var(--space-2)));
+      animation-timeline: scroll();
+
+      @media (prefers-contrast: more),
+        (prefers-reduced-transparency: reduce),
+        (forced-colors: active) {
+        inset-block-end: 0;
+        border-block-end: 1px solid var(--separator);
+        background-color: var(--scroll-edge);
+        mask-image: none;
+      }
     }
 
     & > :where(:not(.toolbar, .grabber)) {
