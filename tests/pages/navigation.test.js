@@ -48,9 +48,9 @@ async function reveal(start, move) {
 }
 
 /**
- * A browser may reveal a page without the transition it was offered, and on a
- * busy machine does so most of the time, so a move is repeated until one runs
- * or the time for it is spent.
+ * Chrome reveals a page without the transition it was offered where the page's
+ * stylesheet is the last thing to arrive, as it can be on a busy machine, so a
+ * move is repeated until one runs or the time for it is spent.
  *
  * @param {string} start
  * @param {(page: import('playwright').Page) => Promise<unknown>} move
@@ -87,6 +87,22 @@ describe('moving between pages', busy, () => {
 
   it('dissolves between neighbors', async () => {
     expect(await transition('detail.html', (page) => page.click('#to-other'))).toEqual([]);
+  });
+
+  it('runs the transition each time the JavaScript arrives after the styles', async () => {
+    for (let move = 0; move < 5; move++) {
+      const types = await reveal('index.html', async (page) => {
+        await page.route('**/mothership.js', async (route) => {
+          // Nothing is drawn until the JavaScript arrives, so no frame is waited on.
+          await page.waitForFunction(() => document.styleSheets.length === 1, null, {
+            polling: 20,
+          });
+          await route.continue();
+        });
+        await page.click('#to-detail');
+      });
+      expect(types).toEqual(['push']);
+    }
   });
 });
 
