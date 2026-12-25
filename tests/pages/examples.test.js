@@ -543,7 +543,7 @@ describe('the Photos example', () => {
       read(library).match(/(<nav class="sidebar"[\s\S]*<\/main>)\s*<\/body>/) ?? [];
     const [, pictures = ''] =
       read('docs/examples/photos/albums/coast/pictures.html').match(
-        /(<header class="toolbar">[\s\S]*<\/main>)\s*<\/body>/,
+        /(<header class="toolbar held">[\s\S]*<\/main>)\s*<\/body>/,
       ) ?? [];
 
     expect(body).not.toBe('');

@@ -108,6 +108,128 @@
     }
   }
 
+  /* A held toolbar. A toolbar that says `held` holds its place while the page
+     changes beneath it, as a tab bar does, and the page slides under it. Its
+     items dissolve where they stand. Its back button and its title are parts
+     of their own: the button takes the size of the name it leads to, and the
+     titles pass, the one leaving toward the back button it becomes and the one
+     arriving from the side the page comes from. The page left beneath dims as
+     it recedes and brightens as it returns. The navigation behavior names such
+     a move `held`. How far a title travels and how much the page dims are fits:
+     the system's are not published. */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(body) > :where(.toolbar.held) {
+      view-transition-name: toolbar-held;
+
+      & > :where(.back) {
+        view-transition-name: toolbar-back;
+      }
+
+      & > :where(h1, h2, h3, .title) {
+        view-transition-name: toolbar-title;
+      }
+    }
+
+    ::view-transition-group(toolbar-held),
+    ::view-transition-group(toolbar-back),
+    ::view-transition-group(toolbar-title) {
+      z-index: 3;
+      animation-duration: var(--duration-presentation);
+      animation-timing-function: var(--ease-presentation);
+    }
+
+    ::view-transition-old(toolbar-held),
+    ::view-transition-new(toolbar-held),
+    ::view-transition-old(toolbar-back),
+    ::view-transition-new(toolbar-back),
+    ::view-transition-old(toolbar-title),
+    ::view-transition-new(toolbar-title) {
+      animation-duration: var(--duration-presentation);
+      animation-timing-function: var(--ease-presentation);
+    }
+
+    /* A name keeps its own size as the button around it changes. */
+    ::view-transition-old(toolbar-back),
+    ::view-transition-new(toolbar-back),
+    ::view-transition-old(toolbar-title),
+    ::view-transition-new(toolbar-title) {
+      block-size: 100%;
+      inline-size: auto;
+    }
+
+    :root:active-view-transition-type(push) {
+      &::view-transition-old(toolbar-title) {
+        animation-name: view-transition-title-leave-back;
+      }
+
+      &::view-transition-new(toolbar-title) {
+        animation-name: view-transition-title-arrive-ahead;
+      }
+    }
+
+    :root:active-view-transition-type(pop) {
+      &::view-transition-old(toolbar-title) {
+        animation-name: view-transition-title-leave-ahead;
+      }
+
+      &::view-transition-new(toolbar-title) {
+        animation-name: view-transition-title-arrive-back;
+      }
+    }
+
+    :root:active-view-transition-type(held):active-view-transition-type(push) {
+      &::view-transition-old(root) {
+        animation-name: view-transition-recede, view-transition-dim;
+      }
+    }
+
+    :root:active-view-transition-type(held):active-view-transition-type(pop) {
+      &::view-transition-new(root) {
+        animation-name: view-transition-return, view-transition-brighten;
+      }
+    }
+  }
+
+  @keyframes view-transition-title-leave-back {
+    to {
+      opacity: 0;
+      translate: calc(var(--view-transition-direction) * -6rem) 0;
+    }
+  }
+
+  @keyframes view-transition-title-arrive-ahead {
+    from {
+      opacity: 0;
+      translate: calc(var(--view-transition-direction) * 6rem) 0;
+    }
+  }
+
+  @keyframes view-transition-title-leave-ahead {
+    to {
+      opacity: 0;
+      translate: calc(var(--view-transition-direction) * 6rem) 0;
+    }
+  }
+
+  @keyframes view-transition-title-arrive-back {
+    from {
+      opacity: 0;
+      translate: calc(var(--view-transition-direction) * -6rem) 0;
+    }
+  }
+
+  @keyframes view-transition-dim {
+    to {
+      filter: brightness(0.9);
+    }
+  }
+
+  @keyframes view-transition-brighten {
+    from {
+      filter: brightness(0.9);
+    }
+  }
+
   /* The page beneath moves a third as far as the page above. */
   @keyframes view-transition-arrive {
     from {
