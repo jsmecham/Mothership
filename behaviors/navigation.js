@@ -325,6 +325,11 @@ export function enhanceNavigation(target = window) {
 
   document.addEventListener('DOMContentLoaded', () => pointBack(target));
 
+  // Chrome learns that a page takes part in transitions only as it works out
+  // the page's styles, and may reveal the page before it has, dropping the
+  // transition. Asking for a style has it work them out first.
+  void target.getComputedStyle(document.documentElement).color;
+
   // A back button whose page is the one before this goes back to it, so the
   // tab's history shrinks as a stack does instead of growing.
   document.addEventListener('click', (event) => {
