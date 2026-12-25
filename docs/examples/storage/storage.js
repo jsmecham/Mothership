@@ -20,27 +20,27 @@ const DAY = 24 * 60 * 60 * 1000;
 /** The last day the chart shows: November 30, 2026, at midnight UTC. */
 const LAST = Date.UTC(2026, 10, 30);
 
-/**
- * The gigabytes in use on each of a number of days, ending on the last, as a
- * steady rise with a little noise and a clear-out a third of the way along.
- */
-function used(/** @type {number} */ days, /** @type {number} */ step) {
-  return Array.from({ length: days }, (_, index) => {
-    const along = index / (days - 1);
-    const noise = Math.sin(index * 1.7) * 1.5;
-    const clearOut = along > 0.33 ? -9 : 0;
-    return {
-      x: LAST - (days - 1 - index) * step,
-      y: Math.round(138 + along * 43 + noise + clearOut),
-    };
-  });
-}
+/** The gigabytes in use at the end of each of the last seven days: the sum of the kinds listed. */
+const THIS_WEEK = [153, 157, 162, 164, 167, 169, 172];
+/** The days of the month before them, with a clear-out partway along. */
+const BEFORE = [
+  138, 139, 141, 140, 142, 143, 145, 146, 148, 149, 151, 140, 141, 140, 142, 143, 145, 144, 146,
+  148, 149, 150, 152,
+];
 
-/** @type {Record<string, { points: { x: number, y: number }[], tick: Intl.DateTimeFormatOptions }>} */
+/** @type {Record<string, { step: number, used: number[], tick: Intl.DateTimeFormatOptions }>} */
 const PERIODS = {
-  week: { points: used(7, DAY), tick: { weekday: 'short', timeZone: 'UTC' } },
-  month: { points: used(30, DAY), tick: { month: 'short', day: 'numeric', timeZone: 'UTC' } },
-  year: { points: used(12, 30 * DAY), tick: { month: 'short', timeZone: 'UTC' } },
+  week: { step: DAY, used: THIS_WEEK, tick: { weekday: 'short', timeZone: 'UTC' } },
+  month: {
+    step: DAY,
+    used: [...BEFORE, ...THIS_WEEK],
+    tick: { month: 'short', day: 'numeric', timeZone: 'UTC' },
+  },
+  year: {
+    step: 30 * DAY,
+    used: [96, 101, 108, 112, 119, 116, 122, 127, 131, 126, 137, 172],
+    tick: { month: 'short', timeZone: 'UTC' },
+  },
 };
 
 const usage = /** @type {LineChart} */ (document.getElementById('usage'));
@@ -50,7 +50,8 @@ usage.formatX = (value) =>
 
 /** Show the chart of storage used over one period. */
 function show(/** @type {string} */ period) {
-  const { points, tick } = PERIODS[period];
+  const { step, used, tick } = PERIODS[period];
+  const points = used.map((y, index) => ({ x: LAST - (used.length - 1 - index) * step, y }));
   usage.formatTickX = (value) => new Date(value).toLocaleDateString(undefined, tick);
   usage.series = [{ id: 'used', label: 'Used', area: true, points }];
   usage.references = [{ id: 'plan', label: 'Plan', y: 200 }];

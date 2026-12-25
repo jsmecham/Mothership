@@ -33,12 +33,13 @@
         <img class="app-icon" src="storage/icon.svg" alt="" width="72" height="72" />
         <h1>Storage</h1>
         <p class="secondary">
-          One page that reports on an account's storage: a notice, a gauge, a segmented control and
-          a line chart of storage used, spark lines beside each kind of file, a box with an anchored
-          popover of plans, a table and a distribution chart of file sizes, a glass strip, a
-          progress bar, an activity indicator and a timeline of the backup, a segment gauge, a
-          badge, status labels and an interval grid for the devices, and an empty state with a copy
-          button, among lists, and a popover of options.
+          One page that reports on an account's storage: a notice above a dashboard, in which a
+          segmented control and a line chart of storage used stand beside metrics of the account at
+          a glance, one of them with a gauge. Beneath them are spark lines beside each kind of file,
+          a box with an anchored popover of plans, a table and a distribution chart of file sizes, a
+          glass strip, a progress bar, an activity indicator and a timeline of the backup, a segment
+          gauge, a badge, status labels and an interval grid for the devices, and an empty state
+          with a copy button, among lists, and a popover of options.
         </p>
         <div class="row">
           <a class="button prominent" href="storage/index.html">Open Storage</a>
@@ -48,9 +49,9 @@
       <section class="stack" id="markup">
         <h2>Markup</h2>
         <p>
-          The page, whole: a toolbar, sections that each say one thing about the account, and a
-          popover of options that the toolbar opens. Its JavaScript fills the charts and the status
-          elements.
+          The page, whole: a toolbar, a dashboard whose parts each say one thing about the account,
+          and a popover of options that the toolbar opens. Its JavaScript fills the charts and the
+          status elements.
         </p>
         <copy-button>
           <button aria-label="Copy"></button>
@@ -65,209 +66,263 @@
 &lt;main class="stack" id="content"&gt;
   &lt;h1&gt;Storage&lt;/h1&gt;
 
-  &lt;section class="stack"&gt;
-    &lt;div class="notice" role="status"&gt;
-      &lt;strong&gt;Storage is almost full&lt;/strong&gt;
-      &lt;p&gt;Free up space or change your plan to keep backing up.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="field"&gt;
-      &lt;label for="used"&gt;172 of 200 GB used&lt;/label&gt;
-      &lt;meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"&gt;&lt;/meter&gt;
-    &lt;/div&gt;
-    &lt;div class="segmented-control" role="radiogroup" aria-label="Period"&gt;
-      &lt;label&gt;&lt;input type="radio" name="period" value="week" checked /&gt; Week&lt;/label&gt;
-      &lt;label&gt;&lt;input type="radio" name="period" value="month" /&gt; Month&lt;/label&gt;
-      &lt;label&gt;&lt;input type="radio" name="period" value="year" /&gt; Year&lt;/label&gt;
-    &lt;/div&gt;
-    &lt;line-chart
-      id="usage"
-      scale="time"
-      time-zone="UTC"
-      label="Storage used"
-      description="Gigabytes in use at the end of each day, against the plan's 200 GB."
-      x-label="Date"
-      end-labels
-    &gt;
-      &lt;details&gt;
-        &lt;summary&gt;Table of storage used&lt;/summary&gt;
-        &lt;table&gt;&lt;/table&gt;
-      &lt;/details&gt;
-    &lt;/line-chart&gt;
-    &lt;ul class="list monospaced-digits"&gt;
-      &lt;li&gt;
-        Photos
-        &lt;span class="detail"
-          &gt;&lt;spark-line
-            values="80 84 87 90 92 94 96"
-            label="Rising from 80 to 96 GB"
-          &gt;&lt;/spark-line&gt;
-          96 GB&lt;/span
-        &gt;
-      &lt;/li&gt;
-      &lt;li&gt;
-        Messages
-        &lt;span class="detail"
-          &gt;&lt;spark-line
-            values="35 36 38 38 39 40 41"
-            label="Rising from 35 to 41 GB"
-          &gt;&lt;/spark-line&gt;
-          41 GB&lt;/span
-        &gt;
-      &lt;/li&gt;
-      &lt;li&gt;
-        Documents
-        &lt;span class="detail"
-          &gt;&lt;spark-line
-            values="31 30 30 29 29 28 28"
-            label="Falling from 31 to 28 GB"
-          &gt;&lt;/spark-line&gt;
-          28 GB&lt;/span
-        &gt;
-      &lt;/li&gt;
-      &lt;li&gt;
-        Backups
-        &lt;span class="detail"
-          &gt;&lt;spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"&gt;&lt;/spark-line&gt; 7 GB&lt;/span
-        &gt;
-      &lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;div class="box"&gt;
-      &lt;h2&gt;Plan&lt;/h2&gt;
-      &lt;p&gt;200 GB, shared with up to five people. It renews on the first of each month.&lt;/p&gt;
-      &lt;div class="row"&gt;
-        &lt;button id="plans-button" popovertarget="plans"&gt;Compare Plans&lt;/button&gt;
+  &lt;div class="notice" role="status"&gt;
+    &lt;strong&gt;Storage is almost full&lt;/strong&gt;
+    &lt;p&gt;Free up space or change your plan to keep backing up.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="dashboard"&gt;
+    &lt;section class="stack two-thirds"&gt;
+      &lt;p class="list-header"&gt;Storage used&lt;/p&gt;
+      &lt;div class="segmented-control" role="radiogroup" aria-label="Period"&gt;
+        &lt;label&gt;&lt;input type="radio" name="period" value="week" checked /&gt; Week&lt;/label&gt;
+        &lt;label&gt;&lt;input type="radio" name="period" value="month" /&gt; Month&lt;/label&gt;
+        &lt;label&gt;&lt;input type="radio" name="period" value="year" /&gt; Year&lt;/label&gt;
       &lt;/div&gt;
-      &lt;anchored-popover id="plans" popover aria-labelledby="plans-title"&gt;
-        &lt;div class="stack"&gt;
-          &lt;h2 id="plans-title" tabindex="-1" data-autofocus&gt;Plans&lt;/h2&gt;
-          &lt;ul class="list monospaced-digits"&gt;
-            &lt;li&gt;50 GB &lt;span class="detail"&gt;$1 a month&lt;/span&gt;&lt;/li&gt;
-            &lt;li&gt;200 GB &lt;span class="detail"&gt;$3 a month&lt;/span&gt;&lt;/li&gt;
-            &lt;li&gt;2 TB &lt;span class="detail"&gt;$10 a month&lt;/span&gt;&lt;/li&gt;
-          &lt;/ul&gt;
-          &lt;p class="list-footer"&gt;Every plan can be shared with up to five people.&lt;/p&gt;
+      &lt;line-chart
+        id="usage"
+        scale="time"
+        time-zone="UTC"
+        label="Storage used"
+        description="Gigabytes in use over the period chosen, against the plan's 200 GB."
+        x-label="Date"
+      &gt;
+        &lt;details&gt;
+          &lt;summary&gt;Table of storage used&lt;/summary&gt;
+          &lt;table&gt;&lt;/table&gt;
+        &lt;/details&gt;
+      &lt;/line-chart&gt;
+    &lt;/section&gt;
+
+    &lt;aside class="stack third" aria-label="At a glance"&gt;
+      &lt;ul class="metrics"&gt;
+        &lt;li&gt;
+          &lt;div class="metric"&gt;
+            &lt;label class="metric-label" for="used"&gt;Used&lt;/label&gt;
+            &lt;span class="metric-value"&gt;172 GB&lt;/span&gt;
+            &lt;meter
+              id="used"
+              min="0"
+              max="200"
+              low="140"
+              high="190"
+              optimum="20"
+              value="172"
+            &gt;&lt;/meter&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;div class="metric"&gt;
+            &lt;span class="metric-label"&gt;Available&lt;/span&gt;
+            &lt;span class="metric-value"&gt;28 GB&lt;/span&gt;
+            &lt;span class="metric-detail"&gt;Of 200 GB&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;div class="metric"&gt;
+            &lt;span class="metric-label"&gt;This week&lt;/span&gt;
+            &lt;span class="metric-value" data-tone="caution"&gt;
+              &lt;svg class="icon" aria-hidden="true" viewBox="0 0 20 20"&gt;
+                &lt;path d="M10 5l7 11H3Z" /&gt;
+              &lt;/svg&gt;
+              &lt;span&gt;19 GB&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span class="metric-detail"&gt;More, mostly photos&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a class="metric" href="#devices"&gt;
+            &lt;span class="metric-label"&gt;Devices&lt;/span&gt;
+            &lt;span class="metric-value"&gt;1 of 3&lt;/span&gt;
+            &lt;span class="metric-detail"&gt;Backed up today&lt;/span&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+
+    &lt;section class="stack half"&gt;
+      &lt;ul class="list monospaced-digits"&gt;
+        &lt;li&gt;
+          Photos
+          &lt;span class="detail"
+            &gt;&lt;spark-line
+              values="80 84 87 90 92 94 96"
+              label="Rising from 80 to 96 GB"
+            &gt;&lt;/spark-line&gt;
+            96 GB&lt;/span
+          &gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          Messages
+          &lt;span class="detail"
+            &gt;&lt;spark-line
+              values="35 36 38 38 39 40 41"
+              label="Rising from 35 to 41 GB"
+            &gt;&lt;/spark-line&gt;
+            41 GB&lt;/span
+          &gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          Documents
+          &lt;span class="detail"
+            &gt;&lt;spark-line
+              values="31 30 30 29 29 28 28"
+              label="Falling from 31 to 28 GB"
+            &gt;&lt;/spark-line&gt;
+            28 GB&lt;/span
+          &gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          Backups
+          &lt;span class="detail"
+            &gt;&lt;spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"&gt;&lt;/spark-line&gt; 7 GB&lt;/span
+          &gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section class="stack half"&gt;
+      &lt;div class="box"&gt;
+        &lt;h2&gt;Plan&lt;/h2&gt;
+        &lt;p&gt;200 GB, shared with up to five people. It renews on the first of each month.&lt;/p&gt;
+        &lt;div class="row"&gt;
+          &lt;button id="plans-button" popovertarget="plans"&gt;Compare Plans&lt;/button&gt;
         &lt;/div&gt;
-      &lt;/anchored-popover&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
+        &lt;anchored-popover id="plans" popover aria-labelledby="plans-title"&gt;
+          &lt;div class="stack"&gt;
+            &lt;h2 id="plans-title" tabindex="-1" data-autofocus&gt;Plans&lt;/h2&gt;
+            &lt;ul class="list monospaced-digits"&gt;
+              &lt;li&gt;50 GB &lt;span class="detail"&gt;$1 a month&lt;/span&gt;&lt;/li&gt;
+              &lt;li&gt;200 GB &lt;span class="detail"&gt;$3 a month&lt;/span&gt;&lt;/li&gt;
+              &lt;li&gt;2 TB &lt;span class="detail"&gt;$10 a month&lt;/span&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p class="list-footer"&gt;Every plan can be shared with up to five people.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/anchored-popover&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
 
-  &lt;section class="stack"&gt;
-    &lt;figure tabindex="0"&gt;
-      &lt;table&gt;
-        &lt;caption&gt;
-          Largest files
-        &lt;/caption&gt;
-        &lt;thead&gt;
-          &lt;tr&gt;
-            &lt;th scope="col"&gt;Name&lt;/th&gt;
-            &lt;th scope="col"&gt;Changed&lt;/th&gt;
-            &lt;th scope="col" class="numeric"&gt;Size&lt;/th&gt;
-          &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody&gt;
-          &lt;tr&gt;
-            &lt;th scope="row"&gt;Walkthrough.mov&lt;/th&gt;
-            &lt;td&gt;Nov 20&lt;/td&gt;
-            &lt;td class="numeric"&gt;4.2 GB&lt;/td&gt;
-          &lt;/tr&gt;
-          &lt;tr&gt;
-            &lt;th scope="row"&gt;Launch photos&lt;/th&gt;
-            &lt;td&gt;Nov 18&lt;/td&gt;
-            &lt;td class="numeric"&gt;2.8 GB&lt;/td&gt;
-          &lt;/tr&gt;
-          &lt;tr&gt;
-            &lt;th scope="row"&gt;Brief.pages&lt;/th&gt;
-            &lt;td&gt;Nov 2&lt;/td&gt;
-            &lt;td class="numeric"&gt;310 MB&lt;/td&gt;
-          &lt;/tr&gt;
-        &lt;/tbody&gt;
-        &lt;tfoot&gt;
-          &lt;tr&gt;
-            &lt;th scope="row"&gt;Total&lt;/th&gt;
-            &lt;td&gt;&lt;/td&gt;
-            &lt;td class="numeric"&gt;7.3 GB&lt;/td&gt;
-          &lt;/tr&gt;
-        &lt;/tfoot&gt;
-      &lt;/table&gt;
-    &lt;/figure&gt;
-    &lt;distribution-chart
-      id="file-sizes"
-      label="File sizes"
-      description="How many files there are of each size, for the files under 100 MB."
-      x-label="Size in MB"
-      count-label="Files"
-      bins="10"
-    &gt;
-      &lt;details&gt;
-        &lt;summary&gt;Table of files by size&lt;/summary&gt;
-        &lt;table&gt;&lt;/table&gt;
-      &lt;/details&gt;
-    &lt;/distribution-chart&gt;
-  &lt;/section&gt;
+    &lt;section class="stack half"&gt;
+      &lt;figure tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption&gt;
+            Largest files
+          &lt;/caption&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope="col"&gt;Name&lt;/th&gt;
+              &lt;th scope="col"&gt;Changed&lt;/th&gt;
+              &lt;th scope="col" class="numeric"&gt;Size&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;th scope="row"&gt;Walkthrough.mov&lt;/th&gt;
+              &lt;td&gt;Nov 20&lt;/td&gt;
+              &lt;td class="numeric"&gt;4.2 GB&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope="row"&gt;Launch photos&lt;/th&gt;
+              &lt;td&gt;Nov 18&lt;/td&gt;
+              &lt;td class="numeric"&gt;2.8 GB&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope="row"&gt;Brief.pages&lt;/th&gt;
+              &lt;td&gt;Nov 2&lt;/td&gt;
+              &lt;td class="numeric"&gt;310 MB&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+          &lt;tfoot&gt;
+            &lt;tr&gt;
+              &lt;th scope="row"&gt;Total&lt;/th&gt;
+              &lt;td&gt;&lt;/td&gt;
+              &lt;td class="numeric"&gt;7.3 GB&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tfoot&gt;
+        &lt;/table&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
 
-  &lt;section class="stack"&gt;
-    &lt;p class="list-header"&gt;Backup&lt;/p&gt;
-    &lt;div class="glass-strip"&gt;
-      &lt;button type="button" id="pause-backup"&gt;Pause&lt;/button&gt;
-      &lt;p id="backup-state"&gt;Backing up photos&lt;/p&gt;
-      &lt;p data-end class="monospaced-digits"&gt;2 min left&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="field"&gt;
-      &lt;label for="backup"&gt;Backing up 3 of 8 photos&lt;/label&gt;
-      &lt;progress id="backup" value="3" max="8"&gt;&lt;/progress&gt;
-    &lt;/div&gt;
-    &lt;ul class="list"&gt;
-      &lt;li&gt;Last backup &lt;span class="detail"&gt;Today, 9:41 AM&lt;/span&gt;&lt;/li&gt;
-      &lt;li&gt;
-        Looking for other devices
-        &lt;progress aria-label="Looking for other devices"&gt;&lt;/progress&gt;
-      &lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;timeline-list id="backup-activity" label="Recent backup activity"&gt;&lt;/timeline-list&gt;
-  &lt;/section&gt;
+    &lt;section class="stack half"&gt;
+      &lt;distribution-chart
+        id="file-sizes"
+        label="File sizes"
+        description="How many files there are of each size, for the files under 100 MB."
+        x-label="Size in MB"
+        count-label="Files"
+        bins="10"
+      &gt;
+        &lt;details&gt;
+          &lt;summary&gt;Table of files by size&lt;/summary&gt;
+          &lt;table&gt;&lt;/table&gt;
+        &lt;/details&gt;
+      &lt;/distribution-chart&gt;
+    &lt;/section&gt;
 
-  &lt;section class="stack"&gt;
-    &lt;p class="list-header"&gt;Devices&lt;/p&gt;
-    &lt;div class="row"&gt;
-      &lt;div class="devices-gauge"&gt;&lt;segment-gauge id="devices-gauge"&gt;&lt;/segment-gauge&gt;&lt;/div&gt;
-      &lt;p&gt;1 of 3 devices backed up today. The iPhone missed its last two backups.&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;ul class="list"&gt;
-      &lt;li&gt;
-        &lt;a href="#content"&gt;iPhone &lt;span class="badge"&gt;2&lt;/span&gt;&lt;/a&gt;
-      &lt;/li&gt;
-      &lt;li&gt;
-        &lt;a href="#content"
-          &gt;iPad
-          &lt;span class="status-label positive"
-            &gt;&lt;svg class="icon" aria-hidden="true"&gt;
-              &lt;use href="../../../glyphs/check-circle.svg#glyph" /&gt;&lt;/svg
-            &gt;Backed Up&lt;/span
-          &gt;&lt;/a
-        &gt;
-      &lt;/li&gt;
-      &lt;li&gt;
-        &lt;a href="#content"&gt;Mac &lt;span class="status-label"&gt;Paused&lt;/span&gt;&lt;/a&gt;
-      &lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;p class="list-footer"&gt;
-      A badge counts the backups a device has missed, and a status label says where each device
-      stands.
-    &lt;/p&gt;
-    &lt;interval-grid id="backups-week" label="Backups this week, by device"&gt;&lt;/interval-grid&gt;
-  &lt;/section&gt;
+    &lt;section class="stack half"&gt;
+      &lt;p class="list-header"&gt;Backup&lt;/p&gt;
+      &lt;div class="glass-strip"&gt;
+        &lt;button type="button" id="pause-backup"&gt;Pause&lt;/button&gt;
+        &lt;p id="backup-state"&gt;Backing up photos&lt;/p&gt;
+        &lt;p data-end class="monospaced-digits"&gt;2 min left&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="field"&gt;
+        &lt;label for="backup"&gt;Backing up 3 of 8 photos&lt;/label&gt;
+        &lt;progress id="backup" value="3" max="8"&gt;&lt;/progress&gt;
+      &lt;/div&gt;
+      &lt;ul class="list"&gt;
+        &lt;li&gt;Last backup &lt;span class="detail"&gt;Today, 9:41 AM&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;
+          Looking for other devices
+          &lt;progress aria-label="Looking for other devices"&gt;&lt;/progress&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;timeline-list id="backup-activity" label="Recent backup activity"&gt;&lt;/timeline-list&gt;
+    &lt;/section&gt;
 
-  &lt;section class="stack"&gt;
-    &lt;p class="list-header"&gt;Family&lt;/p&gt;
-    &lt;div class="empty-state"&gt;
-      &lt;h2&gt;No One to Share With&lt;/h2&gt;
-      &lt;p&gt;People you invite share this storage and keep their own files private.&lt;/p&gt;
-      &lt;copy-button value="https://example.com/invite/storage"&gt;
-        &lt;button class="prominent"&gt;Copy Invitation Link&lt;/button&gt;
-        &lt;span role="status" hidden&gt;Copied&lt;/span&gt;
-      &lt;/copy-button&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
+    &lt;section class="stack half" id="devices"&gt;
+      &lt;p class="list-header"&gt;Devices&lt;/p&gt;
+      &lt;div class="row"&gt;
+        &lt;div class="devices-gauge"&gt;&lt;segment-gauge id="devices-gauge"&gt;&lt;/segment-gauge&gt;&lt;/div&gt;
+        &lt;p&gt;1 of 3 devices backed up today. The iPhone missed its last two backups.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;ul class="list"&gt;
+        &lt;li&gt;
+          &lt;a href="#content"&gt;iPhone &lt;span class="badge"&gt;2&lt;/span&gt;&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a href="#content"
+            &gt;iPad
+            &lt;span class="status-label positive"
+              &gt;&lt;svg class="icon" aria-hidden="true"&gt;
+                &lt;use href="../../../glyphs/check-circle.svg#glyph" /&gt;&lt;/svg
+              &gt;Backed Up&lt;/span
+            &gt;&lt;/a
+          &gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a href="#content"&gt;Mac &lt;span class="status-label"&gt;Paused&lt;/span&gt;&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class="list-footer"&gt;
+        A badge counts the backups a device has missed, and a status label says where each
+        device stands.
+      &lt;/p&gt;
+      &lt;interval-grid id="backups-week" label="Backups this week, by device"&gt;&lt;/interval-grid&gt;
+    &lt;/section&gt;
+
+    &lt;section class="stack"&gt;
+      &lt;p class="list-header"&gt;Family&lt;/p&gt;
+      &lt;div class="empty-state"&gt;
+        &lt;h2&gt;No One to Share With&lt;/h2&gt;
+        &lt;p&gt;People you invite share this storage and keep their own files private.&lt;/p&gt;
+        &lt;copy-button value="https://example.com/invite/storage"&gt;
+          &lt;button class="prominent"&gt;Copy Invitation Link&lt;/button&gt;
+          &lt;span role="status" hidden&gt;Copied&lt;/span&gt;
+        &lt;/copy-button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
 &lt;/main&gt;
 
 &lt;div class="popover stack" id="backup-options" popover aria-labelledby="backup-options-title"&gt;
@@ -346,27 +401,27 @@ const DAY = 24 * 60 * 60 * 1000;
 /** The last day the chart shows: November 30, 2026, at midnight UTC. */
 const LAST = Date.UTC(2026, 10, 30);
 
-/**
- * The gigabytes in use on each of a number of days, ending on the last, as a
- * steady rise with a little noise and a clear-out a third of the way along.
- */
-function used(/** @type {number} */ days, /** @type {number} */ step) {
-  return Array.from({ length: days }, (_, index) =&gt; {
-    const along = index / (days - 1);
-    const noise = Math.sin(index * 1.7) * 1.5;
-    const clearOut = along &gt; 0.33 ? -9 : 0;
-    return {
-      x: LAST - (days - 1 - index) * step,
-      y: Math.round(138 + along * 43 + noise + clearOut),
-    };
-  });
-}
+/** The gigabytes in use at the end of each of the last seven days: the sum of the kinds listed. */
+const THIS_WEEK = [153, 157, 162, 164, 167, 169, 172];
+/** The days of the month before them, with a clear-out partway along. */
+const BEFORE = [
+  138, 139, 141, 140, 142, 143, 145, 146, 148, 149, 151, 140, 141, 140, 142, 143, 145, 144, 146,
+  148, 149, 150, 152,
+];
 
-/** @type {Record&lt;string, { points: { x: number, y: number }[], tick: Intl.DateTimeFormatOptions }&gt;} */
+/** @type {Record&lt;string, { step: number, used: number[], tick: Intl.DateTimeFormatOptions }&gt;} */
 const PERIODS = {
-  week: { points: used(7, DAY), tick: { weekday: 'short', timeZone: 'UTC' } },
-  month: { points: used(30, DAY), tick: { month: 'short', day: 'numeric', timeZone: 'UTC' } },
-  year: { points: used(12, 30 * DAY), tick: { month: 'short', timeZone: 'UTC' } },
+  week: { step: DAY, used: THIS_WEEK, tick: { weekday: 'short', timeZone: 'UTC' } },
+  month: {
+    step: DAY,
+    used: [...BEFORE, ...THIS_WEEK],
+    tick: { month: 'short', day: 'numeric', timeZone: 'UTC' },
+  },
+  year: {
+    step: 30 * DAY,
+    used: [96, 101, 108, 112, 119, 116, 122, 127, 131, 126, 137, 172],
+    tick: { month: 'short', timeZone: 'UTC' },
+  },
 };
 
 const usage = /** @type {LineChart} */ (document.getElementById('usage'));
@@ -376,7 +431,8 @@ usage.formatX = (value) =&gt;
 
 /** Show the chart of storage used over one period. */
 function show(/** @type {string} */ period) {
-  const { points, tick } = PERIODS[period];
+  const { step, used, tick } = PERIODS[period];
+  const points = used.map((y, index) =&gt; ({ x: LAST - (used.length - 1 - index) * step, y }));
   usage.formatTickX = (value) =&gt; new Date(value).toLocaleDateString(undefined, tick);
   usage.series = [{ id: 'used', label: 'Used', area: true, points }];
   usage.references = [{ id: 'plan', label: 'Plan', y: 200 }];
