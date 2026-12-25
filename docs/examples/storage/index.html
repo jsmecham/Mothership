@@ -33,209 +33,263 @@
     <main class="stack" id="content">
       <h1>Storage</h1>
 
-      <section class="stack">
-        <div class="notice" role="status">
-          <strong>Storage is almost full</strong>
-          <p>Free up space or change your plan to keep backing up.</p>
-        </div>
-        <div class="field">
-          <label for="used">172 of 200 GB used</label>
-          <meter id="used" min="0" max="200" low="140" high="190" optimum="20" value="172"></meter>
-        </div>
-        <div class="segmented-control" role="radiogroup" aria-label="Period">
-          <label><input type="radio" name="period" value="week" checked /> Week</label>
-          <label><input type="radio" name="period" value="month" /> Month</label>
-          <label><input type="radio" name="period" value="year" /> Year</label>
-        </div>
-        <line-chart
-          id="usage"
-          scale="time"
-          time-zone="UTC"
-          label="Storage used"
-          description="Gigabytes in use at the end of each day, against the plan's 200 GB."
-          x-label="Date"
-          end-labels
-        >
-          <details>
-            <summary>Table of storage used</summary>
-            <table></table>
-          </details>
-        </line-chart>
-        <ul class="list monospaced-digits">
-          <li>
-            Photos
-            <span class="detail"
-              ><spark-line
-                values="80 84 87 90 92 94 96"
-                label="Rising from 80 to 96 GB"
-              ></spark-line>
-              96 GB</span
-            >
-          </li>
-          <li>
-            Messages
-            <span class="detail"
-              ><spark-line
-                values="35 36 38 38 39 40 41"
-                label="Rising from 35 to 41 GB"
-              ></spark-line>
-              41 GB</span
-            >
-          </li>
-          <li>
-            Documents
-            <span class="detail"
-              ><spark-line
-                values="31 30 30 29 29 28 28"
-                label="Falling from 31 to 28 GB"
-              ></spark-line>
-              28 GB</span
-            >
-          </li>
-          <li>
-            Backups
-            <span class="detail"
-              ><spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"></spark-line> 7 GB</span
-            >
-          </li>
-        </ul>
-        <div class="box">
-          <h2>Plan</h2>
-          <p>200 GB, shared with up to five people. It renews on the first of each month.</p>
-          <div class="row">
-            <button id="plans-button" popovertarget="plans">Compare Plans</button>
+      <div class="notice" role="status">
+        <strong>Storage is almost full</strong>
+        <p>Free up space or change your plan to keep backing up.</p>
+      </div>
+
+      <div class="dashboard">
+        <section class="stack two-thirds">
+          <p class="list-header">Storage used</p>
+          <div class="segmented-control" role="radiogroup" aria-label="Period">
+            <label><input type="radio" name="period" value="week" checked /> Week</label>
+            <label><input type="radio" name="period" value="month" /> Month</label>
+            <label><input type="radio" name="period" value="year" /> Year</label>
           </div>
-          <anchored-popover id="plans" popover aria-labelledby="plans-title">
-            <div class="stack">
-              <h2 id="plans-title" tabindex="-1" data-autofocus>Plans</h2>
-              <ul class="list monospaced-digits">
-                <li>50 GB <span class="detail">$1 a month</span></li>
-                <li>200 GB <span class="detail">$3 a month</span></li>
-                <li>2 TB <span class="detail">$10 a month</span></li>
-              </ul>
-              <p class="list-footer">Every plan can be shared with up to five people.</p>
+          <line-chart
+            id="usage"
+            scale="time"
+            time-zone="UTC"
+            label="Storage used"
+            description="Gigabytes in use over the period chosen, against the plan's 200 GB."
+            x-label="Date"
+          >
+            <details>
+              <summary>Table of storage used</summary>
+              <table></table>
+            </details>
+          </line-chart>
+        </section>
+
+        <aside class="stack third" aria-label="At a glance">
+          <ul class="metrics">
+            <li>
+              <div class="metric">
+                <label class="metric-label" for="used">Used</label>
+                <span class="metric-value">172 GB</span>
+                <meter
+                  id="used"
+                  min="0"
+                  max="200"
+                  low="140"
+                  high="190"
+                  optimum="20"
+                  value="172"
+                ></meter>
+              </div>
+            </li>
+            <li>
+              <div class="metric">
+                <span class="metric-label">Available</span>
+                <span class="metric-value">28 GB</span>
+                <span class="metric-detail">Of 200 GB</span>
+              </div>
+            </li>
+            <li>
+              <div class="metric">
+                <span class="metric-label">This week</span>
+                <span class="metric-value" data-tone="caution">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
+                    <path d="M10 5l7 11H3Z" />
+                  </svg>
+                  <span>19 GB</span>
+                </span>
+                <span class="metric-detail">More, mostly photos</span>
+              </div>
+            </li>
+            <li>
+              <a class="metric" href="#devices">
+                <span class="metric-label">Devices</span>
+                <span class="metric-value">1 of 3</span>
+                <span class="metric-detail">Backed up today</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <section class="stack half">
+          <ul class="list monospaced-digits">
+            <li>
+              Photos
+              <span class="detail"
+                ><spark-line
+                  values="80 84 87 90 92 94 96"
+                  label="Rising from 80 to 96 GB"
+                ></spark-line>
+                96 GB</span
+              >
+            </li>
+            <li>
+              Messages
+              <span class="detail"
+                ><spark-line
+                  values="35 36 38 38 39 40 41"
+                  label="Rising from 35 to 41 GB"
+                ></spark-line>
+                41 GB</span
+              >
+            </li>
+            <li>
+              Documents
+              <span class="detail"
+                ><spark-line
+                  values="31 30 30 29 29 28 28"
+                  label="Falling from 31 to 28 GB"
+                ></spark-line>
+                28 GB</span
+              >
+            </li>
+            <li>
+              Backups
+              <span class="detail"
+                ><spark-line values="7 7 7 7 7 7 7" label="Steady at 7 GB"></spark-line> 7 GB</span
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section class="stack half">
+          <div class="box">
+            <h2>Plan</h2>
+            <p>200 GB, shared with up to five people. It renews on the first of each month.</p>
+            <div class="row">
+              <button id="plans-button" popovertarget="plans">Compare Plans</button>
             </div>
-          </anchored-popover>
-        </div>
-      </section>
+            <anchored-popover id="plans" popover aria-labelledby="plans-title">
+              <div class="stack">
+                <h2 id="plans-title" tabindex="-1" data-autofocus>Plans</h2>
+                <ul class="list monospaced-digits">
+                  <li>50 GB <span class="detail">$1 a month</span></li>
+                  <li>200 GB <span class="detail">$3 a month</span></li>
+                  <li>2 TB <span class="detail">$10 a month</span></li>
+                </ul>
+                <p class="list-footer">Every plan can be shared with up to five people.</p>
+              </div>
+            </anchored-popover>
+          </div>
+        </section>
 
-      <section class="stack">
-        <figure tabindex="0">
-          <table>
-            <caption>
-              Largest files
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Changed</th>
-                <th scope="col" class="numeric">Size</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Walkthrough.mov</th>
-                <td>Nov 20</td>
-                <td class="numeric">4.2 GB</td>
-              </tr>
-              <tr>
-                <th scope="row">Launch photos</th>
-                <td>Nov 18</td>
-                <td class="numeric">2.8 GB</td>
-              </tr>
-              <tr>
-                <th scope="row">Brief.pages</th>
-                <td>Nov 2</td>
-                <td class="numeric">310 MB</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Total</th>
-                <td></td>
-                <td class="numeric">7.3 GB</td>
-              </tr>
-            </tfoot>
-          </table>
-        </figure>
-        <distribution-chart
-          id="file-sizes"
-          label="File sizes"
-          description="How many files there are of each size, for the files under 100 MB."
-          x-label="Size in MB"
-          count-label="Files"
-          bins="10"
-        >
-          <details>
-            <summary>Table of files by size</summary>
-            <table></table>
-          </details>
-        </distribution-chart>
-      </section>
+        <section class="stack half">
+          <figure tabindex="0">
+            <table>
+              <caption>
+                Largest files
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Changed</th>
+                  <th scope="col" class="numeric">Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Walkthrough.mov</th>
+                  <td>Nov 20</td>
+                  <td class="numeric">4.2 GB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Launch photos</th>
+                  <td>Nov 18</td>
+                  <td class="numeric">2.8 GB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Brief.pages</th>
+                  <td>Nov 2</td>
+                  <td class="numeric">310 MB</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td></td>
+                  <td class="numeric">7.3 GB</td>
+                </tr>
+              </tfoot>
+            </table>
+          </figure>
+        </section>
 
-      <section class="stack">
-        <p class="list-header">Backup</p>
-        <div class="glass-strip">
-          <button type="button" id="pause-backup">Pause</button>
-          <p id="backup-state">Backing up photos</p>
-          <p data-end class="monospaced-digits">2 min left</p>
-        </div>
-        <div class="field">
-          <label for="backup">Backing up 3 of 8 photos</label>
-          <progress id="backup" value="3" max="8"></progress>
-        </div>
-        <ul class="list">
-          <li>Last backup <span class="detail">Today, 9:41 AM</span></li>
-          <li>
-            Looking for other devices
-            <progress aria-label="Looking for other devices"></progress>
-          </li>
-        </ul>
-        <timeline-list id="backup-activity" label="Recent backup activity"></timeline-list>
-      </section>
+        <section class="stack half">
+          <distribution-chart
+            id="file-sizes"
+            label="File sizes"
+            description="How many files there are of each size, for the files under 100 MB."
+            x-label="Size in MB"
+            count-label="Files"
+            bins="10"
+          >
+            <details>
+              <summary>Table of files by size</summary>
+              <table></table>
+            </details>
+          </distribution-chart>
+        </section>
 
-      <section class="stack">
-        <p class="list-header">Devices</p>
-        <div class="row">
-          <div class="devices-gauge"><segment-gauge id="devices-gauge"></segment-gauge></div>
-          <p>1 of 3 devices backed up today. The iPhone missed its last two backups.</p>
-        </div>
-        <ul class="list">
-          <li>
-            <a href="#content">iPhone <span class="badge">2</span></a>
-          </li>
-          <li>
-            <a href="#content"
-              >iPad
-              <span class="status-label positive"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="../../../glyphs/check-circle.svg#glyph" /></svg
-                >Backed Up</span
-              ></a
-            >
-          </li>
-          <li>
-            <a href="#content">Mac <span class="status-label">Paused</span></a>
-          </li>
-        </ul>
-        <p class="list-footer">
-          A badge counts the backups a device has missed, and a status label says where each device
-          stands.
-        </p>
-        <interval-grid id="backups-week" label="Backups this week, by device"></interval-grid>
-      </section>
+        <section class="stack half">
+          <p class="list-header">Backup</p>
+          <div class="glass-strip">
+            <button type="button" id="pause-backup">Pause</button>
+            <p id="backup-state">Backing up photos</p>
+            <p data-end class="monospaced-digits">2 min left</p>
+          </div>
+          <div class="field">
+            <label for="backup">Backing up 3 of 8 photos</label>
+            <progress id="backup" value="3" max="8"></progress>
+          </div>
+          <ul class="list">
+            <li>Last backup <span class="detail">Today, 9:41 AM</span></li>
+            <li>
+              Looking for other devices
+              <progress aria-label="Looking for other devices"></progress>
+            </li>
+          </ul>
+          <timeline-list id="backup-activity" label="Recent backup activity"></timeline-list>
+        </section>
 
-      <section class="stack">
-        <p class="list-header">Family</p>
-        <div class="empty-state">
-          <h2>No One to Share With</h2>
-          <p>People you invite share this storage and keep their own files private.</p>
-          <copy-button value="https://example.com/invite/storage">
-            <button class="prominent">Copy Invitation Link</button>
-            <span role="status" hidden>Copied</span>
-          </copy-button>
-        </div>
-      </section>
+        <section class="stack half" id="devices">
+          <p class="list-header">Devices</p>
+          <div class="row">
+            <div class="devices-gauge"><segment-gauge id="devices-gauge"></segment-gauge></div>
+            <p>1 of 3 devices backed up today. The iPhone missed its last two backups.</p>
+          </div>
+          <ul class="list">
+            <li>
+              <a href="#content">iPhone <span class="badge">2</span></a>
+            </li>
+            <li>
+              <a href="#content"
+                >iPad
+                <span class="status-label positive"
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="../../../glyphs/check-circle.svg#glyph" /></svg
+                  >Backed Up</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#content">Mac <span class="status-label">Paused</span></a>
+            </li>
+          </ul>
+          <p class="list-footer">
+            A badge counts the backups a device has missed, and a status label says where each
+            device stands.
+          </p>
+          <interval-grid id="backups-week" label="Backups this week, by device"></interval-grid>
+        </section>
+
+        <section class="stack">
+          <p class="list-header">Family</p>
+          <div class="empty-state">
+            <h2>No One to Share With</h2>
+            <p>People you invite share this storage and keep their own files private.</p>
+            <copy-button value="https://example.com/invite/storage">
+              <button class="prominent">Copy Invitation Link</button>
+              <span role="status" hidden>Copied</span>
+            </copy-button>
+          </div>
+        </section>
+      </div>
     </main>
 
     <div class="popover stack" id="backup-options" popover aria-labelledby="backup-options-title">

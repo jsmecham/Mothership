@@ -548,7 +548,7 @@ describe('the Storage example', () => {
     await page.waitForFunction(() => customElements.get('copy-button'));
     for (const part of [
       '.notice',
-      'meter',
+      '.metric meter',
       '.box',
       'figure table',
       'progress[value]',
@@ -578,6 +578,41 @@ describe('the Storage example', () => {
     expect(await page.locator('#backups-week tbody td').count()).toBe(21);
     expect(await page.locator('#backup-activity li').count()).toBe(4);
     expect(problems).toEqual([]);
+  });
+
+  it('sets its metrics beside its chart in a wide window, and beneath it on a phone', async () => {
+    const { page } = await pages.open(app);
+    const boxes = () =>
+      page.evaluate(() =>
+        ['#usage', '.metrics'].map((part) => {
+          const { top, bottom, right, left } = /** @type {Element} */ (
+            document.querySelector(part)
+          ).getBoundingClientRect();
+          return { top, bottom, right, left };
+        }),
+      );
+    await page.setViewportSize({ width: 1280, height: 900 });
+    let [chart, metrics] = await boxes();
+    expect(metrics.left).toBeGreaterThan(chart.right);
+    expect(metrics.top).toBeLessThan(chart.bottom);
+    await page.setViewportSize({ width: 390, height: 844 });
+    [chart, metrics] = await boxes();
+    expect(metrics.top).toBeGreaterThan(chart.bottom);
+  });
+
+  it('adds its kinds of file up to the storage its metrics and its chart give', async () => {
+    const { page } = await pages.open(app);
+    const used = Number(await page.locator('.metric meter').getAttribute('value'));
+    const kinds = await page
+      .locator('spark-line')
+      .evaluateAll((lines) =>
+        lines.map((line) => Number(line.getAttribute('values')?.split(' ').at(-1))),
+      );
+    expect(kinds.reduce((sum, kind) => sum + kind, 0)).toBe(used);
+    await page.getByText('Table of storage used').click();
+    await expect
+      .poll(() => page.locator('#usage table tbody tr').last().textContent())
+      .toContain(`${used} GB`);
   });
 
   it('switches its chart of storage used between a week, a month and a year', async () => {
