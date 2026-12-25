@@ -307,23 +307,28 @@ describe('a refresh control', () => {
 
   it('turns from the solid ring of a pull, and keeps turning as it leaves', async () => {
     const { page, rest } = await open(phone);
-    const pull = await drag(page, finger, 400);
     // The first frame of the turning is the ring the pull ended with, and the
-    // spokes fade to their own levels from there.
-    const levels = await page.evaluate(() => {
+    // spokes fade to their own levels from there. They are read as the turning
+    // begins, since the fade is soon over and its animation gone.
+    await page.evaluate(() => {
       const control = /** @type {Element} */ (document.querySelector('refresh-control'));
-      const animations = control.getAnimations({ subtree: true });
-      const at = (/** @type {number} */ time) => {
-        for (const animation of animations) {
-          animation.pause();
-          animation.currentTime = time;
-        }
-        return getComputedStyle(control, '::before').getPropertyValue('--refresh-control-fade');
+      const read = () => {
+        const animations = control.getAnimations({ subtree: true });
+        const at = (/** @type {number} */ time) => {
+          for (const animation of animations) {
+            animation.pause();
+            animation.currentTime = time;
+          }
+          return getComputedStyle(control, '::before').getPropertyValue('--refresh-control-fade');
+        };
+        Object.assign(window, { levels: [at(0), at(200), at(500)].map(Number) });
+        animations.forEach((animation) => animation.play());
       };
-      const read = [at(0), at(200), at(500)].map(Number);
-      animations.forEach((animation) => animation.play());
-      return read;
+      control.addEventListener('refresh', read, { once: true });
     });
+    const pull = await drag(page, finger, 400);
+    await page.waitForFunction(() => 'levels' in window);
+    const levels = await page.evaluate(() => /** @type {any} */ (window).levels);
     expect(levels[0]).toBe(0);
     expect(levels[1]).toBeGreaterThan(0);
     expect(levels[1]).toBeLessThan(1);
