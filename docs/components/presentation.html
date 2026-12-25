@@ -454,7 +454,10 @@ popover.anchor = document.querySelector('#sharing-button');</code></pre>
             top of the safe area over the page's toolbar, and turns opaque to hold attention on its
             task.
           </li>
-          <li>A sheet's content scrolls in place; only its handle resizes it.</li>
+          <li>
+            A sheet's content scrolls in place, and blurs and fades away beneath the toolbar, so the
+            title stays legible over it. Only the sheet's handle resizes it.
+          </li>
           <li>
             A sheet stays above the on-screen keyboard. A page whose viewport asks for
             <code>interactive-widget=resizes-content</code>, as the examples do, is made shorter for
