@@ -105,9 +105,14 @@ const WEEK = {
   iPad: ['normal', 'normal', 'normal', 'normal', 'normal', 'normal', 'normal'],
   Mac: ['normal', 'normal', 'normal', 'none', 'none', 'none', 'none'],
 };
-const WORDS = { normal: 'backed up', caution: 'missed', none: 'paused' };
+const WORDS = { normal: 'Backed up', caution: 'Missed', none: 'Paused' };
 
 const week = /** @type {IntervalGrid} */ (document.getElementById('backups-week'));
+week.legend = [
+  { level: 'normal', label: WORDS.normal },
+  { level: 'caution', label: WORDS.caution },
+  { level: 'none', label: WORDS.none },
+];
 week.columns = DAYS.map((day) => ({ label: day, tick: day.slice(0, 1) }));
 week.rows = Object.entries(WEEK).map(([device, levels]) => ({
   label: device,
@@ -116,7 +121,7 @@ week.rows = Object.entries(WEEK).map(([device, levels]) => ({
     from: day,
     to: day + 1,
     level,
-    label: `${device}, ${DAYS[day]}: ${WORDS[level]}`,
+    label: `${device}, ${DAYS[day]}: ${WORDS[level].toLowerCase()}`,
   })),
 }));
 
