@@ -67,6 +67,18 @@ const BACK = 'mothership-navigation-back';
 const DECLARED = 'mothership-navigation-declared';
 const ARRIVED = 'mothership-navigation-arrived';
 
+/** The type of a move beneath a toolbar that holds its place. */
+const HELD = 'held';
+
+/**
+ * Whether the page's toolbar holds its place while the page changes beneath it.
+ *
+ * @param {Document} document
+ */
+function holdsToolbar(document) {
+  return document.querySelector('body > .toolbar.held') !== null;
+}
+
 /** The way back from each way in: what a page that arrived one way leaves by. */
 const WAY_BACK = /** @type {const} */ ({ push: 'pop', present: 'dismiss' });
 
@@ -382,6 +394,9 @@ export function enhanceNavigation(target = window) {
     if (direction) {
       event.viewTransition?.types.add(direction);
     }
+    if (holdsToolbar(document)) {
+      event.viewTransition?.types.add(HELD);
+    }
   });
 
   /** The pages of the stack that are out of the document, by their history entry. */
@@ -512,9 +527,10 @@ export function enhanceNavigation(target = window) {
           exchange();
           return;
         }
+        const types = direction ? [direction] : [];
         const transition = document.startViewTransition({
           update: exchange,
-          types: direction ? [direction] : [],
+          types: holdsToolbar(document) ? [...types, HELD] : types,
         });
         // A transition the browser skips, as in a hidden tab, still exchanges.
         transition.ready.catch(() => {});

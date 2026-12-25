@@ -68,7 +68,8 @@
           with <code>&lt;meta name="navigation-stack" content="../{*}"&gt;</code> in a section and
           <code>content="../../{*}"</code> in an album. The pages are then kept in one document: the
           library is where it was scrolled to on the way back from a picture, and no page loads
-          twice. Without JavaScript each page loads as a document, and moves the same ways.
+          twice. Each toolbar says <code>held</code>, so it holds its place while the page slides
+          beneath it. Without JavaScript each page loads as a document, and moves the same ways.
         </p>
         <ul class="list">
           <li><a href="photos/library/index.html">Library</a></li>
@@ -174,7 +175,7 @@
     &lt;span&gt;Favorites&lt;/span&gt;
   &lt;/a&gt;
 &lt;/nav&gt;
-&lt;header class="toolbar"&gt;
+&lt;header class="toolbar held"&gt;
   &lt;a class="button" href="../../index.html"&gt;Examples&lt;/a&gt;
   &lt;span class="title"&gt;Library&lt;/span&gt;
 &lt;/header&gt;
@@ -292,7 +293,7 @@
           <button aria-label="Copy"></button>
           <span role="status" hidden>Copied</span>
         </copy-button>
-        <pre tabindex="0"><code id="photos-pictures">&lt;header class="toolbar"&gt;
+        <pre tabindex="0"><code id="photos-pictures">&lt;header class="toolbar held"&gt;
   &lt;a class="button back" href="index.html"&gt;Coast&lt;/a&gt;
   &lt;span class="title"&gt;Coast&lt;/span&gt;
 &lt;/header&gt;

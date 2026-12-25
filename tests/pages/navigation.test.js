@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
-import { desktop, startPages } from '#support/pages.js';
+import { desktop, startPages, style } from '#support/pages.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -274,6 +274,45 @@ describe('a navigation stack', () => {
     expect(back).toMatchObject({ page: 'detail', direction: 'dismiss', travels: ['dismiss'] });
     const again = await arrive(page, () => page.goForward());
     expect(again).toMatchObject({ page: 'other', direction: 'present', travels: ['present'] });
+  });
+
+  it('holds a toolbar that says so, and moves its back button and title by themselves', async () => {
+    const { page } = await openStack('index.html');
+    expect(await style(page, '.toolbar', 'view-transition-name')).toBe('toolbar-held');
+    expect(await style(page, '.toolbar .title', 'view-transition-name')).toBe('toolbar-title');
+    await page.evaluate(() => {
+      document.addEventListener('arrive', () => {
+        const held = document.documentElement.matches(':active-view-transition-type(held)');
+        void document.activeViewTransition?.ready.then(() => {
+          const parts = document
+            .getAnimations()
+            .map((animation) => /** @type {KeyframeEffect} */ (animation.effect).pseudoElement);
+          Object.assign(window, { moved: { held, parts } });
+        });
+      });
+    });
+    await page.click('#to-detail');
+    await page.waitForFunction(() => 'moved' in window);
+    const { held, parts } = await page.evaluate(() => /** @type {any} */ (window).moved);
+    expect(held).toBe(true);
+    expect(parts).toContain('::view-transition-group(toolbar-held)');
+    expect(parts).toContain('::view-transition-new(toolbar-back)');
+    expect(parts).toContain('::view-transition-old(toolbar-title)');
+    expect(parts).toContain('::view-transition-new(toolbar-title)');
+  });
+
+  it('leaves a toolbar that does not say so to move with its page', async () => {
+    const { page } = await pages.open('tests/fixtures/navigation/detail.html', desktop);
+    expect(await style(page, '.toolbar', 'view-transition-name')).toBe('none');
+    expect(await style(page, '.toolbar .title', 'view-transition-name')).toBe('none');
+  });
+
+  it('holds no toolbar under reduced motion', async () => {
+    const { page } = await pages.open(`${STACK}/detail.html`, {
+      ...desktop,
+      reducedMotion: 'reduce',
+    });
+    expect(await style(page, '.toolbar', 'view-transition-name')).toBe('none');
   });
 
   it('dissolves between neighbors', async () => {

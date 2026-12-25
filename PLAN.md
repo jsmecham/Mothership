@@ -180,6 +180,9 @@ switches.
   page to page, with what a person scrolled and opened in them, rather than
   setting down each page's own.
 - Whether a navigation stack loads a page ahead of the tap that asks for it.
+- Whether a held toolbar's move matches the system's: how far its titles travel,
+  how much the page beneath dims, and whether its back button should carry the
+  title it replaces. Measured from a recording of a device.
 - Whether the spokes of a refresh control appear over a pull as the system's do.
   Measured from a recording of a device.
 - Whether the root text style follows the system Dynamic Type setting in Safari as

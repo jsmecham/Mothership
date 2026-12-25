@@ -165,7 +165,7 @@ is not installed globally. It never touches what ships.
   control, the search field, the slider, the pop-up button, the color well, the
   picker, the progress indicator, the gauge, the badge, the status label, the metrics, the notice, the empty state,
   the copy button, the refresh control, the anchored popover, the segment gauge, the interval grid, the glass strip, the timeline list, the charts, the toolbar, the tab bar, the sidebar, the site header, the local bar, the navigation stack, the sheet, the popover, the action sheet, the menu, the alert, the tip, the tooltip, pages and the page control, the transitions between
-  pages, the back button, scrolling within a page and the docs. A test of styles also
+  pages, the toolbar they hold, the back button, scrolling within a page and the docs. A test of styles also
   checks that its fixture fits from 320 to 1280 points wide and at the largest text
   sizes. Where a component draws something a person's own colors would lose, its test
   holds it under forced colors. Every docs page found on disk is checked: it loads cleanly,
