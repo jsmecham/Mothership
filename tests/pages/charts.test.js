@@ -639,6 +639,20 @@ const gapped = (chart) =>
     );
   });
 
+describe('a browser without Temporal', () => {
+  it('runs the library, whose charts alone ask for it', async () => {
+    const { context, page, problems } = await pages.open('toggle');
+    await context.addInitScript(() => {
+      Reflect.deleteProperty(globalThis, 'Temporal');
+    });
+    await page.reload();
+    expect(await page.evaluate(() => 'Temporal' in globalThis)).toBe(false);
+    // The last of the library's elements to be defined.
+    expect(await page.evaluate(() => customElements.get('spark-line') !== undefined)).toBe(true);
+    expect(problems).toEqual([]);
+  });
+});
+
 describe('a line chart', () => {
   it('draws a smooth series as a curve through every point', async () => {
     const { page, problems } = await draw();

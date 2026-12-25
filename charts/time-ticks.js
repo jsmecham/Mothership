@@ -1,7 +1,9 @@
 // Ticks for time, on the boundaries a person reading a clock or a calendar
 // expects (the minute, the quarter hour, midnight, the first of the month) in a
 // given time zone. The zone's rules come from Temporal, so a day of 23 or 25
-// hours has its ticks where its wall clock has them.
+// hours has its ticks where its wall clock has them. Temporal is asked only for
+// ticks, never as the module loads, so that a browser without it goes without
+// the axes of time and not without the rest of the library.
 
 /** @typedef {'second' | 'minute' | 'hour' | 'day' | 'month' | 'year'} TimeUnit */
 
@@ -78,7 +80,7 @@ export function timeInterval(from, to, count) {
 }
 
 /** The first day of 1970, from which days of a longer step are counted. */
-const EPOCH = Temporal.PlainDate.from('1970-01-01');
+const EPOCH = '1970-01-01';
 
 /**
  * The zone's reading of `instant`, at its whole millisecond or the next; an
@@ -154,7 +156,7 @@ function calendarTicks(from, to, interval, timeZone) {
     // Weeks start on a Monday.
     first = date.subtract({ days: date.dayOfWeek - 1 });
   } else {
-    const days = EPOCH.until(date).days;
+    const days = date.since(EPOCH).days;
     first = date.subtract({ days: days - Math.floor(days / step) * step });
   }
   for (let index = 0; ; index += 1) {
