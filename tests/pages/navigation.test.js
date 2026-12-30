@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test';
 import { desktop, startPages, style } from '#support/pages.js';
+import { directionOf } from '../../behaviors/navigation.js';
 
 /** @type {Awaited<ReturnType<typeof startPages>>} */
 let pages;
@@ -65,6 +66,51 @@ async function transition(start, move) {
   } while (Date.now() < deadline);
   return null;
 }
+
+describe('the way a move travels, by its two addresses', () => {
+  /**
+   * @param {[string, string][]} moves
+   */
+  const directions = (moves) =>
+    moves.map(([from, to]) =>
+      directionOf(new URL(from, 'https://site.example'), new URL(to, 'https://site.example')),
+    );
+
+  it('pushes beneath an index page and pops back to it', () => {
+    expect(
+      directions([
+        ['/lists/', '/lists/today.html'],
+        ['/lists/index.html', '/lists/today/items.html'],
+        ['/lists/today.html', '/lists/'],
+        ['/', '/lists'],
+      ]),
+    ).toEqual(['push', 'push', 'pop', 'push']);
+  });
+
+  it('pushes beneath a page whose address has no trailing slash, and pops back to it', () => {
+    expect(
+      directions([
+        ['/lists', '/lists/today'],
+        ['/lists?day=1', '/lists/today/items?run=2'],
+        ['/lists.html', '/lists/today.html'],
+        ['/lists/today', '/lists'],
+        ['/lists/today/items', '/lists'],
+      ]),
+    ).toEqual(['push', 'push', 'push', 'pop', 'pop']);
+  });
+
+  it('names no way between neighbors, a page and itself, or a name another only begins with', () => {
+    expect(
+      directions([
+        ['/lists/today', '/lists/tomorrow'],
+        ['/lists', '/albums'],
+        ['/lists', '/lists?day=1'],
+        ['/lists', '/listsome/today'],
+        ['/lists/', '/lists/index.html'],
+      ]),
+    ).toEqual([null, null, null, null, null]);
+  });
+});
 
 describe('moving between pages', busy, () => {
   it('pushes when going from an index to a page beneath it', async () => {
