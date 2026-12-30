@@ -16,6 +16,18 @@ function isIndex(url) {
 }
 
 /**
+ * The folder of the pages beneath a page. An index page stands for its folder,
+ * and a page of any other address for the folder of its own name: `/lists`
+ * and `/lists.html` for `/lists/`, as a site that writes its addresses
+ * without a trailing slash has them.
+ *
+ * @param {URL} url
+ */
+function folderBeneath(url) {
+  return isIndex(url) ? folderOf(url) : `${url.pathname.replace(/\.html?$/, '')}/`;
+}
+
+/**
  * How deep a page sits beneath a folder, or -1 if it is not beneath it.
  *
  * @param {URL} url
@@ -42,10 +54,10 @@ export function directionOf(from, to) {
   if (from.origin !== to.origin || from.pathname === to.pathname) {
     return null;
   }
-  if (isIndex(from) && depthBeneath(to, folderOf(from)) > 0) {
+  if (depthBeneath(to, folderBeneath(from)) > 0) {
     return 'push';
   }
-  if (isIndex(to) && depthBeneath(from, folderOf(to)) > 0) {
+  if (depthBeneath(from, folderBeneath(to)) > 0) {
     return 'pop';
   }
   return null;

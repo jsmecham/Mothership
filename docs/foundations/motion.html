@@ -96,8 +96,8 @@
         <p>
           Moving between pages of one site animates, with nothing to write: every move dissolves, as
           it does on this site. With the library's JavaScript a site moves as an app does: going
-          from an index page to a page beneath it pushes, coming back pops, and a move between
-          neighbors dissolves.
+          from a page to a page beneath it pushes, coming back pops, and a move between neighbors
+          dissolves.
         </p>
         <div class="row">
           <a class="button" href="../examples/reminders/index.html">Open the Example</a>
@@ -118,7 +118,9 @@
           <li>
             An index page stands for its folder, so <code>/lists/</code> to
             <code>/lists/today.html</code> is a push and the way back is a pop, by a link or by the
-            browser's back button.
+            browser's back button. A page of any other address stands for the folder of its own
+            name, so on a site whose addresses have no trailing slash <code>/lists</code> to
+            <code>/lists/today</code> is a push as well.
           </li>
           <li>
             A link says which way it travels where the folders do not, with
